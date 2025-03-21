@@ -1,13 +1,212 @@
 @startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide circle
+hide methods
+left to right direction
 
-class A {
+'entity "TransferService" as TransferService <<service>> {
+ ' + transfer(from: Account, to: Account)
+'}
+
+'class "Account" as Account <<entity, root>> {
+
+'current : Boolean
+'authorized : Boolean
+'}
+
+'class "AccountNumber" as AccountNumber <<value object>>
+'class "Balance" as Balance <<value object>>
+
+'class "Customer" as Customer <<entity, root>> {
+  ' For example, other attributes or methods
+'}
+
+'class "CustomerID" as CustomerID <<value object>>
+'class "Rating" as Rating <<value object>>
+
+'class "Address" as Address <<value object>> {
+ ' + kind : AddressKind
+'}
+
+'enum AddressKind {
+ ' Home
+  'Work
+  'Mailing
+'}
+
+entity Client {
 
 }
 
-class B {
+entity Name <<value object>> {
 
 }
 
-A -> B
+entity VATNumber <<value object>>  {
+
+}
+
+entity Address <<value object>>  {
+
+}
+
+entity Street <<value object>> {
+}
+
+entity ZipCode <<value object>> {
+}
+
+entity City <<value object>> {
+}
+
+entity Country <<value object>> {
+}
+
+entity Employee {
+}
+
+entity Email <<value object>> {
+}
+
+entity Position {
+}
+
+entity Status {
+}
+
+entity User {
+}
+
+entity PhoneNumber <<value object>>  {
+}
+
+entity Role {
+}
+
+entity Proposal {
+}
+
+entity StatusProposal {
+}
+
+entity Description <<value object>> {
+}
+
+entity ShowTime {
+}
+
+entity Show {
+}
+
+entity ShowType {
+}
+
+entity Duration <<value object>> {
+}
+
+entity NumberOfDrones {
+}
+
+entity DroneType {
+}
+
+package library {
+    entity Figure {
+        }
+
+    entity FigureType {
+        }
+}
+
+Client -- Name
+Client -- VATNumber
+Client -- Address
+Client -- Proposal
+Client -- Status
+Client -- PhoneNumber
+Client -- Email
+Client -- Employee
+'especificar como client representative
+
+Employee -- Name
+Employee -- Position
+Employee -- Email
+Employee -- Status
+
+User -- Name
+User -- Role
+User -- PhoneNumber
+User -- Email
+
+Address -- Proposal
+Address -- Street
+Address -- ZipCode
+Address -- City
+Address -- Country
+
+Proposal -- Description
+Proposal -- ShowTime
+Proposal -- Figure
+Proposal -- StatusProposal
+Proposal -- Duration
+
+Figure -- Description
+Figure -- NumberOfDrones
+Figure -- DroneType
+Figure -- FigureType
+
+Show -- Figure
+Show -- ShowType
+Show -- Duration
+
+note right of Role
+  • Admin
+  • CRM Manager
+  • CRM Collaborator
+  • Show Designer
+  • Drone Tech
+end note
+
+note right of Status
+  • Deleted
+  • Infrigement
+  • Created
+  • Regular
+  • VIP
+end note
+
+note right of StatusProposal
+  • Approved
+  • Not Approved
+end note
+
+note right of FigureType
+  • Exclusive
+  • Public
+end note
+
+note right of ShowType
+  • Dynamic
+  • Static
+end note
+
+'Account "1" -- "1" AccountNumber : has
+'Account "1" -- "1" Balance       : has
+
+'Account "*" -- "1" Customer
+
+'Customer "1" -- "1" CustomerID : identified by
+'Customer "1" -- "1" Rating     : has
+'Customer "1" -- "1" Address    : location
+
+'note right of Address
+'  Address kinds:
+'  • Home
+'  • Work
+'  • Mailing
+'end note
 
 @enduml
