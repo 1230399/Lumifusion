@@ -2,11 +2,11 @@
 
 ![Cover](docs/other/cover.svg)
 
-# Project Shodrone
+# LUMIFUSION
 
 ## 1. Description of the Project
 
-NO NAME YET is a software system developed for Shodrone, a company specializing in customized drone multimedia shows. The system provides a back-office platform to manage clients, process requests, handle a library of drone figures and sequences, and simulate large-scale drone shows for safety and feasibility verification. 
+LUMIFUSION is a software system developed for Shodrone, a company specializing in customized drone multimedia shows. The system provides a back-office platform to manage clients, process requests, handle a library of drone figures and sequences, and simulate large-scale drone shows for safety and feasibility verification. 
 The software is designed to be scalable, supporting high-volume drone performances while ensuring synchronization and collision avoidance. It leverages a Domain-Specific Language (DSL) for figure descriptions to maintain vendor neutrality and generate drone execution code via plugins.
 
 The key functionalities include:
