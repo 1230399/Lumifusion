@@ -2,165 +2,145 @@
 skinparam packageStyle rectangle
 skinparam shadowing false
 skinparam classAttributeIconSize 0
-skinparam linetype ortho
+skinparam linetype polyline
 hide circle
 hide methods
 left to right direction
 
-'entity "TransferService" as TransferService <<service>> {
- ' + transfer(from: Account, to: Account)
-'}
+package Costumer <<Rectangle>>{
+    entity Client <<Entity>><<Root>> {
 
-'class "Account" as Account <<entity, root>> {
+    }
 
-'current : Boolean
-'authorized : Boolean
-'}
+    entity Name <<value object>> {
 
-'class "AccountNumber" as AccountNumber <<value object>>
-'class "Balance" as Balance <<value object>>
+    }
 
-'class "Customer" as Customer <<entity, root>> {
-  ' For example, other attributes or methods
-'}
+    entity VATNumber <<value object>>  {
 
-'class "CustomerID" as CustomerID <<value object>>
-'class "Rating" as Rating <<value object>>
+    }
 
-'class "Address" as Address <<value object>> {
- ' + kind : AddressKind
-'}
+    entity Address <<value object>>  {
 
-'enum AddressKind {
- ' Home
-  'Work
-  'Mailing
-'}
+    }
 
-entity Client {
+    entity Street <<value object>> {
+    }
 
+    entity ZipCode <<value object>> {
+    }
+
+    entity City <<value object>> {
+    }
+
+    entity Country <<value object>> {
+    }
 }
 
-entity Name <<value object>> {
+package Worker <<Rectangle>>{
+    entity Employee <<Entity>><<Root>> {
+    }
 
+    entity Email <<value object>> {
+    }
+
+    entity Position {
+    }
+
+    entity Status {
+    }
 }
 
-entity VATNumber <<value object>>  {
+package System <<Rectangle>>{
+    entity User <<Entity>><<Root>> {
+    }
 
+    entity PhoneNumber <<value object>>  {
+    }
+
+    entity Role {
+    }
 }
 
-entity Address <<value object>>  {
+package Order <<Rectangle>>{
+    entity Proposal <<Entity>><<Root>> {
+    }
 
+    entity StatusProposal {
+    }
+
+    entity Description <<value object>> {
+    }
+
+    entity ShowTime {
+    }
+
+    entity Show {
+    }
+
+    entity ShowType {
+    }
+
+    entity Duration <<value object>> {
+    }
+
+    entity NumberOfDrones {
+    }
+
+    entity DroneType {
+    }
 }
 
-entity Street <<value object>> {
-}
-
-entity ZipCode <<value object>> {
-}
-
-entity City <<value object>> {
-}
-
-entity Country <<value object>> {
-}
-
-entity Employee {
-}
-
-entity Email <<value object>> {
-}
-
-entity Position {
-}
-
-entity Status {
-}
-
-entity User {
-}
-
-entity PhoneNumber <<value object>>  {
-}
-
-entity Role {
-}
-
-entity Proposal {
-}
-
-entity StatusProposal {
-}
-
-entity Description <<value object>> {
-}
-
-entity ShowTime {
-}
-
-entity Show {
-}
-
-entity ShowType {
-}
-
-entity Duration <<value object>> {
-}
-
-entity NumberOfDrones {
-}
-
-entity DroneType {
-}
-
-package library {
-    entity Figure {
+package Library <<Rectangle>>{
+    entity Figure <<Entity>><<Root>>{
         }
 
     entity FigureType {
         }
 }
 
-Client -- Name
-Client -- VATNumber
-Client -- Address
-Client -- Proposal
-Client -- Status
-Client -- PhoneNumber
-Client -- Email
-Client -- Employee
+Client --> Name
+Client --> VATNumber
+Client --> Address
+Client --> Proposal
+Client --> Status
+Client --> PhoneNumber
+Client --> Email
+Client --[dashed]> Employee: Representative
 'especificar como client representative
 
-Employee -- Name
-Employee -- Position
-Employee -- Email
-Employee -- Status
+Employee --> Name
+Employee --> Position
+Employee --> Email
+Employee --> Status
 
-User -- Name
-User -- Role
-User -- PhoneNumber
-User -- Email
+User --> Name
+User --> Role
+User --> PhoneNumber
+User --> Email
 
-Address -- Proposal
-Address -- Street
-Address -- ZipCode
-Address -- City
-Address -- Country
+Address --> Street
+Address --> ZipCode
+Address --> City
+Address --> Country
 
-Proposal -- Description
-Proposal -- ShowTime
-Proposal -- Figure
-Proposal -- StatusProposal
-Proposal -- Duration
+Proposal --> Description
+Proposal --> ShowTime
+Proposal --> Figure
+Proposal --> StatusProposal
+Proposal --> Duration
+Proposal --> Address
 
-Figure -- Description
-Figure -- NumberOfDrones
-Figure -- DroneType
-Figure -- FigureType
+Figure --> Description
+Figure --> NumberOfDrones
+Figure --> DroneType
+Figure --> FigureType
 
-Show -- Figure
-Show -- ShowType
-Show -- Duration
+Show --> Figure
+Show --> ShowType
+Show --> Duration
+
+Role --[dashed] Proposal: CRM Collaborator only
 
 note right of Role
   • Admin
@@ -193,20 +173,8 @@ note right of ShowType
   • Static
 end note
 
-'Account "1" -- "1" AccountNumber : has
-'Account "1" -- "1" Balance       : has
-
-'Account "*" -- "1" Customer
-
-'Customer "1" -- "1" CustomerID : identified by
-'Customer "1" -- "1" Rating     : has
-'Customer "1" -- "1" Address    : location
-
-'note right of Address
-'  Address kinds:
-'  • Home
-'  • Work
-'  • Mailing
-'end note
+'A proposta não pode estar registada como um show tendo a flag de aprovado ou não?
+'Remove-se a entidade proposal e ficamos apenas com um 'rascunho de show' tendo o seu status de válido ou não.
+'Isto surge porque também não sabemos como uma proposta irá passar para show.
 
 @enduml
