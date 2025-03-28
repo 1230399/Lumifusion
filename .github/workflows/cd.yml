@@ -1,8 +1,12 @@
 name: Deployment
 
 on:
-  schedule:
-    - cron: '0 5 * * *'  # Executa todos os dias às 5h da manhã UTC
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  release:
+    types: [ created ]
 
 jobs:
   deploy:
