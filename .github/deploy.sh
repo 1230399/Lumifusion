@@ -3,7 +3,6 @@
 # Definir variáveis
 APP_NAME="lumifusion"
 APP_VERSION="0.0.1"
-JAR_FILE="$APP_NAME-$APP_VERSION.jar"
 PROJECT_ROOT="$(pwd)"
 TARGET_DIR=".github/deployments"
 BACKUP_DIR=".github/backup"
@@ -18,31 +17,48 @@ log() {
 log "Building the project with Maven..."
 mvn clean package -DskipTests
 
-# Verificar se o JAR foi gerado
-if [ ! -f "target/$JAR_FILE" ]; then
-    log "ERROR: JAR file was not generated. Deployment aborted!"
-    exit 1
-fi
+# Definir os nomes dos JARs esperados nos módulos
+JAR_FILES=(
+    "shodrone.app1/target/shodrone.app1-$APP_VERSION.jar"
+    "jobs4u.app2/target/jobs4u.app2-$APP_VERSION.jar"
+    "shodrone.util.ci/target/shodrone.util.ci-$APP_VERSION.jar"
+)
 
-# Parar a aplicação se estiver em execução
-log "Stopping the application..."
-pkill -f "$JAR_FILE"
+# Verificar se os JARs foram gerados
+for JAR in "${JAR_FILES[@]}"; do
+    if [ ! -f "$JAR" ]; then
+        log "ERROR: JAR file $JAR was not generated. Deployment aborted!"
+        exit 1
+    fi
+done
 
-# Criar backup da versão atual
-if [ -f "$TARGET_DIR/$JAR_FILE" ]; then
-    log "Creating a backup of the current version..."
-    cp "$TARGET_DIR/$JAR_FILE" "$BACKUP_DIR/$JAR_FILE-$(date '+%Y%m%d%H%M%S')"
-fi
+# Parar as aplicações se estiverem em execução
+log "Stopping the applications..."
+for JAR in "${JAR_FILES[@]}"; do
+    pkill -f "$JAR"
+done
 
-# Copiar o novo JAR para o diretório de deploy
-log "Copying a new JAR file to the deployment directory..."
-cp "target/$JAR_FILE" "$TARGET_DIR/"
+# Criar backup das versões atuais
+for JAR in "${JAR_FILES[@]}"; do
+    if [ -f "$TARGET_DIR/$(basename $JAR)" ]; then
+        log "Creating a backup of the current version: $(basename $JAR)..."
+        cp "$TARGET_DIR/$(basename $JAR)" "$BACKUP_DIR/$(basename $JAR)-$(date '+%Y%m%d%H%M%S')"
+    fi
+done
+
+# Copiar os novos JARs para o diretório de deploy
+log "Copying new JAR files to the deployment directory..."
+for JAR in "${JAR_FILES[@]}"; do
+    cp "$JAR" "$TARGET_DIR/"
+done
 
 # Navegar para o diretório de deploy
 cd "$TARGET_DIR" || exit
 
-# Iniciar a aplicação
-log "Starting the application..."
-nohup java -jar "$JAR_FILE" > "$LOG_FILE" 2>&1 &
+# Iniciar as aplicações
+log "Starting the applications..."
+for JAR in "${JAR_FILES[@]}"; do
+    nohup java -jar "$(basename $JAR)" > "$LOG_FILE" 2>&1 &
+done
 
 log "Deployment completed successfully."
