@@ -2,24 +2,46 @@
 skinparam packageStyle rectangle
 skinparam shadowing false
 skinparam classAttributeIconSize 0
-skinparam linetype polyline
+skinparam linetype ortho
+skinparam horizontalSpacing 50
+skinparam verticalSpacing 50
+skinparam padding 10
 hide circle
 hide methods
 left to right direction
 
-package Client <<Rectangle>>{
-    entity Costumer <<Entity>><<Root>> {
+skinparam PackageBackgroundColor #ADD8E6
+skinparam PackageBorderColor #ADD8E6
 
+    entity User <<Entity>> {
+    }
+
+    entity ShowRequest <<Entity>>{
     }
 
     entity Name <<value object>> {
+    }
 
+    entity PhoneNumber <<value object>>{
+    }
+
+    entity Email <<value object>> {
+    }
+
+    entity ShowTemplate {
+    }
+
+package _Costumer_ <<Rectangle>>{
+    entity Costumer <<Entity>><<Root>> {
     }
 
     entity VATNumber <<value object>>  {
-
     }
 
+    entity Status {
+    }
+
+}
     entity Address <<value object>>  {
 
     }
@@ -35,41 +57,23 @@ package Client <<Rectangle>>{
 
     entity Country <<value object>> {
     }
-}
 
-package Worker <<Rectangle>>{
+package _Employee_ <<Rectangle>>{
     entity Employee <<Entity>><<Root>> {
-    }
-
-    entity Email <<value object>> {
     }
 
     entity Position {
     }
 
-    entity Status {
-    }
 }
 
-package System <<Rectangle>>{
-    entity User <<Entity>><<Root>> {
-    }
 
-    entity PhoneNumber <<value object>>  {
-    }
 
-    entity Role {
-    }
-}
-
-package Order <<Rectangle>>{
-    entity Proposal <<Entity>><<Root>> {
+package _ShowProposal_ <<Rectangle>>{
+    entity ShowProposal <<Entity>><<Root>> {
     }
 
     entity StatusProposal {
-    }
-
-    entity Description <<value object>> {
     }
 
     entity ShowTime {
@@ -84,14 +88,19 @@ package Order <<Rectangle>>{
     entity Duration <<value object>> {
     }
 
-    entity NumberOfDrones {
+    entity NumberOfDrones <<value object>> {
     }
 
-    entity DroneType {
-    }
 }
 
-package Library <<Rectangle>>{
+    entity Description <<value object>> {
+    }
+
+package _Drone_ <<Rectangle>> {
+    entity DroneModel {
+    }
+}
+package _Figure_ <<Rectangle>>{
     entity Figure <<Entity>><<Root>>{
         }
 
@@ -99,56 +108,73 @@ package Library <<Rectangle>>{
         }
 }
 
+
+    entity CRM_Manager <<Entity>>{
+    }
+    entity CRM_Collaborator <<Entity>>{
+    }
+    entity ShowDesigner <<Entity>>{
+    }
+    entity DroneTech <<Entity>>{
+    }
+    entity Admin <<Entity>>{
+    }
+
 Costumer --> Name
 Costumer --> VATNumber
 Costumer --> Address
-Costumer --> Proposal
 Costumer --> Status
 Costumer --> PhoneNumber
 Costumer --> Email
+Costumer --> ShowRequest
 Costumer --[dashed]> Employee: Representative
 'especificar como client representative
 
 Employee --> Name
 Employee --> Position
 Employee --> Email
-Employee --> Status
 
 User --> Name
-User --> Role
 User --> PhoneNumber
 User --> Email
+
+CRM_Collaborator --> ShowProposal
+CRM_Collaborator --> User
+CRM_Manager --> Costumer
+CRM_Manager --> User
+ShowDesigner --> Figure
+ShowDesigner --> User
+DroneTech --> DroneModel
+DroneTech --> User
+Admin --> User
+
+
 
 Address --> Street
 Address --> ZipCode
 Address --> City
 Address --> Country
 
-Proposal --> Description
-Proposal --> ShowTime
-Proposal --> Figure
-Proposal --> StatusProposal
-Proposal --> Duration
-Proposal --> Address
+ShowProposal --> Description
+ShowProposal --> ShowTime
+ShowProposal --> Figure
+ShowProposal --> StatusProposal
+ShowProposal --> Duration
+ShowProposal --> Address
+ShowProposal --> Show
+ShowProposal --> NumberOfDrones
 
 Figure --> Description
-Figure --> NumberOfDrones
-Figure --> DroneType
+Figure --> DroneModel
 Figure --> FigureType
 
-Show --> Figure
 Show --> ShowType
 Show --> Duration
 
-Role --[dashed] Proposal: CRM Collaborator only
+ShowRequest --> ShowProposal
 
-note right of Role
-  • Admin
-  • CRM Manager
-  • CRM Collaborator
-  • Show Designer
-  • Drone Tech
-end note
+ShowProposal --> ShowTemplate
+
 
 note right of Status
   • Deleted
