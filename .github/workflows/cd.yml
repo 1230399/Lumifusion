@@ -23,5 +23,5 @@ jobs:
 
       - name: Execute deploy script
         run: |
-          chmod +x ./deploy.sh
-          ./deploy.sh
+          chmod +x ../deploy.sh
+          ../deploy.sh
