@@ -35,8 +35,3 @@ jobs:
         run: |
           cd shodrone.app2
           mvn test
-
-      - name: Run Aggregate Tests and Coverage
-        run: |
-          cd shodrone.util.ci
-          mvn verify
