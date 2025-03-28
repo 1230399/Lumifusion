@@ -27,7 +27,7 @@ jobs:
           cp target/*.jar target/artifacts/
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: application-jar
           path: target/artifacts/*.jar
