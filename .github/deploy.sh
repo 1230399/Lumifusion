@@ -5,9 +5,9 @@ APP_NAME="lumifusion"
 APP_VERSION="0.0.1"
 JAR_FILE="$APP_NAME-$APP_VERSION.jar"
 PROJECT_ROOT="$(pwd)"
-TARGET_DIR="./deployments"
-BACKUP_DIR="./backup"
-LOG_FILE="./logs/deploy.log"
+TARGET_DIR="deployments"
+BACKUP_DIR="backup"
+LOG_FILE="logs/deploy.log"
 
 # Função para exibir mensagens com timestamp
 log() {
