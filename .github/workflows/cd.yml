@@ -1,15 +1,41 @@
 name: Continuous Deployment
 
 on:
-  workflow_run:
-    workflows: ["Continuous Integration"]
-    types:
-      - completed
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
 
 jobs:
+  build:
+    name: Build Application
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up JDK
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Build application
+        run: |
+          mvn clean package
+          mkdir -p target/artifacts
+          cp target/*.jar target/artifacts/
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: application-jar
+          path: target/artifacts/*.jar
+
   deploy:
     name: Deploy Application
     runs-on: ubuntu-latest
+    needs: build
     steps:
       - name: Download build artifact
         uses: actions/download-artifact@v4
