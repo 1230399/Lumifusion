@@ -8,6 +8,10 @@ log() {
     echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" | tee -a "$LOG_FILE"
 }
 
+# Gerar os arquivos JAR usando Maven
+log "Building JAR files with Maven..."
+mvn clean package || { log "Maven build failed!"; exit 1; }
+
 # Parar todas as aplicações em execução
 log "Stopping all running applications..."
 pkill -f "java -jar" || log "No running applications found."
@@ -24,11 +28,7 @@ done
 # Mover os novos JARs para o diretório de deploy
 log "Deploying new versions..."
 mkdir -p "$TARGET_DIR"
-for new_jar in *.jar; do
-    if [ -f "$new_jar" ]; then
-        mv "$new_jar" "$TARGET_DIR/"
-    fi
-done
+find target -name "*.jar" -exec mv {} "$TARGET_DIR/" \;
 
 # Iniciar todas as aplicações
 log "Starting all applications..."

@@ -20,17 +20,10 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Build application
+      - name: Build and deploy application
         run: |
-          mvn clean package
-          mkdir -p target/artifacts
-          cp target/*.jar target/artifacts/
-
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: application-jar
-          path: target/artifacts/*.jar
+          chmod +x .github/deploy.sh
+          .github/deploy.sh
 
   deploy:
     name: Deploy Application
