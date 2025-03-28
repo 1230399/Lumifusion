@@ -1,64 +1,40 @@
 #!/bin/bash
 
-# Definir variáveis
-APP_NAME="lumifusion"
-APP_VERSION="0.0.1"
-PROJECT_ROOT="$(pwd)"
 TARGET_DIR=".github/deployments"
 BACKUP_DIR=".github/backup"
 LOG_FILE=".github/logs/deploy.log"
 
-# Função para exibir mensagens com timestamp
 log() {
     echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" | tee -a "$LOG_FILE"
 }
 
-# Gerar novo JAR com Maven
-log "Building the project with Maven..."
-mvn clean package -DskipTests
-
-# Definir os nomes dos JARs esperados nos módulos
-JAR_FILES=(
-    "shodrone.app1/target/shodrone.app1-$APP_VERSION.jar"
-    "jobs4u.app2/target/jobs4u.app2-$APP_VERSION.jar"
-    "shodrone.util.ci/target/shodrone.util.ci-$APP_VERSION.jar"
-)
-
-# Verificar se os JARs foram gerados
-for JAR in "${JAR_FILES[@]}"; do
-    if [ ! -f "$JAR" ]; then
-        log "ERROR: JAR file $JAR was not generated. Deployment aborted!"
-        exit 1
-    fi
-done
-
-# Parar as aplicações se estiverem em execução
-log "Stopping the applications..."
-for JAR in "${JAR_FILES[@]}"; do
-    pkill -f "$JAR"
-done
+# Parar todas as aplicações em execução
+log "Stopping all running applications..."
+pkill -f "java -jar" || log "No running applications found."
 
 # Criar backup das versões atuais
-for JAR in "${JAR_FILES[@]}"; do
-    if [ -f "$TARGET_DIR/$(basename $JAR)" ]; then
-        log "Creating a backup of the current version: $(basename $JAR)..."
-        cp "$TARGET_DIR/$(basename $JAR)" "$BACKUP_DIR/$(basename $JAR)-$(date '+%Y%m%d%H%M%S')"
+log "Creating backups of the current versions..."
+mkdir -p "$BACKUP_DIR"
+for jar in "$TARGET_DIR"/*.jar; do
+    if [ -f "$jar" ]; then
+        cp "$jar" "$BACKUP_DIR/$(basename "$jar" .jar)-$(date '+%Y%m%d%H%M%S').jar"
     fi
 done
 
-# Copiar os novos JARs para o diretório de deploy
-log "Copying new JAR files to the deployment directory..."
-for JAR in "${JAR_FILES[@]}"; do
-    cp "$JAR" "$TARGET_DIR/"
+# Mover os novos JARs para o diretório de deploy
+log "Deploying new versions..."
+mkdir -p "$TARGET_DIR"
+for new_jar in *.jar; do
+    if [ -f "$new_jar" ]; then
+        mv "$new_jar" "$TARGET_DIR/"
+    fi
 done
 
-# Navegar para o diretório de deploy
-cd "$TARGET_DIR" || exit
-
-# Iniciar as aplicações
-log "Starting the applications..."
-for JAR in "${JAR_FILES[@]}"; do
-    nohup java -jar "$(basename $JAR)" > "$LOG_FILE" 2>&1 &
+# Iniciar todas as aplicações
+log "Starting all applications..."
+for deployed_jar in "$TARGET_DIR"/*.jar; do
+    nohup java -jar "$deployed_jar" > "${deployed_jar%.jar}.log" 2>&1 &
+    log "Started $(basename "$deployed_jar")"
 done
 
 log "Deployment completed successfully."
