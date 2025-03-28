@@ -7,8 +7,8 @@ hide circle
 hide methods
 left to right direction
 
-package Costumer <<Rectangle>>{
-    entity Client <<Entity>><<Root>> {
+package Client <<Rectangle>>{
+    entity Costumer <<Entity>><<Root>> {
 
     }
 
@@ -99,14 +99,14 @@ package Library <<Rectangle>>{
         }
 }
 
-Client --> Name
-Client --> VATNumber
-Client --> Address
-Client --> Proposal
-Client --> Status
-Client --> PhoneNumber
-Client --> Email
-Client --[dashed]> Employee: Representative
+Costumer --> Name
+Costumer --> VATNumber
+Costumer --> Address
+Costumer --> Proposal
+Costumer --> Status
+Costumer --> PhoneNumber
+Costumer --> Email
+Costumer --[dashed]> Employee: Representative
 'especificar como client representative
 
 Employee --> Name

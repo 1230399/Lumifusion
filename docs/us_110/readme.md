@@ -41,8 +41,6 @@ Test:
 
 ### 4.3. Applied Patterns
 - **Aggregate Pattern:** Organizes related entities to maintain consistency.
-- **Repository Pattern:** Abstracts data access logic for domain entities.
-- **Factory Pattern:** Facilitates the creation of complex domain objects.
 - **Ubiquitous Language:** Ensures consistent terminology across the design and implementation.
 
 ### 4.4. Acceptance Tests
