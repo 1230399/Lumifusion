@@ -53,7 +53,6 @@ The automated deployment implementation includes:
 
 ### 4.4. Acceptance Tests
 
-- CI workflow triggers automatically on push events
 - CD workflow executes according to the defined schedule
 - Build process completes successfully in the GitHub Actions environment
 - Tests execute as part of the workflow
@@ -61,50 +60,9 @@ The automated deployment implementation includes:
 
 ## 5. Implementation
 
-Two GitHub Actions workflow files have been implemented:
+GitHub Actions workflow files have been implemented:
 
-**1. Continuous Integration Workflow (`ci.yml`):**
-```yaml
-name: Continuous Integration
-
-on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-  release:
-    types: [ created ]
-
-jobs:
-  build:
-    name: Build & Test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Code checkout
-        uses: actions/checkout@v4
-
-      - name: Configuring JDK 11
-        uses: actions/setup-java@v4
-        with:
-          java-version: '11'
-          distribution: 'temurin'
-          cache: maven
-
-      - name: Build root project
-        run: mvn clean package --file pom.xml
-
-      - name: Test App 1
-        run: |
-          cd shodrone.app1
-          mvn test
-
-      - name: Test App 2
-        run: |
-          cd shodrone.app2
-          mvn test
-```
-
-**2. Continuous Deployment Workflow (`cd.yml`):**
+**1. Continuous Deployment Workflow (`cd.yml`):**
 ```yaml
 name: Continuous Deployment
 
@@ -145,7 +103,7 @@ jobs:
             !**/*javadoc.jar
 ```
 
-The scripts provide:
+The script provide:
 - Automatic building of the project using Maven
 - Execution of tests for different application components
 - Packaging of application JARs as artifacts
@@ -157,7 +115,7 @@ The scripts provide:
 
 The automated deployment scripts have been successfully demonstrated through:
 
-1. Testing the workflow by committing to Git with the message: "ci: Project's CI-CD created. Testing the script."
+1. Testing the workflow by committing to Git with the message: "ci: Project's CI-CD created. Testing the script." or similar
 2. Verifying automatic triggering on push to main branch
 3. Confirming successful execution of the build process
 4. Validating that tests are properly executed
