@@ -1,86 +1,72 @@
-# US 101
-
-*This is an example template*
+# US 101 - Technical constraints
 
 ## 1. Context
 
-*Explain the context for this task. It is the first time the task is assigned to be developed or this tasks was incomplete in a previous sprint and is to be completed in this sprint? Are we fixing some bug?*
+*The project's technical constraints and decisions.*
 
 ### 1.1 List of issues
 
-Analysis:
-
-Design:
-
-Implement:
-
-Test:
-
+*Not applicable*
 
 ## 2. Requirements
 
-*In this section you should present the functionality that is being developed, how do you understand it, as well as possible correlations to other requirements (i.e., dependencies). You should also add acceptance criteria.*
+**US 101**
+As a Project Manager, I want the team to follow the technical constraints and concerns of the project.
 
-*Example*
+### Acceptance Criteria:
+- **US101.1** The development process must follow Scrum, with weekly meetings with the Scrum Master.
+- **US101.2** All project documentation must be stored in the repository, following Markdown format and UML notation where applicable.
+- **US101.3** Test-driven development (TDD) must be adopted as the primary development approach.
+- **US101.4** All source code and documentation must be versioned in a GitHub repository.
+- **US101.5** The repository must support continuous integration with nightly builds and metric publishing.
+- **US101.6** The solution must include scripts for deployment on both Linux and Windows systems.
+- **US101.7** The system must support both in-memory and relational database persistence.
+- **US101.8** Authentication and authorization mechanisms must be implemented for all functionalities.
+- **US101.9** The system must be developed primarily in Java.
+- **US101.10** Network socket APIs should support either a new application protocol or an existing one (e.g., HTTP).
+- **US101.11** The system must use ANTLR for high-level language parsing and validation.
+- **US101.12** The simulation system in Sprint 3 must follow the specified multithreading and synchronization constraints.
 
-**US G101** As {Ator} I Want...
+### Dependencies/References:
 
-**Acceptance Criteria:**
-
-- US101.1 The system should...Blá Blá Blá ...
-
-- US101.2. Blá Blá Blá ...
-
-**Dependencies/References:**
-
-*Regarding this requirement we understand that it relates to...*
+*Not applicable*
 
 ## 3. Analysis
 
-*In this section, the team should report the study/analysis/comparison that was done in order to take the best design decisions for the requirement. This section should also include supporting diagrams/artifacts (such as domain model; use case diagrams, etc.),*
+- The team analyzed the NFRs to understand their implications on the development process.
+- The main challenge is ensuring compliance with all constraints while maintaining flexibility in implementation.
+- A comparison between different tools and frameworks was conducted to ensure compatibility with the project's technical requirements.
 
 ## 4. Design
 
-*In this sections, the team should present the solution design that was adopted to solve the requirement. This should include, at least, a diagram of the realization of the functionality (e.g., sequence diagram), a class diagram (presenting the classes that support the functionality), the identification and rational behind the applied design patterns and the specification of the main tests used to validade the functionality.*
-
 ### 4.1. Realization
 
-![a class diagram](class-diagram-01.svg "A Class Diagram")
+- The realization of this requirement involves implementing processes and tools that enforce the technical constraints.
 
 ### 4.3. Applied Patterns
 
+*Not applicable*
+
 ### 4.4. Acceptance Tests
 
-Include here the main tests used to validate the functionality. Focus on how they relate to the acceptance criteria. May be automated or manual tests.
-
-**Test 1:** *Verifies that it is not possible to ...*
-
-**Refers to Acceptance Criteria:** US101.1
-
-
-```
-@Test(expected = IllegalArgumentException.class)
-public void ensureXxxxYyyy() {
-	...
-}
-````
+- Verify that all technical constraints are documented and followed.
+- Validate that CI/CD pipelines execute successfully.
+- Ensure that all source code is committed to the GitHub repository.
+- Check that the system supports both in-memory and relational database persistence.
+- Test authentication and authorization mechanisms.
 
 ## 5. Implementation
 
-*In this section the team should present, if necessary, some evidencies that the implementation is according to the design. It should also describe and explain other important artifacts necessary to fully understand the implementation like, for instance, configuration files.*
-
-*It is also a best practice to include a listing (with a brief summary) of the major commits regarding this requirement.*
+- The team will set up GitHub repositories with appropriate branching strategies.
+- CI/CD pipelines will be configured for automatic builds and testing.
+- TDD will be applied from the beginning of the implementation.
+- Scripts for deployment on Linux and Windows will be created.
+- Authentication and authorization mechanisms will be implemented early in development.
 
 ## 6. Integration/Demonstration
 
-*In this section the team should describe the efforts realized in order to integrate this functionality with the other parts/components of the system*
-
-*It is also important to explain any scripts or instructions required to execute an demonstrate this functionality*
+*Not applicable*
 
 ## 7. Observations
 
-*This section should be used to include any content that does not fit any of the previous sections.*
-
-*The team should present here, for instance, a critical prespective on the developed work including the analysis of alternative solutioons or related works*
-
-*The team should include in this section statements/references regarding third party works that were used in the development this work.*
+*Not applicable*

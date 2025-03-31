@@ -3,8 +3,6 @@ skinparam packageStyle rectangle
 skinparam shadowing false
 skinparam classAttributeIconSize 0
 skinparam linetype ortho
-skinparam horizontalSpacing 50
-skinparam verticalSpacing 50
 skinparam padding 10
 hide circle
 hide methods
@@ -140,7 +138,7 @@ User --> Email
 
 CRM_Collaborator --> ShowProposal
 CRM_Collaborator --> User
-CRM_Manager --> Costumer
+CRM_Manager --> Employee
 CRM_Manager --> User
 ShowDesigner --> Figure
 ShowDesigner --> User

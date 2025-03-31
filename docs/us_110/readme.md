@@ -6,34 +6,28 @@
 
 ### 1.1 List of issues
 
-Analysis:
-
-Design:
-
-Implement:
-
-Test:
-
+*Not applicable*
 
 ## 2. Requirements
 
-**Acceptance Criteria:**
+**US 110**
+As Project Manager, I want the team to elaborate a Domain Model using DDD.
 
+### Acceptance Criteria:
 - **US110.1:** The domain model must clearly define the relationships between core entities (e.g., Client, Employee, User) and their associated value objects.
 - **US110.2:** The model should utilize DDD patterns (Aggregates, Repositories, Factories) where appropriate.
 - **US110.3:** The model must be validated through reviews with domain experts, ensuring alignment with business rules.
 - **US110.4:** The model should be designed for extensibility, with clear boundaries and a consistent ubiquitous language.
 
-**Dependencies/References:**
+### Dependencies/References:
 
-*none*
+*Not applicable*
 
 ## 3. Analysis
 
 *In this section, the team should report the study/analysis/comparison that was done in order to take the best design decisions for the requirement. This section should also include supporting diagrams/artifacts (such as domain model; use case diagrams, etc.),*
 
 ## 4. Design
-
 
 ### 4.1. Realization
 
