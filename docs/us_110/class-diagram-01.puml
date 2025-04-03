@@ -63,6 +63,8 @@ skinparam PackageBorderColor #ADD8E6
     }
     entity DSL_Validator <<Service>> {
     }
+    entity Show <<Entity>> {
+    }
 
 package _Costumer_ <<Rectangle>>{
     entity VatNumber <<Value object>> {
@@ -131,7 +133,7 @@ package ProposalTemplate <<Rectangle>>{
     }
 }
 
-package Show <<Rectangle>>{
+package _ShowProposal_ <<Rectangle>>{
     entity ShowProposal <<Entity>> <<Root>> {
     }
     entity StatusProposal <<Entity>> {
@@ -215,9 +217,9 @@ package Inventory <<Rectangle>>{
     ShowRequest --> RequestDescription
     ShowRequest ----> Time
     ShowRequest --> Duration
-    ShowRequest --> "1" NumberOfDrones
     ShowRequest --> "1" Geolocalization
     ShowRequest "1" <-- ShowProposal
+    NumberOfDrones "1" <-- ShowRequest
 
     Geolocalization --> Latitude
     Geolocalization --> Longitude
@@ -258,7 +260,7 @@ package Inventory <<Rectangle>>{
     Colision --> Timestamp
     Colision --> PositionOfColision
 
-    Simulation ----> "1" ShowProposal
+    Simulation --> "1" ShowProposal
     Figure --> "1..*" Simulation
 
     ShowProposal --> "1..*" DroneModel
@@ -292,6 +294,9 @@ package Inventory <<Rectangle>>{
     Figure --> FigureType
     FigureType <-- Exclusive
     FigureType <-- Public
+
+    Costumer "1" <-- Show
+    Show --> "1" ShowProposal : {StatusProposal==Approved}
 
 
 
