@@ -13,17 +13,6 @@ left to right direction
 skinparam PackageBackgroundColor #ADD8E6
 skinparam PackageBorderColor #ADD8E6
 
-    entity Address <<Value object>> {
-    }
-    entity Street <<Value object>> {
-    }
-    entity Country <<Value object>> {
-    }
-    entity City <<Value object>> {
-    }
-    entity ZipCode <<Value object>> {
-    }
-
     entity CRM_Manager {
     }
     entity ShowDesigner {
@@ -55,16 +44,9 @@ skinparam PackageBorderColor #ADD8E6
     entity Description <<Value object>> {
     }
 
-    entity DSL_Version <<Value object>> {
-    }
-    entity DSL_Code <<Value object>> {
-    }
     entity Duration <<Value object>> {
     }
-    entity DSL_Validator <<Service>> {
-    }
-    entity Show <<Entity>> {
-    }
+
 
 package _Costumer_ <<Rectangle>>{
     entity VatNumber <<Value object>> {
@@ -82,6 +64,16 @@ package _Costumer_ <<Rectangle>>{
     entity Deleted {
     }
     entity Infrigment {
+    }
+    entity Address <<Value object>> {
+    }
+    entity Street <<Value object>> {
+    }
+    entity Country <<Value object>> {
+    }
+    entity City <<Value object>> {
+    }
+    entity ZipCode <<Value object>> {
     }
 }
 
@@ -112,6 +104,12 @@ package _Simulation_ <<Rectangle>>{
     entity PositionOfColision <<Value object>> {
     }
 }
+package ProposalTemplate <<Rectangle>>{
+    entity Document <<Entity>> <<Root>> {
+    }
+    entity DocumentValidator <<Service>> {
+    }
+}
 
 package Request <<Rectangle>>{
    entity ShowRequest <<Entity>> <<Root>> {
@@ -126,13 +124,6 @@ package Request <<Rectangle>>{
     }
 }
 
-package ProposalTemplate <<Rectangle>>{
-    entity Document <<Entity>> <<Root>> {
-    }
-    entity DocumentValidator <<Service>> {
-    }
-}
-
 package _ShowProposal_ <<Rectangle>>{
     entity ShowProposal <<Entity>> <<Root>> {
     }
@@ -141,6 +132,8 @@ package _ShowProposal_ <<Rectangle>>{
     entity Approved {
     }
     entity NotApproved {
+    }
+    entity Show <<Entity>> {
     }
 }
 
@@ -162,6 +155,12 @@ package Catalogue <<Rectangle>>{
     entity CatalogCode <<Value object>> {
     }
     entity Version <<Value object>> {
+    }
+    entity DSL_Version <<Value object>> {
+    }
+    entity DSL_Code <<Value object>> {
+    }
+    entity DSL_Validator <<Service>> {
     }
 }
 
@@ -189,6 +188,8 @@ package Inventory <<Rectangle>>{
     entity Maintenance {
     }
 }
+    ShowProposal "1" <-- Document
+    Document <-- DocumentValidator
 
     Address --> Street
     Address --> Country
@@ -236,7 +237,7 @@ package Inventory <<Rectangle>>{
     Time <-- Schedule
     Date <-- Schedule
 
-    Schedule <-- ShowProposal
+    ShowProposal --> Schedule
 
     ShowProposal --* Figure
     ShowProposal --> StatusProposal
@@ -245,8 +246,7 @@ package Inventory <<Rectangle>>{
     ShowProposal --> "1" NumberOfDrones
 
     CRM_Collaborator --> "1..*" ShowProposal
-    Document --> "1" ShowProposal
-    Document <-- DocumentValidator
+
 
     ShowRequest "0..*" <-- CRM_Collaborator
 
@@ -295,8 +295,7 @@ package Inventory <<Rectangle>>{
     FigureType <-- Exclusive
     FigureType <-- Public
 
-    Costumer "1" <-- Show
-    Show --> "1" ShowProposal : {StatusProposal==Approved}
+    ShowProposal "1" <-- Show : {StatusProposal==Approved}
 
 
 

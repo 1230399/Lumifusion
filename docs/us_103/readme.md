@@ -14,7 +14,7 @@
 As Project Manager, I want the team to configure the project structure to facilitate/accelerate the development of upcoming user stories.
 
 ### Acceptance Criteria:
-- **US103.1** The project structure must be configured to support the envisioned architecture as presented in Figure 3 of the specification.
+- **US103.1** The project structure must be configured to support the envisioned architecture as presented in Figure 4 of the specification.
 - **US103.2** The structure must include support for adopted technologies (e.g., ANTLR).
 
 ### Dependencies/References:
