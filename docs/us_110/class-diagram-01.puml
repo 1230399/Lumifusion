@@ -43,7 +43,7 @@ package _Users_ <<Rectangle>> {
 }
 
 ' Agrupamento Schedule
-package _Schedule_ <<Rectangle>> {
+package _Agenda_ <<Rectangle>> {
     entity Schedule <<Entity>> <<Root>> {
     }
     entity Time <<Value object>> {
@@ -96,7 +96,7 @@ package _Request_ <<Rectangle>> {
     }
     entity RequestDescription <<Value object>> {
     }
-    entity Geolocalization <<Entity>> {
+    entity Geolocalization <<Value object>> {
     }
     entity Latitude {
     }
@@ -128,9 +128,9 @@ package _ShowProposal_ <<Rectangle>> {
     }
     entity NotSimulated {
     }
-    entity Video <<Entity>> {
+    entity Video <<Value object>> {
     }
-    entity SimulationReport <<Entity>> {
+    entity SimulationReport <<Value object>> {
     }
 }
 
@@ -167,16 +167,8 @@ package _Catalogue_ <<Rectangle>> {
 }
 
 ' Agrupamento Inventory
-package _Inventory_ <<Rectangle>> {
-    entity DroneModel <<Entity>> <<Root>> {
-    }
-    entity Drone <<Entity>> {
-    }
-    entity DroneLanguage <<Entity>> {
-    }
-    entity DroneType <<Entity>> {
-    }
-    entity DroneLanguageValidator <<Service>> {
+package _Drone_ <<Rectangle>> {
+    entity Drone <<Entity>><<Root>> {
     }
     entity SerialNumber <<Entity>> {
     }
@@ -189,6 +181,22 @@ package _Inventory_ <<Rectangle>> {
     entity Broken {
     }
     entity Maintenance {
+    }
+}
+
+' Agrupamento DroneModel
+package _DroneModel_ <<Rectangle>> {
+    entity DroneModel <<Entity>><<Root>> {
+    }
+    entity DroneType <<Entity>> {
+    }
+}
+
+' Agrupamento DroneLanguage
+package _DroneLanguage_ <<Rectangle>> {
+    entity DroneLanguage <<Entity>><<Root>> {
+    }
+    entity DroneLanguageValidator <<Service>> {
     }
 }
 
@@ -240,7 +248,7 @@ Employee ---> "1" Name
 ' Relações de ShowRequest
 Costumer "1" <--- ShowRequest : {StatusCostumer!=(Deleted&&Infringment)}
 ShowRequest --> RequestDescription
-ShowRequest ---> "1" Schedule
+ShowRequest "1" <--- Schedule
 ShowRequest --> "1" Duration
 ShowRequest --> Geolocalization
 
@@ -253,8 +261,8 @@ Geolocalization --> Longitude
 ' Relações de ShowProposal
 ShowRequest "1" <--- ShowProposal
 
-ShowProposal "1" <-- Document
-ShowProposal ---> "1" Schedule
+ShowProposal --> "1" Document
+ShowProposal "1" <--- Schedule
 ShowProposal --* Figure
 ShowProposal --> StatusProposal
 ShowProposal ---> "1" NumberOfDrones
@@ -266,11 +274,11 @@ ShowProposal ---> "1..*" DroneModel
 Document --> DocumentValidator
 
 ' Relações de StatusProposal
-StatusProposal <-- Approved
-StatusProposal <-- NotApproved
-StatusProposal <-- SimulationApproved
-StatusProposal <-- SimulationFailed
-StatusProposal <-- NotSimulated
+StatusProposal --> Approved
+StatusProposal --> NotApproved
+StatusProposal --> SimulationApproved
+StatusProposal --> SimulationFailed
+StatusProposal --> NotSimulated
 
 ' Relações de CRM_Collaborator
 User ---> "1..*" ShowProposal: {User==CRM_Collaborator}
@@ -286,9 +294,8 @@ Figure --> "1..*" Simulation
 
 ' Relações de DroneModel
 DroneModel --* DroneType
-DroneModel <-- Drone
-DroneType <-- Drone
-DroneModel <-- DroneLanguage
+DroneModel "1" <-- Drone
+DroneModel "1..*" <-- DroneLanguage
 
 DroneLanguage <-- DroneLanguageValidator
 
@@ -304,7 +311,7 @@ DroneStatus --> Maintenance
 ' Relações de Figure
 Costumer "1" <--- Figure : {FigureType==Exclusive}
 
-User "1" <--- Figure: {User == ShowDesigner}
+User "1" <--- Figure: {User==ShowDesigner}
 
 Figure --> DSL_Version
 Figure --> DSL_Code
@@ -321,7 +328,7 @@ DSL_Code <-- DSL_Validator
 DSL_Version --> ID
 FigureStyle --> Dynamic
 FigureStyle --> Static
-FigureType <-- Exclusive
-FigureType <-- Public
+FigureType --> Exclusive
+FigureType --> Public
 
 @enduml
