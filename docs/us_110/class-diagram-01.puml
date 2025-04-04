@@ -2,17 +2,36 @@
 skinparam packageStyle rectangle
 skinparam shadowing false
 skinparam classAttributeIconSize 0
-'skinparam linetype ortho
-skinparam horizontalSpacing 50
-skinparam verticalSpacing 50
-skinparam padding 10
 hide circle
 hide methods
-left to right direction
+
+skinparam linetype ortho
+skinparam padding 20
+skinparam nodesep 100
+skinparam ranksep 100
+skinparam defaultFontSize 20
+skinparam defaultFontName Arial
+skinparam defaultFontStyle bold
 
 skinparam PackageBackgroundColor #ADD8E6
-skinparam PackageBorderColor #ADD8E6
+skinparam PackageBorderColor #87CEEB
 
+' Definição de objetos de valor comuns
+entity Email <<Value object>> {
+}
+entity Name <<Value object>> {
+}
+entity PhoneNumber <<Value object>> {
+}
+entity NumberOfDrones <<Value object>> {
+}
+entity Duration <<Value object>> {
+}
+
+' Agrupamento de utilizadores
+package _Users_ <<Rectangle>> {
+    entity User <<Entity>> <<Root>> {
+    }
     entity CRM_Manager {
     }
     entity ShowDesigner {
@@ -21,34 +40,20 @@ skinparam PackageBorderColor #ADD8E6
     }
     entity CRM_Collaborator {
     }
+}
 
-    entity Email <<Value object>> {
-    }
-    entity Name <<Value object>> {
-    }
-    entity PhoneNumber <<Value object>> {
-    }
-    entity User <<Entity>> {
-    }
-
-    entity Schedule <<Entity>> {
+' Agrupamento Schedule
+package _Schedule_ <<Rectangle>> {
+    entity Schedule <<Entity>> <<Root>> {
     }
     entity Time <<Value object>> {
     }
     entity Date <<Value object>> {
     }
+}
 
-    entity NumberOfDrones <<Value object>> {
-    }
-
-    entity Description <<Value object>> {
-    }
-
-    entity Duration <<Value object>> {
-    }
-
-
-package _Costumer_ <<Rectangle>>{
+' Agrupamento Customer
+package _Costumer_ <<Rectangle>> {
     entity VatNumber <<Value object>> {
     }
     entity Costumer <<Entity>> <<Root>> {
@@ -63,7 +68,7 @@ package _Costumer_ <<Rectangle>>{
     }
     entity Deleted {
     }
-    entity Infrigment {
+    entity Infringement {
     }
     entity Address <<Value object>> {
     }
@@ -77,41 +82,16 @@ package _Costumer_ <<Rectangle>>{
     }
 }
 
-package Representative <<Rectangle>>{
+' Agrupamento Representative
+package _Representative_ <<Rectangle>> {
     entity Employee <<Entity>> <<Root>> {
     }
-    entity Position <<Entity>> {
+    entity Position <<Value object>> {
     }
 }
 
-package _Simulation_ <<Rectangle>>{
-    entity Simulation <<Entity>> <<Root>> {
-    }
-    entity SimulationReport <<Entity>> {
-    }
-    entity Video <<Entity>> {
-    }
-    entity Result <<Entity>> {
-    }
-    entity Passed {
-    }
-    entity Failed {
-    }
-    entity Colision <<Observer>> {
-    }
-    entity Timestamp <<Value object>> {
-    }
-    entity PositionOfColision <<Value object>> {
-    }
-}
-package ProposalTemplate <<Rectangle>>{
-    entity Document <<Entity>> <<Root>> {
-    }
-    entity DocumentValidator <<Service>> {
-    }
-}
-
-package Request <<Rectangle>>{
+' Agrupamento Request
+package _Request_ <<Rectangle>> {
    entity ShowRequest <<Entity>> <<Root>> {
     }
     entity RequestDescription <<Value object>> {
@@ -124,7 +104,16 @@ package Request <<Rectangle>>{
     }
 }
 
-package _ShowProposal_ <<Rectangle>>{
+' Agrupamento ProposalTemplate
+package _ProposalTemplate_ <<Rectangle>> {
+    entity Document <<Entity>> <<Root>> {
+    }
+    entity DocumentValidator <<Service>> {
+    }
+}
+
+' Agrupamento ShowProposal
+package _ShowProposal_ <<Rectangle>> {
     entity ShowProposal <<Entity>> <<Root>> {
     }
     entity StatusProposal <<Entity>> {
@@ -133,11 +122,20 @@ package _ShowProposal_ <<Rectangle>>{
     }
     entity NotApproved {
     }
-    entity Show <<Entity>> {
+    entity SimulationApproved {
+    }
+    entity SimulationFailed {
+    }
+    entity NotSimulated {
+    }
+    entity Video <<Entity>> {
+    }
+    entity SimulationReport <<Entity>> {
     }
 }
 
-package Catalogue <<Rectangle>>{
+' Agrupamento Catalogue
+package _Catalogue_ <<Rectangle>> {
     entity Figure <<Entity>> <<Root>> {
     }
     entity FigureStyle <<Entity>> {
@@ -162,9 +160,14 @@ package Catalogue <<Rectangle>>{
     }
     entity DSL_Validator <<Service>> {
     }
+    entity ID <<Value object>> {
+    }
+    entity Description <<Value object>> {
+    }
 }
 
-package Inventory <<Rectangle>>{
+' Agrupamento Inventory
+package _Inventory_ <<Rectangle>> {
     entity DroneModel <<Entity>> <<Root>> {
     }
     entity Drone <<Entity>> {
@@ -188,119 +191,137 @@ package Inventory <<Rectangle>>{
     entity Maintenance {
     }
 }
-    ShowProposal "1" <-- Document
-    Document <-- DocumentValidator
 
-    Address --> Street
-    Address --> Country
-    Address --> City
-    Address --> ZipCode
+' Serviços
+entity Simulation <<Service>> {
+}
 
-    Costumer --> Address
-    Costumer --> VatNumber
-    Costumer --> StatusCostumer
-    Costumer --> "1..*" Employee : {cascade=All}
-    Costumer --> "1" PhoneNumber
-    Costumer --> "1" Name
+' Relações de ‘User’
+Email <--- User
 
-    StatusCostumer <-- VIP
-    StatusCostumer <-- Regular
-    StatusCostumer <-- Created
-    StatusCostumer <-- Deleted
-    StatusCostumer <-- Infrigment
+Name <--- User
+PhoneNumber "1" <--- User
 
-    Employee --> Position
-    Employee --> "1" Email
-    Employee --> Name
+User <-- CRM_Manager
+User <-- ShowDesigner
+User <-- DroneTech
+User <-- CRM_Collaborator
 
-    Costumer "1" <-- ShowRequest : {StatusCostumer!=(Deleted&&Infringment)}
+' Relações de Schedule
+Time <-- Schedule
+Date <-- Schedule
 
-    ShowRequest --> RequestDescription
-    ShowRequest ----> Time
-    ShowRequest --> Duration
-    ShowRequest --> "1" Geolocalization
-    ShowRequest "1" <-- ShowProposal
-    NumberOfDrones "1" <-- ShowRequest
+' Relações de Address
+Address --> Street
+Address --> Country
+Address --> City
+Address --> ZipCode
 
-    Geolocalization --> Latitude
-    Geolocalization --> Longitude
+' Relações de Customer
+Costumer --> Address
+Costumer --> VatNumber
+Costumer --> StatusCostumer
+Costumer ---> "1..*" Employee : {cascade=All}
+Costumer ---> "1" PhoneNumber
+Costumer ---> "1" Name
 
-    Email <-- User
-    Name <-- User
-    PhoneNumber <-- User
+' Relações de StatusCustomer
+StatusCostumer <-- VIP
+StatusCostumer <-- Regular
+StatusCostumer <-- Created
+StatusCostumer <-- Deleted
+StatusCostumer <-- Infringement
 
-    User <-- CRM_Manager
-    User <-- ShowDesigner
-    User <-- DroneTech
-    User <-- CRM_Collaborator
+' Relações de Employee
+Employee --> Position
+Employee ---> "1" Email
+Employee ---> "1" Name
 
-    Time <-- Schedule
-    Date <-- Schedule
+' Relações de ShowRequest
+Costumer "1" <--- ShowRequest : {StatusCostumer!=(Deleted&&Infringment)}
+ShowRequest --> RequestDescription
+ShowRequest ---> "1" Schedule
+ShowRequest --> "1" Duration
+ShowRequest --> Geolocalization
 
-    ShowProposal --> Schedule
+NumberOfDrones "1" <--- ShowRequest
 
-    ShowProposal --* Figure
-    ShowProposal --> StatusProposal
-    StatusProposal <-- Approved
-    StatusProposal <-- NotApproved
-    ShowProposal --> "1" NumberOfDrones
+' Relações de Geolocalization
+Geolocalization --> Latitude
+Geolocalization --> Longitude
 
-    CRM_Collaborator --> "1..*" ShowProposal
+' Relações de ShowProposal
+ShowRequest "1" <--- ShowProposal
 
+ShowProposal "1" <-- Document
+ShowProposal ---> "1" Schedule
+ShowProposal --* Figure
+ShowProposal --> StatusProposal
+ShowProposal ---> "1" NumberOfDrones
+ShowProposal --> Video
+ShowProposal --> SimulationReport
+ShowProposal ---> "1..*" DroneModel
 
-    ShowRequest "0..*" <-- CRM_Collaborator
+' Relações de Document
+Document --> DocumentValidator
 
-    DroneTech <-- Simulation
-    Simulation --> Video
-    Simulation --> SimulationReport
-    SimulationReport --> Result
-    Result --> Passed
-    Result --> Failed
-    Simulation <-- Colision
-    Colision --> Timestamp
-    Colision --> PositionOfColision
+' Relações de StatusProposal
+StatusProposal <-- Approved
+StatusProposal <-- NotApproved
+StatusProposal <-- SimulationApproved
+StatusProposal <-- SimulationFailed
+StatusProposal <-- NotSimulated
 
-    Simulation --> "1" ShowProposal
-    Figure --> "1..*" Simulation
+' Relações de CRM_Collaborator
+User ---> "1..*" ShowProposal: {User==CRM_Collaborator}
 
-    ShowProposal --> "1..*" DroneModel
+ShowRequest "0..*" <------ User: {User==CRM_Collaborator}
 
-    DroneModel --* DroneType
-    DroneModel <-- Drone
-    DroneType <-- Drone
-    DroneModel <-- DroneLanguage
-    DroneLanguage <-- DroneLanguageValidator
-    Drone --> SerialNumber
-    Drone --> DroneStatus
-    DroneStatus --> Removed
-    DroneStatus --> Active
-    DroneStatus --> Broken
-    DroneStatus --> Maintenance
+' Relações de Simulation
+User ---> "1" Simulation: {User==DroneTech}
 
-    CRM_Manager "1"--> Figure
-    Costumer "1" <-- Figure : {FigureType==Exclusive}
-    ShowDesigner "1" <-- Figure
-    Figure --> DSL_Version : {FigureType==Exclusive}
-    Figure --> DSL_Code : {FigureType==Exclusive}
-    Figure --> Duration : {FigureType==Exclusive}
-    DSL_Code <-- DSL_Validator
+Simulation "1..*" <--- ShowProposal
 
-    Figure --> FigureStyle
-    FigureStyle --> Dynamic
-    FigureStyle --> Static
-    Figure --> Description
-    Figure --> CatalogCode
-    Figure --> Version
-    Figure --> FigureType
-    FigureType <-- Exclusive
-    FigureType <-- Public
+Figure --> "1..*" Simulation
 
-    ShowProposal "1" <-- Show : {StatusProposal==Approved}
+' Relações de DroneModel
+DroneModel --* DroneType
+DroneModel <-- Drone
+DroneType <-- Drone
+DroneModel <-- DroneLanguage
 
+DroneLanguage <-- DroneLanguageValidator
 
+Drone --> SerialNumber
+Drone --> DroneStatus
 
-'A proposta não pode estar registada como um show tendo a flag de aprovado ou não?
-'Remove-se a entidade proposal e ficamos apenas com um 'rascunho de show' tendo o seu status de válido ou não.
-'Isto surge porque também não sabemos como uma proposta irá passar para show.
+' Relações de DroneStatus
+DroneStatus --> Removed
+DroneStatus --> Active
+DroneStatus --> Broken
+DroneStatus --> Maintenance
+
+' Relações de Figure
+Costumer "1" <--- Figure : {FigureType==Exclusive}
+
+User "1" <--- Figure: {User == ShowDesigner}
+
+Figure --> DSL_Version
+Figure --> DSL_Code
+Figure --> "1" Duration
+Figure --> FigureStyle
+Figure --> Description
+Figure --> CatalogCode
+Figure --> Version
+Figure --> FigureType
+Figure --> ID
+
+' Outras relações de Figure
+DSL_Code <-- DSL_Validator
+DSL_Version --> ID
+FigureStyle --> Dynamic
+FigureStyle --> Static
+FigureType <-- Exclusive
+FigureType <-- Public
 
 @enduml

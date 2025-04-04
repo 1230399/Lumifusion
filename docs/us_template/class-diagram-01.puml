@@ -1,13 +1,300 @@
 @startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+'skinparam linetype ortho
+skinparam horizontalSpacing 50
+skinparam verticalSpacing 50
+skinparam padding 10
+hide circle
+hide methods
+left to right direction
 
-class A {
+skinparam PackageBackgroundColor #ADD8E6
+skinparam PackageBorderColor #87CEEB
+
+    entity CRM_Manager {
+    }
+    entity ShowDesigner {
+    }
+    entity DroneTech {
+    }
+    entity CRM_Collaborator {
+    }
+
+    entity Email <<Value object>> {
+    }
+    entity Name <<Value object>> {
+    }
+    entity PhoneNumber <<Value object>> {
+    }
+    entity User <<Entity>> {
+    }
+    entity NumberOfDrones <<Value object>> {
+    }
+    entity Duration <<Value object>> {
+    }
+
+package _Schedule_ <<Rectangle>>{
+    entity Schedule <<Entity>> <<Root>> {
+    }
+    entity Time <<Value object>> {
+    }
+    entity Date <<Value object>> {
+    }
 
 }
 
-class B {
-
+package _Costumer_ <<Rectangle>>{
+    entity VatNumber <<Value object>> {
+    }
+    entity Costumer <<Entity>> <<Root>> {
+    }
+    entity StatusCostumer <<Entity>> {
+    }
+    entity VIP {
+    }
+    entity Regular {
+    }
+    entity Created {
+    }
+    entity Deleted {
+    }
+    entity Infrigment {
+    }
+    entity Address <<Value object>> {
+    }
+    entity Street <<Value object>> {
+    }
+    entity Country <<Value object>> {
+    }
+    entity City <<Value object>> {
+    }
+    entity ZipCode <<Value object>> {
+    }
 }
 
-A -> B
+package _Representative_ <<Rectangle>>{
+    entity Employee <<Entity>> <<Root>> {
+    }
+    entity Position <<Value object>> {
+    }
+}
+
+entity Simulation <<Service>>{
+}
+
+
+
+package _ProposalTemplate_ <<Rectangle>>{
+    entity Document <<Entity>> <<Root>> {
+    }
+    entity DocumentValidator <<Service>> {
+    }
+}
+
+package _Request_ <<Rectangle>>{
+   entity ShowRequest <<Entity>> <<Root>> {
+    }
+    entity RequestDescription <<Value object>> {
+    }
+    entity Geolocalization <<Entity>> {
+    }
+    entity Latitude {
+    }
+    entity Longitude {
+    }
+}
+
+package _ShowProposal_ <<Rectangle>>{
+    entity ShowProposal <<Entity>> <<Root>> {
+    }
+    entity StatusProposal <<Entity>> {
+    }
+    entity Approved {
+    }
+    entity NotApproved {
+    }
+    entity SimulationApproved {
+    }
+    entity SimulationFailed {
+    }
+    entity NotSimulated {
+    }
+    entity Video <<Entity>> {
+    }
+    entity SimulationReport <<Entity>> {
+    }
+}
+
+package _Catalogue_ <<Rectangle>>{
+    entity Figure <<Entity>> <<Root>> {
+    }
+    entity FigureStyle <<Entity>> {
+    }
+    entity Dynamic {
+    }
+    entity Static {
+    }
+    entity FigureType <<Entity>> {
+    }
+    entity Exclusive {
+    }
+    entity Public {
+    }
+    entity CatalogCode <<Value object>> {
+    }
+    entity Version <<Value object>> {
+    }
+    entity DSL_Version <<Value object>> {
+    }
+    entity DSL_Code <<Value object>> {
+    }
+    entity DSL_Validator <<Service>> {
+    }
+    entity ID <<Value object>> {
+    }
+    entity Description <<Value object>> {
+    }
+}
+
+package _Inventory_ <<Rectangle>>{
+    entity DroneModel <<Entity>> <<Root>> {
+    }
+    entity Drone <<Entity>> {
+    }
+    entity DroneLanguage <<Entity>> {
+    }
+    entity DroneType <<Entity>> {
+    }
+    entity DroneLanguageValidator <<Service>> {
+    }
+    entity SerialNumber <<Entity>> {
+    }
+    entity DroneStatus <<Entity>> {
+    }
+    entity Removed {
+    }
+    entity Active {
+    }
+    entity Broken {
+    }
+    entity Maintenance {
+    }
+}
+    ShowProposal "1" <-- Document
+    Document <-- DocumentValidator
+
+    Address --> Street
+    Address --> Country
+    Address --> City
+    Address --> ZipCode
+
+    Costumer --> Address
+    Costumer --> VatNumber
+    Costumer --> StatusCostumer
+    Costumer --> "1..*" Employee : {cascade=All}
+    Costumer --> "1" PhoneNumber
+    Costumer --> "1" Name
+
+    StatusCostumer <-- VIP
+    StatusCostumer <-- Regular
+    StatusCostumer <-- Created
+    StatusCostumer <-- Deleted
+    StatusCostumer <-- Infrigment
+
+    Employee --> Position
+    Employee --> "1" Email
+    Employee --> Name
+
+    Costumer "1" <-- ShowRequest : {StatusCostumer!=(Deleted&&Infringment)}
+
+    ShowRequest --> RequestDescription
+    ShowRequest ----> Schedule
+    ShowRequest --> Duration
+    ShowRequest --> "1" Geolocalization
+    ShowRequest "1" <-- ShowProposal
+    NumberOfDrones "1" <-- ShowRequest
+
+    Geolocalization --> Latitude
+    Geolocalization --> Longitude
+
+    Email <-- User
+    Name <-- User
+    PhoneNumber <-- User
+
+    User <-- CRM_Manager
+    User <-- ShowDesigner
+    User <-- DroneTech
+    User <-- CRM_Collaborator
+
+    Time <-- Schedule
+    Date <-- Schedule
+
+    ShowProposal --> Schedule
+
+    ShowProposal --* Figure
+    ShowProposal --> StatusProposal
+    StatusProposal <-- Approved
+    StatusProposal <-- NotApproved
+    StatusProposal <-- SimulationApproved
+    StatusProposal <-- SimulationFailed
+    StatusProposal <-- NotSimulated
+    ShowProposal --> "1" NumberOfDrones
+
+    CRM_Collaborator --> "1..*" ShowProposal
+
+
+    ShowRequest "0..*" <-- CRM_Collaborator
+
+    DroneTech <-- Simulation
+    ShowProposal --> Video
+    ShowProposal --> SimulationReport
+
+    Simulation --> "1" ShowProposal
+    Figure --> "1..*" Simulation
+
+    ShowProposal --> "1..*" DroneModel
+
+    DroneModel --* DroneType
+    DroneModel <-- Drone
+    DroneType <-- Drone
+    DroneModel <-- DroneLanguage
+    DroneLanguage <-- DroneLanguageValidator
+    Drone --> SerialNumber
+    Drone --> DroneStatus
+    DroneStatus --> Removed
+    DroneStatus --> Active
+    DroneStatus --> Broken
+    DroneStatus --> Maintenance
+
+    CRM_Manager "1"--> Figure
+    Costumer "1" <-- Figure : {FigureType==Exclusive}
+    ShowDesigner "1" <-- Figure
+    Figure --> DSL_Version
+    Figure --> DSL_Code
+    Figure --> Duration
+    DSL_Code <-- DSL_Validator
+    DSL_Version --> ID
+
+    Figure --> FigureStyle
+    FigureStyle --> Dynamic
+    FigureStyle --> Static
+
+    Figure --> Description
+    Figure --> CatalogCode
+    Figure --> Version
+    Figure --> FigureType
+    Figure --> ID
+
+    FigureType <-- Exclusive
+    FigureType <-- Public
+
+
+
+
+'A proposta não pode estar registada como um show tendo a flag de aprovado ou não?
+'Remove-se a entidade proposal e ficamos apenas com um 'rascunho de show' tendo o seu status de válido ou não.
+'Isto surge porque também não sabemos como uma proposta irá passar para show.
 
 @enduml
