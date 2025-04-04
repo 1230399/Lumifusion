@@ -3,7 +3,7 @@ skinparam packageStyle rectangle
 skinparam shadowing false
 skinparam classAttributeIconSize 0
 hide circle
-hide methods
+'hide methods
 
 skinparam linetype ortho
 skinparam padding 20
@@ -35,6 +35,7 @@ package _Users_ <<Rectangle>> {
     entity CRM_Manager {
     }
     entity ShowDesigner {
+        +createFigure()
     }
     entity DroneTech {
     }
@@ -57,6 +58,7 @@ package _Costumer_ <<Rectangle>> {
     entity VatNumber <<Value object>> {
     }
     entity Costumer <<Entity>> <<Root>> {
+        +addRepresentant()
     }
     entity StatusCostumer <<Entity>> {
     }
@@ -93,6 +95,7 @@ package _Representative_ <<Rectangle>> {
 ' Agrupamento Request
 package _Request_ <<Rectangle>> {
    entity ShowRequest <<Entity>> <<Root>> {
+        +createRequest()
     }
     entity RequestDescription <<Value object>> {
     }
@@ -115,6 +118,8 @@ package _ProposalTemplate_ <<Rectangle>> {
 ' Agrupamento ShowProposal
 package _ShowProposal_ <<Rectangle>> {
     entity ShowProposal <<Entity>> <<Root>> {
+        +createProposal()
+        +changeStatus()
     }
     entity StatusProposal <<Entity>> {
     }
@@ -187,6 +192,7 @@ package _Drone_ <<Rectangle>> {
 ' Agrupamento DroneModel
 package _DroneModel_ <<Rectangle>> {
     entity DroneModel <<Entity>><<Root>> {
+        +addDrone()
     }
     entity DroneType <<Entity>> {
     }
@@ -200,68 +206,61 @@ package _DroneLanguage_ <<Rectangle>> {
     }
 }
 
-' Serviços
 entity Simulation <<Service>> {
+    +simulate()
 }
 
-' Relações de ‘User’
 Email <--- User
 
 Name <--- User
 PhoneNumber "1" <--- User
 
-User <-- CRM_Manager
-User <-- ShowDesigner
-User <-- DroneTech
-User <-- CRM_Collaborator
+User --> CRM_Manager
+User --> ShowDesigner
+User --> DroneTech
+User --> CRM_Collaborator
 
-' Relações de Schedule
 Time <-- Schedule
 Date <-- Schedule
 
-' Relações de Address
 Address --> Street
 Address --> Country
 Address --> City
 Address --> ZipCode
 
-' Relações de Customer
 Costumer --> Address
 Costumer --> VatNumber
 Costumer --> StatusCostumer
 Costumer ---> "1..*" Employee : {cascade=All}
+'addRepresentant()
 Costumer ---> "1" PhoneNumber
 Costumer ---> "1" Name
 
-' Relações de StatusCustomer
-StatusCostumer <-- VIP
-StatusCostumer <-- Regular
-StatusCostumer <-- Created
-StatusCostumer <-- Deleted
-StatusCostumer <-- Infringement
+StatusCostumer --> VIP
+StatusCostumer --> Regular
+StatusCostumer --> Created
+StatusCostumer --> Deleted
+StatusCostumer --> Infringement
 
-' Relações de Employee
 Employee --> Position
 Employee ---> "1" Email
 Employee ---> "1" Name
 
-' Relações de ShowRequest
 Costumer "1" <--- ShowRequest : {StatusCostumer!=(Deleted&&Infringment)}
 ShowRequest --> RequestDescription
 ShowRequest "1" <--- Schedule
 ShowRequest --> "1" Duration
 ShowRequest --> Geolocalization
+' createRequest()
 
 NumberOfDrones "1" <--- ShowRequest
 
-' Relações de Geolocalization
 Geolocalization --> Latitude
 Geolocalization --> Longitude
 
-' Relações de ShowProposal
 ShowRequest "1" <--- ShowProposal
 
-ShowProposal --> "1" Document
+ShowProposal ----> "1" Document
 ShowProposal "1" <--- Schedule
 ShowProposal --* Figure
 ShowProposal --> StatusProposal
@@ -269,49 +268,47 @@ ShowProposal ---> "1" NumberOfDrones
 ShowProposal --> Video
 ShowProposal --> SimulationReport
 ShowProposal ---> "1..*" DroneModel
+' Document createProposal()
 
-' Relações de Document
 Document --> DocumentValidator
 
-' Relações de StatusProposal
 StatusProposal --> Approved
 StatusProposal --> NotApproved
 StatusProposal --> SimulationApproved
 StatusProposal --> SimulationFailed
 StatusProposal --> NotSimulated
+'changeStatus()
 
-' Relações de CRM_Collaborator
-User ---> "1..*" ShowProposal: {User==CRM_Collaborator}
+User -> "1..*" ShowProposal: {User==CRM_Collaborator}
 
 ShowRequest "0..*" <------ User: {User==CRM_Collaborator}
 
-' Relações de Simulation
 User ---> "1" Simulation: {User==DroneTech}
+' simulate()
 
 Simulation "1..*" <--- ShowProposal
 
 Figure --> "1..*" Simulation
 
-' Relações de DroneModel
 DroneModel --* DroneType
 DroneModel "1" <-- Drone
 DroneModel "1..*" <-- DroneLanguage
+' addDrone()
 
 DroneLanguage <-- DroneLanguageValidator
 
 Drone --> SerialNumber
 Drone --> DroneStatus
 
-' Relações de DroneStatus
 DroneStatus --> Removed
 DroneStatus --> Active
 DroneStatus --> Broken
 DroneStatus --> Maintenance
 
-' Relações de Figure
 Costumer "1" <--- Figure : {FigureType==Exclusive}
 
 User "1" <--- Figure: {User==ShowDesigner}
+'createFigure()
 
 Figure --> DSL_Version
 Figure --> DSL_Code
