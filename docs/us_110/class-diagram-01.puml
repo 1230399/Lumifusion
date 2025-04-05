@@ -1,20 +1,31 @@
 @startuml
-skinparam packageStyle rectangle
-skinparam shadowing false
-skinparam classAttributeIconSize 0
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 12
 hide circle
-'hide methods
-
 skinparam linetype ortho
-skinparam padding 20
-skinparam nodesep 100
-skinparam ranksep 100
-skinparam defaultFontSize 20
-skinparam defaultFontName Arial
-skinparam defaultFontStyle bold
+skinparam padding 15
+skinparam ranksep 80
+skinparam nodesep 240
 
-skinparam PackageBackgroundColor #ADD8E6
-skinparam PackageBorderColor #87CEEB
+
+skinparam class {
+    BackgroundColor #ADD8E6
+    ArrowColor Black
+    BorderColor #3a3a3a
+    FontColor #2a2a2a
+    BorderThickness 1
+}
+
+skinparam package {
+    BackgroundColor #e3f2fd
+    BorderColor #87CEEB
+    FontColor #1e88e5
+    FontStyle bold
+    BorderThickness 2
+}
+
+
 
 ' Definição de objetos de valor comuns
 entity Email <<Value object>> {
@@ -31,21 +42,45 @@ entity Duration <<Value object>> {
 ' Agrupamento de utilizadores
 package _Users_ <<Rectangle>> {
     entity User <<Entity>> <<Root>> {
+        +getEmail(): Email
+        +getPhoneNumber(): PhoneNumber
+        +getName(): Name
     }
+
     entity CRM_Manager {
+        +validateProposal(Document d): boolean
+        +configureProposalTemplate(): void
     }
+
     entity ShowDesigner {
-        +createFigure()
+        +createFigure(): Figure
     }
+
+
     entity DroneTech {
+        +createDroneModel(): DroneModel
+        +addDrone(DroneModel dm, Drone d): void
+        +simulate(ShowProposal sp): SimulationReport
     }
+
+
     entity CRM_Collaborator {
+        +registerCustomer(Customer c): void
+        +registerRepresentant(Employee e): void
+        +listRepresentant(): List<Employee>
+        +registerShowRequest(ShowRequest req): void
+        +addFigureToProposal(Figure f, ShowProposal sp): void
+        +addVideoToShowProposal(Figure f, ShowProposal sp): void
+        +sendProposalToCustomer(ShowProposal sp, Customer c): void
     }
+
 }
 
 ' Agrupamento Schedule
 package _Agenda_ <<Rectangle>> {
     entity Schedule <<Entity>> <<Root>> {
+        +getTime(): Time
+        +getDate(): Date
     }
     entity Time <<Value object>> {
     }
@@ -55,10 +90,20 @@ package _Agenda_ <<Rectangle>> {
 
 ' Agrupamento Customer
 package _Costumer_ <<Rectangle>> {
-    entity VatNumber <<Value object>> {
-    }
+
     entity Costumer <<Entity>> <<Root>> {
-        +addRepresentant()
+        +addRepresentant(Employee e): void
+        +anserProposal(ShowProposal sp, String ans): void
+        +getName(): Name
+        +getVatNumber(): VatNumber
+        +getAddress(): Address
+        +getEmail(): Email
+        +getPhoneNumber(): PhoneNumber
+        +getStatus(): StatusCostumer
+        +getRepresentant(): Employee
+    }
+
+    entity VatNumber <<Value object>> {
     }
     entity StatusCostumer <<Entity>> {
     }
@@ -73,6 +118,10 @@ package _Costumer_ <<Rectangle>> {
     entity Infringement {
     }
     entity Address <<Value object>> {
+        +getStreet(): Street
+        +getCountry(): Country
+        +getCity(): City
+        +getZipCode(): ZipCode
     }
     entity Street <<Value object>> {
     }
@@ -87,6 +136,9 @@ package _Costumer_ <<Rectangle>> {
 ' Agrupamento Representative
 package _Representative_ <<Rectangle>> {
     entity Employee <<Entity>> <<Root>> {
+        +getName(): Name
+        +getEmail(): Email
+        +getPosition(): Position
     }
     entity Position <<Value object>> {
     }
@@ -96,10 +148,18 @@ package _Representative_ <<Rectangle>> {
 package _Request_ <<Rectangle>> {
    entity ShowRequest <<Entity>> <<Root>> {
         +createRequest()
+        +getDescription(): RequestDescription
+        +getGeolocalization(): Geolocalization
+        +getSchedule(): Schedule
+        +getCostumer(): Costumer
+        +getNumberOfDrones(): NumberOfDrones
+        +getDuration(): Duration
     }
     entity RequestDescription <<Value object>> {
     }
     entity Geolocalization <<Value object>> {
+        +getLatitude(): Latitude
+        +getLongitude(): Longitude
     }
     entity Latitude {
     }
@@ -110,16 +170,26 @@ package _Request_ <<Rectangle>> {
 ' Agrupamento ProposalTemplate
 package _ProposalTemplate_ <<Rectangle>> {
     entity Document <<Entity>> <<Root>> {
+        +generateFromTemplate(): void
     }
+
     entity DocumentValidator <<Service>> {
+        +validate(Document d): boolean
     }
+
 }
 
 ' Agrupamento ShowProposal
 package _ShowProposal_ <<Rectangle>> {
     entity ShowProposal <<Entity>> <<Root>> {
         +createProposal()
-        +changeStatus()
+        +simulate(): SimulationReport
+        +getSimulationReport(): SimulationReport
+        +getVideo(): Video
+        +getStatus(): StatusProposal
+        +getSchedule(): Schedule
+        +getNumberOfDrones(): NumberOfDrones
+        +getShowRequest(): ShowRequest
     }
     entity StatusProposal <<Entity>> {
     }
@@ -142,7 +212,19 @@ package _ShowProposal_ <<Rectangle>> {
 ' Agrupamento Catalogue
 package _Catalogue_ <<Rectangle>> {
     entity Figure <<Entity>> <<Root>> {
+        +getCatalogCode(): CatalogCode
+        +getVersion(): Version
+        +getStyle(): FigureStyle
+        +getType(): FigureType
+        +getDescription(): Description
+        +getDuration(): Duration
+        +getDSLCode(): DSL_Code
+        +getDSLVersion(): DSL_Version
+        +isPublic(): boolean
+        +isExclusive(): boolean
+        +getCostumer(): Costumer
     }
+
     entity FigureStyle <<Entity>> {
     }
     entity Dynamic {
@@ -160,11 +242,17 @@ package _Catalogue_ <<Rectangle>> {
     entity Version <<Value object>> {
     }
     entity DSL_Version <<Value object>> {
+        +getId(): ID
     }
+
     entity DSL_Code <<Value object>> {
     }
+
     entity DSL_Validator <<Service>> {
+        +validateCode(DSL_Code dsl): boolean
+        +validateVersion(DSL_Version v): boolean
     }
+
     entity ID <<Value object>> {
     }
     entity Description <<Value object>> {
@@ -173,8 +261,15 @@ package _Catalogue_ <<Rectangle>> {
 
 ' Agrupamento Inventory
 package _Drone_ <<Rectangle>> {
-    entity Drone <<Entity>><<Root>> {
+
+    entity Drone <<Entity>> <<Root>> {
+        +markAsBroken(): void
+        +sendToMaintenance(): void
+        +getSerialNumber(): SerialNumber
+        +getDroneStatus(): DroneStatus
+        +getDroneModel(): DroneModel
     }
+
     entity SerialNumber <<Entity>> {
     }
     entity DroneStatus <<Entity>> {
@@ -191,24 +286,29 @@ package _Drone_ <<Rectangle>> {
 
 ' Agrupamento DroneModel
 package _DroneModel_ <<Rectangle>> {
-    entity DroneModel <<Entity>><<Root>> {
-        +addDrone()
+    entity DroneModel <<Entity>> <<Root>> {
+        +create(): void
+        +assignLanguage(DroneLanguage dl): void
     }
+
     entity DroneType <<Entity>> {
     }
 }
 
 ' Agrupamento DroneLanguage
 package _DroneLanguage_ <<Rectangle>> {
-    entity DroneLanguage <<Entity>><<Root>> {
+    entity DroneLanguage <<Entity>> <<Root>> {
     }
+
     entity DroneLanguageValidator <<Service>> {
+        +validate(DroneLanguage dl): boolean
     }
+
 }
 
 entity Simulation <<Service>> {
-    +simulate()
-}
+    }
+
 
 Email <--- User
 
