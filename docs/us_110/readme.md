@@ -36,6 +36,9 @@ As Project Manager, I want the team to elaborate a Domain Model using DDD.
 ### 4.3. Applied Patterns
 - **Aggregate Pattern:** Organizes related entities to maintain consistency.
 - **Ubiquitous Language:** Ensures consistent terminology across the design and implementation.
+- **Entity:** Represents concepts with a distinct identity and lifecycle.
+- **Value Object:** Represents immutable, descriptive concepts without identity.
+- **Service:** Coordinates tasks that don't naturally belong to any entity or value object.
 
 ### 4.4. Acceptance Tests
 

@@ -4,28 +4,14 @@ skinparam defaultFontSize 18
 skinparam classAttributeIconSize 12
 hide circle
 skinparam linetype ortho
-skinparam padding 15
-skinparam ranksep 80
-skinparam nodesep 240
-
-
-skinparam class {
-    BackgroundColor #ADD8E6
-    ArrowColor Black
-    BorderColor #3a3a3a
-    FontColor #2a2a2a
-    BorderThickness 1
-}
+skinparam padding 9
+skinparam ranksep 70
+skinparam nodesep 50
 
 skinparam package {
-    BackgroundColor #e3f2fd
-    BorderColor #87CEEB
-    FontColor #1e88e5
-    FontStyle bold
-    BorderThickness 2
+    BackgroundColor #ADD8E6
+    BorderColor #ADD8E6
 }
-
-
 
 ' Definição de objetos de valor comuns
 entity Email <<Value object>> {
@@ -93,7 +79,7 @@ package _Costumer_ <<Rectangle>> {
 
     entity Costumer <<Entity>> <<Root>> {
         +addRepresentant(Employee e): void
-        +anserProposal(ShowProposal sp, String ans): void
+        +answerProposal(ShowProposal sp, String ans): void
         +getName(): Name
         +getVatNumber(): VatNumber
         +getAddress(): Address
@@ -149,7 +135,7 @@ package _Request_ <<Rectangle>> {
    entity ShowRequest <<Entity>> <<Root>> {
         +createRequest()
         +getDescription(): RequestDescription
-        +getGeolocalization(): Geolocalization
+        +getGeolocation(): Geolocation
         +getSchedule(): Schedule
         +getCostumer(): Costumer
         +getNumberOfDrones(): NumberOfDrones
@@ -157,7 +143,7 @@ package _Request_ <<Rectangle>> {
     }
     entity RequestDescription <<Value object>> {
     }
-    entity Geolocalization <<Value object>> {
+    entity Geolocation <<Value object>> {
         +getLatitude(): Latitude
         +getLongitude(): Longitude
     }
@@ -350,13 +336,13 @@ Costumer "1" <--- ShowRequest : {StatusCostumer!=(Deleted&&Infringment)}
 ShowRequest --> RequestDescription
 ShowRequest "1" <--- Schedule
 ShowRequest --> "1" Duration
-ShowRequest --> Geolocalization
+ShowRequest --> Geolocation
 ' createRequest()
 
 NumberOfDrones "1" <--- ShowRequest
 
-Geolocalization --> Latitude
-Geolocalization --> Longitude
+Geolocation --> Latitude
+Geolocation --> Longitude
 
 ShowRequest "1" <--- ShowProposal
 
@@ -418,7 +404,6 @@ Figure --> Description
 Figure --> CatalogCode
 Figure --> Version
 Figure --> FigureType
-Figure --> ID
 
 ' Outras relações de Figure
 DSL_Code <-- DSL_Validator
