@@ -1,4 +1,4 @@
-# US 105 - Automated Deployment
+# US105 - Automated Deployment
 
 ## 1. Context
 

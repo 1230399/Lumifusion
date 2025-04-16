@@ -1,4 +1,4 @@
-# US 102 - Project Repository
+# US102 - Project Repository
 
 ## 1. Context
 

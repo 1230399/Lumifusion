@@ -1,4 +1,4 @@
-# US 101 - Technical constraints
+# US101 - Technical constraints
 
 ## 1. Context
 

@@ -1,4 +1,4 @@
-# US 104 - Continuous Integration Server
+# US104 - Continuous Integration Server
 
 ## 1. Context
 

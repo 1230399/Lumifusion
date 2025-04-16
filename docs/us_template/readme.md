@@ -1,62 +1,52 @@
-# US 101
-
-*This is an example template*
+# US221 - Add customer representative
 
 ## 1. Context
 
-*Explain the context for this task. It is the first time the task is assigned to be developed or this tasks was incomplete in a previous sprint and is to be completed in this sprint? Are we fixing some bug?*
+*CRM Collaborators can add new representatives for a customer.*
 
 ### 1.1 List of issues
 
-Analysis:
-
-Design:
-
-Implement:
-
-Test:
-
+**Github codes**: #16
 
 ## 2. Requirements
 
-*In this section you should present the functionality that is being developed, how do you understand it, as well as possible correlations to other requirements (i.e., dependencies). You should also add acceptance criteria.*
+**US 221**
+As a CRM Collaborator, I want to register a new representative of a customer.
+The customer representative will also be a user of the system (Costumer App). There is no need to verify that customer representative’s email in the customer’s domain. Actually this could be extremely difficult or even impossible, and many users have emails outside the company’s domain.
 
-*Example*
+### Acceptance Criteria:
+- **US221.1:** Representative linked to a specific customer.
+- **US221.2:** Email domain is not validated.
 
-**US G101** As {Ator} I Want...
+### Dependencies/References:
 
-**Acceptance Criteria:**
-
-- US101.1 The system should...Blá Blá Blá ...
-
-- US101.2. Blá Blá Blá ...
-
-**Dependencies/References:**
-
-*Regarding this requirement we understand that it relates to...*
+- The costumer profile.
+- H2 database configured.
 
 ## 3. Analysis
 
-*In this section, the team should report the study/analysis/comparison that was done in order to take the best design decisions for the requirement. This section should also include supporting diagrams/artifacts (such as domain model; use case diagrams, etc.),*
+*This section should also include supporting diagrams/artifacts (such as domain model; use case diagrams, etc.),*
+
+![Excerpt from the domain model](use-01.svg "Excerpt from the domain model")
 
 ## 4. Design
 
-*In this sections, the team should present the solution design that was adopted to solve the requirement. This should include, at least, a diagram of the realization of the functionality (e.g., sequence diagram), a class diagram (presenting the classes that support the functionality), the identification and rational behind the applied design patterns and the specification of the main tests used to validade the functionality.*
-
 ### 4.1. Realization
 
-![a class diagram](class-diagram-01.svg "A Class Diagram")
+![Class Diagram](class-diagram-01.svg "Class Diagram")
 
-### 4.3. Applied Patterns
+![Sequence Diagram](sequence-diagram-01.svg "Sequence Diagram")
 
-### 4.4. Acceptance Tests
+### 4.2. Applied Patterns
+- **Aggregate Pattern:** Organizes related entities to maintain consistency.
+- **Ubiquitous Language:** Ensures consistent terminology across the design and implementation.
+- **Entity:** Represents concepts with a distinct identity and lifecycle.
+- **Value Object:** Represents immutable, descriptive concepts without identity.
+- **Service:** Coordinates tasks that don't naturally belong to any entity or value object.
 
-Include here the main tests used to validate the functionality. Focus on how they relate to the acceptance criteria. May be automated or manual tests.
+### 4.3. Acceptance Tests
 
-**Test 1:** *Verifies that it is not possible to ...*
-
-**Refers to Acceptance Criteria:** US101.1
-
+**Test 1:** *Verifies that it is not possible to ...* -- Acceptance Criteria: US101.1
 
 ```
 @Test(expected = IllegalArgumentException.class)
@@ -67,20 +57,14 @@ public void ensureXxxxYyyy() {
 
 ## 5. Implementation
 
-*In this section the team should present, if necessary, some evidencies that the implementation is according to the design. It should also describe and explain other important artifacts necessary to fully understand the implementation like, for instance, configuration files.*
-
-*It is also a best practice to include a listing (with a brief summary) of the major commits regarding this requirement.*
+- **Artifacts used/created:** H2, Java, Cosumer class, ...
+- **Commit codes:** 0b9832
 
 ## 6. Integration/Demonstration
 
-*In this section the team should describe the efforts realized in order to integrate this functionality with the other parts/components of the system*
-
-*It is also important to explain any scripts or instructions required to execute an demonstrate this functionality*
+- I put the paper under water to see if it would get wet.
+- Java testing.
 
 ## 7. Observations
 
-*This section should be used to include any content that does not fit any of the previous sections.*
-
-*The team should present here, for instance, a critical prespective on the developed work including the analysis of alternative solutioons or related works*
-
-*The team should include in this section statements/references regarding third party works that were used in the development this work.*
+*none*

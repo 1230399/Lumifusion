@@ -1,4 +1,4 @@
-# US 103 - Project Structure
+# US103 - Project Structure
 
 ## 1. Context
 
