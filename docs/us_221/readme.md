@@ -25,8 +25,6 @@ The customer representative will also be a user of the system (Costumer App). Th
 
 ## 3. Analysis
 
-*This section should also include supporting diagrams/artifacts (such as domain model; use case diagrams, etc.),*
-
 ![Excerpt from the domain model](use-01.svg "Excerpt from the domain model")
 
 ## 4. Design
@@ -42,7 +40,7 @@ The customer representative will also be a user of the system (Costumer App). Th
 - **Ubiquitous Language:** Ensures consistent terminology across the design and implementation.
 - **Entity:** Represents concepts with a distinct identity and lifecycle.
 - **Value Object:** Represents immutable, descriptive concepts without identity.
-- **Service:** Coordinates tasks that don't naturally belong to any entity or value object.
+- **Repository Pattern:** An abstraction layer between domain model and data storage that provides collection-like access to domain objects.
 
 ### 4.3. Acceptance Tests
 
@@ -57,8 +55,8 @@ public void ensureXxxxYyyy() {
 
 ## 5. Implementation
 
-- **Artifacts used/created:** H2, Java, Cosumer class, ...
-- **Commit codes:** 0b9832
+- **Artifacts used/created:** H2, Java, Costumer class, ...
+- **Commit codes:** 7c89f54;
 
 ## 6. Integration/Demonstration
 
