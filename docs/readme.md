@@ -13,6 +13,8 @@ Welcome to the central README for all the User Stories (US). This document serve
 - [User Story 105](./us_105/readme.md)
 - [User Story 110](./us_110/readme.md)
 - [User Story 221](./us_221/readme.md)
+- [User Story 222](./us_222/readme.md)
+- [User Story 223](./us_223/readme.md)
 
 ...
 

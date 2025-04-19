@@ -1,0 +1,115 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+actor "CRM" as USER
+participant ":UI" as UI
+participant ":Controller" as CTRL
+participant "repoManager\n:RepositoryManager" as REPOS
+participant "customerRepo:\nRepository" as CustomerRepo
+participant "customer\n:Customer" as CUSTOMER
+participant "representative\n:Representative" as REP
+
+activate USER
+    USER -> UI : edit customer representative
+    activate UI
+        UI -> CTRL** : create
+        UI -> CTRL : getCustomerList()
+        activate CTRL
+            CTRL -> REPOS : getCustomerRepository()
+            activate REPOS
+            REPOS --> CTRL: customerRepo
+            deactivate REPOS
+            CTRL -> CustomerRepo : getAllCustomers()
+            activate CustomerRepo
+            CustomerRepo --> CTRL : customerList
+            deactivate CustomerRepo
+            CTRL --> UI : customerList
+        deactivate CTRL
+        UI --> USER : show customers for selection
+    deactivate UI
+
+    USER -> UI : select customer
+    activate UI
+        UI -> CTRL : getRepresentatives(customerId)
+        activate CTRL
+            CTRL -> CustomerRepo : getCustomerById(customerId)
+            activate CustomerRepo
+            CustomerRepo --> CTRL : customer
+            deactivate CustomerRepo
+
+            CTRL -> CUSTOMER : getRepresentatives()
+            activate CUSTOMER
+            CUSTOMER --> CTRL : representatives
+            deactivate CUSTOMER
+
+            CTRL --> UI : representatives
+        deactivate CTRL
+
+        UI --> USER : display list of representatives
+    deactivate UI
+
+    USER -> UI : select representative to edit
+    activate UI
+        UI -> CTRL : getRepresentativeDetails(customerId, repId)
+        activate CTRL
+            CTRL -> CustomerRepo : getCustomerById(customerId)
+            activate CustomerRepo
+            CustomerRepo --> CTRL : customer
+            deactivate CustomerRepo
+
+            CTRL -> CUSTOMER : getRepresentative(repId)
+            activate CUSTOMER
+            CUSTOMER --> CTRL : representative
+            deactivate CUSTOMER
+
+            CTRL --> UI : representative
+        deactivate CTRL
+
+        UI --> USER : display representative details and editable fields (email, phone)
+    deactivate UI
+
+    USER -> UI : submit updated information (email, phoneNumber)
+    activate UI
+        UI -> CTRL : updateRepresentative(customerId, repId, email, phoneNumber)
+        activate CTRL
+            CTRL -> CustomerRepo : getCustomerById(customerId)
+            activate CustomerRepo
+            CustomerRepo --> CTRL : customer
+            deactivate CustomerRepo
+
+            CTRL -> CUSTOMER : getRepresentative(repId)
+            activate CUSTOMER
+            CUSTOMER --> CTRL : representative
+            deactivate CUSTOMER
+
+            CTRL -> CUSTOMER : updateRepresentative(repId, email, phoneNumber)
+            activate CUSTOMER
+                CUSTOMER -> REP : setEmail(email)
+                activate REP
+                REP --> CUSTOMER : success
+                deactivate REP
+
+                CUSTOMER -> REP : setPhoneNumber(phoneNumber)
+                activate REP
+                REP --> CUSTOMER : success
+                deactivate REP
+
+                CUSTOMER --> CTRL : success
+            deactivate CUSTOMER
+
+            CTRL -> CustomerRepo : save(customer)
+            activate CustomerRepo
+            CustomerRepo --> CTRL : success
+            deactivate CustomerRepo
+
+            CTRL --> UI : success
+        deactivate CTRL
+
+        UI --> USER : display confirmation message
+    deactivate UI
+deactivate USER
+@enduml

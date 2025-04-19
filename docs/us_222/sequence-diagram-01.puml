@@ -35,11 +35,6 @@ activate USER
     activate UI
         UI -> CTRL : getRepresentatives(customerId)
         activate CTRL
-            CTRL -> REPOS : getCustomerRepository()
-            activate REPOS
-            REPOS --> CTRL: customerRepo
-            deactivate REPOS
-
             CTRL -> CustomerRepo : getCustomerById(customerId)
             activate CustomerRepo
             CustomerRepo --> CTRL : customer

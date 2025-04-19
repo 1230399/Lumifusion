@@ -10,7 +10,7 @@
 
 ## 2. Requirements
 
-**US 221**
+**US 222**
 As a CRM Collaborator, I want to list all customer representatives of a given customer. It should not list disabled representatives.
 
 ### Acceptance Criteria:

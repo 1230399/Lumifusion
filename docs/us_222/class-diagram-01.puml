@@ -51,6 +51,7 @@ package _Customer {
         - address: Address
         - phone: PhoneNumber
         - name: Name
+        - vat: VatNumber
         - representatives: List<Representative>
         + addRepresentative(name, email, vat, position): Representative
         + validateRepresentative(rep): boolean
@@ -87,31 +88,29 @@ package _Customer {
     class Country {
         - country: String
     }
+
+    class VatNumber {
+        - number: String
+        + isValid(): boolean
+    }
 }
 
 package _Representative {
     class Representative {
         - name: Name
         - email: Email
-        - vat: VatNumber
         - position: Position
+        - phone: PhoneNumber
         + create(name, email, vat, position): Representative
-    }
-
-    class Email {
-        - mail: String
-        - intern: Boolean
-        + isValid(): boolean
-    }
-
-    class VatNumber {
-        - number: String
-        + isValid(): boolean
     }
 
     class Position {
         - position: String
     }
+}
+class Email {
+    - mail: String
+    + isValid(): boolean
 }
 
 class Name {
@@ -136,12 +135,13 @@ Customer "1" o-- "*" Representative: has
 Customer ..> StatusCustomer
 Customer ..> Name
 Customer ..> PhoneNumber
+Representative ..> PhoneNumber
 Customer "1" --> "1" Address: has
 Address ..> Street
 Address ..> Country
 Address ..> City
 Address ..> ZipCode
-Representative ..> VatNumber
+Customer ..> VatNumber
 Representative ..> Email
 Representative ..> Position
 Representative ..> Name
