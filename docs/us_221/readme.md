@@ -56,7 +56,7 @@ public void ensureXxxxYyyy() {
 ## 5. Implementation
 
 - **Artifacts used/created:** H2, Java, Costumer class, ...
-- **Commit codes:** 7c89f54;
+- **Commit codes:** 7c89f54; 3552818
 
 ## 6. Integration/Demonstration
 

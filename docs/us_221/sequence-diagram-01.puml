@@ -5,138 +5,73 @@ skinparam shadowing false
 
 autonumber
 
-actor "User" as USER
+actor "CRM" as USER
 participant ":UI" as UI
 participant ":Controller" as CTRL
-participant ":RepositoryManager" as RepoManager
 participant "repoManager\n:RepositoryManager" as REPOS
-participant ":SessionManager" as _SESSION
-participant "sessionManager\n:SessionManager" as SESSION
-participant "userSession\n:Session" as ACTIVE_SESSION
-participant "entityRepository:\nRepository" as EntityRepository
-participant "entity\n:Entity" as ENTITY
-participant "accountRepository:\nRepository" as AccountRepository
-participant "newObject\n:Object" as OBJ
+participant "customerRepo:\nRepository" as CustomerRepo
+participant "customer\n:Customer" as CUSTOMER
+participant "userRepo:\nRepository" as UserRepo
+participant "representative\n:Representative" as REP
 
 activate USER
-
-    USER -> UI : initiates operation
-
+    USER -> UI : add new representative
     activate UI
         UI -> CTRL** : create
-
-        UI -> CTRL : getEntityList()
+        UI -> CTRL : getCustomerList()
         activate CTRL
-
-            CTRL -> RepoManager : getInstance()
-            activate RepoManager
-                RepoManager --> CTRL: repoManager
-            deactivate RepoManager
-
-            CTRL -> REPOS : getEntityRepository()
+            CTRL -> REPOS : getCustomerRepository()
             activate REPOS
-                REPOS --> CTRL: entityRepository
+            REPOS --> CTRL: customerRepo
             deactivate REPOS
-
-            CTRL -> EntityRepository : getAllEntities()
-            activate EntityRepository
-                EntityRepository --> CTRL : entityList
-            deactivate EntityRepository
-
-            CTRL --> UI : entityList
+            CTRL -> CustomerRepo : getAllCustomers()
+            activate CustomerRepo
+            CustomerRepo --> CTRL : customerList
+            deactivate CustomerRepo
+            CTRL --> UI : customerList
         deactivate CTRL
-
-        UI --> USER : displays list and prompts for selection
+        UI --> USER : show customers for selection
     deactivate UI
 
-    USER -> UI : makes selection
+    USER -> UI : select customer and enter rep data
     activate UI
-        UI --> USER : requests additional data (field1, field2, field3)
-    deactivate UI
-
-    USER -> UI : enters required data
-    activate UI
-        UI --> USER : shows selection and entered data for confirmation
-    deactivate UI
-
-    USER -> UI : confirms data
-    activate UI
-
-        UI -> CTRL : addObject(entityId, field1, field2, field3)
+        UI -> CTRL : addRepresentative(customerId, name, email, phone)
         activate CTRL
-
-            CTRL -> RepoManager : getInstance()
-            activate RepoManager
-                RepoManager --> CTRL: repoManager
-            deactivate RepoManager
-
-            CTRL -> REPOS : getEntityRepository()
+            CTRL -> CustomerRepo : getCustomerById(customerId)
+            activate CustomerRepo
+            CustomerRepo --> CTRL : customer
+            deactivate CustomerRepo
+            CTRL -> REPOS : getUserRepository()
             activate REPOS
-                REPOS --> CTRL: entityRepository
+            REPOS --> CTRL: userRepo
             deactivate REPOS
+            CTRL -> UserRepo : checkIfEmailExists(email)
+            activate UserRepo
+            UserRepo --> CTRL : emailExists
+            deactivate UserRepo
 
-            CTRL -> EntityRepository : getEntityById(entityId)
-            activate EntityRepository
-                EntityRepository --> CTRL : entity
-            deactivate EntityRepository
+            alt emailExists == false
+                CTRL -> CUSTOMER : addRepresentative(name, email, vat, position)
+                activate CUSTOMER
+                    CUSTOMER -> REP** : create(name, email, vat, position)
+                    CUSTOMER -> CUSTOMER : validateRepresentative(rep)
+                    CUSTOMER -> UserRepo : createCustomerAppUser(rep)
+                    activate UserRepo
+                    UserRepo --> CUSTOMER : success
+                    deactivate UserRepo
+                    CUSTOMER --> CTRL : representative
+                deactivate CUSTOMER
 
-            CTRL -> _SESSION: getInstance()
-            activate _SESSION
-                _SESSION --> CTRL: sessionManager
-            deactivate _SESSION
-
-            CTRL -> SESSION: getCurrentSession()
-            activate SESSION
-                SESSION --> CTRL: userSession
-            deactivate SESSION
-
-            CTRL -> ACTIVE_SESSION: userId = getUserId()
-            activate ACTIVE_SESSION
-                ACTIVE_SESSION --> CTRL: userId
-            deactivate ACTIVE_SESSION
-
-            CTRL -> REPOS : getAccountRepository()
-            activate REPOS
-                REPOS --> CTRL: accountRepository
-            deactivate REPOS
-
-            CTRL -> AccountRepository : checkIfExists(field2)
-            activate AccountRepository
-                AccountRepository --> CTRL : exists (true/false)
-            deactivate AccountRepository
-
-            alt exists == false
-                CTRL -> ENTITY : addObject(field1, field2, field3)
-                activate ENTITY
-                    ENTITY -> OBJ** : create(field1, field2, field3)
-                    ENTITY -> ENTITY : validateObject(newObject)
-                    activate ENTITY
-                        ENTITY --> ENTITY
-                    deactivate ENTITY
-
-                    ENTITY -> AccountRepository : createAccount(newObject)
-                    activate AccountRepository
-                        AccountRepository --> ENTITY : success
-                    deactivate AccountRepository
-
-                    ENTITY --> CTRL : newObject
-                deactivate ENTITY
-
-                CTRL -> EntityRepository : save(entity)
-                activate EntityRepository
-                    EntityRepository --> CTRL : success
-                deactivate EntityRepository
-
+                CTRL -> CustomerRepo : save(customer)
+                activate CustomerRepo
+                CustomerRepo --> CTRL : success
+                deactivate CustomerRepo
                 CTRL --> UI : success
-            else exists == true
-                CTRL --> UI : error (duplicate entry)
+            else emailExists == true
+                CTRL --> UI : error (email in use)
+                deactivate CTRL
             end
-
-        deactivate CTRL
-
-        UI --> USER : displays operation result
+        UI --> USER : display result
     deactivate UI
-
 deactivate USER
-
 @enduml

@@ -3,28 +3,73 @@ skinparam packageStyle rectangle
 skinparam shadowing false
 skinparam linetype polyline
 
-package _Costumer{
-    class Costumer{
-        -internID: int
-        -status: StatusCostumer
-        -address: Address
-        -phone: PhoneNumber
-        -name: Name
+package UI {
+    class AddRepresentativeUI {
+        + display()
+        + requestData()
+        + showConfirmation()
+        + showResult()
+    }
+}
+
+package Controller {
+    class RepresentativeController {
+        + getCustomerList(): List<Customer>
+        + addRepresentative(customerId, name, email, vat, position): Representative
+    }
+}
+
+package Repository {
+    interface Repository<T, ID> {
+        + findById(ID): T
+        + findAll(): List<T>
+        + save(T): void
     }
 
-    enum StatusCostumer {
-        - VIP
-        - Regular
-        - Created
-        - Deleted
-        - Infringement
+    class RepositoryManager {
+        - instance: RepositoryManager
+        + getInstance(): RepositoryManager
+        + getCustomerRepository(): CustomerRepository
+        + getUserRepository(): UserRepository
+    }
+
+    class CustomerRepository implements Repository {
+        + getAllCustomers(): List<Customer>
+        + getCustomerById(customerId): Customer
+        + save(customer): void
+    }
+
+    class UserRepository implements Repository {
+        + checkIfEmailExists(email): boolean
+        + createCustomerAppUser(representative): void
+    }
+}
+
+package _Customer {
+    class Customer {
+        - internID: int
+        - status: StatusCustomer
+        - address: Address
+        - phone: PhoneNumber
+        - name: Name
+        - representatives: List<Representative>
+        + addRepresentative(name, email, vat, position): Representative
+        + validateRepresentative(rep): boolean
+    }
+
+    enum StatusCustomer {
+        VIP
+        REGULAR
+        CREATED
+        DELETED
+        INFRINGEMENT
     }
 
     class Address {
-        -city: City
-        -zip: ZipCode
-        -street: Street
-        -country: Country
+        - city: City
+        - zip: ZipCode
+        - street: Street
+        - country: Country
     }
 
     class City {
@@ -43,43 +88,61 @@ package _Costumer{
         - country: String
     }
 }
-Costumer ..> StatusCostumer
-Costumer ..> Name
-Costumer ..> PhoneNumber
-Costumer ..> Address
-Address ..> Street
-Address ..> Country
-Address ..> City
-Address ..> ZipCode
 
-package _Representative{
-    class Employee{
-
+package _Representative {
+    class Representative {
+        - name: Name
+        - email: Email
+        - vat: VatNumber
+        - position: Position
+        + create(name, email, vat, position): Representative
     }
 
     class Email {
         - mail: String
         - intern: Boolean
+        + isValid(): boolean
     }
 
     class VatNumber {
         - number: String
+        + isValid(): boolean
     }
 
     class Position {
         - position: String
     }
 }
-Employee ..> VatNumber
-Employee ..> Email
-Employee ..> Position
-Employee ..> Name
 
 class Name {
     - name: String
+    + isValid(): boolean
 }
 
 class PhoneNumber {
     - number: int
+    + isValid(): boolean
 }
+
+
+
+' Relationships
+AddRepresentativeUI ..> RepresentativeController: uses
+RepresentativeController ..> RepositoryManager: uses
+RepresentativeController ..> Customer: uses
+RepositoryManager "1" --> "1" CustomerRepository: manages
+RepositoryManager "1" --> "1" UserRepository: manages
+Customer "1" o-- "*" Representative: has
+Customer ..> StatusCustomer
+Customer ..> Name
+Customer ..> PhoneNumber
+Customer "1" --> "1" Address: has
+Address ..> Street
+Address ..> Country
+Address ..> City
+Address ..> ZipCode
+Representative ..> VatNumber
+Representative ..> Email
+Representative ..> Position
+Representative ..> Name
 @enduml
