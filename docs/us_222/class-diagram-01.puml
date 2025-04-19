@@ -1,0 +1,148 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+package UI {
+    class ListRepresentativesUI {
+        + display()
+        + showCustomerSelection()
+        + displayRepresentatives(List<Representative>)
+    }
+}
+
+package Controller {
+    class RepresentativeController {
+        + getCustomerList(): List<Customer>
+        + getRepresentatives(customerId): List<Representative>
+    }
+}
+
+package Repository {
+    interface Repository<T, ID> {
+        + findById(ID): T
+        + findAll(): List<T>
+        + save(T): void
+    }
+
+    class RepositoryManager {
+        - instance: RepositoryManager
+        + getInstance(): RepositoryManager
+        + getCustomerRepository(): CustomerRepository
+        + getUserRepository(): UserRepository
+    }
+
+    class CustomerRepository implements Repository {
+        + getAllCustomers(): List<Customer>
+        + getCustomerById(customerId): Customer
+        + save(customer): void
+    }
+
+    class UserRepository implements Repository {
+        + checkIfEmailExists(email): boolean
+        + createCustomerAppUser(representative): void
+    }
+}
+
+package _Customer {
+    class Customer {
+        - internID: int
+        - status: StatusCustomer
+        - address: Address
+        - phone: PhoneNumber
+        - name: Name
+        - representatives: List<Representative>
+        + addRepresentative(name, email, vat, position): Representative
+        + validateRepresentative(rep): boolean
+        + getRepresentatives(): List<Representative>
+    }
+
+    enum StatusCustomer {
+        VIP
+        REGULAR
+        CREATED
+        DELETED
+        INFRINGEMENT
+    }
+
+    class Address {
+        - city: City
+        - zip: ZipCode
+        - street: Street
+        - country: Country
+    }
+
+    class City {
+        - city: String
+    }
+
+    class ZipCode {
+        - zip: String
+    }
+
+    class Street {
+        - street: String
+    }
+
+    class Country {
+        - country: String
+    }
+}
+
+package _Representative {
+    class Representative {
+        - name: Name
+        - email: Email
+        - vat: VatNumber
+        - position: Position
+        + create(name, email, vat, position): Representative
+    }
+
+    class Email {
+        - mail: String
+        - intern: Boolean
+        + isValid(): boolean
+    }
+
+    class VatNumber {
+        - number: String
+        + isValid(): boolean
+    }
+
+    class Position {
+        - position: String
+    }
+}
+
+class Name {
+    - name: String
+    + isValid(): boolean
+}
+
+class PhoneNumber {
+    - number: int
+    + isValid(): boolean
+}
+
+
+
+' Relationships
+ListRepresentativesUI ..> RepresentativeController: uses
+RepresentativeController ..> RepositoryManager: uses
+RepresentativeController ..> Customer: uses
+RepositoryManager "1" --> "1" CustomerRepository: manages
+RepositoryManager "1" --> "1" UserRepository: manages
+Customer "1" o-- "*" Representative: has
+Customer ..> StatusCustomer
+Customer ..> Name
+Customer ..> PhoneNumber
+Customer "1" --> "1" Address: has
+Address ..> Street
+Address ..> Country
+Address ..> City
+Address ..> ZipCode
+Representative ..> VatNumber
+Representative ..> Email
+Representative ..> Position
+Representative ..> Name
+@enduml

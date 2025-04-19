@@ -1,0 +1,59 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+actor "CRM" as USER
+participant ":UI" as UI
+participant ":Controller" as CTRL
+participant "repoManager\n:RepositoryManager" as REPOS
+participant "customerRepo:\nRepository" as CustomerRepo
+participant "customer\n:Customer" as CUSTOMER
+
+activate USER
+    USER -> UI : list customer representatives
+    activate UI
+        UI -> CTRL** : create
+        UI -> CTRL : getCustomerList()
+        activate CTRL
+            CTRL -> REPOS : getCustomerRepository()
+            activate REPOS
+            REPOS --> CTRL: customerRepo
+            deactivate REPOS
+            CTRL -> CustomerRepo : getAllCustomers()
+            activate CustomerRepo
+            CustomerRepo --> CTRL : customerList
+            deactivate CustomerRepo
+            CTRL --> UI : customerList
+        deactivate CTRL
+        UI --> USER : show customers for selection
+    deactivate UI
+
+    USER -> UI : select customer
+    activate UI
+        UI -> CTRL : getRepresentatives(customerId)
+        activate CTRL
+            CTRL -> REPOS : getCustomerRepository()
+            activate REPOS
+            REPOS --> CTRL: customerRepo
+            deactivate REPOS
+
+            CTRL -> CustomerRepo : getCustomerById(customerId)
+            activate CustomerRepo
+            CustomerRepo --> CTRL : customer
+            deactivate CustomerRepo
+
+            CTRL -> CUSTOMER : getRepresentatives()
+            activate CUSTOMER
+            CUSTOMER --> CTRL : representatives
+            deactivate CUSTOMER
+
+            CTRL --> UI : representatives
+        deactivate CTRL
+
+        UI --> USER : display list of representatives
+    deactivate UI
+deactivate USER
+@enduml
