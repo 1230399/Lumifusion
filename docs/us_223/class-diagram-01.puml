@@ -95,10 +95,12 @@ package _Customer {
 
 package _Representative {
     class Representative {
+        - internID: int
         - name: Name
         - email: Email
         - position: Position
         - phone: PhoneNumber
+        - active: Boolean
         + setEmail(email: String)
         + setPhoneNumber(phoneNumber: String)
     }

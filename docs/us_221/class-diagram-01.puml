@@ -97,10 +97,12 @@ package _Customer {
 
 package _Representative {
     class Representative {
+        - internID: int
         - name: Name
         - email: Email
         - position: Position
         - phone: PhoneNumber
+        - active: Boolean
         + create(name, email, vat, position): Representative
     }
 
