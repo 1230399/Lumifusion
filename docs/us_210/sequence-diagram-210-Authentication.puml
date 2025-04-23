@@ -1,0 +1,38 @@
+@startuml US210_Sequence_Diagram
+
+actor "User" as user
+participant "UserManagementUI" as ui
+participant "UserManagementController" as controller
+participant "AuthenticationService" as authService
+participant "AuthorizationService" as authzService
+
+
+activate user
+
+    user -> ui : try to access a system function
+    activate ui
+
+
+        ui -> controller**: create
+       ui -> controller: isAuthorizedForUserManagement()
+       activate controller
+
+            controller -> authService : getCurrentUser()
+            activate authService
+
+                authService --> controller : user
+                deactivate authService
+
+            controller -> authzService : hasPermission(user, "USER_MANAGEMENT")
+            activate authzService
+
+                authzService --> controller : true
+                deactivate authzService
+
+            controller --> ui : access granted
+            deactivate controller
+
+       ui --> user : access granted
+    deactivate ui
+
+@enduml

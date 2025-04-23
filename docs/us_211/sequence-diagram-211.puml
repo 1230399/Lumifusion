@@ -1,0 +1,70 @@
+@startuml US210_Sequence_Diagram
+
+actor "User" as user
+participant ":RegisterUserUI" as ui
+participant ":RegisterUserController" as controller
+participant ":UserRepository" as repo
+participant ":AuthorizationService" as service
+participant ":UserMapper" as mapper
+participant ":User" as USER
+participant ":UserDTO" as userDto
+
+
+activate user
+
+    user -> ui : Insert user details
+    activate ui
+
+        ui -> controller**: create
+        ui -> controller : createDto(email, name, password, phoneNumber)
+        activate controller
+
+            controller -> userDto**: create
+            activate userDto
+
+            userDto --> controller: userDto
+            deactivate userDto
+
+            controller --> ui : userDto
+            deactivate controller
+
+    ui -> controller : registerUser(userDto)
+    activate controller
+
+        controller -> service: isAuthorizedToRegisterUsers()
+        activate service
+
+        service --> controller: true
+        deactivate service
+
+        controller -> repo: exists(userDto.email)
+        activate repo
+
+        repo -> controller: false
+        deactivate repo
+
+        controller -> mapper: toEntity(userDto)
+        activate mapper
+
+            mapper -> USER**: create
+            activate USER
+
+            USER --> mapper: user
+            deactivate USER
+
+        mapper --> controller: user
+        deactivate mapper
+
+        controller -> repo: add(user)
+        activate repo
+
+        repo --> controller: user
+        deactivate repo
+
+        controller --> ui: success
+        deactivate controller
+
+    ui --> user: success
+    deactivate ui
+deactivate user
+@enduml
