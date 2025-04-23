@@ -1,0 +1,30 @@
+@startuml US210_Sequence_Diagram
+
+actor "User" as user
+participant "LoginUI" as ui
+participant "LoginController" as controller
+participant "AuthenticationService" as authService
+
+
+activate user
+
+    user -> ui : Insert email and password
+    activate ui
+
+        ui -> controller**: create
+        ui -> controller : authenticateLogin(email, password)
+        activate controller
+
+                controller -> authService : authenticate(email, password)
+                activate authService
+
+            authService --> controller : authentication result
+            deactivate authService
+
+            controller --> ui : return result
+        deactivate controller
+    ui --> user : login successful
+    deactivate ui
+
+deactivate user
+@enduml
