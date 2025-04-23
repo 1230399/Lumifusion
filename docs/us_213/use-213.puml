@@ -1,0 +1,73 @@
+@startuml
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 12
+hide circle
+skinparam linetype ortho
+skinparam padding 9
+skinparam ranksep 70
+skinparam nodesep 50
+
+skinparam package {
+    BackgroundColor #ADD8E6
+    BorderColor #ADD8E6
+}
+
+entity Email <<Value object>> {
+}
+entity Name <<Value object>> {
+}
+entity PhoneNumber <<Value object>> {
+}
+
+
+' Agrupamento de utilizadores
+package _Users_ <<Rectangle>> {
+    entity User <<Entity>> <<Root>> {
+        +getEmail(): Email
+        +getPhoneNumber(): PhoneNumber
+        +getName(): Name
+    }
+
+    entity CRM_Manager {
+        +validateProposal(Document d): boolean
+        +configureProposalTemplate(): void
+    }
+
+    entity ShowDesigner {
+        +createFigure(): Figure
+    }
+
+
+    entity DroneTech {
+        +createDroneModel(): DroneModel
+        +addDrone(DroneModel dm, Drone d): void
+        +simulate(ShowProposal sp): SimulationReport
+    }
+
+
+    entity CRM_Collaborator {
+        +registerCustomer(Customer c): void
+        +registerRepresentant(Employee e): void
+        +listRepresentant(): List<Employee>
+        +registerShowRequest(ShowRequest req): void
+        +addFigureToProposal(Figure f, ShowProposal sp): void
+        +addVideoToShowProposal(Figure f, ShowProposal sp): void
+        +sendProposalToCustomer(ShowProposal sp, Customer c): void
+    }
+
+}
+
+
+Email <--- User
+
+Name <--- User
+PhoneNumber "1" <--- User
+
+User --> CRM_Manager
+User --> ShowDesigner
+User --> DroneTech
+User --> CRM_Collaborator
+
+
+@enduml

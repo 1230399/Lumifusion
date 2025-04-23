@@ -1,0 +1,58 @@
+@startuml US210_Sequence_Diagram
+
+actor "User" as user
+participant ":UserManagementUI" as ui
+participant ":UserManagementController" as controller
+participant ":UserRepository" as repo
+participant ":AuthorizationService" as service
+participant ":UserMapper" as mapper
+participant ":User" as USER
+participant ":UserDTO" as userDto
+
+
+activate user
+
+    user -> ui : request to list all users
+    activate ui
+
+        ui -> controller**: create
+        ui -> controller : getAllUsers()
+        activate controller
+
+            controller -> service: isAuthorizedForUserManagement()
+            activate service
+
+            service --> controller: true
+            deactivate service
+
+
+            controller -> repo: findAll()
+            activate repo
+
+            repo --> controller: usersList
+            deactivate repo
+
+            controller -> mapper: toDtoSet(usersList)
+            activate mapper
+
+                loop for user in usersList
+                mapper -> userDto: toDto(user)
+                activate userDto
+
+                userDto --> mapper: userDto
+                deactivate userDto
+
+                end loop
+
+            mapper --> controller: userDtoList
+            deactivate mapper
+
+           controller --> ui : userDtoList
+           deactivate controller
+
+            ui --> user : show users list with details
+            deactivate ui
+
+
+deactivate user
+@enduml
