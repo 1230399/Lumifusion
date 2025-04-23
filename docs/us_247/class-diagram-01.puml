@@ -1,0 +1,69 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+package UI {
+    class ListFigureCategoriesUI {
+        + display()
+        + showCategoryList(categories: List<FigureCategoryDTO>)
+    }
+}
+
+package Controller {
+    class FigureCategoryController {
+        + listAllCategories(): List<FigureCategoryDTO>
+    }
+}
+
+package Repository {
+    interface Repository<T, ID> {
+        + findById(ID): T
+        + findAll(): List<T>
+        + save(T): void
+    }
+
+    class RepositoryManager {
+        - instance: RepositoryManager
+        + getInstance(): RepositoryManager
+        + getFigureCategoryRepository(): FigureCategoryRepository
+    }
+
+    class FigureCategoryRepository implements Repository {
+        + findAll(): List<FigureCategory>
+    }
+}
+
+package _Catalogue {
+    class FigureCategory {
+        - name: CategoryName
+        - status: CategoryStatus
+        + getName(): CategoryName
+        + getStatus(): CategoryStatus
+    }
+
+    class FigureCategoryDTO {
+        - name: String
+        - status: String
+    }
+
+    class CategoryName {
+        - name: String
+        + isValid(): boolean
+    }
+
+    enum CategoryStatus {
+        ACTIVE
+        INACTIVE
+    }
+}
+
+' Relationships
+ListFigureCategoriesUI ..> FigureCategoryController: uses
+FigureCategoryController ..> RepositoryManager: uses
+FigureCategoryController --> FigureCategoryDTO: returns
+FigureCategoryDTO ..> FigureCategory: builds from
+RepositoryManager "1" --> "1" FigureCategoryRepository: manages
+FigureCategory --> CategoryName
+FigureCategory --> CategoryStatus
+@enduml

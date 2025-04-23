@@ -1,0 +1,37 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+actor "CRM / Show Designer" as USER
+participant ":UI" as UI
+participant ":Controller" as CTRL
+participant "repoManager\n:RepositoryManager" as REPOS
+participant "categoryRepo:\nFigureCategoryRepository" as CATEGORY_REPO
+
+activate USER
+    USER -> UI : request to list figure categories
+    activate UI
+
+        UI -> CTRL : listCategories()
+        activate CTRL
+
+            CTRL -> REPOS : getFigureCategoryRepository()
+            activate REPOS
+            REPOS --> CTRL : categoryRepo
+            deactivate REPOS
+
+            CTRL -> CATEGORY_REPO : findAll()
+            activate CATEGORY_REPO
+            CATEGORY_REPO --> CTRL : List<FigureCategory>
+            deactivate CATEGORY_REPO
+
+        CTRL --> UI : List<FigureCategory>
+        deactivate CTRL
+
+    UI --> USER : display category list (name + status)
+    deactivate UI
+deactivate USER
+@enduml
