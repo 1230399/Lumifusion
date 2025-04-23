@@ -1,0 +1,120 @@
+package domain._Users_;
+
+import domain.Email;
+import domain.Name;
+import domain.Password;
+import domain.PhoneNumber;
+import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+
+import java.util.HashSet;
+import java.util.Set;
+
+@Entity
+@Table(name = "users")
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Embedded
+    private Email email;
+
+    @Embedded
+    private Password password;
+
+    @Embedded
+    private Name name;
+
+    @Embedded
+    private PhoneNumber phoneNumber;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @Enumerated(EnumType.STRING)
+    @CollectionTable(name = "user_roles", joinColumns = @JoinColumn(name = "user_id"))
+    @Column(name = "role")
+    private Set<Role> roles = new HashSet<>();
+
+    @Column(nullable = false)
+    private boolean enabled = true;
+
+    public User(Email email, Password password, Name name, PhoneNumber phoneNumber) {
+        this.email = email;
+        this.password = password;
+        this.name = name;
+        this.phoneNumber = phoneNumber;
+    }
+
+    /**
+     * Add a role to the user
+     *
+     * @param role the role to add
+     */
+    public void addRole(Role role) {
+        this.roles.add(role);
+    }
+
+    /**
+     * Remove a role from the user
+     *
+     * @param role the role to remove
+     */
+    public void removeRole(Role role) {
+        this.roles.remove(role);
+    }
+
+    /**
+     * Check if the user has a specific role
+     *
+     * @param role the role to check
+     * @return true if the user has the role
+     */
+    public boolean hasRole(Role role) {
+        return this.roles.contains(role);
+    }
+
+    /**
+     * Enable the user account
+     */
+    public void enable() {
+        this.enabled = true;
+    }
+
+    /**
+     * Disable the user account
+     */
+    public void disable() {
+        this.enabled = false;
+    }
+
+    /**
+     * Check if the user is active
+     *
+     * @return true if the user is enabled
+     */
+    public boolean isActive() {
+        return this.enabled;
+    }
+
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        User user = (User) o;
+        return email.equals(user.email);
+    }
+
+    @Override
+    public int hashCode() {
+        return email.hashCode();
+    }
+
+}
