@@ -1,0 +1,21 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -I./src/utils -I./src/core
+SRC = src/main.c src/utils/log-file.c src/core/space-manager.c
+OBJ = $(SRC:.c=.o)
+TARGET = simulator-service
+
+all: $(TARGET)
+
+$(TARGET): $(OBJ)
+	$(CC) -o $@ $^
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJ) $(TARGET)
+
+c:
+	rm -f $(OBJ) 
+
+.PHONY: all clean

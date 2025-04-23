@@ -1,0 +1,4 @@
+[23/04/2025 16:53:45] INFO: 3D matrix successfully allocated.
+[23/04/2025 16:53:45] Número de drones recebido: 5
+[23/04/2025 16:53:45] Grid recebido: 999
+[23/04/2025 16:53:45] INFO: 3D matrix successfully freed.
