@@ -9,7 +9,7 @@
         <!-- As classes de entidade serão adicionadas aqui -->
         <!-- <class>com.seupacote.modelo.SuaEntidade</class> -->
         <class>hello.Exemplo</class>
-        <class>domain.representative.Employee</class>
+        <class>domain.representative.Representative</class>
 
         <properties>
             <!-- Configuração do H2 -->

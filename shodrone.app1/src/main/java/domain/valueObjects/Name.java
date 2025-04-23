@@ -1,15 +1,12 @@
 package domain.valueObjects;
 
 import jakarta.persistence.Embeddable;
-import lombok.Getter;
 
 import java.util.Objects;
 
 @Embeddable
 public class Name {
-    @Getter
     private final String firstName;
-    @Getter
     private final String lastName;
 
     protected Name() {
@@ -27,19 +24,19 @@ public class Name {
 
     private void validateName(String name, String fieldName) {
         if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException(fieldName + " cannot be null or empty");
+            throw new IllegalArgumentException(fieldName + " cannot be null or empty.");
         }
 
         if (!isValidNameFormat(name)) {
-            throw new IllegalArgumentException(fieldName + " contains invalid characters");
+            throw new IllegalArgumentException(fieldName + " contains invalid characters.");
         }
 
         if (name.length() < 2) {
-            throw new IllegalArgumentException(fieldName + " must be at least 2 characters");
+            throw new IllegalArgumentException(fieldName + " must be at least 2 characters.");
         }
 
         if (name.length() > 50) {
-            throw new IllegalArgumentException(fieldName + " cannot exceed 50 characters");
+            throw new IllegalArgumentException(fieldName + " cannot exceed 50 characters.");
         }
     }
 

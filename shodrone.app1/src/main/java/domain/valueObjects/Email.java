@@ -1,15 +1,12 @@
 package domain.valueObjects;
 
 import jakarta.persistence.Embeddable;
-import lombok.Getter;
 
 import java.util.Objects;
 
 @Embeddable
 public class Email {
-    @Getter
     private final String email;
-    @Getter
     private final String domain;
     private static final String COMPANY_DOMAIN = "shodrone.com";
 
@@ -20,16 +17,16 @@ public class Email {
 
     public Email(String email, boolean fromDomain) {
         if (email == null || email.trim().isEmpty()) {
-            throw new IllegalArgumentException("Email cannot be null or empty");
+            throw new IllegalArgumentException("Email cannot be null or empty.");
         }
 
         if (!isValidEmailFormat(email)) {
-            throw new IllegalArgumentException("Invalid email format");
+            throw new IllegalArgumentException("Invalid email format.");
         }
 
         String extractedDomain = extractDomain(email);
         if (fromDomain && !COMPANY_DOMAIN.equals(extractedDomain)) {
-            throw new IllegalArgumentException("Email must use the company domain: " + COMPANY_DOMAIN);
+            throw new IllegalArgumentException("Email must use the company domain: " + COMPANY_DOMAIN + ".");
         }
 
         this.email = email;

@@ -1,6 +1,6 @@
 package hello;
 
-import domain.representative.Employee;
+import domain.representative.Representative;
 import jakarta.persistence.EntityManager;
 
 import java.io.FileInputStream;
@@ -12,7 +12,7 @@ public class HelloWorld {
         enableFileLogs();
 
         Exemplo exemplo = new Exemplo("Teste de Conexão 4363456");
-        Employee e1 = new Employee("Ricardo", "Meireles", "CEO", "ric@gmail.com", 917634152);
+        Representative e1 = new Representative("Ricardo", "Meireles", "CEO", "ric@gmail.com", "917634152");
 
         EntityManager em = JPAUtil.getEntityManager();
 
