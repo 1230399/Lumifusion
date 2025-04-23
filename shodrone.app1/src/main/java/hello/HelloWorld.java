@@ -2,9 +2,15 @@ package hello;
 
 import jakarta.persistence.EntityManager;
 
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.logging.LogManager;
+
 public class HelloWorld {
     public static void main(String[] args) {
-        Exemplo exemplo = new Exemplo("Teste de Conexão H2");
+        enableFileLogs();
+
+        Exemplo exemplo = new Exemplo("Teste de Conexão 4363456");
 
         EntityManager em = JPAUtil.getEntityManager();
 
@@ -25,5 +31,15 @@ public class HelloWorld {
 
         Greeter greeter = new Greeter();
         System.out.println(greeter.sayHello());
+    }
+
+    private static void enableFileLogs() {
+        // Este try catch serve para não mostrar alertas desnecessários do jakarta/db.
+        try {
+            FileInputStream configFile = new FileInputStream("shodrone.app1/src/main/resources/logging.properties");
+            LogManager.getLogManager().readConfiguration(configFile);
+        } catch (IOException ex) {
+            System.out.println("Erro ao carregar configuração de logging: " + ex.getMessage());
+        }
     }
 }
