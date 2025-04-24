@@ -2,6 +2,7 @@ package hello;
 
 import domain.representative.Representative;
 import jakarta.persistence.EntityManager;
+import repository.JPAUtil;
 
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -31,9 +32,6 @@ public class HelloWorld {
         } finally {
             em.close();
         }
-
-        Greeter greeter = new Greeter();
-        System.out.println(greeter.sayHello());
     }
 
     private static void enableFileLogs() {

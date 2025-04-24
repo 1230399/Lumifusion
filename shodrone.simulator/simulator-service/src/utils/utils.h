@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <time.h>
 
-#define LOGFILE "collision_log.txt"
+#define LOGFILE "collision_log.log"
 
 void writeInLog(char* s);
 void flushFile();
