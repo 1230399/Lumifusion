@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -I./src/utils -I./src/core
-SRC = src/main.c src/utils/log-file.c src/core/space-manager.c
+SRC = src/main.c src/utils/log-file.c src/core/space-manager.c src/core/parent.c 
 OBJ = $(SRC:.c=.o)
 TARGET = simulator-service
 

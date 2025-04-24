@@ -25,12 +25,11 @@ int main(int argc, char *argv[]) {
         return 1;
     }
     
-    char buffer[256];
-    snprintf(buffer, sizeof(buffer), "Número de drones recebido: %d", droneNumber);
-    writeInLog(buffer);
-
-    snprintf(buffer, sizeof(buffer), "Grid recebido: %d", gridSize);
-    writeInLog(buffer);
+    
+    if (initializeSimulation(droneNumber) ) {
+        writeInLog("ERROR: was not able to run the simulation");
+        return 1;
+    }
 
     freeSpace();
     return 0;
