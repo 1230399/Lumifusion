@@ -1,0 +1,107 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+package UI {
+    class CreateShowRequestUI {
+        + displayForm()
+        + showSuccess()
+        + showError()
+    }
+}
+
+package Controller {
+    class ShowRequestController {
+        + createShowRequest(...)
+    }
+}
+
+package Repository {
+    interface Repository<T, ID> {
+        + findById(ID): T
+        + findAll(): List<T>
+        + save(T): void
+    }
+
+    class RepositoryManager {
+        + getCustomerRepository(): CustomerRepository
+        + getShowRequestRepository(): ShowRequestRepository
+    }
+
+    class CustomerRepository implements Repository {
+        + findById(id): Customer
+    }
+
+    class ShowRequestRepository implements Repository {
+        + save(req): void
+    }
+}
+
+package _Domain {
+    class Customer {
+        - status: StatusCustomer
+        + createShowRequest(...): ShowRequest
+        + canAcceptRequests(): boolean
+    }
+
+    enum StatusCustomer {
+        VIP
+        REGULAR
+        CREATED
+        DELETED
+        INFRINGEMENT
+    }
+
+    class ShowRequest {
+        - description: RequestDescription
+        - schedule: Schedule
+        - duration: Duration
+        - numberOfDrones: NumberOfDrones
+        - geolocation: Geolocation
+        - status: RequestStatus
+    }
+
+    class RequestDescription {
+        - text: String
+    }
+
+    class Schedule {
+        - date: Date
+        - time: Time
+    }
+
+    class Geolocation {
+        - latitude: Latitude
+        - longitude: Longitude
+    }
+
+    class NumberOfDrones {
+        - value: int
+    }
+
+    class Duration {
+        - minutes: int
+    }
+
+    enum RequestStatus {
+        PENDING
+        APPROVED
+        REJECTED
+    }
+}
+
+CreateShowRequestUI ..> ShowRequestController: uses
+ShowRequestController ..> RepositoryManager: uses
+ShowRequestController --> ShowRequest: creates
+RepositoryManager --> CustomerRepository
+RepositoryManager --> ShowRequestRepository
+Customer --> ShowRequest: creates
+Customer --> StatusCustomer : has
+ShowRequest --> RequestDescription
+ShowRequest --> Schedule
+ShowRequest --> Geolocation
+ShowRequest --> Duration
+ShowRequest --> NumberOfDrones
+ShowRequest --> RequestStatus
+@enduml

@@ -1,0 +1,54 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+actor "CRM Collaborator" as USER
+participant ":UI" as UI
+participant ":Controller" as CTRL
+participant "repoManager\n:RepositoryManager" as REPOS
+participant "customerRepo:\nCustomerRepository" as CUSTOMER_REPO
+participant "showRequestRepo:\nShowRequestRepository" as REQUEST_REPO
+participant "customer\n:Customer" as CUSTOMER
+
+activate USER
+    USER -> UI : create new show request
+    activate UI
+        UI -> CTRL : createShowRequest(customerId, desc, date, time, duration, drones, lat, lng)
+        activate CTRL
+
+            CTRL -> REPOS : getCustomerRepository()
+            activate REPOS
+            REPOS --> CTRL : customerRepo
+            deactivate REPOS
+
+            CTRL -> CUSTOMER_REPO : findById(customerId)
+            activate CUSTOMER_REPO
+            CUSTOMER_REPO --> CTRL : customer
+            deactivate CUSTOMER_REPO
+
+            alt customer.status in [DELETED, INFRINGEMENT]
+                CTRL --> UI : error("Customer status invalid")
+            else
+                CTRL --> CUSTOMER : createShowRequest(...)
+                activate CUSTOMER
+                CUSTOMER --> CTRL : showRequest
+                deactivate CUSTOMER
+
+                CTRL -> REPOS : getShowRequestRepository()
+                activate REPOS
+                REPOS --> CTRL : requestRepo
+                deactivate REPOS
+
+                CTRL -> REQUEST_REPO : save(showRequest)
+                deactivate CTRL
+
+                REQUEST_REPO --> CTRL : success
+                CTRL --> UI : success
+            end
+        UI --> USER : show result
+    deactivate UI
+deactivate USER
+@enduml

@@ -1,0 +1,106 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+'skinparam linetype ortho
+skinparam horizontalSpacing 50
+skinparam verticalSpacing 50
+skinparam padding 10
+hide circle
+hide methods
+left to right direction
+
+skinparam PackageBackgroundColor #ADD8E6
+skinparam PackageBorderColor #87CEEB
+
+package _Request_ <<Rectangle>> {
+    entity ShowRequest <<Entity>> <<Root>> {
+    }
+
+    entity RequestDescription <<Value object>> {
+    }
+
+    entity Schedule <<Value object>> {
+    }
+
+    entity Date <<Value object>> {
+    }
+
+    entity Time <<Value object>> {
+    }
+
+    entity Duration <<Value object>> {
+    }
+
+    entity NumberOfDrones <<Value object>> {
+    }
+
+    entity Geolocation <<Value object>> {
+    }
+
+    entity Latitude <<Value object>> {
+    }
+
+    entity Longitude <<Value object>> {
+    }
+
+    entity RequestStatus <<Entity>> {
+    }
+
+    entity Pending {
+    }
+
+    entity Approved {
+    }
+
+    entity Rejected {
+    }
+}
+
+package _Customer_ <<Rectangle>> {
+    entity Customer <<Entity>> <<Root>> {
+    }
+
+    entity StatusCustomer <<Entity>> {
+    }
+
+    entity VIP {
+    }
+
+    entity Regular {
+    }
+
+    entity Created {
+    }
+
+    entity Deleted {
+    }
+
+    entity Infringement {
+    }
+}
+
+' Relationships
+ShowRequest --> RequestDescription
+ShowRequest --> Schedule
+Schedule --> Date
+Schedule --> Time
+ShowRequest --> Duration
+ShowRequest --> NumberOfDrones
+ShowRequest --> Geolocation
+Geolocation --> Latitude
+Geolocation --> Longitude
+ShowRequest --> RequestStatus
+RequestStatus --> Pending
+RequestStatus --> Approved
+RequestStatus --> Rejected
+
+ShowRequest --> "1" Customer
+Customer --> StatusCustomer
+StatusCustomer --> VIP
+StatusCustomer --> Regular
+StatusCustomer --> Created
+StatusCustomer --> Deleted
+StatusCustomer --> Infringement
+
+@enduml
