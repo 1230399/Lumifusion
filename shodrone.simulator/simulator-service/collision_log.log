@@ -1,3 +1,30 @@
-[24/04/2025 17:53:52] INFO: 3D matrix successfully allocated.
-[24/04/2025 17:53:52] INFO: Simulation Completed Successufully
-[24/04/2025 17:53:52] INFO: 3D matrix successfully freed.
+[24/04/2025 22:05:15] INFO: 3D matrix successfully allocated.
+[24/04/2025 22:05:15] INFO: Drones successfully allocated.
+[24/04/2025 22:05:16] COLLISION: Drone 2 collided with Drone 1 at position (1, 1, 1). Timestamp: 1.
+[24/04/2025 22:05:16] COLLISION: Drone 2 at position (1, 1, 1) at timestamp 1.
+[24/04/2025 22:05:16] COLLISION: A collision was detected and logged.
+[24/04/2025 22:05:17] COLLISION: Drone 3 collided with Drone 1 at position (1, 1, 1). Timestamp: 1.
+[24/04/2025 22:05:17] COLLISION: Drone 3 at position (1, 1, 1) at timestamp 1.
+[24/04/2025 22:05:17] COLLISION: A collision was detected and logged.
+[24/04/2025 22:05:18] COLLISION: Drone 4 collided with Drone 1 at position (1, 1, 1). Timestamp: 1.
+[24/04/2025 22:05:18] COLLISION: Drone 4 at position (1, 1, 1) at timestamp 1.
+[24/04/2025 22:05:18] COLLISION: A collision was detected and logged.
+[24/04/2025 22:05:19] COLLISION: Drone 5 collided with Drone 1 at position (1, 1, 1). Timestamp: 1.
+[24/04/2025 22:05:19] COLLISION: Drone 5 at position (1, 1, 1) at timestamp 1.
+[24/04/2025 22:05:19] COLLISION: A collision was detected and logged.
+[24/04/2025 22:05:20] COLLISION: Drone 2 collided with Drone 1 at position (2, 2, 2). Timestamp: 2.
+[24/04/2025 22:05:20] COLLISION: Drone 2 at position (2, 2, 2) at timestamp 2.
+[24/04/2025 22:05:20] COLLISION: A collision was detected and logged.
+[24/04/2025 22:05:21] COLLISION: Drone 3 collided with Drone 1 at position (2, 2, 2). Timestamp: 2.
+[24/04/2025 22:05:21] COLLISION: Drone 3 at position (2, 2, 2) at timestamp 2.
+[24/04/2025 22:05:21] COLLISION: A collision was detected and logged.
+[24/04/2025 22:05:22] COLLISION: Drone 4 collided with Drone 1 at position (2, 2, 2). Timestamp: 2.
+[24/04/2025 22:05:22] COLLISION: Drone 4 at position (2, 2, 2) at timestamp 2.
+[24/04/2025 22:05:22] COLLISION: A collision was detected and logged.
+[24/04/2025 22:05:23] COLLISION: Drone 5 collided with Drone 1 at position (2, 2, 2). Timestamp: 2.
+[24/04/2025 22:05:23] COLLISION: Drone 5 at position (2, 2, 2) at timestamp 2.
+[24/04/2025 22:05:23] COLLISION: A collision was detected and logged.
+[24/04/2025 22:05:24] COLLISION: Drone 2 collided with Drone 1 at position (3, 3, 3). Timestamp: 3.
+[24/04/2025 22:05:24] COLLISION: Drone 2 at position (3, 3, 3) at timestamp 3.
+[24/04/2025 22:05:24] COLLISION: A collision was detected and logged.
+[24/04/2025 22:05:24] ERROR: Collision threshold exceeded. Terminating simulation.

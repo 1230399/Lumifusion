@@ -6,6 +6,7 @@
 
 int ***space;
 int gridSize;
+Drone *drones;
 
 void alocateSpace(int size) {
     gridSize = size;
@@ -43,4 +44,28 @@ void freeSpace() {
     }
     free(space);
     writeInLog("INFO: 3D matrix successfully freed.");
+}
+
+void allocateDrones(int droneNumber) {
+    drones = (Drone *)malloc(droneNumber * sizeof(Drone));
+    if (drones == NULL) {
+        writeInLog("ERROR: failed to allocate memory for drones.");
+        exit(1);
+    }
+    writeInLog("INFO: Drones successfully allocated.");
+}
+
+void freeDrones() {
+    free(drones);
+    writeInLog("INFO: Drones successfully freed.");
+}
+
+void cleanGrid() {
+    for (int i = 0; i < gridSize; i++) {
+        for (int j = 0; j < gridSize; j++) {
+            for (int k = 0; k < gridSize; k++) {
+                space[i][j][k] = 0;
+            }
+        }
+    }
 }

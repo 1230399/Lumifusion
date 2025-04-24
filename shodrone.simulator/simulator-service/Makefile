@@ -7,7 +7,7 @@ TARGET = simulator-service
 all: $(TARGET)
 
 $(TARGET): $(OBJ)
-	$(CC) -o $@ $^
+	$(CC) -g -o $@ $^
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@

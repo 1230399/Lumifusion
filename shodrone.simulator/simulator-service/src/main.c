@@ -14,7 +14,6 @@ int main(int argc, char *argv[]) {
     int droneNumber = atoi(argv[1]);
     int gridSize = atoi(argv[2]);
 
-    alocateSpace(gridSize);
     if (droneNumber <= 0) {
         writeInLog("ERROR: the number of drones must be a positive integer!");
         return 1;
@@ -25,12 +24,10 @@ int main(int argc, char *argv[]) {
         return 1;
     }
     
-    
-    if (initializeSimulation(droneNumber) ) {
+    if (initializeSimulation(droneNumber, gridSize) ) {
         writeInLog("ERROR: was not able to run the simulation");
         return 1;
     }
 
-    freeSpace();
     return 0;
 }
