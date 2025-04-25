@@ -3,6 +3,7 @@ package controller;
 import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
+import domain.representative.Representative;
 import repository.CustomerRepository;
 import utils.NotificationService;
 
@@ -42,6 +43,13 @@ public class CustomerController {
     }
 
     public List<Customer> getAllCostumers() {
+        //faltam tartamentos de exceções quando não há costumers
         return customerRepository.findAll();
+    }
+
+    public List<Representative> listCustomerRepresentatives(Long cID) {
+        //faltam tartamentos de exceções quando não há o costumer, ou não tem representantes associados
+        Customer a = customerRepository.findById(cID);
+        return a.getRepresentatives();
     }
 }

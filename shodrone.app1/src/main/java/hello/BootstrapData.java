@@ -55,6 +55,6 @@ public abstract class BootstrapData {
         } else {
             System.out.println("No customers were created, cannot add representatives.");
         }
-
+        // System.out.println(customerController.listCustomerRepresentatives(customers.get(1).getInternID()).get(0).getInternID());
     }
 }

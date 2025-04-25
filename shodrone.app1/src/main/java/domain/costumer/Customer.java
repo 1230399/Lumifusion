@@ -57,4 +57,8 @@ public class Customer {
     public Long getInternID() {
         return internID;
     }
+
+    public List<Representative> getRepresentatives() {
+        return representatives;
+    }
 }
