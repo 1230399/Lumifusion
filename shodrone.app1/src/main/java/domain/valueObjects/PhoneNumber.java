@@ -1,12 +1,15 @@
 package domain.valueObjects;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
 
 @Embeddable
 public class PhoneNumber {
+    @Column
     private final String countryCode;
+    @Column
     private final String number;
 
     protected PhoneNumber() {

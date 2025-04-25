@@ -3,22 +3,23 @@ package domain.representative;
 import domain.valueObjects.Email;
 import domain.valueObjects.Name;
 import domain.valueObjects.PhoneNumber;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import utils.NotificationService;
 
 @Entity
 public class Representative {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long internID;
-
+    private Long internID;
+    @Column
     private Name name;
+    @Column
     private Position position;
+    @Column
     private Email email;
+    @Column
     private PhoneNumber phoneNumber;
+    @Column
     private boolean active;
 
     public Representative() {
@@ -60,4 +61,7 @@ public class Representative {
         }
     }
 
+    public Long getInternID() {
+        return internID;
+    }
 }

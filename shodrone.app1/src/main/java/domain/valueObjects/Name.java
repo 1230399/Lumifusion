@@ -1,12 +1,15 @@
 package domain.valueObjects;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
 
 @Embeddable
 public class Name {
+    @Column
     private final String firstName;
+    @Column
     private final String lastName;
 
     protected Name() {

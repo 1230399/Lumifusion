@@ -8,7 +8,6 @@ import java.io.FileOutputStream;
 import java.io.FileReader;
 
 public abstract class ReportToPDF {
-
     private static final String LOGO = ReportToPDF.class.getResource("/simple-main-logo.png").toString();
     private static final String LOG_FILE = "shodrone.simulator/simulator-service/collision_log.log";
 

@@ -1,12 +1,15 @@
 package domain.valueObjects;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
 
 @Embeddable
 public class Email {
+    @Column
     private final String email;
+    @Column
     private final String domain;
     private static final String COMPANY_DOMAIN = "shodrone.com";
 

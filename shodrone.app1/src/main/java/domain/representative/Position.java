@@ -1,11 +1,13 @@
 package domain.representative;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
 
 @Embeddable
 public class Position {
+    @Column
     private final String position;
 
     protected Position() {

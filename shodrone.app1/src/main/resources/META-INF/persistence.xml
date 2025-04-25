@@ -8,8 +8,9 @@
 
         <!-- As classes de entidade serão adicionadas aqui -->
         <!-- <class>com.seupacote.modelo.SuaEntidade</class> -->
-        <class>hello.Exemplo</class>
         <class>domain.representative.Representative</class>
+        <class>domain.costumer.Customer</class>
+        <class>domain.costumer.Address</class>
 
         <properties>
             <!-- Configuração do H2 -->
