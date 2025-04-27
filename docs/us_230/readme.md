@@ -12,7 +12,7 @@
 
 ## 2. Requirements
 
-**US 221**
+**US 230**
 As a CRM Collaborator, I want to register a show request
 
 ### Acceptance Criteria:

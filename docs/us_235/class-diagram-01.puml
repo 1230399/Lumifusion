@@ -1,0 +1,162 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+package UI {
+    class ListClientRequestsUI {
+        + displayCustomerSelector()
+        + showRequestsList(requests: List<ShowRequestDTO>)
+    }
+}
+
+package Controller {
+    class ShowRequestListingController {
+        + listRequestsByCustomer(customerId): List<ShowRequestDTO>
+    }
+}
+
+package Repository {
+    interface Repository<T, ID> {
+        + findById(ID): T
+        + findAll(): List<T>
+        + save(T): void
+    }
+
+    class RepositoryManager {
+        + getCustomerRepository(): CustomerRepository
+        + getShowRequestRepository(): ShowRequestRepository
+    }
+
+    class CustomerRepository implements Repository {
+        + findById(id): Customer
+    }
+
+    class ShowRequestRepository implements Repository {
+        + findByCustomer(customer): List<ShowRequest>
+    }
+}
+
+package _Domain {
+    class Customer {
+        - vatNumber: VatNumber
+        - name: Name
+        - status: StatusCustomer
+        + getId(): VatNumber
+        + getName(): Name
+        + getStatus(): StatusCustomer
+    }
+
+    class ShowRequest {
+        - description: RequestDescription
+        - schedule: Schedule
+        - duration: Duration
+        - numberOfDrones: NumberOfDrones
+        - geolocation: Geolocation
+        - status: RequestStatus
+    }
+
+    class ShowRequestDTO {
+        - description: String
+        - schedule: String
+        - drones: int
+        - duration: String
+        - location: String
+        - status: String
+    }
+
+    class RequestDescription {
+        - text: String
+    }
+
+    class Schedule {
+        - date: Date
+        - time: Time
+    }
+
+    class Date {
+        - day: int
+        - month: int
+        - year: int
+    }
+
+    class Time {
+        - hour: int
+        - minute: int
+    }
+
+    class Geolocation {
+        - latitude: Latitude
+        - longitude: Longitude
+    }
+
+    class Latitude {
+        - value: double
+    }
+
+    class Longitude {
+        - value: double
+    }
+
+    class NumberOfDrones {
+        - value: int
+    }
+
+    class Duration {
+        - minutes: int
+    }
+
+    class RequestStatus {
+        - status: RequestStatusEnum
+    }
+
+    enum RequestStatusEnum {
+        PENDING
+        APPROVED
+        REJECTED
+    }
+
+    class VatNumber {
+        - number: String
+    }
+
+    class Name {
+        - value: String
+    }
+
+    enum StatusCustomer {
+        VIP
+        REGULAR
+        CREATED
+        DELETED
+        INFRINGEMENT
+    }
+}
+
+' Relationships
+ListClientRequestsUI ..> ShowRequestListingController: uses
+ShowRequestListingController ..> RepositoryManager: uses
+ShowRequestListingController --> ShowRequestDTO: builds from
+ShowRequestDTO ..> ShowRequest: created from
+
+RepositoryManager --> CustomerRepository
+RepositoryManager --> ShowRequestRepository
+CustomerRepository --> Customer
+ShowRequestRepository --> ShowRequest
+
+Customer --> VatNumber
+Customer --> Name
+Customer --> StatusCustomer
+
+ShowRequest --> RequestDescription
+ShowRequest --> Schedule
+Schedule --> Date
+Schedule --> Time
+ShowRequest --> Duration
+ShowRequest --> NumberOfDrones
+ShowRequest --> Geolocation
+Geolocation --> Latitude
+Geolocation --> Longitude
+ShowRequest --> RequestStatus
+RequestStatus --> RequestStatusEnum
+@enduml

@@ -1,0 +1,117 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+'skinparam linetype ortho
+skinparam horizontalSpacing 50
+skinparam verticalSpacing 50
+skinparam padding 10
+hide circle
+hide methods
+left to right direction
+
+skinparam PackageBackgroundColor #ADD8E6
+skinparam PackageBorderColor #87CEEB
+
+entity Name <<Value object>> {
+}
+
+entity NumberOfDrones <<Value object>> {
+}
+entity Duration <<Value object>> {
+}
+entity RequestDescription <<Value object>> {
+}
+entity Latitude <<Value object>> {
+}
+entity Longitude <<Value object>> {
+}
+entity Date <<Value object>> {
+}
+entity Time <<Value object>> {
+}
+
+
+
+' Agenda
+package _Agenda_ <<Rectangle>> {
+    entity Schedule <<Entity>> <<Root>> {
+    }
+}
+
+' Cliente
+package _Costumer_ <<Rectangle>> {
+    entity Customer <<Entity>> <<Root>> {
+    }
+
+    entity VatNumber <<Value object>> {
+    }
+
+    entity StatusCostumer <<Entity>> {
+    }
+
+    entity VIP {
+    }
+    entity Regular {
+    }
+    entity Created {
+    }
+    entity Deleted {
+    }
+    entity Infringement {
+    }
+}
+
+' Pedido de Espetáculo
+package _Request_ <<Rectangle>> {
+    entity ShowRequest <<Entity>> <<Root>> {
+    }
+
+    entity Geolocation <<Value object>> {
+    }
+
+    entity RequestStatus <<Entity>> {
+    }
+
+    entity Pending {
+    }
+
+    entity Approved {
+    }
+
+    entity Rejected {
+    }
+}
+
+' Relações
+
+
+Customer --> VatNumber
+Customer --> Name
+Customer --> StatusCostumer
+
+StatusCostumer --> VIP
+StatusCostumer --> Regular
+StatusCostumer --> Created
+StatusCostumer --> Deleted
+StatusCostumer --> Infringement
+
+Customer "1" --> "0..*" ShowRequest : listShowRequests()
+ShowRequest --> RequestDescription
+ShowRequest --> Schedule
+ShowRequest --> NumberOfDrones
+ShowRequest --> Duration
+ShowRequest --> Geolocation
+ShowRequest --> RequestStatus
+
+Schedule --> Date
+Schedule --> Time
+
+Geolocation --> Latitude
+Geolocation --> Longitude
+
+RequestStatus --> Pending
+RequestStatus --> Approved
+RequestStatus --> Rejected
+
+@enduml

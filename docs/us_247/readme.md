@@ -11,7 +11,7 @@
 
 ## 2. Requirements
 
-**US 221**
+**US 247**
 As a Show Designer or as a CRM Collaborator, I want to list all figure categories in the catalogue.
 The category status information should be provided.
 
