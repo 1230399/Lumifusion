@@ -1,0 +1,45 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+autonumber
+
+actor "Show Designer" as USER
+participant ":UI" as UI
+participant ":Controller" as CTRL
+participant "repoManager\n:RepositoryManager" as REPOS
+participant "categoryRepo:\nFigureCategoryRepository" as CATEGORY_REPO
+
+activate USER
+    USER -> UI : request to add figure category
+    activate UI
+
+        UI -> CTRL : addCategory(name)
+        activate CTRL
+
+            CTRL -> REPOS : getFigureCategoryRepository()
+            activate REPOS
+            REPOS --> CTRL : categoryRepo
+            deactivate REPOS
+
+            CTRL -> CATEGORY_REPO : existsByNameIgnoreCase(name)
+            activate CATEGORY_REPO
+            CATEGORY_REPO --> CTRL : boolean (exists)
+            deactivate CATEGORY_REPO
+
+            alt exists == false
+                CTRL -> CATEGORY_REPO : save(new FigureCategory(name))
+                activate CATEGORY_REPO
+                CATEGORY_REPO --> CTRL : success
+                deactivate CATEGORY_REPO
+
+                CTRL --> UI : success
+            else exists == true
+                CTRL --> UI : error (name already exists)
+            end
+
+        deactivate CTRL
+    UI --> USER : show result
+    deactivate UI
+deactivate USER
+@enduml
