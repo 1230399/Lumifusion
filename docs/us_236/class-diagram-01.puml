@@ -1,0 +1,112 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+package UI {
+    class EditShowRequestUI {
+        + displayForm()
+        + showSuccess()
+        + showError()
+    }
+}
+
+package Controller {
+    class ShowRequestEditingController {
+        + editShowRequest(requestId, newData): void
+    }
+}
+
+package Repository {
+    interface Repository<T, ID> {
+        + findById(ID): T
+        + findAll(): List<T>
+        + save(T): void
+    }
+
+    class RepositoryManager {
+        + getShowRequestRepository(): ShowRequestRepository
+        + getShowProposalRepository(): ShowProposalRepository
+    }
+
+    class ShowRequestRepository implements Repository {
+        + findById(id): ShowRequest
+        + save(request): void
+    }
+
+    class ShowProposalRepository implements Repository {
+        + findByShowRequest(request): ShowProposal
+    }
+}
+
+package _Domain {
+    class ShowRequest {
+        - description: RequestDescription
+        - schedule: Schedule
+        - duration: Duration
+        - numberOfDrones: NumberOfDrones
+        - geolocation: Geolocation
+        - status: RequestStatus
+        + update(newData)
+    }
+
+    class ShowProposal {
+        - showRequest: ShowRequest
+    }
+
+    class RequestDescription {
+        - text: String
+    }
+
+    class Schedule {
+        - date: Date
+        - time: Time
+    }
+
+    class Date {
+    }
+
+    class Time {
+    }
+
+    class Geolocation {
+        - latitude: Latitude
+        - longitude: Longitude
+    }
+
+    class Latitude {
+    }
+
+    class Longitude {
+    }
+
+    class NumberOfDrones {
+        - value: int
+    }
+
+    class Duration {
+        - minutes: int
+    }
+
+    class RequestStatus {
+    }
+}
+
+EditShowRequestUI ..> ShowRequestEditingController: uses
+ShowRequestEditingController ..> RepositoryManager: uses
+ShowRequestEditingController --> ShowRequest: modifies
+RepositoryManager --> ShowRequestRepository
+RepositoryManager --> ShowProposalRepository
+ShowRequestRepository --> ShowRequest
+ShowProposalRepository --> ShowProposal
+ShowProposal --> ShowRequest
+ShowRequest --> RequestDescription
+ShowRequest --> Schedule
+Schedule --> Date
+Schedule --> Time
+ShowRequest --> Duration
+ShowRequest --> NumberOfDrones
+ShowRequest --> Geolocation
+Geolocation --> Latitude
+Geolocation --> Longitude
+@enduml

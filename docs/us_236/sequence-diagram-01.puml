@@ -1,0 +1,62 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+autonumber
+
+actor "CRM Collaborator" as USER
+participant ":UI" as UI
+participant ":Controller" as CTRL
+participant "repoManager\n:RepositoryManager" as REPOS
+participant "requestRepo:\nShowRequestRepository" as REQUEST_REPO
+participant "proposalRepo:\nShowProposalRepository" as PROPOSAL_REPO
+participant "showRequest\n:ShowRequest" as REQUEST
+
+activate USER
+    USER -> UI : request to edit a show request
+    activate UI
+
+        UI -> CTRL : editShowRequest(requestId, newData)
+        activate CTRL
+
+            CTRL -> REPOS : getShowRequestRepository()
+            activate REPOS
+            REPOS --> CTRL : requestRepo
+            deactivate REPOS
+
+            CTRL -> REQUEST_REPO : findById(requestId)
+            activate REQUEST_REPO
+            REQUEST_REPO --> CTRL : showRequest
+            deactivate REQUEST_REPO
+
+            CTRL -> REPOS : getShowProposalRepository()
+            activate REPOS
+            REPOS --> CTRL : proposalRepo
+            deactivate REPOS
+
+            CTRL -> PROPOSAL_REPO : findByShowRequest(showRequest)
+            activate PROPOSAL_REPO
+            PROPOSAL_REPO --> CTRL : proposal
+            deactivate PROPOSAL_REPO
+
+            alt proposal == null
+                CTRL -> REQUEST : update(newData)
+                activate REQUEST
+                REQUEST --> CTRL : success
+                deactivate REQUEST
+
+                CTRL -> REQUEST_REPO : save(showRequest)
+                activate REQUEST_REPO
+                REQUEST_REPO --> CTRL : success
+                deactivate REQUEST_REPO
+
+                CTRL --> UI : success
+            else proposal != null
+                CTRL --> UI : error (cannot edit request)
+            end
+
+        deactivate CTRL
+    UI --> USER : show result
+    deactivate UI
+deactivate USER
+@enduml

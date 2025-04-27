@@ -1,0 +1,83 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+'skinparam linetype ortho
+skinparam horizontalSpacing 50
+skinparam verticalSpacing 50
+skinparam padding 10
+hide circle
+hide methods
+left to right direction
+
+skinparam PackageBackgroundColor #ADD8E6
+skinparam PackageBorderColor #87CEEB
+
+' Objetos de valor necessários
+entity NumberOfDrones <<Value object>> {
+}
+entity Duration <<Value object>> {
+}
+entity RequestDescription <<Value object>> {
+}
+entity Latitude <<Value object>> {
+}
+entity Longitude <<Value object>> {
+}
+entity Date <<Value object>> {
+}
+entity Time <<Value object>> {
+}
+
+' Agenda
+package _Agenda_ <<Rectangle>> {
+    entity Schedule <<Entity>> <<Root>> {
+    }
+}
+
+' Pedido de Espetáculo
+package _Request_ <<Rectangle>> {
+    entity ShowRequest <<Entity>> <<Root>> {
+    }
+
+    entity RequestStatus <<Entity>> {
+    }
+
+    entity Pending {
+    }
+
+    entity Approved {
+    }
+
+    entity Rejected {
+    }
+
+    entity Geolocation <<Value object>> {
+    }
+}
+
+' Proposta
+package _ShowProposal_ <<Rectangle>> {
+    entity ShowProposal <<Entity>> <<Root>> {
+    }
+}
+
+' Ligações
+ShowRequest --> RequestDescription
+ShowRequest --> Schedule
+Schedule --> Date
+Schedule --> Time
+ShowRequest --> Duration
+ShowRequest --> NumberOfDrones
+ShowRequest --> Geolocation
+Geolocation --> Latitude
+Geolocation --> Longitude
+ShowRequest --> RequestStatus
+
+RequestStatus --> Pending
+RequestStatus --> Approved
+RequestStatus --> Rejected
+
+ShowRequest "1" --> "0..1" ShowProposal : {editable if no proposal}
+
+@enduml
