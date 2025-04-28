@@ -1,0 +1,69 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+package UI {
+    class ManageFigureCategoryStatusUI {
+        + displayCategories()
+        + showSuccess()
+        + showError()
+    }
+}
+
+package Controller {
+    class FigureCategoryController {
+        + toggleCategoryStatus(id: String): void
+    }
+}
+
+package Repository {
+    interface Repository<T, ID> {
+        + findById(ID): T
+        + findAll(): List<T>
+        + save(T): void
+    }
+
+    class RepositoryManager {
+        + getFigureCategoryRepository(): FigureCategoryRepository
+    }
+
+    class FigureCategoryRepository implements Repository {
+        + findById(id: String): FigureCategory
+        + save(category: FigureCategory): void
+    }
+}
+
+package _Catalogue {
+    class FigureCategory {
+        - name: CategoryName
+        - status: CategoryStatus
+        + getName(): CategoryName
+        + getStatus(): CategoryStatus
+        + toggleStatus(): void
+    }
+
+    class CategoryName {
+        - name: String
+        + isValid(): boolean
+    }
+
+    class CategoryStatus {
+    }
+
+    class Active {
+    }
+
+    class Inactive {
+    }
+}
+
+ManageFigureCategoryStatusUI ..> FigureCategoryController: uses
+FigureCategoryController ..> RepositoryManager: uses
+RepositoryManager --> FigureCategoryRepository
+FigureCategoryRepository --> FigureCategory
+FigureCategory --> CategoryName
+FigureCategory --> CategoryStatus
+CategoryStatus --> Active
+CategoryStatus --> Inactive
+@enduml

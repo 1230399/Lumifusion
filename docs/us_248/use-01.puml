@@ -1,0 +1,42 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+'skinparam linetype ortho
+skinparam horizontalSpacing 50
+skinparam verticalSpacing 50
+skinparam padding 10
+hide circle
+hide methods
+left to right direction
+
+skinparam PackageBackgroundColor #ADD8E6
+skinparam PackageBorderColor #87CEEB
+
+
+' Necessary Value Objects
+entity CategoryName <<Value object>> {
+}
+
+' Package: Catalogue
+package _Catalogue_ <<Rectangle>> {
+    entity FigureCategory <<Entity>> <<Root>> {
+    }
+
+    entity CategoryStatus <<Entity>> {
+    }
+
+    entity Active {
+    }
+
+    entity Inactive {
+    }
+}
+
+' Relationships
+FigureCategory --> CategoryName
+FigureCategory --> CategoryStatus
+CategoryStatus --> Active
+CategoryStatus --> Inactive
+
+@enduml
