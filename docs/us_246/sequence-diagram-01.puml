@@ -1,0 +1,40 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+autonumber
+
+participant ":UI" as UI
+participant ":Controller" as CTRL
+participant "repoManager\n:RepositoryManager" as REPO
+participant "figureRepo:\nFigureRepository" as FIGURE_REPO
+participant "figure\n:Figure" as FIGURE
+
+activate UI
+    UI -> CTRL : editFigureCategory(figureId, newData)
+    activate CTRL
+
+        CTRL -> REPO : getFigureRepository()
+        activate REPO
+        REPO --> CTRL : figureRepo
+        deactivate REPO
+
+        CTRL -> FIGURE_REPO : findById(figureId)
+        activate FIGURE_REPO
+        FIGURE_REPO --> CTRL : figure
+        deactivate FIGURE_REPO
+
+        CTRL -> FIGURE : updateCategory(newData)
+        activate FIGURE
+        FIGURE --> CTRL : success
+        deactivate FIGURE
+
+        CTRL -> FIGURE_REPO : save(figure)
+        activate FIGURE_REPO
+        FIGURE_REPO --> CTRL : success
+        deactivate FIGURE_REPO
+
+        CTRL --> UI : show success
+    deactivate CTRL
+deactivate UI
+@enduml

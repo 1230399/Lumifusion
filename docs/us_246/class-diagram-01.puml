@@ -1,0 +1,56 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+package UI {
+    class EditFigureCategoryUI {
+        + displayForm()
+        + showSuccess()
+        + showError()
+    }
+}
+
+package Controller {
+    class FigureCategoryController {
+        + editCategory(id: String, newName: String): void
+    }
+}
+
+package Repository {
+    interface Repository<T, ID> {
+        + findById(ID): T
+        + findAll(): List<T>
+        + save(T): void
+    }
+
+    class RepositoryManager {
+        + getFigureCategoryRepository(): FigureCategoryRepository
+    }
+
+    class FigureCategoryRepository implements Repository {
+        + existsByNameIgnoreCase(name: String): boolean
+        + findById(id: String): FigureCategory
+        + save(category: FigureCategory): void
+    }
+}
+
+package _Catalogue {
+    class FigureCategory {
+        - name: CategoryName
+        + getName(): CategoryName
+        + updateName(newName: CategoryName): void
+    }
+
+    class CategoryName {
+        - name: String
+        + isValid(): boolean
+    }
+}
+
+EditFigureCategoryUI ..> FigureCategoryController: uses
+FigureCategoryController ..> RepositoryManager: uses
+RepositoryManager --> FigureCategoryRepository
+FigureCategoryRepository --> FigureCategory
+FigureCategory --> CategoryName
+@enduml
