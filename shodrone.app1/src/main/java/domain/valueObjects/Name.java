@@ -65,4 +65,8 @@ public class Name {
     public String toString() {
         return firstName + " " + lastName;
     }
+
+    public String getFullName() {
+        return firstName + " " + lastName;
+    }
 }
