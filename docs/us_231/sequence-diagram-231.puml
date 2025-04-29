@@ -1,0 +1,17 @@
+@startuml
+actor CRM_Collaborator
+participant ListFiguresUI
+participant FigureCatalogController
+participant FigureCatalogService
+participant FigureRepository
+
+CRM_Collaborator -> ListFiguresUI : requestPublicFigures()
+ListFiguresUI -> FigureCatalogController : listPublicFigures()
+FigureCatalogController -> FigureCatalogService : findAllPublicFigures()
+FigureCatalogService -> FigureRepository : findByClientIsNullAndType(Public)
+FigureRepository --> FigureCatalogService : List<Figure>
+FigureCatalogService -> FigureCatalogService : convertToDTO()
+FigureCatalogService --> FigureCatalogController : List<FigureDTO>
+FigureCatalogController --> ListFiguresUI : List<FigureDTO>
+ListFiguresUI --> CRM_Collaborator : displayFigures()
+@enduml
