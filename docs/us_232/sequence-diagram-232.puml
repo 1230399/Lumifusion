@@ -1,0 +1,18 @@
+@startuml
+actor CRM_Collaborator
+participant SearchFiguresUI
+participant FigureCatalogController
+participant FigureCatalogService
+participant FigureRepository
+
+CRM_Collaborator -> SearchFiguresUI : enterSearchCriteria(category, keyword)
+SearchFiguresUI -> FigureCatalogController : searchFigures(category, keyword)
+FigureCatalogController -> FigureCatalogService : searchPublicFigures(criteria)
+FigureCatalogService -> FigureRepository : findByCategoryAndKeyword(criteria)
+FigureRepository --> FigureCatalogService : List<Figure>
+FigureCatalogService -> FigureCatalogService : normalizeText()
+FigureCatalogService -> FigureCatalogService : convertToDTO()
+FigureCatalogService --> FigureCatalogController : List<FigureDTO>
+FigureCatalogController --> SearchFiguresUI : List<FigureDTO>
+SearchFiguresUI --> CRM_Collaborator : displaySearchResults()
+@enduml
