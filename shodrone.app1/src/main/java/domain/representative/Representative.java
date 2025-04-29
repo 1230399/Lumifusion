@@ -64,4 +64,16 @@ public class Representative {
     public Long getInternID() {
         return internID;
     }
+
+    @Override
+    public String toString() {
+        return "Representative{" +
+                "internID=" + internID +
+                ", name=" + name +
+                ", position=" + position +
+                ", email=" + email +
+                ", phoneNumber=" + phoneNumber +
+                ", active=" + active +
+                '}';
+    }
 }

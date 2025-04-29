@@ -52,4 +52,32 @@ public class CustomerController {
         Customer a = customerRepository.findById(cID);
         return a.getRepresentatives();
     }
+
+    public boolean deativateRepresentative(Long cID, Long repID) {
+        Representative r = customerRepository.getRepresentativeById(cID, repID);
+        if (r != null) {
+            r.disableEmployee();
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public boolean changePhoneNumber(Long cID, Long repID, String newPhoneNumber) {
+        Representative r = customerRepository.getRepresentativeById(cID, repID);
+        if (r != null) {
+            return r.changePhoneNumber(newPhoneNumber);
+        } else {
+            return false;
+        }
+    }
+
+    public boolean changeEmail(Long cID, Long repID, String newMail) {
+        Representative r = customerRepository.getRepresentativeById(cID, repID);
+        if (r != null) {
+            return r.changeEmail(newMail);
+        } else {
+            return false;
+        }
+    }
 }

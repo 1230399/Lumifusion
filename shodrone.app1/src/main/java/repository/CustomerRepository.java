@@ -1,6 +1,7 @@
 package repository;
 
 import domain.costumer.Customer;
+import domain.representative.Representative;
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import utils.NotificationService;
@@ -40,5 +41,15 @@ public class CustomerRepository implements Repository<Customer, Long> {
             //System.err.println("Error persisting customer: " + e.getMessage());
             NotificationService.error(e.getMessage());
         }
+    }
+
+    public Representative getRepresentativeById(Long cId, Long rId) {
+        List<Representative> representatives = findById(cId).getRepresentatives();
+        for (Representative r : representatives) {
+            if (rId == r.getInternID()) {
+                return r;
+            }
+        }
+        return null;
     }
 }

@@ -4,6 +4,7 @@ import controller.CustomerController;
 import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
+import domain.representative.Representative;
 
 import java.util.List;
 
@@ -56,5 +57,15 @@ public abstract class BootstrapData {
             System.out.println("No customers were created, cannot add representatives.");
         }
         // System.out.println(customerController.listCustomerRepresentatives(customers.get(1).getInternID()).get(0).getInternID());
+
+        for (Representative r : customerController.listCustomerRepresentatives(customers.get(0).getInternID())) {
+            System.out.println(r.toString());
+            customerController.deativateRepresentative(customers.get(0).getInternID(), r.getInternID());
+            System.out.println(r.toString());
+            customerController.changeEmail(customers.get(0).getInternID(), r.getInternID(), "pimbiqui@gmail.com");
+            System.out.println(r.toString());
+            customerController.changePhoneNumber(customers.get(0).getInternID(), r.getInternID(), "999876543");
+            System.out.println(r.toString());
+        }
     }
 }
