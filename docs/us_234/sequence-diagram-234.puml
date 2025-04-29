@@ -1,0 +1,26 @@
+@startuml
+actor CRM_Manager
+participant FigureManagementUI
+participant FigureCatalogController
+participant FigureCatalogService
+participant ShowService
+participant FigureRepository
+
+CRM_Manager -> FigureManagementUI : clickDecommission(figureId)
+FigureManagementUI -> FigureCatalogController : decommissionFigure(figureId)
+FigureCatalogController -> FigureCatalogService : decommissionFigure(figureId)
+FigureCatalogService -> FigureRepository : findById(figureId)
+FigureRepository --> FigureCatalogService : Figure
+FigureCatalogService -> ShowService : isFigureScheduled(figureId)
+ShowService --> FigureCatalogService : false
+alt not scheduled
+    FigureCatalogService -> Figure : setStatus(DECOMMISSIONED)
+    FigureCatalogService -> FigureRepository : save(Figure)
+    FigureRepository --> FigureCatalogService : confirmation
+    FigureCatalogService --> FigureCatalogController : success
+    FigureCatalogController --> FigureManagementUI : showConfirmation()
+else scheduled
+    FigureCatalogService --> FigureCatalogController : error("Figure in scheduled show")
+    FigureCatalogController --> FigureManagementUI : showError()
+end
+@enduml
