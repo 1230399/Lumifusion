@@ -1,0 +1,23 @@
+@startuml
+actor ShowDesigner
+participant AddFigureUI
+participant FigureCatalogController
+participant FigureCatalogService
+participant DSL_Validator
+participant FigureRepository
+
+ShowDesigner -> AddFigureUI : fillFigureForm(data)
+AddFigureUI -> FigureCatalogController : submitNewFigure(data)
+FigureCatalogController -> FigureCatalogService : addNewFigure(data)
+FigureCatalogService -> DSL_Validator : validateCode(DSL_Code)
+DSL_Validator --> FigureCatalogService : isValid
+alt valid
+    FigureCatalogService -> FigureRepository : save(figure)
+    FigureRepository --> FigureCatalogService : Figure
+    FigureCatalogService --> FigureCatalogController : success
+    FigureCatalogController --> AddFigureUI : confirmation
+else invalid
+    FigureCatalogService --> FigureCatalogController : error("Invalid DSL")
+    FigureCatalogController --> AddFigureUI : showError()
+end
+@enduml
