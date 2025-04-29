@@ -17,7 +17,6 @@ public class RegisterUserController {
         this.userRepository = userRepository;
     }
 
-
     public boolean registerUser(UserDTO userDTO) {
         try {
 

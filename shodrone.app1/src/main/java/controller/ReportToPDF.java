@@ -45,9 +45,9 @@ public abstract class ReportToPDF {
         }
     }
 /**
-    public static void main(String[] args) {
-        String outputPDF = "report.pdf";
-        generateReport(outputPDF);
-    }
+ public static void main(String[] args) {
+ String outputPDF = "report.pdf";
+ generateReport(outputPDF);
+ }
  **/
 }

@@ -41,6 +41,10 @@ public class Position {
         return position.matches("^[A-Za-zÀ-ÖØ-öø-ÿ\\s\\-&./()]+$");
     }
 
+    public String getPosition() {
+        return position;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

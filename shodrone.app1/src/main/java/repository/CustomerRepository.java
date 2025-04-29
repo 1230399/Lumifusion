@@ -3,7 +3,6 @@ package repository;
 import domain.costumer.Customer;
 import domain.representative.Representative;
 import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 import utils.NotificationService;
 
 import java.util.List;

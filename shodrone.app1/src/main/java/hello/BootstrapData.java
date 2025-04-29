@@ -4,7 +4,7 @@ import controller.CustomerController;
 import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
-import domain.representative.Representative;
+import domainDTO.RepresentativeDTO;
 
 import java.util.List;
 
@@ -58,13 +58,15 @@ public abstract class BootstrapData {
         }
         // System.out.println(customerController.listCustomerRepresentatives(customers.get(1).getInternID()).get(0).getInternID());
 
-        for (Representative r : customerController.listCustomerRepresentatives(customers.get(0).getInternID())) {
+
+        // já não dá porque já tá com dtos implementadas (tem de dar update)
+        for (RepresentativeDTO r : customerController.listCustomerRepresentatives(customers.get(0).getInternID())) {
             System.out.println(r.toString());
-            customerController.deativateRepresentative(customers.get(0).getInternID(), r.getInternID());
+            customerController.deativateRepresentative(customers.get(0).getInternID(), r.internID);
             System.out.println(r.toString());
-            customerController.changeEmail(customers.get(0).getInternID(), r.getInternID(), "pimbiqui@gmail.com");
+            customerController.changeEmail(customers.get(0).getInternID(), r.internID, "pimbiqui@gmail.com");
             System.out.println(r.toString());
-            customerController.changePhoneNumber(customers.get(0).getInternID(), r.getInternID(), "999876543");
+            customerController.changePhoneNumber(customers.get(0).getInternID(), r.internID, "999876543");
             System.out.println(r.toString());
         }
     }

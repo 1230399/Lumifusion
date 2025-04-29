@@ -61,4 +61,28 @@ public class Customer {
     public List<Representative> getRepresentatives() {
         return representatives;
     }
+
+    public Name getName() {
+        return name;
+    }
+
+    public PhoneNumber getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public VatNumber getVatNumber() {
+        return vatNumber;
+    }
+
+    public StatusCostumer getStatus() {
+        return status;
+    }
+
+    public TypeCostumer getType() {
+        return type;
+    }
 }

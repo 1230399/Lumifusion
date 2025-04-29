@@ -6,8 +6,6 @@ import domain.valueObjects.Password;
 import domain.valueObjects.PhoneNumber;
 import jakarta.persistence.*;
 
-
-
 import java.util.HashSet;
 import java.util.Set;
 
@@ -101,7 +99,7 @@ public class User {
         return this.enabled;
     }
 
-        public Long getId() {
+    public Long getId() {
         return id;
     }
 
@@ -156,7 +154,6 @@ public class User {
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
     }
-
 
 
     @Override

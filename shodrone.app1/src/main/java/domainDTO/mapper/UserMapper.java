@@ -1,12 +1,12 @@
 package domainDTO.mapper;
 
 
-
 import domain.users.User;
 import domainDTO.UserDTO;
 import utils.NotificationService;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class UserMapper {
 
@@ -16,22 +16,22 @@ public class UserMapper {
             dto.setId(user.getId());
             dto.setRoles(user.getRoles());
             return dto;
-        }catch (Exception e){
+        } catch (Exception e) {
             NotificationService.error("Error converting User to UserDTO");
         }
         return null;
     }
+
     public static User toEntity(UserDTO dto) {
-         try {
-             User user = new User(dto.email, dto.password, dto.name, dto.phoneNumber);
-             user.setId(dto.id);
-             user.setRoles(dto.roles);
-             return user;
-         }
-         catch (Exception e){
-             NotificationService.error("Error converting User to UserEntity");
-         }
-         return null;
+        try {
+            User user = new User(dto.email, dto.password, dto.name, dto.phoneNumber);
+            user.setId(dto.id);
+            user.setRoles(dto.roles);
+            return user;
+        } catch (Exception e) {
+            NotificationService.error("Error converting User to UserEntity");
+        }
+        return null;
     }
 
     public static List<UserDTO> toDTOSet(List<User> users) {
@@ -51,7 +51,4 @@ public class UserMapper {
         }
         return users;
     }
-
-
-
 }

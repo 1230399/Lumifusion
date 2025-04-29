@@ -3,8 +3,6 @@ package domain.valueObjects;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
-
-import java.security.KeyStore;
 import java.util.regex.Pattern;
 
 @Embeddable
@@ -26,7 +24,6 @@ public class Password {
         }
         this.value = value;
     }
-
 
 
     public Password() {

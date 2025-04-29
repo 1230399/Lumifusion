@@ -1,7 +1,6 @@
 package gui;
 
 
-
 import controller.RegisterUserController;
 import controller.UserManagementController;
 import domainDTO.UserDTO;

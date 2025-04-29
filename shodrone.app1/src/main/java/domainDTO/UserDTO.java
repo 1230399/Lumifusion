@@ -6,7 +6,6 @@ import domain.valueObjects.Name;
 import domain.valueObjects.Password;
 import domain.valueObjects.PhoneNumber;
 
-
 import java.util.HashSet;
 import java.util.Set;
 
@@ -22,7 +21,7 @@ public class UserDTO {
     public UserDTO() {
     }
 
-    public UserDTO( Email email, Password password, Name name, PhoneNumber phoneNumber, boolean isActive) {
+    public UserDTO(Email email, Password password, Name name, PhoneNumber phoneNumber, boolean isActive) {
         this.email = email;
         this.password = password;
         this.name = name;
@@ -85,6 +84,7 @@ public class UserDTO {
     public boolean isActive() {
         return isActive;
     }
+
     public void setActive(boolean isActive) {
         this.isActive = isActive;
     }

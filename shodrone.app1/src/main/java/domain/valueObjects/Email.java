@@ -48,6 +48,14 @@ public class Email {
         return email.substring(email.indexOf('@') + 1);
     }
 
+    public String getEmail() {
+        return email;
+    }
+
+    public String getDomain() {
+        return domain;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

@@ -58,6 +58,14 @@ public class PhoneNumber {
         }
     }
 
+    public String getCountryCode() {
+        return countryCode;
+    }
+
+    public String getNumber() {
+        return number;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

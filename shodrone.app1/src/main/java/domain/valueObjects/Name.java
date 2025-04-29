@@ -47,6 +47,14 @@ public class Name {
         return name.matches("^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$");
     }
 
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

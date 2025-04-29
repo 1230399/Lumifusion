@@ -4,6 +4,8 @@ import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
 import domain.representative.Representative;
+import domainDTO.RepresentativeDTO;
+import domainDTO.mapper.RepresentativeMapper;
 import repository.CustomerRepository;
 import utils.NotificationService;
 
@@ -29,6 +31,7 @@ public class CustomerController {
     public boolean addCostumerRepresentative(long cID, String firstName, String lastName, String position, String email, String phoneNumber) {
         try {
             Customer c = customerRepository.findById(cID);
+            //if (userRepository.exists(email)) return false;
             //check here if email exists in the system
             if (!c.addRepresentative(firstName, lastName, position, email, phoneNumber)) {
                 return false;
@@ -44,13 +47,13 @@ public class CustomerController {
 
     public List<Customer> getAllCostumers() {
         //faltam tartamentos de exceções quando não há costumers
+        //Falta o DTO do Customer
         return customerRepository.findAll();
     }
 
-    public List<Representative> listCustomerRepresentatives(Long cID) {
+    public List<RepresentativeDTO> listCustomerRepresentatives(Long cID) {
         //faltam tartamentos de exceções quando não há o costumer, ou não tem representantes associados
-        Customer a = customerRepository.findById(cID);
-        return a.getRepresentatives();
+        return RepresentativeMapper.toDTOList(customerRepository.findById(cID).getRepresentatives());
     }
 
     public boolean deativateRepresentative(Long cID, Long repID) {

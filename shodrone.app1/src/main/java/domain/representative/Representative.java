@@ -65,6 +65,26 @@ public class Representative {
         return internID;
     }
 
+    public Email getEmail() {
+        return email;
+    }
+
+    public Name getName() {
+        return name;
+    }
+
+    public Position getPosition() {
+        return position;
+    }
+
+    public PhoneNumber getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
     @Override
     public String toString() {
         return "Representative{" +

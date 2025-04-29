@@ -52,20 +52,20 @@ public class UserRepository implements Repository<User, Long> {
     }
 
     public User update(User user) {
-    try {
-        entityManager.getTransaction().begin();
-        user = entityManager.merge(user);
-        entityManager.getTransaction().commit();
-        return user;
-    } catch (Exception e) {
-        if (entityManager.getTransaction().isActive()) {
-            entityManager.getTransaction().rollback();
+        try {
+            entityManager.getTransaction().begin();
+            user = entityManager.merge(user);
+            entityManager.getTransaction().commit();
+            return user;
+        } catch (Exception e) {
+            if (entityManager.getTransaction().isActive()) {
+                entityManager.getTransaction().rollback();
+            }
+            throw e;
+        } finally {
+            entityManager.close();
         }
-        throw e;
-    } finally {
-        entityManager.close();
     }
-}
 
     public boolean exists(Email email) {
         return findByEmail(email).isPresent();

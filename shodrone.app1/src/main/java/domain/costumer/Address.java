@@ -31,4 +31,24 @@ public class Address {
             NotificationService.error(e.getMessage());
         }
     }
+
+    public Long getId() {
+        return id;
+    }
+
+    public ZipCode getZipCode() {
+        return zipCode;
+    }
+
+    public Country getCountry() {
+        return country;
+    }
+
+    public Street getStreet() {
+        return street;
+    }
+
+    public City getCity() {
+        return city;
+    }
 }
