@@ -60,6 +60,7 @@ public abstract class BootstrapData {
 
 
         // já não dá porque já tá com dtos implementadas (tem de dar update)
+        /*
         for (RepresentativeDTO r : customerController.listCustomerRepresentatives(customers.get(0).getInternID())) {
             System.out.println(r.toString());
             customerController.deativateRepresentative(customers.get(0).getInternID(), r.internID);
@@ -69,5 +70,6 @@ public abstract class BootstrapData {
             customerController.changePhoneNumber(customers.get(0).getInternID(), r.internID, "999876543");
             System.out.println(r.toString());
         }
+         */
     }
 }
