@@ -15,7 +15,7 @@ public abstract class DomainFactory {
     public static Customer createCostumer(TypeCostumer type, StatusCostumer status, String vatNumber, String street, String city, String country, String zipCode, String phoneNumber, String fname, String lname) {
         try {
             VatNumber vat = new VatNumber(vatNumber);
-            Address address = new Address(street, city, country, zipCode);
+            Address address = createAddress(street, city, country, zipCode);
             PhoneNumber phone = new PhoneNumber(phoneNumber);
             Name name = new Name(fname, lname);
             List<Representative> representatives = new ArrayList<>();
@@ -33,6 +33,16 @@ public abstract class DomainFactory {
             Email e = new Email(email);
             PhoneNumber phone = new PhoneNumber(phoneNumber);
             return new Representative(c, p, e, phone);
+        } catch (Exception e) {
+            NotificationService.error(e.getMessage());
+            return null;
+        }
+    }
+
+    public static Address createAddress(String street, String city, String country, String zipCode) {
+        try {
+            Address address = new Address(street, city, country, zipCode);
+            return address;
         } catch (Exception e) {
             NotificationService.error(e.getMessage());
             return null;

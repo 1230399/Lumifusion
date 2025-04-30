@@ -1,7 +1,6 @@
 package domain.costumer;
 
 import jakarta.persistence.*;
-import utils.NotificationService;
 
 @Entity
 public class Address {
@@ -22,14 +21,10 @@ public class Address {
     }
 
     public Address(String street, String city, String country, String zipCode) {
-        try {
-            this.street = new Street(street);
-            this.city = new City(city);
-            this.country = new Country(country);
-            this.zipCode = new ZipCode(zipCode);
-        } catch (Exception e) {
-            NotificationService.error(e.getMessage());
-        }
+        this.street = new Street(street);
+        this.city = new City(city);
+        this.country = new Country(country);
+        this.zipCode = new ZipCode(zipCode);
     }
 
     public Long getId() {

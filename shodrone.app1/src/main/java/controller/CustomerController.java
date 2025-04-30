@@ -21,7 +21,9 @@ public class CustomerController {
 
     public boolean createCostumer(TypeCostumer type, StatusCostumer status, String vatNumber, String street, String city, String country, String zipCode, String phoneNumber, String fname, String lname) {
         try {
-            customerRepository.save(DomainFactory.createCostumer(type, status, vatNumber, street, city, country, zipCode, phoneNumber, fname, lname));
+            Customer a = DomainFactory.createCostumer(type, status, vatNumber, street, city, country, zipCode, phoneNumber, fname, lname);
+            if (a == null) return false;
+            customerRepository.save(a);
             return true;
         } catch (Exception e) {
             NotificationService.error(e.getMessage());
@@ -34,7 +36,10 @@ public class CustomerController {
             Customer c = customerRepository.findById(cID);
             //if (userRepository.exists(email)) return false;
             //check here if email exists in the system
-            if (!c.addRepresentative(DomainFactory.createRepresentative(firstName, lastName, position, email, phoneNumber))) {
+            Representative r = DomainFactory.createRepresentative(firstName, lastName, position, email, phoneNumber);
+            if (c == null) return false;
+            if (r == null) return false;
+            if (!c.addRepresentative(r)) {
                 return false;
             }
             customerRepository.save(c);
