@@ -4,7 +4,6 @@ import controller.CustomerController;
 import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
-import domainDTO.RepresentativeDTO;
 
 import java.util.List;
 

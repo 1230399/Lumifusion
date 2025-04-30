@@ -4,7 +4,6 @@ import domain.representative.Representative;
 import domain.valueObjects.Name;
 import domain.valueObjects.PhoneNumber;
 import jakarta.persistence.*;
-import utils.NotificationService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,22 +35,18 @@ public class Customer {
     public Customer() {
     }
 
-    public Customer(TypeCostumer type, StatusCostumer status, String vatNumber, String street, String city, String country, String zipCode, String phoneNumber, String fname, String lname) {
-        try {
-            this.vatNumber = new VatNumber(vatNumber);
-            this.address = new Address(street, city, country, zipCode);
-            this.phoneNumber = new PhoneNumber(phoneNumber);
-            this.type = type;
-            this.status = status;
-            this.representatives = null;
-            this.name = new Name(fname, lname);
-        } catch (Exception e) {
-            NotificationService.error(e.getMessage());
-        }
+    public Customer(TypeCostumer type, StatusCostumer status, VatNumber vat, Address address, PhoneNumber phone, Name name, List<Representative> representatives) {
+        this.vatNumber = vat;
+        this.address = address;
+        this.phoneNumber = phone;
+        this.type = type;
+        this.status = status;
+        this.representatives = representatives;
+        this.name = name;
     }
 
-    public boolean addRepresentative(String firstName, String lastName, String position, String email, String phoneNumber) {
-        return representatives.add(new Representative(firstName, lastName, position, email, phoneNumber));
+    public boolean addRepresentative(Representative a) {
+        return representatives.add(a);
     }
 
     public Long getInternID() {

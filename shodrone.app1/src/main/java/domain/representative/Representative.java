@@ -25,16 +25,12 @@ public class Representative {
     public Representative() {
     }
 
-    public Representative(String firstName, String lastName, String position, String email, String phoneNumber) {
-        try {
-            this.name = new Name(firstName, lastName);
-            this.position = new Position(position);
-            this.email = new Email(email);
-            this.phoneNumber = new PhoneNumber(phoneNumber);
-            this.active = true;
-        } catch (Exception e) {
-            NotificationService.error(e.getMessage());
-        }
+    public Representative(Name name, Position position, Email email, PhoneNumber phoneNumber) {
+        this.name = name;
+        this.position = position;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+        this.active = true;
     }
 
     public void disableEmployee() {

@@ -1,0 +1,41 @@
+package factory;
+
+import domain.costumer.*;
+import domain.representative.Position;
+import domain.representative.Representative;
+import domain.valueObjects.Email;
+import domain.valueObjects.Name;
+import domain.valueObjects.PhoneNumber;
+import utils.NotificationService;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public abstract class DomainFactory {
+    public static Customer createCostumer(TypeCostumer type, StatusCostumer status, String vatNumber, String street, String city, String country, String zipCode, String phoneNumber, String fname, String lname) {
+        try {
+            VatNumber vat = new VatNumber(vatNumber);
+            Address address = new Address(street, city, country, zipCode);
+            PhoneNumber phone = new PhoneNumber(phoneNumber);
+            Name name = new Name(fname, lname);
+            List<Representative> representatives = new ArrayList<>();
+            return new Customer(type, status, vat, address, phone, name, representatives);
+        } catch (Exception e) {
+            NotificationService.error(e.getMessage());
+            return null;
+        }
+    }
+
+    public static Representative createRepresentative(String firstName, String lastName, String position, String email, String phoneNumber) {
+        try {
+            Name c = new Name(firstName, lastName);
+            Position p = new Position(position);
+            Email e = new Email(email);
+            PhoneNumber phone = new PhoneNumber(phoneNumber);
+            return new Representative(c, p, e, phone);
+        } catch (Exception e) {
+            NotificationService.error(e.getMessage());
+            return null;
+        }
+    }
+}

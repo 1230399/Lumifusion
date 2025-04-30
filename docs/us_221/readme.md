@@ -17,6 +17,7 @@ The customer representative will also be a user of the system (Costumer App). Th
 ### Acceptance Criteria:
 - **US221.1:** Representative linked to a specific customer.
 - **US221.2:** Email domain is not validated.
+- **US221.3:** Each representative will be a distinct system user.
 
 ### Dependencies/References:
 

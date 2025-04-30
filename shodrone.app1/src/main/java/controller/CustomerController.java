@@ -6,6 +6,7 @@ import domain.costumer.TypeCostumer;
 import domain.representative.Representative;
 import domainDTO.RepresentativeDTO;
 import domainDTO.mapper.RepresentativeMapper;
+import factory.DomainFactory;
 import repository.CustomerRepository;
 import utils.NotificationService;
 
@@ -20,7 +21,7 @@ public class CustomerController {
 
     public boolean createCostumer(TypeCostumer type, StatusCostumer status, String vatNumber, String street, String city, String country, String zipCode, String phoneNumber, String fname, String lname) {
         try {
-            customerRepository.save(new Customer(type, status, vatNumber, street, city, country, zipCode, phoneNumber, fname, lname));
+            customerRepository.save(DomainFactory.createCostumer(type, status, vatNumber, street, city, country, zipCode, phoneNumber, fname, lname));
             return true;
         } catch (Exception e) {
             NotificationService.error(e.getMessage());
@@ -33,7 +34,7 @@ public class CustomerController {
             Customer c = customerRepository.findById(cID);
             //if (userRepository.exists(email)) return false;
             //check here if email exists in the system
-            if (!c.addRepresentative(firstName, lastName, position, email, phoneNumber)) {
+            if (!c.addRepresentative(DomainFactory.createRepresentative(firstName, lastName, position, email, phoneNumber))) {
                 return false;
             }
             customerRepository.save(c);
