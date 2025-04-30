@@ -1,6 +1,6 @@
 grammar DSL;
 
-program: version declarations statements EOF;
+prog: version declarations statements EOF;
 
 version: 'DSL' 'version' VERSION_NUM ';';
 
