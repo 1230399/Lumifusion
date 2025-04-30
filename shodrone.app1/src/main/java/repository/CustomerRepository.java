@@ -6,6 +6,7 @@ import jakarta.persistence.EntityManager;
 import utils.NotificationService;
 
 import java.util.List;
+import java.util.Optional;
 
 public class CustomerRepository implements Repository<Customer, Long> {
     private final EntityManager entityManager = JPAUtil.getEntityManager();
@@ -50,5 +51,17 @@ public class CustomerRepository implements Repository<Customer, Long> {
             }
         }
         return null;
+    }
+
+    public Optional<Object> findByVatNumber(String vatNumber) {
+        try{
+            entityManager.getTransaction().begin();
+            Customer customer = entityManager.find(Customer.class, Long.parseLong(vatNumber));
+            return Optional.of(customer);
+        }
+        catch (Exception e){
+            NotificationService.error(e.getMessage());
+        }
+        return Optional.empty();
     }
 }

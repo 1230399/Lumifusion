@@ -3,8 +3,10 @@ package factory;
 import domain.costumer.*;
 import domain.representative.Position;
 import domain.representative.Representative;
+import domain.users.User;
 import domain.valueObjects.Email;
 import domain.valueObjects.Name;
+import domain.valueObjects.Password;
 import domain.valueObjects.PhoneNumber;
 import utils.NotificationService;
 
@@ -12,6 +14,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class DomainFactory {
+
+    public static User createUser( String password, String email, String name, String surname, String phoneNumber) {
+        try {
+            Email emailObj = new Email(email);
+            Name nameObj = new Name(name, surname);
+            PhoneNumber phoneNumberObj = new PhoneNumber(phoneNumber);
+            Password passwordObj = new Password(password);
+            return new User(emailObj, passwordObj, nameObj, phoneNumberObj);
+        } catch (Exception e) {
+            NotificationService.error("Error creating user: " + e.getMessage());
+            return null;
+        }
+    }
     public static Customer createCostumer(TypeCostumer type, StatusCostumer status, String vatNumber, String street, String city, String country, String zipCode, String phoneNumber, String fname, String lname) {
         try {
             VatNumber vat = new VatNumber(vatNumber);

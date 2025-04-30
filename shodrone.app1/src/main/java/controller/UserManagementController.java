@@ -3,21 +3,49 @@ package controller;
 
 import domain.users.Role;
 import domain.users.User;
+import domain.valueObjects.Email;
 import domainDTO.UserDTO;
 import domainDTO.mapper.UserMapper;
+import factory.DomainFactory;
 import repository.UserRepository;
+import utils.NotificationService;
 
 import java.util.List;
+import java.util.Scanner;
 
 public class UserManagementController {
     private final UserRepository userRepository;
+    private final Scanner scanner = new Scanner(System.in);
 
-    public UserManagementController(UserRepository userRepository) {
-        this.userRepository = userRepository;
+    public UserManagementController() {
+        this.userRepository = new UserRepository();
     }
 
     public List<UserDTO> getAllUsers() {
         return UserMapper.toDTOSet(userRepository.findAll());
+    }
+
+    public boolean createUser(String password, String email, String name, String surname, String phoneNumber, List<Role> roles) {
+        try {
+            if (userRepository.exists(new Email(email))) {
+                NotificationService.error("Email already exists! " + email);
+                return false;
+            }
+            User user = DomainFactory.createUser(password, email, name, surname, phoneNumber);
+            if (user != null) {
+                for (Role role : roles) {
+                    user.addRole(role);
+                }
+
+                userRepository.add(user);
+                return true;
+            }
+            return false;
+        } catch (Exception e) {
+            System.err.println("Error creating user: " + e.getMessage());
+            return false;
+        }
+
     }
 
 
@@ -66,4 +94,6 @@ public class UserManagementController {
         }
         return count;
     }
+
+
 }

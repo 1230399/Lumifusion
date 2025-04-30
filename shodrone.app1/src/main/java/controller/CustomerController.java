@@ -89,4 +89,13 @@ public class CustomerController {
             return false;
         }
     }
+
+    public Long findCustomerByVat(String vatNumber) {
+        for (Customer ct : customerRepository.findAll()) {
+            if (ct.getVatNumber().getVat().equals(vatNumber)) {
+                return ct.getInternID();
+            }
+        }
+        return null;
+    }
 }

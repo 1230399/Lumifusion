@@ -1,6 +1,7 @@
 package hello;
 
 import gui.CustomersUI;
+import gui.UserManagementUI;
 import utils.NotificationService;
 
 import java.io.FileInputStream;
@@ -13,9 +14,11 @@ public class HelloWorld {
         //EntityManager em = JPAUtil.getEntityManager();
 
         BootstrapData.initialize();
-        CustomersUI customersUI = new CustomersUI();
+        UserManagementUI userManagementUI = new UserManagementUI();
+        userManagementUI.show();
+/*        CustomersUI customersUI = new CustomersUI();
         customersUI.run();
-/*
+
         try {
             em.getTransaction().begin();
             //em.persist(e1);
