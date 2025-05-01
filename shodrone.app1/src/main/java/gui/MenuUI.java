@@ -18,7 +18,7 @@ public class MenuUI {
     private boolean exit = false;
 
     public MenuUI(UserRepository userRepository) {
-        this.authController = new AuthController(userRepository);
+        this.authController = new AuthController();
         this.reader = new Scanner(System.in);
     }
 
@@ -64,11 +64,10 @@ public class MenuUI {
 
             // Create Email and Password value objects
             Email email = new Email(emailStr);
-            Password password = new Password(passwordStr);
 
 
             // Attempt login
-            boolean success = authController.login(email, password);
+            boolean success = authController.login(email, passwordStr);
 
             if (success) {
                 System.out.println("Login successful!");

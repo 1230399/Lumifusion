@@ -3,16 +3,13 @@ package services;
 import domain.users.Role;
 import domain.users.User;
 import domain.valueObjects.Email;
-import domain.valueObjects.Password;
 import repository.UserRepository;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 
 import java.util.Optional;
 
-/**
- * Authentication service that doesn't depend on EAPLI framework
- */
+
 public class AuthenticationService {
 
     private final UserRepository userRepository;
@@ -26,10 +23,10 @@ public class AuthenticationService {
      * Authenticate a user with email and password
      *
      * @param email    user email
-     * @param password user password
+     * @param plainPassword plain text password for authentication
      * @return true if authentication was successful
      */
-    public boolean authenticate(Email email, Password password) {
+    public boolean authenticate(Email email, String plainPassword) {
         Optional<User> userOptional = userRepository.findByEmail(email);
 
         if (userOptional.isPresent()) {
@@ -40,14 +37,13 @@ public class AuthenticationService {
                 return false; // User account is disabled
             }
 
-            if (user.getPassword().matches(password.getValue())) {
+            if (user.getPassword().checkPassword(plainPassword)) {
                 this.currentUser = user;
                 return true;
-            }else {
+            } else {
                 NotificationService.info("Wrong password");
             }
         }
-        NotificationService.info("User not found");
 
         return false;
     }

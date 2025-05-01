@@ -5,7 +5,8 @@ module shodrone.app1 {
     requires jakarta.transaction;
     requires itextpdf;
     requires jakarta.cdi;
-    requires org.hibernate.orm.core; // só funciona se Hibernate for modular (nem sempre é)
+    requires org.hibernate.orm.core;
+    requires jbcrypt;
 
     opens gui to javafx.fxml;
     exports gui;

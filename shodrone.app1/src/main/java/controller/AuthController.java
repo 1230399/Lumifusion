@@ -3,23 +3,22 @@ package controller;
 import domain.users.Role;
 import domain.users.User;
 import domain.valueObjects.Email;
-import domain.valueObjects.Password;
 import repository.UserRepository;
 import services.AuthenticationService;
 import services.AuthorizationService;
-import utils.UnauthorizedException;
 import services.UserSessionService;
+import utils.UnauthorizedException;
 
-/**
- * Controller for authentication and authorization operations
- */
+
 public class AuthController {
 
     private final UserSessionService userSessionService;
     private final AuthorizationService authorizationService;
+    private final AuthenticationService authenticationService;
 
-    public AuthController(UserRepository repo) {
-        AuthenticationService authenticationService = new AuthenticationService(repo);
+    public AuthController() {
+        UserRepository userRepository = new UserRepository();
+        this.authenticationService = new AuthenticationService(userRepository);
         this.authorizationService = new AuthorizationService(authenticationService);
         this.userSessionService = new UserSessionService(authenticationService, authorizationService);
     }
@@ -27,12 +26,12 @@ public class AuthController {
     /**
      * Login a user with email and password
      *
-     * @param email    user email
-     * @param password user password
+     * @param email         user email
+     * @param plainPassword plain text password for authentication
      * @return true if login was successful
      */
-    public boolean login(Email email, Password password) {
-        return userSessionService.login(email, password);
+    public boolean login(Email email, String plainPassword) {
+        return authenticationService.authenticate(email, plainPassword);
     }
 
     /**
@@ -53,26 +52,20 @@ public class AuthController {
     }
 
     /**
-     * Check if the current user has any of the specified roles
+     * Check if the current user has a specific role
      *
-     * @param roles the roles to check
-     * @return true if the user has at least one of the roles
+     * @param role the role to check
+     * @return true if the user has the role
      */
-    public boolean hasRole(Role... roles) {
-        for (Role role : roles) {
-            if (authorizationService.hasRole(role)) {
-                return true;
-            }
-        }
-        return false;
+    public boolean hasRole(Role role) {
+        return authorizationService.hasRole(role);
     }
 
     /**
      * Ensure the current user has permission to perform an action
-     * Checks if the user has any of the specified roles
      *
-     * @param roles the required roles (any of them)
-     * @throws UnauthorizedException if the user doesn't have any of the required roles
+     * @param roles the required role
+     * @throws UnauthorizedException if the user doesn't have the required role
      */
     public void ensurePermission(Role... roles) throws UnauthorizedException {
         if (!isAuthenticated()) {
@@ -91,6 +84,7 @@ public class AuthController {
 
         throw new UnauthorizedException("User doesn't have any of the required roles");
     }
+
 
     /**
      * Check if a user is authenticated

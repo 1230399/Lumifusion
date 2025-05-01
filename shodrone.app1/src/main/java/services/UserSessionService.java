@@ -2,12 +2,9 @@ package services;
 
 import domain.users.User;
 import domain.valueObjects.Email;
-import domain.valueObjects.Password;
 import utils.UnauthorizedException;
 
-/**
- * Service to manage user sessions (custom implementation without EAPLI)
- */
+
 public class UserSessionService {
 
     private final AuthenticationService authenticationService;
@@ -21,12 +18,12 @@ public class UserSessionService {
     /**
      * Login a user with email and password
      *
-     * @param email    user email
-     * @param password user password
+     * @param email         user email
+     * @param plainPassword plain text password for authentication
      * @return true if login was successful
      */
-    public boolean login(Email email, Password password) {
-        return authenticationService.authenticate(email, password);
+    public boolean login(Email email, String plainPassword) {
+        return authenticationService.authenticate(email, plainPassword);
     }
 
     /**

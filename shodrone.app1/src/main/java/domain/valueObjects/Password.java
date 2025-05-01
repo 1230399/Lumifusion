@@ -2,6 +2,7 @@ package domain.valueObjects;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
+import org.mindrot.jbcrypt.BCrypt;
 
 import java.util.regex.Pattern;
 
@@ -15,19 +16,24 @@ public class Password {
     private static final Pattern HAS_SPECIAL = Pattern.compile("[^A-Za-z0-9]");
 
     @Column(name = "password", nullable = false)
-    private String value;
+    private String hashedValue;
 
 
-    public Password(String value) {
-        if (!isValid(value)) {
+    public Password(String plainPassword) {
+        if (!isValid(plainPassword)) {
             throw new IllegalArgumentException("Invalid password format");
         }
-        this.value = value;
+        // Hash da senha usando BCrypt
+        this.hashedValue = hashPassword(plainPassword);
+    }
+
+    public Password() {
     }
 
 
-    public Password() {
-
+    public boolean checkPassword(String plainPassword) {
+        // Verifica se a senha fornecida corresponde ao hash armazenado
+        return hashedValue != null && BCrypt.checkpw(plainPassword, hashedValue);
     }
 
     /**
@@ -55,21 +61,19 @@ public class Password {
     }
 
     /**
-     * Verifica se a senha fornecida corresponde à senha armazenada
+     * Aplica hash na senha usando BCrypt
      *
-     * @param passwordToCheck a senha a ser verificada
-     * @return true se as senhas corresponderem
+     * @param plainPassword senha em texto plano
+     * @return hash da senha
      */
-    public boolean matches(String passwordToCheck) {
-        return this.value != null && this.value.equals(passwordToCheck);
+    private String hashPassword(String plainPassword) {
+        // Usando BCrypt para gerar hash seguro
+        return BCrypt.hashpw(plainPassword, BCrypt.gensalt(12));
     }
 
-    /**
-     * Retorna o valor da senha
-     *
-     * @return o valor da senha
-     */
-    public String getValue() {
-        return value;
+    @Override
+    public int hashCode() {
+        // Hash code baseado apenas na referência
+        return System.identityHashCode(this);
     }
 }

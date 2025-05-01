@@ -4,9 +4,7 @@ import domain.users.Role;
 import domain.users.User;
 import utils.UnauthorizedException;
 
-/**
- * Authorization service to check if users have permission to perform actions (custom implementation without EAPLI)
- */
+
 public class AuthorizationService {
 
     private final AuthenticationService authenticationService;
