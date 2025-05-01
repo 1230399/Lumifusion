@@ -1,0 +1,31 @@
+package gui.master;
+
+public enum FileLocs {
+    LOGIN("/GUI/login-view.fxml", 373, 472),
+    MAIN("/GUI/main-menu-view.fxml", 1202, 727),
+    AUTH("/GUI/authenticate-operation-view.fxml", 515, 307),
+    CUSTOMERS("/GUI/main-costumers-view.fxml", 1202, 727),
+    USERS("/GUI/main-users-view.fxml", 1202, 727);
+
+    private final String path;
+    private final int i1;
+    private final int i2;
+
+    FileLocs(String path, int i1, int i2) {
+        this.path = path;
+        this.i1 = i1;
+        this.i2 = i2;
+    }
+
+    public String getPath() {
+        return path;
+    }
+
+    public int getI1() {
+        return i1;
+    }
+
+    public int getI2() {
+        return i2;
+    }
+}

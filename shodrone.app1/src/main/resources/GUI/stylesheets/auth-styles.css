@@ -1,0 +1,36 @@
+.root {
+    -fx-background-color: white;
+}
+
+.text-field-custom {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: rgba(0,114,186,255); /* azul com transparência total */
+    -fx-border-width: 2px; /* ajuste o tamanho do contorno conforme necessário */
+}
+
+.button-custom {
+    -fx-background-color: white; /* Define a cor de fundo para branco */
+    -fx-border-color: rgba(0,114,186,255); /* Define a cor da borda para azul */
+    -fx-border-radius: 6; /* Define o raio das bordas para 6 pixels */
+    -fx-background-radius: 6; /* Define o raio das bordas internas para 6 pixels */
+    -fx-border-width: 2; /* Define a largura da borda para 2 pixels */
+}
+
+.button-custom:hover {
+    -fx-background-color: rgba(0,114,186,255); /* Define a cor de fundo ao passar o mouse */
+    -fx-border-color: rgba(0,114,186,255);
+    -fx-border-radius: 6; /* Define o raio das bordas para 6 pixels */
+    -fx-background-radius: 6; /* Define o raio das bordas internas para 6 pixels */
+    -fx-border-width: 2; /* Define a largura da borda para 2 pixels */
+    -fx-text-fill: white;
+}
+
+.button-custom:pressed {
+    -fx-background-color: rgba(29,67,132,255); /* Define a cor de fundo ao clicar */
+    -fx-border-color: rgba(29,67,132,255);
+    -fx-border-radius: 6; /* Define o raio das bordas para 6 pixels */
+    -fx-background-radius: 6; /* Define o raio das bordas internas para 6 pixels */
+    -fx-border-width: 2; /* Define a largura da borda para 2 pixels */
+    -fx-text-fill: white;
+}

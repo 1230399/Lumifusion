@@ -1,0 +1,64 @@
+.root {
+    -fx-background-color: #f9f9f9; /* Light gray for a softer background */
+}
+
+.toolbar {
+    -fx-background-color: white;
+    -fx-border-color: #dedede;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.menu-btn-cstm {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-font-family: Arial;
+    -fx-font-size: 12;
+    -fx-font-weight: bold;
+    -fx-text-fill: #585858;
+    -fx-padding: 8 13;
+}
+
+.menu-btn-cstm:hover {
+    -fx-background-color: #f0f0f0;
+    -fx-text-fill: rgba(29,67,132,255);
+}
+
+.menu-btn-cstm:pressed {
+    -fx-background-color: rgba(29,67,132,255);
+    -fx-text-fill: white;
+}
+
+.toolbar-button {
+    -fx-background-color: #e6e6e6;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 3px;
+    -fx-font-family: Arial;
+    -fx-font-size: 12;
+    -fx-text-fill: #333333;
+}
+
+.toolbar-button:hover {
+    -fx-background-color: #d9d9d9;
+}
+
+.toolbar-button:pressed {
+    -fx-background-color: #bfbfbf;
+    -fx-text-fill: white;
+}
+.choice-box-cstm {
+    -fx-background-color: #e6e6e6;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 3px;
+    -fx-font-family: Arial;
+    -fx-font-size: 12;
+    -fx-text-fill: #333333;
+}
+
+.choice-box-cstm:hover {
+    -fx-background-color: #d9d9d9;
+}
+
+.choice-box-cstm:pressed {
+    -fx-background-color: #bfbfbf;
+    -fx-text-fill: white;
+}
