@@ -17,7 +17,7 @@ public class MenuUI {
     private final Scanner reader;
     private boolean exit = false;
 
-    public MenuUI(UserRepository userRepository) {
+    public MenuUI() {
         this.authController = new AuthController();
         this.reader = new Scanner(System.in);
     }

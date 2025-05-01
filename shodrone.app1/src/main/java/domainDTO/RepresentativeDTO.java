@@ -19,7 +19,7 @@ public class RepresentativeDTO {
         this.name = new Name(firstName, lastName);
         this.position = new Position(position);
         this.email = new Email(email);
-        this.phoneNumber = new PhoneNumber(phoneNumber);
+        this.phoneNumber = new PhoneNumber(phoneNumber.replace("+", " "));
         this.active = active;
     }
 }

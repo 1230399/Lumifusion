@@ -62,6 +62,76 @@ public class UserManagementUI {
             return;
         }
 
+        System.out.println("\n=== Filter Options ===");
+        System.out.println("1. Show All Users");
+        System.out.println("2. Sort by Status (Enabled/Disabled)");
+        System.out.println("3. Show Only Enabled Users");
+        System.out.println("4. Show Only Disabled Users");
+        System.out.println("5. Filter by Name");
+        System.out.println("6. Filter by Email");
+        System.out.println("7. Filter by Role");
+        System.out.print("Choose an option: ");
+
+        int choice = Integer.parseInt(scanner.nextLine());
+        List<UserDTO> filteredUsers = new ArrayList<>();
+
+        switch (choice) {
+            case 1:
+                showUsers(users);
+                break;
+            case 2:
+                List<UserDTO> enabledFirst = new ArrayList<>();
+                List<UserDTO> disabledFirst = new ArrayList<>();
+                for (UserDTO user : users) {
+                    if (user.isActive) {
+                        enabledFirst.add(user);
+                    } else {
+                        disabledFirst.add(user);
+                    }
+                }
+                enabledFirst.addAll(disabledFirst);
+                showUsers(enabledFirst);
+                break;
+            case 3:
+                filteredUsers = userManagementController.filterByStatus(true);
+                showUsers(filteredUsers);
+                break;
+            case 4:
+                filteredUsers = userManagementController.filterByStatus(false);
+
+                showUsers(filteredUsers);
+                break;
+            case 5:
+                System.out.print("Enter name to filter: ");
+                String nameFilter = scanner.nextLine().toLowerCase();
+                filteredUsers = userManagementController.filterByName(nameFilter);
+                showUsers(filteredUsers);
+                break;
+            case 6:
+                System.out.print("Enter email to filter: ");
+                String emailFilter = scanner.nextLine().toLowerCase();
+                filteredUsers = userManagementController.filterByEmail(emailFilter);
+                showUsers(filteredUsers);
+                break;
+            case 7:
+                System.out.println("\nAvailable Roles:");
+                int count = 1;
+                for (Role role : Role.values()) {
+                    System.out.println("- "+count+ ": " + role);
+                    count++;
+                }
+                int roleChoice = Integer.parseInt(scanner.nextLine());
+                Role selectedRole = Role.values()[roleChoice - 1];
+                filteredUsers = userManagementController.filterByRole(selectedRole);
+
+                showUsers(filteredUsers);
+                break;            default:
+                System.out.println("Invalid option.");
+                showUsers(users);
+        }
+    }
+
+    private void showUsers(List<UserDTO> users) {
         System.out.println("\n=== Users List ===");
         System.out.printf("%-5s %-30s %-25s %-15s %-10s\n", "ID", "Email", "Name", "Roles", "Status");
         System.out.println("--------------------------------------------------------------------------");
@@ -77,7 +147,7 @@ public class UserManagementUI {
     }
 
     private void enableDisableUser() {
-        listAllUsers();
+        showUsers(userManagementController.getAllUsers());
         System.out.print("Enter user ID: ");
         Long userId = Long.parseLong(scanner.nextLine());
 
@@ -143,6 +213,7 @@ public class UserManagementUI {
             System.out.println("Registration cancelled. Returning to main menu.");
         }
     }
+
     private List<Role> selectUserRoles() {
         System.out.println("\nSelect user roles:");
         System.out.println("1. Admin");

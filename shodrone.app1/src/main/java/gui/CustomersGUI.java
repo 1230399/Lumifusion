@@ -2,6 +2,7 @@ package gui;
 
 import controller.CustomerController;
 import domain.costumer.Customer;
+import domainDTO.CustomerDTO;
 import domainDTO.RepresentativeDTO;
 import gui.master.FileLocs;
 import gui.master.GlobalGUIController;
@@ -23,10 +24,10 @@ public class CustomersGUI {
     private final CustomerController controller = new CustomerController();
 
     @FXML
-    private TableView<Customer> customersTable;
+    private TableView<CustomerDTO> customersTable;
 
     @FXML
-    private TableColumn<Customer, String> addressColumn;
+    private TableColumn<CustomerDTO, String> addressColumn;
 
     @FXML
     private Button search;
@@ -44,10 +45,10 @@ public class CustomersGUI {
     private Button removeCostumer;
 
     @FXML
-    private TableColumn<Customer, String> nameColumn;
+    private TableColumn<CustomerDTO, String> nameColumn;
 
     @FXML
-    private TableColumn<Customer, String> statusColumn;
+    private TableColumn<CustomerDTO, String> statusColumn;
 
     @FXML
     private TextField searchBar;
@@ -59,13 +60,13 @@ public class CustomersGUI {
     private Button editCostumer;
 
     @FXML
-    private TableColumn<Customer, String> typeColumn;
+    private TableColumn<CustomerDTO, String> typeColumn;
 
     @FXML
-    private TableColumn<Customer, String> vatColumn;
+    private TableColumn<CustomerDTO, String> vatColumn;
 
     @FXML
-    private TableColumn<Customer, String> phoneColumn;
+    private TableColumn<CustomerDTO, String> phoneColumn;
 
     @FXML
     private TableView<RepresentativeDTO> repsTable;
@@ -93,13 +94,18 @@ public class CustomersGUI {
             return;
         }
 
-        List<Customer> customers = controller.getAllCostumers().stream()
-                .filter(c -> c.getVatNumber().getVat().toLowerCase().contains(query) ||
+        List<CustomerDTO> customers = controller.getAllCostumers().stream()
+                .filter(c -> c.vatNumber.getVat().toLowerCase().contains(query) ||
                         c.getName().getFirstName().toLowerCase().contains(query) ||
                         c.getName().getLastName().toLowerCase().contains(query) ||
-                        c.getType().name().toLowerCase().contains(query) ||
-                        c.getStatus().name().toLowerCase().contains(query) ||
-                        c.getAddress().getCountry().getCountry().getName().toLowerCase().contains(query))
+                        c.type.name().toLowerCase().contains(query) ||
+                        c.status.name().toLowerCase().contains(query) ||
+                        c.address.getCountry().getCountry().getName().toLowerCase().contains(query)||
+                        c.address.getCity().getCity().toLowerCase().contains(query)||
+                        c.address.getStreet().getStreet().toLowerCase().contains(query) ||
+                        c.address.getZipCode().getZip().toLowerCase().contains(query) ||
+                        c.phoneNumber.getNumber().toLowerCase().contains(query)
+                )
                 .toList();
 
         customersTable.getItems().setAll(customers);
@@ -112,7 +118,7 @@ public class CustomersGUI {
 
     @FXML
     void editPhoneRep(ActionEvent event) {
-        Customer selectedCustomer = customersTable.getSelectionModel().getSelectedItem();
+        CustomerDTO selectedCustomer = customersTable.getSelectionModel().getSelectedItem();
         RepresentativeDTO selectedRep = repsTable.getSelectionModel().getSelectedItem();
         if (selectedCustomer == null || selectedRep == null) return;
 
@@ -125,7 +131,7 @@ public class CustomersGUI {
 
     @FXML
     void editMailRep(ActionEvent event) {
-        Customer selectedCustomer = customersTable.getSelectionModel().getSelectedItem();
+        CustomerDTO selectedCustomer = customersTable.getSelectionModel().getSelectedItem();
         RepresentativeDTO selectedRep = repsTable.getSelectionModel().getSelectedItem();
         if (selectedCustomer == null || selectedRep == null) return;
 
@@ -138,7 +144,7 @@ public class CustomersGUI {
 
     @FXML
     void disableRep(ActionEvent event) {
-        Customer selectedCustomer = customersTable.getSelectionModel().getSelectedItem();
+        CustomerDTO selectedCustomer = customersTable.getSelectionModel().getSelectedItem();
         RepresentativeDTO selectedRep = repsTable.getSelectionModel().getSelectedItem();
         if (selectedCustomer == null || selectedRep == null) return;
 
@@ -148,7 +154,7 @@ public class CustomersGUI {
 
     @FXML
     void addRepresentativeAction(ActionEvent event) {
-        Customer selected = customersTable.getSelectionModel().getSelectedItem();
+        CustomerDTO selected = customersTable.getSelectionModel().getSelectedItem();
         if (selected == null) return;
 
         Dialog<Void> dialog = new Dialog<>();
@@ -286,11 +292,11 @@ public class CustomersGUI {
 
         nameColumn.setCellValueFactory(data -> new SimpleStringProperty(
                 data.getValue().getName().getFirstName() + " " + data.getValue().getName().getLastName()));
-        vatColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getVatNumber().getVat()));
+        vatColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().vatNumber.getVat()));
         phoneColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getPhoneNumber().getNumber()));
-        typeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getType().name()));
-        statusColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus().name()));
-        addressColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getAddress().getStreet().getStreet()));
+        typeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().type.name()));
+        statusColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().status.name()));
+        addressColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().address.getStreet().getStreet()));
 
         nameColumnReps.setCellValueFactory(data ->
                 new SimpleStringProperty(data.getValue().name.getFirstName() + " " + data.getValue().name.getLastName()));
@@ -326,13 +332,13 @@ public class CustomersGUI {
         loadCustomers();
     }
 
-    private void loadRepresentativesForCustomer(Customer customer) {
+    private void loadRepresentativesForCustomer(CustomerDTO customer) {
         List<RepresentativeDTO> reps = controller.listCustomerRepresentatives(customer.getInternID());
         repsTable.getItems().setAll(reps);
     }
 
     private void loadCustomers() {
-        List<Customer> customers = controller.getAllCostumers();
+        List<CustomerDTO> customers = controller.getAllCostumers();
         customersTable.getItems().setAll(customers);
     }
 

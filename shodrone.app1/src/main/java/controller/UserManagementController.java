@@ -96,4 +96,34 @@ public class UserManagementController {
     }
 
 
+    public List<UserDTO> filterByStatus(boolean b) {
+        if (b){
+            return getAllUsers().stream()
+                    .filter(user -> user.isActive)
+                    .toList();
+        }
+        else{
+            return getAllUsers().stream()
+                    .filter(user -> !user.isActive)
+                    .toList();
+        }
+    }
+
+    public List<UserDTO> filterByName(String nameFilter) {
+        return getAllUsers().stream()
+                        .filter(user -> user.name.getFullName().toLowerCase().contains(nameFilter))
+                        .toList();
+    }
+
+    public List<UserDTO> filterByEmail(String emailFilter) {
+        return getAllUsers().stream()
+                        .filter(user -> user.email.getEmail().toLowerCase().contains(emailFilter))
+                        .toList();
+    }
+
+
+    public List<UserDTO> filterByRole(Role selectedRole) {
+        return getAllUsers().stream()
+                .filter(userDTO -> userDTO.roles.contains(selectedRole)).toList();
+    }
 }

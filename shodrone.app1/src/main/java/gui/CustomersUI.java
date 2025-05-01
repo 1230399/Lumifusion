@@ -1,9 +1,9 @@
 package gui;
 
 import controller.CustomerController;
-import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
+import domainDTO.CustomerDTO;
 import domainDTO.RepresentativeDTO;
 
 import java.util.List;
@@ -118,18 +118,17 @@ public class CustomersUI {
         };
     }
 
-    private Customer selectCustomer() {
-        List<Customer> customers = controller.getAllCostumers();
+    private CustomerDTO selectCustomer() {
+        List<CustomerDTO> customers = controller.getAllCostumers();
         if (customers.isEmpty()) {
             System.out.println("No customers found.");
             return null;
         }
 
         System.out.println("Select a Customer:");
-        customers.forEach(c -> System.out.printf("%d. %s %s%n",
+        customers.forEach(c -> System.out.printf("%d. %s %n",
                 customers.indexOf(c) + 1,
-                c.getName().getFirstName(),
-                c.getName().getLastName()));
+                c.getName()));
 
         int index = readIntegerInput("Enter choice: ") - 1;
         return (index >= 0 && index < customers.size()) ? customers.get(index) : null;
@@ -155,7 +154,7 @@ public class CustomersUI {
 
     private void addRepresentative() {
         System.out.println("\n==== Add Representative to Customer ====");
-        Customer customer = selectCustomer();
+        CustomerDTO customer = selectCustomer();
         if (customer == null) return;
 
         if (createRepresentative(customer.getInternID())) {
@@ -181,7 +180,7 @@ public class CustomersUI {
 
     private void listAllCustomers() {
         System.out.println("\n==== All Customers ====");
-        List<Customer> customers = controller.getAllCostumers();
+        List<CustomerDTO> customers = controller.getAllCostumers();
         if (customers == null || customers.isEmpty()) {
             System.out.println("No customers found.");
             return;
@@ -193,15 +192,15 @@ public class CustomersUI {
 
         customers.forEach(customer -> System.out.printf("%-5d | %-12s | %-10s | %-50s | %-12s%n",
                 customer.getInternID(),
-                customer.getType(),
-                customer.getStatus(),
-                customer.getName().getFirstName() + " " + customer.getName().getLastName(),
-                customer.getVatNumber()));
+                customer.type,
+                customer.status,
+                customer.getName(),
+                customer.vatNumber));
     }
 
     private void listCustomerRepresentatives() {
         System.out.println("\n==== Customer Representatives ====");
-        Customer customer = selectCustomer();
+        CustomerDTO customer = selectCustomer();
         if (customer == null) return;
 
         List<RepresentativeDTO> representatives = controller.listCustomerRepresentatives(customer.getInternID());
@@ -225,7 +224,7 @@ public class CustomersUI {
 
     private void deactivateRepresentative() {
         System.out.println("\n==== Deactivate Representative ====");
-        Customer customer = selectCustomer();
+        CustomerDTO customer = selectCustomer();
         if (customer == null) return;
 
         RepresentativeDTO rep = selectRepresentative(customer.getInternID());
@@ -240,7 +239,7 @@ public class CustomersUI {
 
     private void changeRepresentativePhone() {
         System.out.println("\n==== Change Representative Phone Number ====");
-        Customer customer = selectCustomer();
+        CustomerDTO customer = selectCustomer();
         if (customer == null) return;
 
         RepresentativeDTO rep = selectRepresentative(customer.getInternID());
@@ -256,7 +255,7 @@ public class CustomersUI {
 
     private void changeRepresentativeEmail() {
         System.out.println("\n==== Change Representative Email ====");
-        Customer customer = selectCustomer();
+        CustomerDTO customer = selectCustomer();
         if (customer == null) return;
 
         RepresentativeDTO rep = selectRepresentative(customer.getInternID());

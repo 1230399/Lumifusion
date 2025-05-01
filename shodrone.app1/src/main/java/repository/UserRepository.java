@@ -80,7 +80,7 @@ public class UserRepository implements Repository<User, Long> {
             }
             throw e;
         } finally {
-            entityManager.close();
+            entityManager.clear();
         }
     }
 

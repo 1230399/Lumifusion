@@ -6,6 +6,8 @@ import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
 import domain.users.Role;
+import domainDTO.CustomerDTO;
+import domainDTO.mapper.CustomerMapper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -78,15 +80,15 @@ public abstract class BootstrapData {
         //System.out.println("Customer 1 creation success: " + success1);
         //System.out.println("Customer 2 creation success: " + success2);
 
-        List<Customer> customers = customerController.getAllCostumers();
+        List<CustomerDTO> customers =customerController.getAllCostumers();
         //System.out.println("Number of customers found: " + customers.size());
 
         if (!customers.isEmpty()) {
-            customerController.addCostumerRepresentative(customers.get(0).getInternID(),
+            customerController.addCostumerRepresentative(customers.get(0).internID,
                     "Ricardo", "Meireles", "CEO", "ric@gmail.com", "917634152");
 
             if (customers.size() > 1) {
-                customerController.addCostumerRepresentative(customers.get(1).getInternID(),
+                customerController.addCostumerRepresentative(customers.get(1).internID,
                         "Ana", "Meireles", "Cordenadora", "ana@gmail.com", "902836478");
             }
         } else {

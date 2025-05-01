@@ -4,7 +4,9 @@ import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
 import domain.representative.Representative;
+import domainDTO.CustomerDTO;
 import domainDTO.RepresentativeDTO;
+import domainDTO.mapper.CustomerMapper;
 import domainDTO.mapper.RepresentativeMapper;
 import factory.DomainFactory;
 import repository.CustomerRepository;
@@ -51,10 +53,10 @@ public class CustomerController {
         }
     }
 
-    public List<Customer> getAllCostumers() {
+    public List<CustomerDTO> getAllCostumers() {
         //faltam tartamentos de exceções quando não há costumers
         //Falta o DTO do Customer
-        return customerRepository.findAll();
+        return CustomerMapper.toDTOList(customerRepository.findAll());
     }
 
     public List<RepresentativeDTO> listCustomerRepresentatives(Long cID) {
