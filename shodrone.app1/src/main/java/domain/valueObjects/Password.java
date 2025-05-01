@@ -53,4 +53,23 @@ public class Password {
 
         return hasUppercase && hasLowercase && hasNumber && hasSpecial;
     }
+
+    /**
+     * Verifica se a senha fornecida corresponde à senha armazenada
+     *
+     * @param passwordToCheck a senha a ser verificada
+     * @return true se as senhas corresponderem
+     */
+    public boolean matches(String passwordToCheck) {
+        return this.value != null && this.value.equals(passwordToCheck);
+    }
+
+    /**
+     * Retorna o valor da senha
+     *
+     * @return o valor da senha
+     */
+    public String getValue() {
+        return value;
+    }
 }

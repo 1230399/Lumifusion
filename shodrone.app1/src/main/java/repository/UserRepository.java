@@ -4,6 +4,7 @@ package repository;
 import domain.users.User;
 import domain.valueObjects.Email;
 import jakarta.persistence.EntityManager;
+import utils.NotificationService;
 
 import java.util.List;
 import java.util.Optional;
@@ -28,26 +29,42 @@ public class UserRepository implements Repository<User, Long> {
 
     @Override
     public List<User> findAll() {
-        return List.of();
+        return entityManager.createQuery("SELECT u FROM User u", User.class)
+                .getResultList();
+
     }
 
     public Optional<User> findByEmail(Email email) {
-        return Optional.empty();
+        try {
+            return entityManager.createQuery("SELECT u FROM User u WHERE u.email = :email", User.class)
+                    .setParameter("email", email)
+                    .getResultList()
+                    .stream()
+                    .findFirst();
+        } catch (Exception e) {
+            entityManager.clear();
+            NotificationService.error("Error finding user by email: " + e.getMessage());
+            return Optional.empty();
+        }
     }
 
-    public User add(User user) {
+    public User add(User entity) {
         try {
             entityManager.getTransaction().begin();
-            entityManager.persist(user);
+            if (entity.getId() == null) {
+                entityManager.persist(entity);
+            } else {
+                entity = entityManager.merge(entity);
+            }
             entityManager.getTransaction().commit();
-            return user;
+            return entity;
         } catch (Exception e) {
             if (entityManager.getTransaction().isActive()) {
                 entityManager.getTransaction().rollback();
             }
             throw e;
         } finally {
-            entityManager.close();
+            entityManager.clear();
         }
     }
 

@@ -1,17 +1,54 @@
 package hello;
 
 import controller.CustomerController;
+import controller.UserManagementController;
 import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
+import domain.users.Role;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public abstract class BootstrapData {
     private static CustomerController customerController = new CustomerController();
+    private static UserManagementController userManagementController = new UserManagementController();
 
     public static void initialize() {
         addCostumsAdnReps();
+        addUsers();
+    }
+
+    protected static void addUsers() {
+        boolean success1 = userManagementController.createUser(
+                "AdminPass123!", "admin@shodrone.com", "João", "Silva", "912345678", new ArrayList<>() {
+                    {
+                        add(Role.ADMIN);
+                    }
+                });
+
+        boolean success2 = userManagementController.createUser(
+                "TechPass456!", "tech@shodrone.com", "Maria", "Santos", "916789012", new ArrayList<>() {
+                    {
+                        add(Role.DRONE_TECH);
+
+                    }
+                });
+
+        boolean success3 = userManagementController.createUser(
+                "OperPass789!", "operator@shodrone.com", "Pedro", "Costa", "913456789", new ArrayList<>() {
+                    {
+                        add(Role.CUSTOMER);
+                    }
+                });
+
+        boolean success4 = userManagementController.createUser(
+                "MultiRole321!", "manager@shodrone.com", "Ana", "Ferreira", "917890123", new ArrayList<>() {
+                    {
+                        add(Role.ADMIN);
+                        add(Role.CUSTOMER);
+                    }
+                });
     }
 
     // 2. Modify the BootstrapData.java to check for successful customer creation
