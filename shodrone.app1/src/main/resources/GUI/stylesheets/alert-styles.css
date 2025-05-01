@@ -1,0 +1,21 @@
+.alert-dialog {
+    -fx-font-family: Arial, sans-serif;
+    -fx-font-size: 12px;
+}
+
+.alert-dialog .button {
+    -fx-background-color:rgba(0,114,186,255);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.alert-dialog .button:hover {
+    -fx-background-color: rgba(0,114,186,255);
+}
+
+.alert-dialog .button:pressed {
+    -fx-background-color: rgba(29,67,132,255);
+}
