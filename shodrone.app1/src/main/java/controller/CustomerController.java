@@ -66,6 +66,7 @@ public class CustomerController {
         Representative r = customerRepository.getRepresentativeById(cID, repID);
         if (r != null) {
             r.disableEmployee();
+            customerRepository.save(customerRepository.findById(cID));
             return true;
         } else {
             return false;
@@ -75,7 +76,9 @@ public class CustomerController {
     public boolean changePhoneNumber(Long cID, Long repID, String newPhoneNumber) {
         Representative r = customerRepository.getRepresentativeById(cID, repID);
         if (r != null) {
-            return r.changePhoneNumber(newPhoneNumber);
+            r.changePhoneNumber(newPhoneNumber);
+            customerRepository.save(customerRepository.findById(cID));
+            return true;
         } else {
             return false;
         }
@@ -84,7 +87,9 @@ public class CustomerController {
     public boolean changeEmail(Long cID, Long repID, String newMail) {
         Representative r = customerRepository.getRepresentativeById(cID, repID);
         if (r != null) {
-            return r.changeEmail(newMail);
+            r.changeEmail(newMail);
+            customerRepository.save(customerRepository.findById(cID));
+            return true;
         } else {
             return false;
         }

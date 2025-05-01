@@ -79,37 +79,72 @@
       </ToolBar>
    </top>
    <center>
-      <VBox BorderPane.alignment="CENTER">
-         <children>
-            <ToolBar styleClass="toolbar">
-              <items>
-                  <TextField fx:id="searchBar" onAction="#searchBarAction" prefWidth="590.0" promptText="Search here">
-                     <opaqueInsets>
-                        <Insets />
-                     </opaqueInsets>
-                     <font>
-                        <Font size="12.0" />
-                     </font>
-                  </TextField>
-                  <Button fx:id="search" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#searchBarAction" styleClass="toolbar-button" text="Search" />
-                <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#addNewCostumerAction" styleClass="toolbar-button" text="Add new" />
-                  <Button fx:id="addRep" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#addRepresentativeAction" styleClass="toolbar-button" text="Add Representative" />
-                  <Button fx:id="listReps" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#listRepsAction" styleClass="toolbar-button" text="List Representatives" />
-                  <Button fx:id="editCostumer" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#editCostumerAction" styleClass="toolbar-button" text="Edit" />
-                  <Button fx:id="removeCostumer" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#removeCostumerAction" styleClass="toolbar-button" text="Remove" />
-              </items>
-            </ToolBar>
-            <TableView VBox.vgrow="ALWAYS">
-              <columns>
-                  <TableColumn fx:id="statusColumn" editable="false" minWidth="-Infinity" prefWidth="110.0" resizable="false" text="Status" />
-                <TableColumn fx:id="nameColumn" editable="false" minWidth="-Infinity" prefWidth="291.0" resizable="false" text="Name" />
-                <TableColumn fx:id="typeColumn" editable="false" minWidth="-Infinity" prefWidth="110.0" resizable="false" text="Type" />
-                  <TableColumn fx:id="vatColumn" editable="false" minWidth="-Infinity" prefWidth="177.0" resizable="false" text="VAT Number" />
-                  <TableColumn fx:id="addressColumn" editable="false" minWidth="-Infinity" prefWidth="356.0" resizable="false" text="Address" />
-                  <TableColumn fx:id="phoneColumn" editable="false" minWidth="-Infinity" prefWidth="160.0" resizable="false" text="Phone" />
-              </columns>
-            </TableView>
-         </children>
-      </VBox>
+      <SplitPane dividerPositions="0.7598187311178247" orientation="VERTICAL" styleClass="split-pane-custom" BorderPane.alignment="CENTER">
+        <items>
+            <VBox>
+               <children>
+                  <ToolBar styleClass="toolbar">
+                    <items>
+                        <TextField fx:id="searchBar" onAction="#searchBarAction" prefWidth="590.0" promptText="Search here">
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
+                           <font>
+                              <Font size="12.0" />
+                           </font>
+                        </TextField>
+                        <Button fx:id="search" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#searchBarAction" styleClass="toolbar-button" text="Search" />
+                      <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#addNewCostumerAction" styleClass="toolbar-button" text="Add new" />
+                        <Button fx:id="editCostumer" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#editCostumerAction" styleClass="toolbar-button" text="Edit" />
+                        <Button fx:id="removeCostumer" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#removeCostumerAction" styleClass="toolbar-button" text="Remove" />
+                    </items>
+                  </ToolBar>
+                  <TableView fx:id="customersTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="statusColumn" editable="false" minWidth="-Infinity" prefWidth="110.0" resizable="false" text="Status" />
+                      <TableColumn fx:id="nameColumn" editable="false" minWidth="-Infinity" prefWidth="291.0" resizable="false" text="Name" />
+                      <TableColumn fx:id="typeColumn" editable="false" minWidth="-Infinity" prefWidth="110.0" resizable="false" text="Type" />
+                        <TableColumn fx:id="vatColumn" editable="false" minWidth="-Infinity" prefWidth="177.0" resizable="false" text="VAT Number" />
+                        <TableColumn fx:id="addressColumn" editable="false" minWidth="-Infinity" prefWidth="356.0" resizable="false" text="Address" />
+                        <TableColumn fx:id="phoneColumn" editable="false" minWidth="-Infinity" prefWidth="155.0" resizable="false" text="Phone" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+            <VBox>
+               <children>
+                  <ToolBar styleClass="toolbar">
+                    <items>
+                        <Button fx:id="addRep" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#addRepresentativeAction" styleClass="toolbar-button" text="Add Representative" />
+                      <Button fx:id="editPhoneRepButton" mnemonicParsing="false" onAction="#editPhoneRep" styleClass="toolbar-button" text="Edit Phone">
+                           <font>
+                              <Font size="12.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="editMailRepButton" mnemonicParsing="false" onAction="#editMailRep" styleClass="toolbar-button" text="Edit E-Mail">
+                           <font>
+                              <Font size="12.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="disableRepButton" mnemonicParsing="false" onAction="#disableRep" styleClass="toolbar-button" text="Disable">
+                           <font>
+                              <Font size="12.0" />
+                           </font>
+                        </Button>
+                    </items>
+                  </ToolBar>
+                  <TableView fx:id="repsTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                      <TableColumn fx:id="statusColumnReps" minWidth="-Infinity" prefWidth="67.0" resizable="false" text="Status" />
+                      <TableColumn fx:id="nameColumnReps" minWidth="-Infinity" prefWidth="445.0" resizable="false" text="Name" />
+                        <TableColumn fx:id="positionColumnReps" minWidth="-Infinity" prefWidth="170.0" resizable="false" text="Position" />
+                        <TableColumn fx:id="phoneColumnReps" minWidth="-Infinity" prefWidth="197.0" resizable="false" text="Phone" />
+                        <TableColumn fx:id="mailColumnReps" minWidth="-Infinity" prefWidth="320.0" resizable="false" text="E-Mail" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+        </items>
+      </SplitPane>
    </center>
 </BorderPane>

@@ -34,7 +34,7 @@ public class LoginGUI {
     }
 
     @FXML
-    void handlePasswordFieldKeyPressed(KeyEvent event) {
+    void handlePasswordFieldKeyPressed(KeyEvent event) throws IOException {
         if (event.getCode() == KeyCode.ENTER) {
             handleLoginButtonAction(new ActionEvent());
         }
@@ -42,7 +42,7 @@ public class LoginGUI {
 
 
     @FXML
-    void handleLoginButtonAction(ActionEvent event) {
+    void handleLoginButtonAction(ActionEvent event) throws IOException {
         //Mensagens em inglês, não pode haver conexão com o GlobalGUIController
         /*
         String emailInput = usernameField.getText();
@@ -75,9 +75,7 @@ public class LoginGUI {
         }
 
          */
-        NotificationService.info("Login Button pressed");
-        NotificationService.warning("Login Button pressed");
-        NotificationService.error("Login Button pressed");
+        GlobalGUIController.changeScene(FileLocs.CUSTOMERS);
     }
     /*
     private void redirectToRoleMenu() throws IOException {
