@@ -30,9 +30,8 @@ public class HelloWorld extends Application {
     public static void main(String[] args) {
         enableFileLogs();
         BootstrapData.initialize();
-        //launch();
-        MenuUI menuUI = new MenuUI();
-        menuUI.run();
+        launch();
+
     }
 
     private static void enableFileLogs() {

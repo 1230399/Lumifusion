@@ -98,7 +98,7 @@
                   <ComboBox fx:id="statusFilterCombo" onAction="#statusFilterAction" promptText="Status filter" styleClass="choice-box-cstm" />
               </items>
             </ToolBar>
-            <TableView VBox.vgrow="ALWAYS">
+            <TableView fx:id="tableUsers" VBox.vgrow="ALWAYS">
               <columns>
                   <TableColumn fx:id="enabledColumn" editable="false" minWidth="-Infinity" prefWidth="98.0" resizable="false" text="Enabled" />
                   <TableColumn fx:id="mailColumn" editable="false" minWidth="-Infinity" prefWidth="298.0" resizable="false" text="Email" />

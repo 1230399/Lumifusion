@@ -7,6 +7,7 @@ import domain.valueObjects.Password;
 import domain.valueObjects.PhoneNumber;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class UserDTO {
@@ -29,8 +30,26 @@ public class UserDTO {
         this.isActive = isActive;
     }
 
-    public void addRole(Role role) {
-        roles.add(role);
+
+    // Getters obrigatórios para o JavaFX PropertyValueFactory
+    public boolean isIsActive() {
+        return isActive;
+    }
+
+    public String getEmail() {
+        return email.getEmail();
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber.toString();
+    }
+
+    public List<Role> getRoles() {
+        return roles.stream().toList();
+    }
+
+    public String getName() {
+        return name != null ? name.getFullName() : "";
     }
 
     public Long getId() {
@@ -41,51 +60,7 @@ public class UserDTO {
         this.id = id;
     }
 
-    public Email getEmail() {
-        return email;
-    }
-
-    public void setEmail(Email email) {
-        this.email = email;
-    }
-
-    public Password getPassword() {
-        return password;
-    }
-
-    public void setPassword(Password password) {
-        this.password = password;
-    }
-
-    public Name getName() {
-        return name;
-    }
-
-    public void setName(Name name) {
-        this.name = name;
-    }
-
-    public PhoneNumber getPhoneNumber() {
-        return phoneNumber;
-    }
-
-    public void setPhoneNumber(PhoneNumber phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
-
-    public Set<Role> getRoles() {
-        return roles;
-    }
-
     public void setRoles(Set<Role> roles) {
         this.roles = roles;
-    }
-
-    public boolean isActive() {
-        return isActive;
-    }
-
-    public void setActive(boolean isActive) {
-        this.isActive = isActive;
     }
 }
