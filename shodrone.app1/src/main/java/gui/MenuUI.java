@@ -237,8 +237,8 @@ public class MenuUI {
      */
     private void openUserManagement() throws UnauthorizedException {
         authController.ensurePermission(Role.ADMIN);
-        UserManagementUI userManagementUI = new UserManagementUI();
-        userManagementUI.show();
+        //UserManagementUI userManagementUI = new UserManagementUI();
+        //userManagementUI.show();
     }
 
     /**
@@ -246,8 +246,8 @@ public class MenuUI {
      */
     private void openCustomerManagement() throws UnauthorizedException {
         authController.ensurePermission(Role.CRM_MANAGER, Role.CRM_COLLABORATOR);
-        CustomersUI customersUI = new CustomersUI();
-        customersUI.run();
+        //CustomersUI customersUI = new CustomersUI();
+        //customersUI.run();
     }
 
     /**

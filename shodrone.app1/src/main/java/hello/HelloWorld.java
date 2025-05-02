@@ -1,6 +1,5 @@
 package hello;
 
-import gui.MenuUI;
 import gui.master.FileLocs;
 import gui.master.GlobalGUIController;
 import javafx.application.Application;
@@ -31,7 +30,6 @@ public class HelloWorld extends Application {
         enableFileLogs();
         BootstrapData.initialize();
         launch();
-
     }
 
     private static void enableFileLogs() {

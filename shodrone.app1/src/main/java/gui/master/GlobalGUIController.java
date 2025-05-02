@@ -4,9 +4,11 @@ import controller.AuthController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Objects;
 
 public abstract class GlobalGUIController {
     private static Stage stage;
@@ -57,6 +59,8 @@ public abstract class GlobalGUIController {
         Stage stage = new Stage();
         stage.setTitle(title);
         stage.setScene(new Scene(root, loc.getI1(), loc.getI2()));
+        Image icon = new Image(Objects.requireNonNull(GlobalGUIController.class.getResourceAsStream("/GUI/icons/Prancheta 8.png")));
+        stage.getIcons().add(icon);
         stage.setResizable(false);
         stage.show();
     }

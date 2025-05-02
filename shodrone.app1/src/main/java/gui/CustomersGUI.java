@@ -8,13 +8,8 @@ import gui.master.GlobalGUIController;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
-import javafx.stage.Stage;
 import utils.NotificationService;
 
 import java.io.IOException;
@@ -115,7 +110,7 @@ public class CustomersGUI {
 
     @FXML
     void addNewCostumerAction(ActionEvent event) throws IOException {
-GlobalGUIController.openNewScene(FileLocs.ADD_COSTUMER,"Add New Costumer");
+        GlobalGUIController.openNewScene(FileLocs.ADD_COSTUMER, "Add New Costumer");
     }
 
 
