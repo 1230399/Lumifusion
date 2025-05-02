@@ -84,6 +84,22 @@ public class UserRepository implements Repository<User, Long> {
         }
     }
 
+    public boolean delete(User user) {
+        try {
+            entityManager.getTransaction().begin();
+            entityManager.remove(user);
+            entityManager.getTransaction().commit();
+            return true;
+        } catch (Exception e) {
+            if (entityManager.getTransaction().isActive()) {
+                entityManager.getTransaction().rollback();
+            }
+            return false;
+        } finally {
+            entityManager.clear();
+        }
+    }
+
     public boolean exists(Email email) {
         return findByEmail(email).isPresent();
     }

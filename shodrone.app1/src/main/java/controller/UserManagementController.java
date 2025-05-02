@@ -126,4 +126,8 @@ public class UserManagementController {
         return getAllUsers().stream()
                 .filter(userDTO -> userDTO.roles.contains(selectedRole)).toList();
     }
+
+    public void deleteUser(String email) {
+        userRepository.findByEmail(new Email(email)).ifPresent(userRepository::delete);
+    }
 }

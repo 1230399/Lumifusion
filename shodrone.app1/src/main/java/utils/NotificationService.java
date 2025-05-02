@@ -3,6 +3,7 @@ package utils;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 
+import java.util.Collection;
 import java.util.Objects;
 
 public abstract class NotificationService {
@@ -30,4 +31,6 @@ public abstract class NotificationService {
         alert.getDialogPane().getStyleClass().add("alert-dialog");
         alert.showAndWait();
     }
+
+
 }
