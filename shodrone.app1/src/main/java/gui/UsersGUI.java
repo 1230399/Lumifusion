@@ -137,24 +137,8 @@ public class UsersGUI implements Initializable {
     }
 
     @FXML
-    void addNewUserAction(ActionEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/GUI/addUser-view.fxml"));
-            Parent root = loader.load();
-
-            Stage stage = new Stage();
-            stage.initModality(Modality.APPLICATION_MODAL);
-            stage.setTitle("Add New User");
-            stage.setScene(new Scene(root));
-
-            // Show dialog and wait for it to close
-            stage.showAndWait();
-
-            // Refresh table after dialog closes
-            refreshUserTable();
-        } catch (IOException e) {
-            NotificationService.error("Error opening user form: " + e.getMessage());
-        }
+    void addNewUserAction(ActionEvent event) throws IOException {
+        GlobalGUIController.openNewScene(FileLocs.ADD_USER, "Add New User");
     }
 
     @FXML

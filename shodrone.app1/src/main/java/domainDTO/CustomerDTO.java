@@ -1,9 +1,6 @@
 package domainDTO;
 
-import domain.costumer.Address;
-import domain.costumer.StatusCostumer;
-import domain.costumer.TypeCostumer;
-import domain.costumer.VatNumber;
+import domain.costumer.*;
 import domain.valueObjects.Name;
 import domain.valueObjects.PhoneNumber;
 
@@ -29,7 +26,7 @@ public class CustomerDTO {
         this.type = type;
         this.status = status;
         this.vatNumber = new VatNumber(vatNumber);
-        this.address = new Address(street, city, country, zipCode);
+        this.address = new Address(new Street(street), new City(city), new Country(country), new ZipCode(zipCode));
         this.phoneNumber = new PhoneNumber(phoneNumber);
         this.name = new Name(name, subName);
         this.representatives = representatives;

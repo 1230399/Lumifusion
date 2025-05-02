@@ -114,20 +114,8 @@ public class CustomersGUI {
     }
 
     @FXML
-    void addNewCostumerAction(ActionEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/GUI/addCustomer-view.fxml"));
-            Parent root = loader.load();
-
-            Stage stage = new Stage();
-            stage.setTitle("Add New Costumer");
-            stage.setScene(new Scene(root));
-            stage.show();
-
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    void addNewCostumerAction(ActionEvent event) throws IOException {
+GlobalGUIController.openNewScene(FileLocs.ADD_COSTUMER,"Add New Costumer");
     }
 
 

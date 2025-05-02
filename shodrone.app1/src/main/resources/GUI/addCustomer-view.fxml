@@ -1,115 +1,103 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
-<BorderPane prefHeight="700.0" prefWidth="600.0" stylesheets="@stylesheets/auth-styles.css"
-            xmlns="http://javafx.com/javafx/8"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="gui.AddCostumerGUI">
 
-    <top>
-        <BorderPane prefHeight="100.0" BorderPane.alignment="CENTER">
-            <top>
-                <ImageView fitHeight="58.0" fitWidth="301.0" pickOnBounds="true" preserveRatio="true"
-                           BorderPane.alignment="CENTER">
-                    <image>
-                        <Image url="@icons/longicon.png"/>
-                    </image>
-                    <BorderPane.margin>
-                        <Insets top="50.0"/>
-                    </BorderPane.margin>
-                </ImageView>
-            </top>
-        </BorderPane>
-    </top>
+<BorderPane prefHeight="700.0" prefWidth="600.0" styleClass="root" stylesheets="@stylesheets/create-styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.AddCostumerGUI">
 
 
     <center>
         <GridPane alignment="CENTER" hgap="10" vgap="10">
             <padding>
-                <Insets top="20" right="20" bottom="20" left="20"/>
+                <Insets bottom="20" left="20" right="20" top="20" />
             </padding>
+            <children>
 
-            <!-- Customer Info -->
-            <Label text="VAT Number:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-            <TextField fx:id="vatField" promptText="VAT" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <!-- Customer Info -->
+                <Label text="VAT Number:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="vatField" promptText="VAT" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-            <Label text="Type:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-            <ComboBox fx:id="typeComboBox" promptText="Select Type" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Type:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <ComboBox fx:id="typeComboBox" promptText="Select Type" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-            <Label text="Street:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-            <TextField fx:id="streetField" promptText="Street" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Street:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="streetField" promptText="Street" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
-            <Label text="City:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-            <TextField fx:id="cityField" promptText="City" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="City:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="cityField" promptText="City" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
-            <Label text="Country:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-            <TextField fx:id="countryField" promptText="Country" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label text="Country:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <TextField fx:id="countryField" promptText="Country" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
-            <Label text="Zip Code:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-            <TextField fx:id="zipCodeField" promptText="Zip Code" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                <Label text="Zip Code:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                <TextField fx:id="zipCodeField" promptText="Zip Code" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="5" />
 
-            <Label text="Phone:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
-            <TextField fx:id="phoneField" promptText="Phone" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                <Label text="Phone:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                <TextField fx:id="phoneField" promptText="Phone" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="6" />
 
-            <Label text="First Name:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
-            <TextField fx:id="costFirstNameField" promptText="First Name" GridPane.rowIndex="7"
-                       GridPane.columnIndex="1"/>
+                <Label text="First Name:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                <TextField fx:id="costFirstNameField" promptText="First Name" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="7" />
 
-            <Label text="Last Name:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
-            <TextField fx:id="costLastNameField" promptText="Last Name" GridPane.rowIndex="8"
-                       GridPane.columnIndex="1"/>
+                <Label text="Last Name:" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                <TextField fx:id="costLastNameField" promptText="Last Name" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="8" />
 
 
-            <!-- Representative Info -->
-            <Label text="Rep. First Name:" GridPane.rowIndex="11" GridPane.columnIndex="0"/>
-            <TextField fx:id="repFirstNameField" promptText="First Name" GridPane.rowIndex="11"
-                       GridPane.columnIndex="1"/>
+                <!-- Representative Info -->
+                <Label text="Rep. First Name:" GridPane.columnIndex="0" GridPane.rowIndex="11" />
+                <TextField fx:id="repFirstNameField" promptText="First Name" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="11" />
 
-            <Label text="Rep. Last Name:" GridPane.rowIndex="12" GridPane.columnIndex="0"/>
-            <TextField fx:id="repLastNameField" promptText="Last Name" GridPane.rowIndex="12" GridPane.columnIndex="1"/>
+                <Label text="Rep. Last Name:" GridPane.columnIndex="0" GridPane.rowIndex="12" />
+                <TextField fx:id="repLastNameField" promptText="Last Name" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="12" />
 
-            <Label text="Rep. Position:" GridPane.rowIndex="13" GridPane.columnIndex="0"/>
-            <TextField fx:id="repPositionField" promptText="Position" GridPane.rowIndex="13" GridPane.columnIndex="1"/>
+                <Label text="Rep. Position:" GridPane.columnIndex="0" GridPane.rowIndex="13" />
+                <TextField fx:id="repPositionField" promptText="Position" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="13" />
 
-            <Label text="Rep. Email:" GridPane.rowIndex="14" GridPane.columnIndex="0"/>
-            <TextField fx:id="repEmailField" promptText="Email" GridPane.rowIndex="14" GridPane.columnIndex="1"/>
+                <Label text="Rep. Email:" GridPane.columnIndex="0" GridPane.rowIndex="14" />
+                <TextField fx:id="repEmailField" promptText="Email" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="14" />
 
-            <Label text="Rep. Phone:" GridPane.rowIndex="15" GridPane.columnIndex="0"/>
-            <TextField fx:id="repPhoneField" promptText="Phone" GridPane.rowIndex="15" GridPane.columnIndex="1"/>
+                <Label text="Rep. Phone:" GridPane.columnIndex="0" GridPane.rowIndex="15" />
+                <TextField fx:id="repPhoneField" promptText="Phone" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="15" />
 
-            <!-- Status -->
-            <Label text="Status:" GridPane.rowIndex="16" GridPane.columnIndex="0"/>
-            <CheckBox fx:id="activeCheckBox" text="Active" GridPane.rowIndex="16" GridPane.columnIndex="1"/>
+                <!-- Status -->
+                <Label text="Status:" GridPane.columnIndex="0" GridPane.rowIndex="16" />
+                <CheckBox fx:id="activeCheckBox" selected="true" text="Active" GridPane.columnIndex="1" GridPane.rowIndex="16" />
 
-            <!-- Buttons -->
-            <HBox spacing="10" alignment="CENTER_RIGHT" GridPane.rowIndex="18" GridPane.columnIndex="1">
-                <children>
-                    <Button text="Cancel" onAction="#handleCancelAction"/>
-                    <Button text="Save" onAction="#handleSaveAction"/>
-                </children>
-            </HBox>
+                <!-- Buttons -->
+                <HBox alignment="CENTER_RIGHT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="18">
+                    <children>
+                        <Button onAction="#handleCancelAction" styleClass="button-custom" text="Cancel" />
+                        <Button onAction="#handleSaveAction" styleClass="button-custom" text="Save" />
+                    </children>
+                </HBox>
+            </children>
 
 
             <columnConstraints>
-                <ColumnConstraints halignment="RIGHT" minWidth="100.0"/>
-                <ColumnConstraints hgrow="ALWAYS" minWidth="250.0"/>
+                <ColumnConstraints halignment="RIGHT" minWidth="100.0" />
+                <ColumnConstraints hgrow="ALWAYS" minWidth="250.0" />
             </columnConstraints>
+            <rowConstraints>
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+            </rowConstraints>
         </GridPane>
     </center>
-
-    <bottom>
-        <Label text="FOURCORP | ISEP | 2025" textAlignment="CENTER" BorderPane.alignment="CENTER" opacity="0.54">
-            <font>
-                <Font name="Arial" size="11.0"/>
-            </font>
-            <BorderPane.margin>
-                <Insets bottom="2.0"/>
-            </BorderPane.margin>
-        </Label>
-    </bottom>
 </BorderPane>

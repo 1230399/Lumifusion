@@ -4,6 +4,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+
 import java.io.IOException;
 
 public abstract class GlobalGUIController {
@@ -15,36 +16,47 @@ public abstract class GlobalGUIController {
         GlobalGUIController.stage = stage;
         stage.setResizable(isResizable);
     }
-/*
-    public static Scene loadScene(String fxmlPath) throws IOException {
-        FXMLLoader loader = new FXMLLoader(GlobalGUIController.class.getResource(fxmlPath));
-        Parent root = loader.load();
-        return new Scene(root);
-    }
+
+    /*
+        public static Scene loadScene(String fxmlPath) throws IOException {
+            FXMLLoader loader = new FXMLLoader(GlobalGUIController.class.getResource(fxmlPath));
+            Parent root = loader.load();
+            return new Scene(root);
+        }
 
 
-    public static void changeScene(String fxmlPath) throws IOException {
-        Scene scene = loadScene(fxmlPath);
-        currentScene = scene;
-        stage.setScene(scene);
-        stage.setOnShown(e -> centerStageOnScreen());
-    }
+        public static void changeScene(String fxmlPath) throws IOException {
+            Scene scene = loadScene(fxmlPath);
+            currentScene = scene;
+            stage.setScene(scene);
+            stage.setOnShown(e -> centerStageOnScreen());
+        }
 
 
-    public static void changeScene(String fxmlPath, double width, double height) throws IOException {
-        FXMLLoader loader = new FXMLLoader(GlobalGUIController.class.getResource(fxmlPath));
-        Parent root = loader.load();
-        Scene scene = new Scene(root, width, height);
-        //currentScene = scene;
-        stage.setScene(scene);
-    }
-*/
+        public static void changeScene(String fxmlPath, double width, double height) throws IOException {
+            FXMLLoader loader = new FXMLLoader(GlobalGUIController.class.getResource(fxmlPath));
+            Parent root = loader.load();
+            Scene scene = new Scene(root, width, height);
+            //currentScene = scene;
+            stage.setScene(scene);
+        }
+    */
     public static void changeScene(FileLocs loc) throws IOException {
         FXMLLoader loader = new FXMLLoader(GlobalGUIController.class.getResource(loc.getPath()));
         Parent root = loader.load();
         Scene scene = new Scene(root, loc.getI1(), loc.getI2());
         //currentScene = scene;
         stage.setScene(scene);
+    }
+
+    public static void openNewScene(FileLocs loc, String title) throws IOException {
+        FXMLLoader loader = new FXMLLoader(GlobalGUIController.class.getResource(loc.getPath()));
+        Parent root = loader.load();
+        Stage stage = new Stage();
+        stage.setTitle(title);
+        stage.setScene(new Scene(root, loc.getI1(), loc.getI2()));
+        stage.setResizable(false);
+        stage.show();
     }
 
     public static void setTitle(String title) {

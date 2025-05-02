@@ -69,8 +69,13 @@ Currently, the tests corresponding to each User Story are not yet available.
 
 ## 5. How to Run
 
-An official way of running the project has not yet been defined. As soon as there is a defined strategy for
-implementation, this section will be updated.
+The project can be executed using your preferred Java IDE by running the main class:
+``` java
+  shodrone.app1/src/main/java/hello/HelloWorld.java
+```
+Alternatively, it can be run through one of the JARs provided as part of the continuous deployment process.
+
+*The execution profiles for the other modules have not yet been defined. As development progresses, detailed instructions and configurations for running these modules will be established and documented accordingly.*
 
 ## 6. How to Install/Deploy into Another Machine (or Virtual Machine)
 

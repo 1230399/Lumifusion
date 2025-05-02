@@ -20,11 +20,11 @@ public class Address {
     public Address() {
     }
 
-    public Address(String street, String city, String country, String zipCode) {
-        this.street = new Street(street);
-        this.city = new City(city);
-        this.country = new Country(country);
-        this.zipCode = new ZipCode(zipCode);
+    public Address(Street street, City city, Country country, ZipCode zipCode) {
+        this.street = street;
+        this.city = city;
+        this.country = country;
+        this.zipCode = zipCode;
     }
 
     public Long getId() {
