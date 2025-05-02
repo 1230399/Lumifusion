@@ -28,7 +28,7 @@
                 <TextField fx:id="cityField" promptText="City" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
                 <Label text="Country:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-                <TextField fx:id="countryField" promptText="Country" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                <ComboBox fx:id="countryField" promptText="Select Country" GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
                 <Label text="Zip Code:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
                 <TextField fx:id="zipCodeField" promptText="Zip Code" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="5" />
