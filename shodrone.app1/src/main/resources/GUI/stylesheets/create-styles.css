@@ -52,3 +52,9 @@
 .combo-box:focused {
     -fx-border-color: rgba(29,67,132,255);
 }
+
+.info-icon {
+    -fx-text-fill: rgb(131, 131, 131);
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
