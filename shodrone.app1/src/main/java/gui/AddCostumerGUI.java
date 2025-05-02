@@ -1,6 +1,7 @@
 package gui;
 
 import controller.CustomerController;
+import domain.costumer.Country;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
 import javafx.event.ActionEvent;
@@ -11,6 +12,8 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import utils.NotificationService;
 
+import java.util.Arrays;
+
 public class AddCostumerGUI {
 
     @FXML
@@ -20,7 +23,7 @@ public class AddCostumerGUI {
     @FXML
     private TextField cityField;
     @FXML
-    private TextField countryField;
+    private ComboBox<String> countryField;
     @FXML
     private TextField zipCodeField;
     @FXML
@@ -49,6 +52,9 @@ public class AddCostumerGUI {
     @FXML
     public void initialize() {
         typeComboBox.getItems().addAll("VIP", "REGULAR");
+        countryField.getItems().addAll(Arrays.stream(Country.CountryEnum.values())
+                .map(Enum::toString)
+                .toList());
     }
 
     @FXML
@@ -56,13 +62,14 @@ public class AddCostumerGUI {
         try {
             TypeCostumer type = TypeCostumer.valueOf(typeComboBox.getValue());
             StatusCostumer status = activeCheckBox.isSelected() ? StatusCostumer.CREATED : StatusCostumer.INFRINGEMENT;
+            String country = countryField.getValue();
             boolean created = controller.createCostumer(
                     type,
                     status,
                     vatField.getText(),
                     streetField.getText(),
                     cityField.getText(),
-                    countryField.getText(),
+                    country,
                     zipCodeField.getText(),
                     phoneField.getText(),
                     costFirstNameField.getText(),
@@ -101,7 +108,7 @@ public class AddCostumerGUI {
         vatField.clear();
         streetField.clear();
         cityField.clear();
-        countryField.clear();
+        countryField.getSelectionModel().clearSelection();
         zipCodeField.clear();
         phoneField.clear();
         costFirstNameField.clear();

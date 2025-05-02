@@ -1,5 +1,6 @@
 package gui;
 
+import domain.users.Role;
 import domain.valueObjects.Email;
 import domain.valueObjects.Password;
 import gui.master.FileLocs;
@@ -11,7 +12,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import utils.NotificationService;
+import utils.UnauthorizedException;
 
 import java.io.IOException;
 
@@ -43,8 +44,7 @@ public class LoginGUI {
 
     @FXML
     void handleLoginButtonAction(ActionEvent event) throws IOException {
-        //Mensagens em inglês, não pode haver conexão com o GlobalGUIController
-        /*
+
         String emailInput = usernameField.getText();
         String passwordInput = passwordField.getText();
 
@@ -52,19 +52,18 @@ public class LoginGUI {
 
         try {
             if (emailInput.isEmpty() || passwordInput.isEmpty()) {
-                errorLabel.setText("Email e senha são obrigatórios.");
+                errorLabel.setText("Email and Password are required");
                 return;
             }
 
             Email email = new Email(emailInput);
-            Password password = new Password(passwordInput);
 
-            boolean success = GlobalGUIController.getAuthController().login(email, password);
+            boolean success = GlobalGUIController.getAuthController().login(email, passwordInput);
 
             if (success) {
                 redirectToRoleMenu();
             } else {
-                errorLabel.setText("Credenciais inválidas.");
+                errorLabel.setText("Invalid credentials.");
             }
 
         } catch (IllegalArgumentException e) {
@@ -73,16 +72,13 @@ public class LoginGUI {
             errorLabel.setText("Erro inesperado.");
             e.printStackTrace();
         }
-
-         */
-        GlobalGUIController.changeScene(FileLocs.CUSTOMERS);
     }
-    /*
-    private void redirectToRoleMenu() throws IOException {
+
+    private void redirectToRoleMenu() throws IOException, UnauthorizedException {
         var user = GlobalGUIController.getAuthController().getCurrentUser();
 
         if (user == null) {
-            errorLabel.setText("Usuário não autenticado.");
+            errorLabel.setText("User not authenticated.");
             return;
         }
 
@@ -94,6 +90,5 @@ public class LoginGUI {
             GlobalGUIController.changeScene(FileLocs.MAIN);
         }
     }
-     */
 
 }

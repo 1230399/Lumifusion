@@ -220,7 +220,12 @@ GlobalGUIController.openNewScene(FileLocs.ADD_COSTUMER,"Add New Costumer");
 
     @FXML
     void logoutAction(ActionEvent event) {
-
+        try {
+            GlobalGUIController.getAuthController().logout();
+            GlobalGUIController.changeScene(FileLocs.LOGIN);
+        } catch (IOException e) {
+            NotificationService.error(e.getMessage());
+        }
     }
 
     @FXML

@@ -11,7 +11,12 @@ import java.io.IOException;
 public class MainMenuGUI {
     @FXML
     void logoutAction(ActionEvent event) {
-
+        try {
+            GlobalGUIController.getAuthController().logout();
+            GlobalGUIController.changeScene(FileLocs.LOGIN);
+        } catch (IOException e) {
+            NotificationService.error(e.getMessage());
+        }
     }
 
     @FXML
