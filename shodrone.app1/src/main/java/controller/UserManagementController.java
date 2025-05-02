@@ -4,6 +4,7 @@ package controller;
 import domain.users.Role;
 import domain.users.User;
 import domain.valueObjects.Email;
+import domain.valueObjects.PhoneNumber;
 import domainDTO.UserDTO;
 import domainDTO.mapper.UserMapper;
 import factory.DomainFactory;
@@ -11,11 +12,9 @@ import repository.UserRepository;
 import utils.NotificationService;
 
 import java.util.List;
-import java.util.Scanner;
 
 public class UserManagementController {
     private final UserRepository userRepository;
-    private final Scanner scanner = new Scanner(System.in);
 
     public UserManagementController() {
         this.userRepository = new UserRepository();
@@ -48,7 +47,6 @@ public class UserManagementController {
 
     }
 
-
     public User getUserById(Long userId) {
         for (User user : userRepository.findAll()) {
             if (user.getId().equals(userId)) {
@@ -57,7 +55,6 @@ public class UserManagementController {
         }
         return null;
     }
-
 
     public boolean enableUser(Long userId) {
         User user = getUserById(userId);
@@ -68,7 +65,6 @@ public class UserManagementController {
         }
         return false;
     }
-
 
     public boolean disableUser(Long userId) {
         User user = getUserById(userId);
@@ -84,6 +80,33 @@ public class UserManagementController {
         return false;
     }
 
+    public boolean changeEmail(Long userId, String newEmail) {
+        User user = getUserById(userId);
+        if (user != null) {
+            if (user.hasRole(Role.ADMIN) && countActiveAdmins() <= 1) {
+                throw new IllegalArgumentException("Cannot disable the last active administrator");
+            }
+
+            user.setEmail(new Email(newEmail));
+            userRepository.update(user);
+            return true;
+        }
+        return false;
+    }
+
+    public boolean changePhone(Long userId, String newPhone) {
+        User user = getUserById(userId);
+        if (user != null) {
+            if (user.hasRole(Role.ADMIN) && countActiveAdmins() <= 1) {
+                throw new IllegalArgumentException("Cannot disable the last active administrator");
+            }
+
+            user.setPhoneNumber(new PhoneNumber(newPhone));
+            userRepository.update(user);
+            return true;
+        }
+        return false;
+    }
 
     private int countActiveAdmins() {
         int count = 0;
@@ -94,7 +117,6 @@ public class UserManagementController {
         }
         return count;
     }
-
 
     public List<UserDTO> filterByStatus(boolean b) {
         if (b){

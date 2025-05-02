@@ -43,9 +43,9 @@ public class AddCostumerGUI {
     @FXML
     private TextField repPositionField;
     @FXML
-    private ComboBox<String> typeComboBox;
+    private TextField passwordFieldRep;
     @FXML
-    private CheckBox activeCheckBox;
+    private ComboBox<String> typeComboBox;
 
     private final CustomerController controller = new CustomerController();
 
@@ -61,7 +61,7 @@ public class AddCostumerGUI {
     private void handleSaveAction(ActionEvent event) {
         try {
             TypeCostumer type = TypeCostumer.valueOf(typeComboBox.getValue());
-            StatusCostumer status = activeCheckBox.isSelected() ? StatusCostumer.CREATED : StatusCostumer.INFRINGEMENT;
+            StatusCostumer status = StatusCostumer.CREATED;
             String country = countryField.getValue();
             boolean created = controller.createCostumer(
                     type,
@@ -85,7 +85,8 @@ public class AddCostumerGUI {
                             repLastNameField.getText(),
                             repPositionField.getText(),
                             repEmailField.getText(),
-                            repPhoneField.getText()
+                            repPhoneField.getText(),
+                            passwordFieldRep.getText()
                     );
                 }
                 clearFields();
@@ -119,6 +120,5 @@ public class AddCostumerGUI {
         repPhoneField.clear();
         repPositionField.clear();
         typeComboBox.getSelectionModel().clearSelection();
-        activeCheckBox.setSelected(false);
     }
 }

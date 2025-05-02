@@ -27,6 +27,9 @@ public class AddRepresentativeGUI {
     @FXML
     private TextField repPhoneField;
 
+    @FXML
+    private TextField passwordFieldRep;
+
     public void setCustomer(CustomerDTO customer) {
         this.customer = customer;
     }
@@ -46,7 +49,8 @@ public class AddRepresentativeGUI {
                 repLastNameField.getText(),
                 repPositionField.getText(),
                 repEmailField.getText(),
-                repPhoneField.getText()
+                repPhoneField.getText(),
+                passwordFieldRep.getText()
         );
 
         ((Stage) repFirstNameField.getScene().getWindow()).close();

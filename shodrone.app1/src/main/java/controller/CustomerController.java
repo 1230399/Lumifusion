@@ -4,21 +4,28 @@ import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
 import domain.representative.Representative;
+import domain.users.Role;
+import domain.valueObjects.Email;
 import domainDTO.CustomerDTO;
 import domainDTO.RepresentativeDTO;
 import domainDTO.mapper.CustomerMapper;
 import domainDTO.mapper.RepresentativeMapper;
 import factory.DomainFactory;
 import repository.CustomerRepository;
+import repository.UserRepository;
 import utils.NotificationService;
 
 import java.util.List;
 
 public class CustomerController {
     private final CustomerRepository customerRepository;
+    private final UserManagementController userManagementController;
+    private final UserRepository userRepository;
 
     public CustomerController() {
         customerRepository = new CustomerRepository();
+        userRepository = new UserRepository();
+        userManagementController = new UserManagementController();
     }
 
     public boolean createCostumer(TypeCostumer type, StatusCostumer status, String vatNumber, String street, String city, String country, String zipCode, String phoneNumber, String fname, String lname) {
@@ -33,19 +40,19 @@ public class CustomerController {
         }
     }
 
-    public boolean addCostumerRepresentative(long cID, String firstName, String lastName, String position, String email, String phoneNumber) {
+    public boolean addCostumerRepresentative(long cID, String firstName, String lastName, String position, String email, String phoneNumber, String password) {
         try {
             Customer c = customerRepository.findById(cID);
-            //if (userRepository.exists(email)) return false;
-            //check here if email exists in the system
+            if (userRepository.exists(new Email(email))) return false;
             Representative r = DomainFactory.createRepresentative(firstName, lastName, position, email, phoneNumber);
             if (c == null) return false;
             if (r == null) return false;
-            if (!c.addRepresentative(r)) {
-                return false;
-            }
+            if (!c.addRepresentative(r)) return false;
             customerRepository.save(c);
-            //create the app user here
+
+            if (!userManagementController.createUser(password, email, firstName, lastName, phoneNumber, List.of(Role.CUSTOMER)))
+                return false;
+
             return true;
         } catch (Exception e) {
             NotificationService.error(e.getMessage());
@@ -69,6 +76,8 @@ public class CustomerController {
         if (r != null) {
             r.disableEmployee();
             customerRepository.save(customerRepository.findById(cID));
+            if (!userManagementController.disableUser(userRepository.findByEmail(r.getEmail()).get().getId()))
+                return false;
             return true;
         } else {
             return false;
@@ -78,8 +87,10 @@ public class CustomerController {
     public boolean changePhoneNumber(Long cID, Long repID, String newPhoneNumber) {
         Representative r = customerRepository.getRepresentativeById(cID, repID);
         if (r != null) {
-            r.changePhoneNumber(newPhoneNumber);
+            if (!r.changePhoneNumber(newPhoneNumber)) return false;
             customerRepository.save(customerRepository.findById(cID));
+            if (!userManagementController.changePhone(userRepository.findByEmail(r.getEmail()).get().getId(), newPhoneNumber))
+                return false;
             return true;
         } else {
             return false;
@@ -89,8 +100,10 @@ public class CustomerController {
     public boolean changeEmail(Long cID, Long repID, String newMail) {
         Representative r = customerRepository.getRepresentativeById(cID, repID);
         if (r != null) {
-            r.changeEmail(newMail);
+            if (!r.changeEmail(newMail)) return false;
             customerRepository.save(customerRepository.findById(cID));
+            if (!userManagementController.changeEmail(userRepository.findByEmail(r.getEmail()).get().getId(), newMail))
+                return false;
             return true;
         } else {
             return false;

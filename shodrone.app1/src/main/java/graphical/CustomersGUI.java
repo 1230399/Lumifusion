@@ -130,6 +130,7 @@ public class CustomersGUI {
     @FXML
     void addNewCostumerAction(ActionEvent event) throws IOException {
         GlobalGUIController.openNewScene(FileLocs.ADD_COSTUMER, "Add New Costumer");
+        loadCustomers();
     }
 
 

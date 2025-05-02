@@ -85,29 +85,14 @@ public abstract class BootstrapData {
 
         if (!customers.isEmpty()) {
             customerController.addCostumerRepresentative(customers.get(0).internID,
-                    "Ricardo", "Meireles", "CEO", "ric@gmail.com", "917634152");
+                    "Ricardo", "Meireles", "CEO", "ric@gmail.com", "917634152","RicardM233!!");
 
             if (customers.size() > 1) {
                 customerController.addCostumerRepresentative(customers.get(1).internID,
-                        "Ana", "Meireles", "Cordenadora", "ana@gmail.com", "902836478");
+                        "Ana", "Meireles", "Cordenadora", "ana@gmail.com", "902836478", "AnaM233!!");
             }
         } else {
             System.out.println("No customers were created, cannot add representatives.");
         }
-        // System.out.println(customerController.listCustomerRepresentatives(customers.get(1).getInternID()).get(0).getInternID());
-
-
-        // já não dá porque já tá com dtos implementadas (tem de dar update)
-        /*
-        for (RepresentativeDTO r : customerController.listCustomerRepresentatives(customers.get(0).getInternID())) {
-            System.out.println(r.toString());
-            customerController.deativateRepresentative(customers.get(0).getInternID(), r.internID);
-            System.out.println(r.toString());
-            customerController.changeEmail(customers.get(0).getInternID(), r.internID, "pimbiqui@gmail.com");
-            System.out.println(r.toString());
-            customerController.changePhoneNumber(customers.get(0).getInternID(), r.internID, "999876543");
-            System.out.println(r.toString());
-        }
-         */
     }
 }
