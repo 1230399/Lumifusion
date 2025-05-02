@@ -53,7 +53,7 @@ public abstract class GlobalGUIController {
         stage.setScene(scene);
     }
 
-    public static void openNewScene(FileLocs loc, String title) throws IOException {
+    public static FXMLLoader openNewScene(FileLocs loc, String title) throws IOException {
         FXMLLoader loader = new FXMLLoader(GlobalGUIController.class.getResource(loc.getPath()));
         Parent root = loader.load();
         Stage stage = new Stage();
@@ -63,6 +63,7 @@ public abstract class GlobalGUIController {
         stage.getIcons().add(icon);
         stage.setResizable(false);
         stage.show();
+        return loader;
     }
 
     public static void setTitle(String title) {

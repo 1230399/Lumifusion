@@ -83,7 +83,7 @@ public class LoginGUI {
         }
 
         if (user.hasRole(Role.ADMIN)) {
-            GlobalGUIController.changeScene(FileLocs.USERS);
+            GlobalGUIController.changeScene(FileLocs.MAIN);
         } else if (user.hasRole(Role.CRM_MANAGER) || user.hasRole(Role.CRM_COLLABORATOR)) {
             GlobalGUIController.changeScene(FileLocs.CUSTOMERS);
         } else {

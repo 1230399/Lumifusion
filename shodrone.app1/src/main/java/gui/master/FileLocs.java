@@ -6,8 +6,9 @@ public enum FileLocs {
     AUTH("/GUI/authenticate-operation-view.fxml", 515, 307),
     CUSTOMERS("/GUI/main-costumers-view.fxml", 1202, 727),
     USERS("/GUI/main-users-view.fxml", 1202, 727),
-    ADD_COSTUMER("/GUI/addCustomer-view.fxml",600,700),
-    ADD_USER("/GUI/addUser-view.fxml",400,371);
+    ADD_COSTUMER("/GUI/addCustomer-view.fxml", 600, 700),
+    ADD_USER("/GUI/addUser-view.fxml", 400, 371),
+    ADD_REP("/GUI/addRep-view.fxml", 541, 326);
 
     private final String path;
     private final int i1;

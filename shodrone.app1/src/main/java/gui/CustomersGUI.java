@@ -9,7 +9,6 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
 import utils.NotificationService;
 
 import java.io.IOException;
@@ -151,55 +150,12 @@ public class CustomersGUI {
     }
 
     @FXML
-    void addRepresentativeAction(ActionEvent event) {
+    void addRepresentativeAction(ActionEvent event) throws IOException {
         CustomerDTO selected = customersTable.getSelectionModel().getSelectedItem();
         if (selected == null) return;
 
-        Dialog<Void> dialog = new Dialog<>();
-        dialog.setTitle("Add Representative");
-
-        TextField firstName = new TextField();
-        TextField lastName = new TextField();
-        TextField position = new TextField();
-        TextField email = new TextField();
-        TextField phone = new TextField();
-
-        GridPane grid = new GridPane();
-        grid.setVgap(10);
-        grid.setHgap(10);
-        grid.add(new Label("First Name:"), 0, 0);
-        grid.add(firstName, 1, 0);
-        grid.add(new Label("Last Name:"), 0, 1);
-        grid.add(lastName, 1, 1);
-        grid.add(new Label("Position:"), 0, 2);
-        grid.add(position, 1, 2);
-        grid.add(new Label("Email:"), 0, 3);
-        grid.add(email, 1, 3);
-        grid.add(new Label("Phone:"), 0, 4);
-        grid.add(phone, 1, 4);
-
-        dialog.getDialogPane().setContent(grid);
-        ButtonType submitBtn = new ButtonType("Add", ButtonBar.ButtonData.OK_DONE);
-        dialog.getDialogPane().getButtonTypes().addAll(submitBtn, ButtonType.CANCEL);
-
-        dialog.setResultConverter(button -> {
-            if (button == submitBtn) {
-                controller.addCostumerRepresentative(
-                        selected.getInternID(),
-                        firstName.getText(),
-                        lastName.getText(),
-                        position.getText(),
-                        email.getText(),
-                        phone.getText()
-                );
-            }
-            return null;
-        });
-        dialog.getDialogPane().getStylesheets().add(
-                Objects.requireNonNull(getClass().getResource("/GUI/stylesheets/alert-styles.css")).toExternalForm()
-        );
-        dialog.getDialogPane().getStyleClass().add("alert-dialog");
-        dialog.showAndWait();
+        AddRepresentativeGUI controller = GlobalGUIController.openNewScene(FileLocs.ADD_REP, "Add Representative").getController();
+        controller.setCustomer(selected);
         loadRepresentativesForCustomer(selected);
     }
 
