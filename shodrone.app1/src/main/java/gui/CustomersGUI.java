@@ -1,7 +1,6 @@
 package gui;
 
 import controller.CustomerController;
-import domain.costumer.Customer;
 import domainDTO.CustomerDTO;
 import domainDTO.RepresentativeDTO;
 import gui.master.FileLocs;
@@ -9,10 +8,13 @@ import gui.master.GlobalGUIController;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import utils.NotificationService;
 
 import java.io.IOException;
@@ -100,8 +102,8 @@ public class CustomersGUI {
                         c.getName().getLastName().toLowerCase().contains(query) ||
                         c.type.name().toLowerCase().contains(query) ||
                         c.status.name().toLowerCase().contains(query) ||
-                        c.address.getCountry().getCountry().getName().toLowerCase().contains(query)||
-                        c.address.getCity().getCity().toLowerCase().contains(query)||
+                        c.address.getCountry().getCountry().getName().toLowerCase().contains(query) ||
+                        c.address.getCity().getCity().toLowerCase().contains(query) ||
                         c.address.getStreet().getStreet().toLowerCase().contains(query) ||
                         c.address.getZipCode().getZip().toLowerCase().contains(query) ||
                         c.phoneNumber.getNumber().toLowerCase().contains(query)
@@ -113,8 +115,21 @@ public class CustomersGUI {
 
     @FXML
     void addNewCostumerAction(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/GUI/addCustomer-view.fxml"));
+            Parent root = loader.load();
 
+            Stage stage = new Stage();
+            stage.setTitle("Add New Costumer");
+            stage.setScene(new Scene(root));
+            stage.show();
+
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
+
 
     @FXML
     void editPhoneRep(ActionEvent event) {
