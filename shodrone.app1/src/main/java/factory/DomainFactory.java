@@ -1,5 +1,7 @@
 package factory;
 
+import domain.figureCategory.Category;
+import domain.figureCategory.Designation;
 import domain.costumer.*;
 import domain.representative.Position;
 import domain.representative.Representative;
@@ -15,7 +17,7 @@ import java.util.List;
 
 public abstract class DomainFactory {
 
-    public static User createUser( String password, String email, String name, String surname, String phoneNumber) {
+    public static User createUser(String password, String email, String name, String surname, String phoneNumber) {
         try {
             Email emailObj = new Email(email);
             Name nameObj = new Name(name, surname);
@@ -27,6 +29,7 @@ public abstract class DomainFactory {
             return null;
         }
     }
+
     public static Customer createCostumer(TypeCostumer type, StatusCostumer status, String vatNumber, String street, String city, String country, String zipCode, String phoneNumber, String fname, String lname) {
         try {
             VatNumber vat = new VatNumber(vatNumber);
@@ -56,8 +59,23 @@ public abstract class DomainFactory {
 
     public static Address createAddress(String street, String city, String country, String zipCode) {
         try {
-            Address address = new Address(street, city, country, zipCode);
+            Street streetObj = new Street(street);
+            City cityObj = new City(city);
+            Country countryObj = new Country(country);
+            ZipCode zipCodeObj = new ZipCode(zipCode);
+            Address address = new Address(streetObj, cityObj, countryObj, zipCodeObj);
             return address;
+        } catch (Exception e) {
+            NotificationService.error(e.getMessage());
+            return null;
+        }
+    }
+
+    public static Category createCategory(String name) {
+        try {
+            Designation n = new Designation(name);
+            Category cat = new Category(n);
+            return cat;
         } catch (Exception e) {
             NotificationService.error(e.getMessage());
             return null;

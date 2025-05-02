@@ -22,4 +22,5 @@ module shodrone.app1 {
     opens controller;
     exports gui.master;
     opens gui.master to javafx.fxml;
+    opens domain.figureCategory;
 }
