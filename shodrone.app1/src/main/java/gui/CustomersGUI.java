@@ -1,6 +1,7 @@
 package gui;
 
 import controller.CustomerController;
+import domain.users.Role;
 import domainDTO.CustomerDTO;
 import domainDTO.RepresentativeDTO;
 import gui.master.FileLocs;
@@ -10,6 +11,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import utils.NotificationService;
+import utils.UnauthorizedException;
 
 import java.io.IOException;
 import java.util.List;
@@ -18,6 +20,24 @@ import java.util.Optional;
 
 public class CustomersGUI {
     private final CustomerController controller = new CustomerController();
+
+    @FXML
+    private Button droneBtn;
+
+    @FXML
+    private Button calendarBtn;
+
+    @FXML
+    private Button showBtn;
+
+    @FXML
+    private Button userBtn;
+
+    @FXML
+    private Button costumBtn;
+
+    @FXML
+    private Button figBtn;
 
     @FXML
     private TableView<CustomerDTO> customersTable;
@@ -242,6 +262,11 @@ public class CustomersGUI {
     }
 
     public void initialize() {
+        try {
+            disableByRole();
+        } catch (UnauthorizedException e) {
+            throw new RuntimeException(e);
+        }
         removeCostumer.setDisable(true);
         addRep.setDisable(true);
         editCostumer.setDisable(true);
@@ -312,5 +337,50 @@ public class CustomersGUI {
         dialog.getDialogPane().getStyleClass().add("alert-dialog");
         Optional<String> result = dialog.showAndWait();
         return result.orElse(null);
+    }
+
+    public void disableByRole() throws UnauthorizedException {
+        costumBtn.setDisable(true);
+        figBtn.setDisable(true);
+        showBtn.setDisable(true);
+        calendarBtn.setDisable(true);
+        droneBtn.setDisable(true);
+        userBtn.setDisable(true);
+
+        for (Role role : GlobalGUIController.getAuthController().getCurrentUser().getRoles()) {
+            switch (role) {
+                case ADMIN -> {
+                    // ADMIN tem acesso total, ativa tudo
+                    costumBtn.setDisable(false);
+                    figBtn.setDisable(false);
+                    showBtn.setDisable(false);
+                    calendarBtn.setDisable(false);
+                    droneBtn.setDisable(false);
+                    userBtn.setDisable(false);
+                }
+                case CRM_MANAGER -> {
+                    costumBtn.setDisable(false);
+                    figBtn.setDisable(false);
+                    showBtn.setDisable(false);
+                    // calendarBtn e droneBtn não são ativados
+                }
+                case CRM_COLLABORATOR -> {
+                    costumBtn.setDisable(false);
+                    figBtn.setDisable(false);
+                    showBtn.setDisable(false);
+                    // droneBtn e userBtn continuam desativados
+                }
+                case SHOW_DESIGNER -> {
+                    showBtn.setDisable(false);
+                    calendarBtn.setDisable(false);
+                    // outros permanecem como estavam
+                }
+                case DRONE_TECH -> {
+                    droneBtn.setDisable(false);
+                    calendarBtn.setDisable(false);
+                    // outros permanecem como estavam
+                }
+            }
+        }
     }
 }

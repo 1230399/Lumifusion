@@ -45,9 +45,9 @@ public abstract class BootstrapData {
                 });
 
         boolean success4 = userManagementController.createUser(
-                "MultiRole321!", "manager@shodrone.com", "Ana", "Ferreira", "917890123", new ArrayList<>() {
+                "MultiRole321!", "batata@shodrone.com", "Ana", "Ferreira", "917890123", new ArrayList<>() {
                     {
-                        add(Role.ADMIN);
+                        add(Role.DRONE_TECH);
                         add(Role.CUSTOMER);
                     }
                 });

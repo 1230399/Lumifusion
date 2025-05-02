@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.effect.*?>
 <?import javafx.geometry.*?>
-<?import javafx.scene.text.*?>
-<?import java.lang.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="1202.0" stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.CustomersGUI">
+<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="1202.0" stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.CustomersGUI">
    <top>
       <ToolBar orientation="HORIZONTAL" styleClass="toolbar">
          <items>
@@ -21,7 +19,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button onAction="#costumersAction" styleClass="menu-btn-cstm" text="Customers">
+            <Button fx:id="costumBtn" onAction="#costumersAction" styleClass="menu-btn-cstm" text="Customers">
                <graphic>
                   <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -30,7 +28,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button onAction="#showsAction" styleClass="menu-btn-cstm" text="Shows">
+            <Button fx:id="showBtn" onAction="#showsAction" styleClass="menu-btn-cstm" text="Shows">
                <graphic>
                   <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -39,7 +37,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button onAction="#figuresAction" styleClass="menu-btn-cstm" text="Figures">
+            <Button fx:id="figBtn" onAction="#figuresAction" styleClass="menu-btn-cstm" text="Figures">
                <graphic>
                   <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -48,7 +46,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button onAction="#dronesAction" styleClass="menu-btn-cstm" text="Drones">
+            <Button fx:id="droneBtn" onAction="#dronesAction" styleClass="menu-btn-cstm" text="Drones">
                <graphic>
                   <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -57,7 +55,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button onAction="#calendarAction" styleClass="menu-btn-cstm" text="Calendar">
+            <Button fx:id="calendarBtn" onAction="#calendarAction" styleClass="menu-btn-cstm" text="Calendar">
                <graphic>
                   <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -66,7 +64,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button onAction="#usersAction" styleClass="menu-btn-cstm" text="Users">
+            <Button fx:id="userBtn" onAction="#usersAction" styleClass="menu-btn-cstm" text="Users">
                <graphic>
                   <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                      <image>
