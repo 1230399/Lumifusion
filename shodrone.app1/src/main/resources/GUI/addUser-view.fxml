@@ -5,11 +5,9 @@
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
-
-<BorderPane prefHeight="371.0" prefWidth="400.0" styleClass="root" stylesheets="@stylesheets/create-styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.AddUserGUI">
 <BorderPane prefHeight="371.0" prefWidth="400.0" styleClass="root" stylesheets="@stylesheets/create-styles.css"
             xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="gui.AddUserGUI">
+            fx:controller="graphical.AddUserGUI">
 
     <center>
         <GridPane alignment="CENTER" hgap="10" vgap="10" BorderPane.alignment="CENTER">
