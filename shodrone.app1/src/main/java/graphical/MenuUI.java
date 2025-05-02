@@ -1,10 +1,8 @@
-package gui;
+package graphical;
 
 import controller.AuthController;
 import domain.users.Role;
 import domain.valueObjects.Email;
-import domain.valueObjects.Password;
-import repository.UserRepository;
 import utils.UnauthorizedException;
 import java.util.Scanner;
 

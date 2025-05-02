@@ -1,4 +1,4 @@
-package gui.master;
+package graphical.master;
 
 import controller.AuthController;
 import javafx.fxml.FXMLLoader;

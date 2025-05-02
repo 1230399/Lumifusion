@@ -1,8 +1,8 @@
-package gui;
+package graphical;
 
 import domain.users.Role;
-import gui.master.FileLocs;
-import gui.master.GlobalGUIController;
+import graphical.master.FileLocs;
+import graphical.master.GlobalGUIController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;

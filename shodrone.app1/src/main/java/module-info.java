@@ -8,8 +8,8 @@ module shodrone.app1 {
     requires org.hibernate.orm.core;
     requires jbcrypt;
 
-    opens gui to javafx.fxml;
-    exports gui;
+    opens graphical to javafx.fxml;
+    exports graphical;
     opens hello to javafx.fxml, org.hibernate.orm.core;
     exports hello;
     opens repository;
@@ -20,7 +20,7 @@ module shodrone.app1 {
     opens domain.users;
     opens domain.valueObjects;
     opens controller;
-    exports gui.master;
-    opens gui.master to javafx.fxml;
+    exports graphical.master;
+    opens graphical.master to javafx.fxml;
     opens domain.figureCategory;
 }

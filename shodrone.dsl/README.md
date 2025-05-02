@@ -36,6 +36,6 @@ javac DSL*.java
 
 You can validate and visualize your DSL scripts using the ANTLR parser:
 ``` antlrv4
-antlr4-parse DSL.g4 program -gui yourscript.txt
+antlr4-parse DSL.g4 program -graphical yourscript.txt
 ```
 This command will display a parse tree visualization of your DSL script, allowing you to verify its syntax.

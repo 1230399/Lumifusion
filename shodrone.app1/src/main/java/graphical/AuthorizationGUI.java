@@ -1,4 +1,4 @@
-package gui;
+package graphical;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

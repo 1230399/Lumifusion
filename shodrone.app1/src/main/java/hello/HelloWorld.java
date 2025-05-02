@@ -1,7 +1,7 @@
 package hello;
 
-import gui.master.FileLocs;
-import gui.master.GlobalGUIController;
+import graphical.master.FileLocs;
+import graphical.master.GlobalGUIController;
 import javafx.application.Application;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;

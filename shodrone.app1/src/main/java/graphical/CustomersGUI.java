@@ -1,11 +1,11 @@
-package gui;
+package graphical;
 
 import controller.CustomerController;
 import domain.users.Role;
 import domainDTO.CustomerDTO;
 import domainDTO.RepresentativeDTO;
-import gui.master.FileLocs;
-import gui.master.GlobalGUIController;
+import graphical.master.FileLocs;
+import graphical.master.GlobalGUIController;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

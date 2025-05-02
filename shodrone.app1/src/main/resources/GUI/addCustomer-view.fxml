@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="700.0" prefWidth="600.0" styleClass="root" stylesheets="@stylesheets/create-styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.AddCostumerGUI">
+<BorderPane prefHeight="700.0" prefWidth="600.0" styleClass="root" stylesheets="@stylesheets/create-styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.AddCostumerGUI">
 
 
     <center>

@@ -1,4 +1,4 @@
-package gui;
+package graphical;
 
 import controller.UserManagementController;
 import domain.users.Role;

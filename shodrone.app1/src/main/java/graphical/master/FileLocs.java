@@ -1,4 +1,4 @@
-package gui.master;
+package graphical.master;
 
 public enum FileLocs {
     LOGIN("/GUI/login-view.fxml", 373, 472),

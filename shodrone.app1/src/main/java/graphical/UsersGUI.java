@@ -1,22 +1,17 @@
-package gui;
+package graphical;
 
 import controller.UserManagementController;
 import domain.users.Role;
 import domainDTO.UserDTO;
-import gui.master.FileLocs;
-import gui.master.GlobalGUIController;
+import graphical.master.FileLocs;
+import graphical.master.GlobalGUIController;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 

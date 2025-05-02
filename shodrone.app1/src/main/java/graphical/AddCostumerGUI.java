@@ -1,4 +1,4 @@
-package gui;
+package graphical;
 
 import controller.CustomerController;
 import domain.costumer.Country;
