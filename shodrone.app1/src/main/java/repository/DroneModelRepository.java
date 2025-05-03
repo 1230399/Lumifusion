@@ -36,4 +36,9 @@ public class DroneModelRepository implements Repository<DroneModel, Long> {
                 .setParameter("modelName", modelName)
                 .getSingleResult() > 0;
     }
-}
+
+public DroneModel findByName(String testModel) {
+    return entityManager.createQuery("SELECT d FROM DroneModel d WHERE d.name = :modelName", DroneModel.class)
+            .setParameter("modelName", testModel)
+            .getSingleResult();
+}}

@@ -17,6 +17,7 @@ public class PhoneNumber {
         this.number = null;
     }
 
+
     public PhoneNumber(String countryCode, String number) {
         validateCountryCode(countryCode);
         validatePhoneNumber(number);
