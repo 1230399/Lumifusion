@@ -1,24 +1,81 @@
 package hello;
 
 import controller.CustomerController;
+import controller.DroneController;
 import controller.UserManagementController;
 import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
 import domain.users.Role;
 import domainDTO.CustomerDTO;
+import domainDTO.DroneModelDTO;
 import domainDTO.mapper.CustomerMapper;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public abstract class BootstrapData {
     private static CustomerController customerController = new CustomerController();
     private static UserManagementController userManagementController = new UserManagementController();
+    private static DroneController droneController = new DroneController();
 
     public static void initialize() {
         addCostumsAdnReps();
         addUsers();
+        addDroneTypes();
+        addDroneModel();
+        addDrones();
+    }
+
+    protected static void addDroneTypes(){
+        boolean success1 = droneController.createDroneType("Helicopter", "Have 4 rotors");
+        boolean success2 = droneController.createDroneType("Quadcopter", "Have 4 rotors");
+        boolean success3 = droneController.createDroneType("Fixed-wing", "Have 2 rotors");
+        boolean success4 = droneController.createDroneType("Multi rotor", "Have more than 4 rotors");
+        boolean success5 = droneController.createDroneType("VTOL", "Have 4 rotors and can take off and land vertically");
+        boolean success6 = droneController.createDroneType("Hybrid", "Have 4 rotors and can take off and land vertically");
+    }
+
+    protected static void addDroneModel(){
+        HashMap<Double, Double> windTolerances1 = new HashMap<>();
+        windTolerances1.put(5.0, 0.5);
+        windTolerances1.put(10.0, 1.0);
+        windTolerances1.put(15.0, 1.5);
+        windTolerances1.put(20.0, 2.0);
+
+        HashMap<Double, Double> windTolerances2 = new HashMap<>();
+        windTolerances2.put(8.0, 0.8);
+        windTolerances2.put(12.0, 1.2);
+        windTolerances2.put(18.0, 1.8);
+        windTolerances2.put(25.0, 2.5);
+
+        HashMap<Double, Double> windTolerances3 = new HashMap<>();
+        windTolerances3.put(6.0, 0.6);
+        windTolerances3.put(11.0, 1.1);
+        windTolerances3.put(16.0, 1.6);
+        windTolerances3.put(22.0, 2.2);
+
+        boolean success1 = droneController.createDroneModel("HeliX112", windTolerances1, "Advanced helicopter drone with exceptional stability", "Helicopter");
+        boolean success2 = droneController.createDroneModel("QuadPro500", windTolerances2, "Professional grade quadcopter for aerial photography", "Quadcopter");
+        boolean success3 = droneController.createDroneModel("WingMaster200", windTolerances1, "High-speed fixed-wing drone for long-range missions", "Fixed-wing");
+        boolean success4 = droneController.createDroneModel("OctaForce800", windTolerances3, "Heavy-duty multirotor for industrial applications", "Multi rotor");
+        boolean success5 = droneController.createDroneModel("VTOLite300", windTolerances2, "Versatile VTOL drone for urban operations", "VTOL");
+        boolean success6 = droneController.createDroneModel("HybridOne400", windTolerances3, "Advanced hybrid drone with extended flight capabilities", "Hybrid");
+    }
+
+    protected static void addDrones(){
+        Long id1= droneController.getAllDroneModels().get(0).getId();
+        Long id2= droneController.getAllDroneModels().get(1).getId();
+        Long id3= droneController.getAllDroneModels().get(2).getId();
+        Long id4= droneController.getAllDroneModels().get(3).getId();
+
+
+        boolean succes1 = droneController.addDroneToInventory(id1,"AZSXD12300");
+        boolean succes2 = droneController.addDroneToInventory(id2,"AZSXD12312");
+        boolean succes3 = droneController.addDroneToInventory(id3,"AZSXD12334");
+        boolean succes4 = droneController.addDroneToInventory(id4,"SZXD1230011");
+
     }
 
     protected static void addUsers() {

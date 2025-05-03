@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="1202.0"
+            stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.DroneGUI">
+    <top>
+        <ToolBar orientation="HORIZONTAL" styleClass="toolbar">
+            <items>
+                <Button onAction="#logoutAction" styleClass="menu-btn-cstm">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/logout_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="costumBtn" onAction="#costumersAction" styleClass="menu-btn-cstm" text="Customers">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/group_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="showBtn" onAction="#showsAction" styleClass="menu-btn-cstm" text="Shows">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/theater_comedy_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="figBtn" onAction="#figuresAction" styleClass="menu-btn-cstm" text="Figures">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/menu_book_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="droneBtn" onAction="#dronesAction" styleClass="menu-btn-cstm" text="Drones">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/precision_manufacturing_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="calendarBtn" onAction="#calendarAction" styleClass="menu-btn-cstm" text="Calendar">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/calendar_month_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="userBtn" onAction="#usersAction" styleClass="menu-btn-cstm" text="Users">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/manage_accounts_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+            </items>
+        </ToolBar>
+    </top>
+    <center>
+        <SplitPane dividerPositions="0.7598187311178247" orientation="VERTICAL" styleClass="split-pane-custom"
+                   BorderPane.alignment="CENTER">
+            <items>
+                <!-- Drones section (moved first) -->
+                <VBox>
+                    <children>
+                        <ToolBar styleClass="toolbar">
+                            <items>
+                                <Button fx:id="addDroneBtn" alignment="CENTER" contentDisplay="CENTER"
+                                        mnemonicParsing="false" onAction="#addDroneAction" styleClass="toolbar-button"
+                                        text="Add Drone"/>
+                                <Button fx:id="removeDroneBtn" mnemonicParsing="false" onAction="#removeDroneAction"
+                                        styleClass="toolbar-button" text="Remove Drone">
+                                    <font>
+                                        <Font size="12.0"/>
+                                    </font>
+                                </Button>
+                                <Button fx:id="maintenanceBtn" mnemonicParsing="false" onAction="#maintenanceAction"
+                                        styleClass="toolbar-button" text="Send to Maintenance">
+                                    <font>
+                                        <Font size="12.0"/>
+                                    </font>
+                                </Button>
+                                <Button fx:id="activateBtn" mnemonicParsing="false" onAction="#activateAction"
+                                        styleClass="toolbar-button" text="Restore from Maintenance">
+                                    <font>
+                                        <Font size="12.0"/>
+                                    </font>
+                                </Button>
+                                <Button fx:id="markBrokenBtn" mnemonicParsing="false" onAction="#markBrokenAction"
+                                        styleClass="toolbar-button" text="Mark as Broken">
+                                    <font>
+                                        <Font size="12.0"/>
+                                    </font>
+                                </Button>
+                            </items>
+                        </ToolBar>
+                        <TableView fx:id="dronesTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="serialNumberColumn" minWidth="-Infinity" prefWidth="200.0"
+                                             resizable="false" text="Serial Number"/>
+                                <TableColumn fx:id="droneModelColumn" minWidth="-Infinity" prefWidth="300.0"
+                                             resizable="false" text="Model"/>
+                                <TableColumn fx:id="droneStatusColumn" minWidth="-Infinity" prefWidth="150.0"
+                                             resizable="false" text="Status"/>
+                                <TableColumn fx:id="removalReasonColumn" minWidth="-Infinity" prefWidth="350.0"
+                                             resizable="false" text="Removal Reason"/>
+                                <TableColumn fx:id="removalDateColumn" minWidth="-Infinity" prefWidth="200.0"
+                                             resizable="false" text="Removal Date"/>
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+
+                <!-- Drone Models section (moved second) -->
+                <VBox>
+                    <children>
+                        <ToolBar styleClass="toolbar">
+                            <items>
+                                <TextField fx:id="searchBar" onAction="#searchAction" prefWidth="590.0"
+                                           promptText="Search drone models">
+                                    <opaqueInsets>
+                                        <Insets/>
+                                    </opaqueInsets>
+                                    <font>
+                                        <Font size="12.0"/>
+                                    </font>
+                                </TextField>
+                                <Button fx:id="searchBtn" alignment="CENTER" contentDisplay="CENTER"
+                                        mnemonicParsing="false" onAction="#searchAction" styleClass="toolbar-button"
+                                        text="Search"/>
+                                <Button fx:id="addModelBtn" alignment="CENTER" contentDisplay="CENTER"
+                                        mnemonicParsing="false" onAction="#addModelAction" styleClass="toolbar-button"
+                                        text="Create Model"/>
+                            </items>
+                        </ToolBar>
+                        <TableView fx:id="droneModelsTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="modelNameColumn" editable="false" minWidth="-Infinity"
+                                             prefWidth="400.0" resizable="false" text="Model Name"/>
+                                <TableColumn fx:id="modelDescriptionColumn" editable="false" minWidth="-Infinity"
+                                             prefWidth="600.0" resizable="false" text="Description"/>
+                                <TableColumn fx:id="modelTypeColumn" editable="false" minWidth="-Infinity"
+                                             prefWidth="200.0" resizable="false" text="Drone Type"/>
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+
+</BorderPane>

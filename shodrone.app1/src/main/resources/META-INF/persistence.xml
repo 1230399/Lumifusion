@@ -13,6 +13,10 @@
         <class>domain.costumer.Address</class>
         <class>domain.figureCategory.Category</class>
         <class>domain.users.User</class>
+        <class>domain.drone.Drone</class>
+        <class>domain.droneModel.DroneModel</class>
+        <class>domain.droneLanguage.DroneLanguage</class>
+
 
         <properties>
             <!-- Configuração do H2 -->

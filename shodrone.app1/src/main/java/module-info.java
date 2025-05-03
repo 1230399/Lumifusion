@@ -15,6 +15,9 @@ module shodrone.app1 {
     opens repository;
     opens utils;
     opens domainDTO;
+    opens domain.drone;
+    opens domain.droneModel;
+    opens domain.droneLanguage;
     opens domain.costumer;
     opens domain.representative;
     opens domain.users;

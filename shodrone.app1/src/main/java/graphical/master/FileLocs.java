@@ -5,10 +5,13 @@ public enum FileLocs {
     MAIN("/GUI/main-menu-view.fxml", 1202, 727),
     AUTH("/GUI/authenticate-operation-view.fxml", 515, 307),
     CUSTOMERS("/GUI/main-costumers-view.fxml", 1202, 727),
+    DRONES("/GUI/main-drone-view.fxml", 1202, 727),
     USERS("/GUI/main-users-view.fxml", 1202, 727),
     ADD_COSTUMER("/GUI/addCustomer-view.fxml", 400, 700),
     ADD_USER("/GUI/addUser-view.fxml", 400, 300),
-    ADD_REP("/GUI/addRep-view.fxml", 400, 330);
+    ADD_REP("/GUI/addRep-view.fxml", 400, 330),
+    ADD_DRONE("/GUI/addDrone-view.fxml", 600, 500),
+    ADD_MODEL("/GUI/addDroneModel-view.fxml", 600, 500);
 
     private final String path;
     private final int i1;

@@ -181,13 +181,11 @@ public class CustomersGUI {
     }
 
     @FXML
-    void editCostumerAction(ActionEvent event) {
-
+    void editCostumerAction(ActionEvent event) throws IOException {
     }
 
     @FXML
-    void removeCostumerAction(ActionEvent event) {
-
+    void removeCostumerAction(ActionEvent event) throws IOException {
     }
 
     @FXML
@@ -233,13 +231,13 @@ public class CustomersGUI {
 
     @FXML
     void dronesAction(ActionEvent event) {
-                /*
+
         try {
-            GlobalGUIController.changeScene(FileLocs.CUSTOMERS);
+            GlobalGUIController.changeScene(FileLocs.DRONES);
         } catch (IOException e) {
             NotificationService.error(e.getMessage());
         }
-         */
+
     }
 
     @FXML

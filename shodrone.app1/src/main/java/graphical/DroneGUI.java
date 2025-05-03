@@ -1,0 +1,445 @@
+package graphical;
+
+import controller.DroneController;
+import domain.users.Role;
+import domainDTO.DroneDTO;
+import domainDTO.DroneModelDTO;
+import graphical.master.FileLocs;
+import graphical.master.GlobalGUIController;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import utils.NotificationService;
+import utils.UnauthorizedException;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+
+public class DroneGUI {
+    private final DroneController controller = new DroneController();
+
+    @FXML
+    private Button droneBtn;
+
+    @FXML
+    private Button calendarBtn;
+
+    @FXML
+    private Button showBtn;
+
+    @FXML
+    private Button userBtn;
+
+    @FXML
+    private Button costumBtn;
+
+    @FXML
+    private Button figBtn;
+
+    @FXML
+    private TableView<DroneModelDTO> droneModelsTable;
+
+    @FXML
+    private TableColumn<DroneModelDTO, String> modelNameColumn;
+
+    @FXML
+    private TableColumn<DroneModelDTO, String> modelDescriptionColumn;
+
+    @FXML
+    private TableColumn<DroneModelDTO, String> modelTypeColumn;
+
+    @FXML
+    private TableView<DroneDTO> dronesTable;
+
+    @FXML
+    private TableColumn<DroneDTO, String> serialNumberColumn;
+
+    @FXML
+    private TableColumn<DroneDTO, String> droneModelColumn;
+
+    @FXML
+    private TableColumn<DroneDTO, String> droneStatusColumn;
+
+    @FXML
+    private TableColumn<DroneDTO, String> removalReasonColumn;
+
+    @FXML
+    private TableColumn<DroneDTO, String> removalDateColumn;
+
+    @FXML
+    private Button addModelBtn;
+
+    @FXML
+    private Button addDroneBtn;
+
+    @FXML
+    private Button removeDroneBtn;
+
+    @FXML
+    private Button maintenanceBtn;
+
+    @FXML
+    private Button activateBtn;
+
+    @FXML
+    private Button markBrokenBtn;
+
+    @FXML
+    private TextField searchBar;
+
+    @FXML
+    private Button searchBtn;
+
+    @FXML
+    void searchAction(ActionEvent event) {
+        String query = searchBar.getText().trim().toLowerCase();
+        if (query.isEmpty()) {
+            loadDroneModels();
+            loadDrones();
+            return;
+        }
+
+        List<DroneModelDTO> filteredModels = controller.getAllDroneModels().stream()
+                .filter(model -> model.modelName.toLowerCase().contains(query) ||
+                        model.modelDescription.toLowerCase().contains(query) ||
+                        model.type.getName().toLowerCase().contains(query))
+                .toList();
+
+        droneModelsTable.getItems().setAll(filteredModels);
+    }
+
+    @FXML
+    void addModelAction(ActionEvent event) throws IOException {
+        GlobalGUIController.openNewScene(FileLocs.ADD_MODEL, "Add New Drone Model");
+        // Load initial data
+        loadDroneModels();
+        loadDrones();
+    }
+
+    @FXML
+    void addDroneAction(ActionEvent event) throws IOException {
+        GlobalGUIController.openNewScene(FileLocs.ADD_DRONE, "Add New Drone");
+        // Load initial data
+        loadDroneModels();
+        loadDrones();
+    }
+
+    @FXML
+    void searchBarAction(ActionEvent event) {
+        String query = searchBar.getText().trim().toLowerCase();
+        if (query.isEmpty()) {
+            loadDroneModels();
+            loadDrones();
+            return;
+        }
+
+        List<DroneModelDTO> filteredModels = controller.getAllDroneModels().stream()
+                .filter(model -> model.modelName.toLowerCase().contains(query) ||
+                        model.modelDescription.toLowerCase().contains(query))
+                .toList();
+        droneModelsTable.getItems().setAll(filteredModels);
+
+        List<DroneDTO> filteredDrones = controller.getAllDrones().stream()
+                .filter(drone -> drone.serialNumber.toLowerCase().contains(query) ||
+                        drone.droneStatus.toLowerCase().contains(query) ||
+                        drone.modelName.toLowerCase().contains(query))
+                .toList();
+        dronesTable.getItems().setAll(filteredDrones);
+    }
+
+    @FXML
+    void removeDroneAction(ActionEvent event) {
+        DroneDTO selectedDrone = dronesTable.getSelectionModel().getSelectedItem();
+        if (selectedDrone == null) {
+            NotificationService.error("Please select a drone to remove");
+            return;
+        }
+
+        String reason = showTextInput("Remove Drone", "Enter reason for removal:");
+        if (reason != null && !reason.trim().isEmpty()) {
+            boolean success = controller.removeDroneFromInventory(selectedDrone.serialNumber, reason);
+            if (success) {
+                DroneModelDTO selectedModel = droneModelsTable.getSelectionModel().getSelectedItem();
+                if (selectedModel != null) {
+                    loadDronesForModel(selectedModel);
+                    // Load initial data
+                    loadDroneModels();
+                    loadDrones();
+                }
+            }
+        }
+    }
+
+    @FXML
+    void maintenanceAction(ActionEvent event) {
+        DroneDTO selectedDrone = dronesTable.getSelectionModel().getSelectedItem();
+        if (selectedDrone == null) {
+            NotificationService.error("Please select a drone to send to maintenance");
+            return;
+        }
+
+        boolean success = controller.sendDroneToMaintenance(selectedDrone.serialNumber);
+        if (success) {
+            DroneModelDTO selectedModel = droneModelsTable.getSelectionModel().getSelectedItem();
+            if (selectedModel != null) {
+                loadDronesForModel(selectedModel);
+                // Load initial data
+                loadDroneModels();
+                loadDrones();
+            }
+        }
+    }
+
+    @FXML
+    void activateAction(ActionEvent event) {
+        DroneDTO selectedDrone = dronesTable.getSelectionModel().getSelectedItem();
+        if (selectedDrone == null) {
+            NotificationService.error("Please select a drone to activate");
+            return;
+        }
+
+        boolean success = controller.restoreDroneFromMaintenance(selectedDrone.serialNumber);
+        if (success) {
+            DroneModelDTO selectedModel = droneModelsTable.getSelectionModel().getSelectedItem();
+            if (selectedModel != null) {
+                loadDronesForModel(selectedModel);
+                // Load initial data
+                loadDroneModels();
+                loadDrones();
+            }
+        }
+    }
+
+    @FXML
+    void markBrokenAction(ActionEvent event) {
+        DroneDTO selectedDrone = dronesTable.getSelectionModel().getSelectedItem();
+        if (selectedDrone == null) {
+            NotificationService.error("Please select a drone to mark as broken");
+            return;
+        }
+
+        boolean success = controller.markDroneAsBroken(selectedDrone.serialNumber);
+        if (success) {
+            DroneModelDTO selectedModel = droneModelsTable.getSelectionModel().getSelectedItem();
+            if (selectedModel != null) {
+                loadDronesForModel(selectedModel);
+                // Load initial data
+                loadDroneModels();
+                loadDrones();
+            }
+        }
+    }
+
+    @FXML
+    void logoutAction(ActionEvent event) {
+        try {
+            GlobalGUIController.getAuthController().logout();
+            GlobalGUIController.changeScene(FileLocs.LOGIN);
+        } catch (IOException e) {
+            NotificationService.error(e.getMessage());
+        }
+    }
+
+    @FXML
+    void costumersAction(ActionEvent event) {
+        try {
+            GlobalGUIController.changeScene(FileLocs.CUSTOMERS);
+        } catch (IOException e) {
+            NotificationService.error(e.getMessage());
+        }
+    }
+
+    @FXML
+    void showsAction(ActionEvent event) {
+        // Implement show screen navigation when available
+    }
+
+    @FXML
+    void figuresAction(ActionEvent event) {
+        // Implement figures screen navigation when available
+    }
+
+    @FXML
+    void dronesAction(ActionEvent event) {
+        try {
+            GlobalGUIController.changeScene(FileLocs.DRONES);
+        } catch (IOException e) {
+            NotificationService.error(e.getMessage());
+        }
+    }
+
+    @FXML
+    void calendarAction(ActionEvent event) {
+        // Implement calendar screen navigation when available
+    }
+
+    @FXML
+    void usersAction(ActionEvent event) {
+        try {
+            GlobalGUIController.changeScene(FileLocs.USERS);
+        } catch (IOException e) {
+            NotificationService.error(e.getMessage());
+        }
+    }
+
+    public void initialize() {
+        try {
+            disableByRole();
+        } catch (UnauthorizedException e) {
+            throw new RuntimeException(e);
+        }
+
+        // Setup drone models table
+        modelNameColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().modelName));
+        modelDescriptionColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().modelDescription));
+        modelTypeColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().type.getName()));
+
+        // Setup drones table
+        serialNumberColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().serialNumber));
+        droneModelColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().modelName));
+        droneStatusColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().droneStatus));
+        removalReasonColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().removalReason != null ?
+                        data.getValue().removalReason : ""));
+        removalDateColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().removalDate != null ?
+                        data.getValue().removalDate.toString() : ""));
+
+        // Set up selection listeners
+        droneModelsTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            boolean selected = newVal != null;
+            addDroneBtn.setDisable(!selected);
+
+            if (selected) {
+                loadDronesForModel(newVal);
+            } else {
+                dronesTable.getItems().clear();
+            }
+        });
+
+        dronesTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            boolean selected = newVal != null;
+            removeDroneBtn.setDisable(!selected);
+            maintenanceBtn.setDisable(!selected);
+            activateBtn.setDisable(!selected);
+            markBrokenBtn.setDisable(!selected);
+
+            // Additional logic for status-specific actions
+            if (selected) {
+                switch (newVal.droneStatus()) {
+                    case ACTIVE:
+                        maintenanceBtn.setDisable(false);
+                        activateBtn.setDisable(true);
+                        markBrokenBtn.setDisable(false);
+                        break;
+                    case MAINTENANCE:
+                        maintenanceBtn.setDisable(true);
+                        activateBtn.setDisable(false);
+                        markBrokenBtn.setDisable(true);
+                        break;
+                    case BROKEN:
+                        maintenanceBtn.setDisable(false);
+                        activateBtn.setDisable(true);
+                        markBrokenBtn.setDisable(true);
+                        break;
+                    case REMOVED:
+                        removeDroneBtn.setDisable(true);
+                        maintenanceBtn.setDisable(true);
+                        activateBtn.setDisable(true);
+                        markBrokenBtn.setDisable(true);
+                        break;
+                }
+            }
+        });
+
+        // Initialize button states
+        removeDroneBtn.setDisable(true);
+        maintenanceBtn.setDisable(true);
+        activateBtn.setDisable(true);
+        markBrokenBtn.setDisable(true);
+
+        // Load initial data
+        loadDroneModels();
+        loadDrones();
+    }
+
+    private void loadDroneModels() {
+        List<DroneModelDTO> models = controller.getAllDroneModels();
+        droneModelsTable.getItems().setAll(models);
+    }
+
+    private void loadDrones() {
+        List<DroneDTO> drones = controller.getAllDrones();
+        dronesTable.getItems().setAll(drones);
+    }
+
+    private void loadDronesForModel(DroneModelDTO model) {
+        List<DroneDTO> drones = controller.listActiveDronesByModel(model.getId());
+        dronesTable.getItems().setAll(drones);
+    }
+
+    private String showTextInput(String title, String content) {
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setTitle(title);
+        dialog.setHeaderText(null);
+        dialog.setContentText(content);
+        dialog.getDialogPane().getStylesheets().add(
+                Objects.requireNonNull(getClass().getResource("/GUI/stylesheets/alert-styles.css")).toExternalForm()
+        );
+        dialog.getDialogPane().getStyleClass().add("alert-dialog");
+        Optional<String> result = dialog.showAndWait();
+        return result.orElse(null);
+    }
+
+    public void disableByRole() throws UnauthorizedException {
+        costumBtn.setDisable(true);
+        figBtn.setDisable(true);
+        showBtn.setDisable(true);
+        calendarBtn.setDisable(true);
+        droneBtn.setDisable(true);
+        userBtn.setDisable(true);
+
+        for (Role role : GlobalGUIController.getAuthController().getCurrentUser().getRoles()) {
+            switch (role) {
+                case ADMIN -> {
+                    // ADMIN tem acesso total, ativa tudo
+                    costumBtn.setDisable(false);
+                    figBtn.setDisable(false);
+                    showBtn.setDisable(false);
+                    calendarBtn.setDisable(false);
+                    droneBtn.setDisable(false);
+                    userBtn.setDisable(false);
+                }
+                case CRM_MANAGER -> {
+                    costumBtn.setDisable(false);
+                    figBtn.setDisable(false);
+                    showBtn.setDisable(false);
+                    // calendarBtn e droneBtn não são ativados
+                }
+                case CRM_COLLABORATOR -> {
+                    costumBtn.setDisable(false);
+                    figBtn.setDisable(false);
+                    showBtn.setDisable(false);
+                    // droneBtn e userBtn continuam desativados
+                }
+                case SHOW_DESIGNER -> {
+                    showBtn.setDisable(false);
+                    calendarBtn.setDisable(false);
+                    // outros permanecem como estavam
+                }
+                case DRONE_TECH -> {
+                    droneBtn.setDisable(false);
+                    calendarBtn.setDisable(false);
+                    // outros permanecem como estavam
+                }
+            }
+        }
+    }
+}

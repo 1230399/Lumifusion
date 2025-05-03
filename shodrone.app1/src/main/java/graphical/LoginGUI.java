@@ -78,8 +78,7 @@ public class LoginGUI {
                 if (GlobalGUIController.getAuthController().emailExists(email)) {
                     usernameField.setBorder(ERROR_BORDER);
                     showError("Email not found");
-                }
-                if(!GlobalGUIController.getAuthController().isActive(email)) {
+                } else if ((!GlobalGUIController.getAuthController().isActive(email))) {
                     usernameField.setBorder(ERROR_BORDER);
                     passwordField.setBorder(ERROR_BORDER);
                     showError("User is not active");
