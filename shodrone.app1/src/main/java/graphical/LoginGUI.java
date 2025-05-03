@@ -6,16 +6,25 @@ import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.Border;
+import javafx.scene.layout.BorderStroke;
+import javafx.scene.layout.BorderStrokeStyle;
+import javafx.scene.layout.BorderWidths;
+import javafx.scene.layout.CornerRadii;
+import javafx.scene.paint.Color;
+import utils.NotificationService;
 import utils.UnauthorizedException;
 
 import java.io.IOException;
 
 public class LoginGUI {
+
+    private static final Border ERROR_BORDER = new Border(
+            new BorderStroke(Color.RED, BorderStrokeStyle.SOLID, new CornerRadii(3), new BorderWidths(2)));
+    private static final Border DEFAULT_BORDER = null;
 
     @FXML
     private TextField usernameField;
@@ -23,8 +32,6 @@ public class LoginGUI {
     @FXML
     private PasswordField passwordField;
 
-    @FXML
-    private Label errorLabel;
 
     @FXML
     void handleUsernameFieldKeyPressed(KeyEvent event) {
@@ -40,44 +47,69 @@ public class LoginGUI {
         }
     }
 
-
     @FXML
     void handleLoginButtonAction(ActionEvent event) throws IOException {
+        resetErrorIndicators();
 
-        String emailInput = usernameField.getText();
+        String emailInput = usernameField.getText().trim();
         String passwordInput = passwordField.getText();
-
-        errorLabel.setText("");
 
         try {
             if (emailInput.isEmpty() || passwordInput.isEmpty()) {
-                errorLabel.setText("Email and Password are required");
+                showError("Email and Password are required");
                 return;
             }
 
-            Email email = new Email(emailInput);
+            Email email;
+            try {
+                email = new Email(emailInput);
+            } catch (IllegalArgumentException e) {
+                usernameField.setBorder(ERROR_BORDER);
+                showError("Invalid email format");
+                return;
+            }
 
             boolean success = GlobalGUIController.getAuthController().login(email, passwordInput);
 
             if (success) {
                 redirectToRoleMenu();
             } else {
-                errorLabel.setText("Invalid credentials.");
+                // Check if email exists
+                if (GlobalGUIController.getAuthController().emailExists(email)) {
+                    usernameField.setBorder(ERROR_BORDER);
+                    showError("Email not found");
+                }
+                if(!GlobalGUIController.getAuthController().isActive(email)) {
+                    usernameField.setBorder(ERROR_BORDER);
+                    passwordField.setBorder(ERROR_BORDER);
+                    showError("User is not active");
+                }
+                else {
+                    passwordField.setBorder(ERROR_BORDER);
+                    showError("Incorrect password");
+                }
             }
 
-        } catch (IllegalArgumentException e) {
-            errorLabel.setText("Erro: " + e.getMessage());
         } catch (Exception e) {
-            errorLabel.setText("Erro inesperado.");
+            showError("Unexpected error occurred.");
             e.printStackTrace();
         }
+    }
+
+    private void resetErrorIndicators() {
+        usernameField.setBorder(DEFAULT_BORDER);
+        passwordField.setBorder(DEFAULT_BORDER);
+    }
+
+    private void showError(String message) {
+        NotificationService.error(message);
     }
 
     private void redirectToRoleMenu() throws IOException, UnauthorizedException {
         var user = GlobalGUIController.getAuthController().getCurrentUser();
 
         if (user == null) {
-            errorLabel.setText("User not authenticated.");
+            showError("User not authenticated.");
             return;
         }
 
@@ -89,5 +121,4 @@ public class LoginGUI {
             GlobalGUIController.changeScene(FileLocs.MAIN);
         }
     }
-
 }

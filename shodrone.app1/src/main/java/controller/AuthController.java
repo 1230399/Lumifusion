@@ -15,9 +15,10 @@ public class AuthController {
     private final UserSessionService userSessionService;
     private final AuthorizationService authorizationService;
     private final AuthenticationService authenticationService;
+    private final UserRepository userRepository;
 
     public AuthController() {
-        UserRepository userRepository = new UserRepository();
+        this.userRepository = new UserRepository();
         this.authenticationService = new AuthenticationService(userRepository);
         this.authorizationService = new AuthorizationService(authenticationService);
         this.userSessionService = new UserSessionService(authenticationService, authorizationService);
@@ -93,5 +94,16 @@ public class AuthController {
      */
     public boolean isAuthenticated() {
         return userSessionService.isAuthenticated();
+    }
+
+    public boolean emailExists(Email email) {
+        return !userRepository.exists(email);
+    }
+
+    public boolean isActive(Email email) {
+        if (emailExists(email)) {
+            return false;
+        }
+        return userRepository.findByEmail(email).get().isActive();
     }
 }

@@ -64,4 +64,17 @@ public class CustomerRepository implements Repository<Customer, Long> {
         }
         return Optional.empty();
     }
-}
+
+    public void update(Customer c) {
+        try {
+            entityManager.getTransaction().begin();
+            entityManager.merge(c);
+            entityManager.getTransaction().commit();
+            entityManager.clear();
+        } catch (Exception e) {
+            if (entityManager.getTransaction().isActive()) {
+                entityManager.getTransaction().rollback();
+            }
+            NotificationService.error(e.getMessage());
+        }
+    }}

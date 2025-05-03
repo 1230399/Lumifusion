@@ -33,15 +33,15 @@ public class AuthenticationService {
             User user = userOptional.get();
 
             if (!user.isActive()) {
-                NotificationService.info("User is not active");
-                return false; // User account is disabled
+                //NotificationService.error("User is not active");
+                return false;
             }
 
             if (user.getPassword().checkPassword(plainPassword)) {
                 this.currentUser = user;
                 return true;
             } else {
-                NotificationService.info("Wrong password");
+                //NotificationService.info("Wrong password");
             }
         }
 

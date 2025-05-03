@@ -45,9 +45,6 @@ public class AddUserGUI implements Initializable {
     private ComboBox<Role> roleComboBox;
 
     @FXML
-    private Label errorLabel;
-
-    @FXML
     private Label nameInfoLabel;
 
     @FXML
@@ -71,8 +68,6 @@ public class AddUserGUI implements Initializable {
         // Populate role ComboBox with all available roles
         roleComboBox.setItems(FXCollections.observableArrayList(Role.values()));
 
-        // Clear error message
-        errorLabel.setVisible(false);
 
         // Configure tooltips for fields
         setupTooltips();
@@ -275,17 +270,6 @@ public class AddUserGUI implements Initializable {
         return isValid;
     }
 
-    private boolean validateAllFields() {
-        boolean nameValid = validateNameField();
-        boolean surnameValid = validateSurnameField();
-        boolean emailValid = validateEmailField();
-        boolean phoneValid = validatePhoneField();
-        boolean passwordValid = validatePasswordField();
-        boolean roleValid = validateRole();
-
-        return nameValid && surnameValid && emailValid && phoneValid && passwordValid && roleValid;
-    }
-
     @FXML
     private void handleCancelAction() {
         Stage stage = (Stage) nameField.getScene().getWindow();
@@ -330,8 +314,6 @@ public class AddUserGUI implements Initializable {
 
             if (!allValid) {
                 String message = "Please correct the following errors:\n" + errorMessages.toString();
-                errorLabel.setText("Please correct the fields highlighted in red");
-                errorLabel.setVisible(true);
                 NotificationService.info(message);
                 return;
             }
@@ -351,14 +333,11 @@ public class AddUserGUI implements Initializable {
                 NotificationService.info("User created successfully");
                 closeWindow();
             } else {
-                errorLabel.setText("Failed to create user");
-                errorLabel.setVisible(true);
+
                 NotificationService.info("Failed to create user");
             }
 
         } catch (Exception e) {
-            errorLabel.setText("Error: " + e.getMessage());
-            errorLabel.setVisible(true);
             NotificationService.info("Error: " + e.getMessage());
         }
     }

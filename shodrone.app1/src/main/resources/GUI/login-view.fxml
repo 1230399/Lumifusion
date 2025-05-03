@@ -43,7 +43,6 @@
                 </Button>
                 <BorderPane GridPane.columnIndex="1" GridPane.rowIndex="3">
                     <center>
-                        <Label fx:id="errorLabel" alignment="CENTER" contentDisplay="CENTER" text="errorlabeltext" textAlignment="CENTER" textFill="RED" visible="false" wrapText="true" BorderPane.alignment="CENTER" />
                     </center>
                 </BorderPane>
             </children>

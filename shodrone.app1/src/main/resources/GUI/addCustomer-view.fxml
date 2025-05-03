@@ -67,8 +67,35 @@
                     </children>
                 </HBox>
             <Label text="System Password:" GridPane.rowIndex="16" />
-            <TextField fx:id="passwordFieldRep" promptText="Password" GridPane.columnIndex="1" GridPane.rowIndex="16" />
+            <PasswordField fx:id="passwordFieldRep" promptText="Password" GridPane.columnIndex="1" GridPane.rowIndex="16" />
+
+                <Label fx:id="firstNameLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                       GridPane.rowIndex="7"/>
+                <Label fx:id="lastNameLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                       GridPane.rowIndex="8"/>
+                <Label fx:id="phoneLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                       GridPane.rowIndex="6"/>
+                <Label fx:id="zipLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                       GridPane.rowIndex="5"/>
+                <Label fx:id="vatLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                       GridPane.rowIndex="0"/>
+
+                <Label fx:id="repFirstNameLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                       GridPane.rowIndex="11"/>
+                <Label fx:id="repLastNameLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                       GridPane.rowIndex="12"/>
+                <Label fx:id="emailLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                       GridPane.rowIndex="14"/>
+                <Label fx:id="repPhoneLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                       GridPane.rowIndex="15"/>
+                <Label fx:id="passwordLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                       GridPane.rowIndex="16"/>
             </children>
+
+
+
+
+
 
 
             <columnConstraints>

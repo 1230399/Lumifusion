@@ -48,12 +48,9 @@ public class CustomerController {
             if (c == null) return false;
             if (r == null) return false;
             if (!c.addRepresentative(r)) return false;
-            customerRepository.save(c);
+            customerRepository.update(c);
 
-            if (!userManagementController.createUser(password, email, firstName, lastName, phoneNumber, List.of(Role.CUSTOMER)))
-                return false;
-
-            return true;
+            return userManagementController.createUser(password, email, firstName, lastName, phoneNumber, List.of(Role.CUSTOMER));
         } catch (Exception e) {
             NotificationService.error(e.getMessage());
             return false;
@@ -117,5 +114,9 @@ public class CustomerController {
             }
         }
         return null;
+    }
+
+    public boolean verifyEmail(String text) {
+        return userRepository.findAll().stream().anyMatch(user -> user.getEmail().getEmail().equals(text));
     }
 }
