@@ -2,6 +2,7 @@ package domain.drone;
 
 import domain.droneModel.DroneModel;
 import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
 
 /**

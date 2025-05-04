@@ -1,6 +1,7 @@
 package domain.valueObjects;
 
 import org.junit.Test;
+
 import static org.junit.Assert.*;
 
 public class EmailTest {
@@ -32,8 +33,8 @@ public class EmailTest {
     @Test
     public void test_null_email_throws_exception() {
         IllegalArgumentException exception = assertThrows(
-            IllegalArgumentException.class,
-            () -> new Email(null)
+                IllegalArgumentException.class,
+                () -> new Email(null)
         );
 
         assertEquals("Email cannot be null or empty.", exception.getMessage());
@@ -43,8 +44,8 @@ public class EmailTest {
     @Test
     public void test_empty_email_throws_exception() {
         IllegalArgumentException exception = assertThrows(
-            IllegalArgumentException.class,
-            () -> new Email("  ")
+                IllegalArgumentException.class,
+                () -> new Email("  ")
         );
 
         assertEquals("Email cannot be null or empty.", exception.getMessage());
@@ -54,17 +55,18 @@ public class EmailTest {
     @Test
     public void test_invalid_email_format_throws_exception() {
         IllegalArgumentException exception = assertThrows(
-            IllegalArgumentException.class,
-            () -> new Email("invalid-email")
+                IllegalArgumentException.class,
+                () -> new Email("invalid-email")
         );
 
         assertEquals("Invalid email format.", exception.getMessage());
     }
+
     @Test
     public void test_non_company_domain_email_throws_exception() {
         IllegalArgumentException exception = assertThrows(
-            IllegalArgumentException.class,
-            () -> new Email("user@otherdomain.com", true)
+                IllegalArgumentException.class,
+                () -> new Email("user@otherdomain.com", true)
         );
 
         assertEquals("Email must use the company domain: shodrone.com.", exception.getMessage());

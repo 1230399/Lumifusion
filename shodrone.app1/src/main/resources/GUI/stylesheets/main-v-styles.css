@@ -20,11 +20,11 @@
 
 .menu-btn-cstm:hover {
     -fx-background-color: #f0f0f0;
-    -fx-text-fill: rgba(29,67,132,255);
+    -fx-text-fill: rgba(29, 67, 132, 255);
 }
 
 .menu-btn-cstm:pressed {
-    -fx-background-color: rgba(29,67,132,255);
+    -fx-background-color: rgba(29, 67, 132, 255);
     -fx-text-fill: white;
 }
 
@@ -45,6 +45,7 @@
     -fx-background-color: #bfbfbf;
     -fx-text-fill: white;
 }
+
 .choice-box-cstm {
     -fx-background-color: #e6e6e6;
     -fx-border-color: #cccccc;

@@ -73,15 +73,12 @@ public class MainMenuGUI {
 
     @FXML
     void dronesAction(ActionEvent event) throws IOException {
-            GlobalGUIController.changeScene(FileLocs.DRONES);
-
         try {
             GlobalGUIController.changeScene(FileLocs.DRONES);
         } catch (IOException e) {
             NotificationService.error(e.getMessage());
             System.out.println(e.getMessage());
         }
-
     }
 
     @FXML

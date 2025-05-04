@@ -6,14 +6,11 @@ import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.Border;
-import javafx.scene.layout.BorderStroke;
-import javafx.scene.layout.BorderStrokeStyle;
-import javafx.scene.layout.BorderWidths;
-import javafx.scene.layout.CornerRadii;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import utils.NotificationService;
 import utils.UnauthorizedException;
@@ -82,8 +79,7 @@ public class LoginGUI {
                     usernameField.setBorder(ERROR_BORDER);
                     passwordField.setBorder(ERROR_BORDER);
                     showError("User is not active");
-                }
-                else {
+                } else {
                     passwordField.setBorder(ERROR_BORDER);
                     showError("Incorrect password");
                 }

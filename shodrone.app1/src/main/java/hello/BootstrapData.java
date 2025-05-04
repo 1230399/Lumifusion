@@ -3,13 +3,10 @@ package hello;
 import controller.CustomerController;
 import controller.DroneController;
 import controller.UserManagementController;
-import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
 import domain.users.Role;
 import domainDTO.CustomerDTO;
-import domainDTO.DroneModelDTO;
-import domainDTO.mapper.CustomerMapper;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -28,7 +25,7 @@ public abstract class BootstrapData {
         addDrones();
     }
 
-    protected static void addDroneTypes(){
+    protected static void addDroneTypes() {
         boolean success1 = droneController.createDroneType("Helicopter", "Have 4 rotors");
         boolean success2 = droneController.createDroneType("Quadcopter", "Have 4 rotors");
         boolean success3 = droneController.createDroneType("Fixed-wing", "Have 2 rotors");
@@ -37,7 +34,7 @@ public abstract class BootstrapData {
         boolean success6 = droneController.createDroneType("Hybrid", "Have 4 rotors and can take off and land vertically");
     }
 
-    protected static void addDroneModel(){
+    protected static void addDroneModel() {
         HashMap<Double, Double> windTolerances1 = new HashMap<>();
         windTolerances1.put(5.0, 0.5);
         windTolerances1.put(10.0, 1.0);
@@ -64,17 +61,17 @@ public abstract class BootstrapData {
         boolean success6 = droneController.createDroneModel("HybridOne400", windTolerances3, "Advanced hybrid drone with extended flight capabilities", "Hybrid");
     }
 
-    protected static void addDrones(){
-        Long id1= droneController.getAllDroneModels().get(0).getId();
-        Long id2= droneController.getAllDroneModels().get(1).getId();
-        Long id3= droneController.getAllDroneModels().get(2).getId();
-        Long id4= droneController.getAllDroneModels().get(3).getId();
+    protected static void addDrones() {
+        Long id1 = droneController.getAllDroneModels().get(0).getId();
+        Long id2 = droneController.getAllDroneModels().get(1).getId();
+        Long id3 = droneController.getAllDroneModels().get(2).getId();
+        Long id4 = droneController.getAllDroneModels().get(3).getId();
 
 
-        boolean succes1 = droneController.addDroneToInventory(id1,"AZSXD12300");
-        boolean succes2 = droneController.addDroneToInventory(id2,"AZSXD12312");
-        boolean succes3 = droneController.addDroneToInventory(id3,"AZSXD12334");
-        boolean succes4 = droneController.addDroneToInventory(id4,"SZXD1230011");
+        boolean succes1 = droneController.addDroneToInventory(id1, "AZSXD12300");
+        boolean succes2 = droneController.addDroneToInventory(id2, "AZSXD12312");
+        boolean succes3 = droneController.addDroneToInventory(id3, "AZSXD12334");
+        boolean succes4 = droneController.addDroneToInventory(id4, "SZXD1230011");
 
     }
 
@@ -137,12 +134,12 @@ public abstract class BootstrapData {
         //System.out.println("Customer 1 creation success: " + success1);
         //System.out.println("Customer 2 creation success: " + success2);
 
-        List<CustomerDTO> customers =customerController.getAllCostumers();
+        List<CustomerDTO> customers = customerController.getAllCostumers();
         //System.out.println("Number of customers found: " + customers.size());
 
         if (!customers.isEmpty()) {
             customerController.addCostumerRepresentative(customers.get(0).internID,
-                    "Ricardo", "Meireles", "CEO", "ric@gmail.com", "917634152","RicardM233!!");
+                    "Ricardo", "Meireles", "CEO", "ric@gmail.com", "917634152", "RicardM233!!");
 
             if (customers.size() > 1) {
                 customerController.addCostumerRepresentative(customers.get(1).internID,

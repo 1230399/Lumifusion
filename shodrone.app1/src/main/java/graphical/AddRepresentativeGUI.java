@@ -1,7 +1,6 @@
 package graphical;
 
 import controller.CustomerController;
-import controller.UserManagementController;
 import domain.valueObjects.Email;
 import domain.valueObjects.Name;
 import domain.valueObjects.Password;

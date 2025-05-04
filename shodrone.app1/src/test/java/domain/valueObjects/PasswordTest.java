@@ -1,6 +1,7 @@
 package domain.valueObjects;
 
 import org.junit.Test;
+
 import static org.junit.Assert.*;
 
 public class PasswordTest {
@@ -92,7 +93,7 @@ public class PasswordTest {
         assertEquals("Invalid password format", exception.getMessage());
     }
 
-        // Returns a hash code based on object identity using System.identityHashCode
+    // Returns a hash code based on object identity using System.identityHashCode
     @Test
     public void test_hash_code_uses_identity_hash_code() {
         Password password = new Password("!Secret123");
@@ -103,7 +104,7 @@ public class PasswordTest {
         assertEquals(expectedHashCode, actualHashCode);
     }
 
-        // Different Password objects with identical content return different hash codes
+    // Different Password objects with identical content return different hash codes
     @Test
     public void test_identical_passwords_have_different_hash_codes() {
         Password password1 = new Password("secret123A!");

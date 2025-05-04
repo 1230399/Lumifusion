@@ -119,12 +119,11 @@ public class UserManagementController {
     }
 
     public List<UserDTO> filterByStatus(boolean b) {
-        if (b){
+        if (b) {
             return getAllUsers().stream()
                     .filter(user -> user.isActive)
                     .toList();
-        }
-        else{
+        } else {
             return getAllUsers().stream()
                     .filter(user -> !user.isActive)
                     .toList();
@@ -133,14 +132,14 @@ public class UserManagementController {
 
     public List<UserDTO> filterByName(String nameFilter) {
         return getAllUsers().stream()
-                        .filter(user -> user.name.getFullName().toLowerCase().contains(nameFilter))
-                        .toList();
+                .filter(user -> user.name.getFullName().toLowerCase().contains(nameFilter))
+                .toList();
     }
 
     public List<UserDTO> filterByEmail(String emailFilter) {
         return getAllUsers().stream()
-                        .filter(user -> user.email.getEmail().toLowerCase().contains(emailFilter))
-                        .toList();
+                .filter(user -> user.email.getEmail().toLowerCase().contains(emailFilter))
+                .toList();
     }
 
 

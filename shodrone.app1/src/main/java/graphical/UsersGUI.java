@@ -280,14 +280,11 @@ public class UsersGUI implements Initializable {
 
     @FXML
     void dronesAction(ActionEvent event) {
-
         try {
             GlobalGUIController.changeScene(FileLocs.DRONES);
         } catch (IOException e) {
             NotificationService.error(e.getMessage());
         }
-
-
     }
 
     @FXML

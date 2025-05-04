@@ -10,8 +10,8 @@ public enum FileLocs {
     ADD_COSTUMER("/GUI/addCustomer-view.fxml", 400, 700),
     ADD_USER("/GUI/addUser-view.fxml", 400, 300),
     ADD_REP("/GUI/addRep-view.fxml", 400, 330),
-    ADD_DRONE("/GUI/addDrone-view.fxml", 600, 500),
-    ADD_MODEL("/GUI/addDroneModel-view.fxml", 600, 500);
+    ADD_DRONE("/GUI/addDrone-view.fxml", 794, 388),
+    ADD_MODEL("/GUI/addDroneModel-view.fxml", 430, 454);
 
     private final String path;
     private final int i1;

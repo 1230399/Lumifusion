@@ -1,13 +1,13 @@
 package controller;
 
 
-import domain.droneModel.DroneModel;
-import domain.droneModel.DroneType;
-import domain.droneModel.WindTolerance;
 import domain.drone.Drone;
 import domain.drone.DroneStatus;
 import domain.drone.RemovalReason;
 import domain.drone.SerialNumber;
+import domain.droneModel.DroneModel;
+import domain.droneModel.DroneType;
+import domain.droneModel.WindTolerance;
 import domainDTO.DroneDTO;
 import domainDTO.DroneModelDTO;
 import domainDTO.mapper.DroneMapper;
@@ -34,7 +34,7 @@ public class DroneController {
         this.droneTypeRepository = new DroneTypeRepository();
     }
 
-    public boolean createDroneType(String name,String description) {
+    public boolean createDroneType(String name, String description) {
         try {
             DroneType droneType = DomainFactory.createDroneType(name, description);
             if (droneType == null) {
@@ -42,7 +42,7 @@ public class DroneController {
             }
             droneTypeRepository.save(droneType);
             return true;
-        }catch (Exception e) {
+        } catch (Exception e) {
             System.out.println("Error creating drone type: " + e.getMessage());
             return false;
         }
@@ -64,7 +64,7 @@ public class DroneController {
 
             // Create the drone model
             DroneType droneType = droneTypeRepository.findByName(droneTypeName);
-            DroneModel droneModel = DomainFactory.createDroneModel(modelName, description, windTolerance,droneType);
+            DroneModel droneModel = DomainFactory.createDroneModel(modelName, description, windTolerance, droneType);
             if (droneModel != null) {
                 droneModelRepository.save(droneModel);
                 //NotificationService.info("Drone model created successfully: " + modelName);
@@ -72,7 +72,7 @@ public class DroneController {
             }
             return false;
         } catch (Exception e) {
-            System.out.println("Error creating drone model: " + modelName+" "+e.getMessage());
+            System.out.println("Error creating drone model: " + modelName + " " + e.getMessage());
             return false;
         }
     }
@@ -111,7 +111,7 @@ public class DroneController {
      * US242: Remove a drone from the inventory
      *
      * @param serialNumber The serial number of the drone to remove
-     * @param reason The reason for removal
+     * @param reason       The reason for removal
      * @return true if removed successfully, false otherwise
      */
     public boolean removeDroneFromInventory(String serialNumber, String reason) {

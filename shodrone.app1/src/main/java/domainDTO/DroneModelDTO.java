@@ -1,11 +1,8 @@
 package domainDTO;
 
 
-
 import domain.droneModel.DroneType;
 import domain.droneModel.WindTolerance;
-
-import java.util.Map;
 
 /**
  * Data Transfer Object for DroneModel entity
@@ -22,7 +19,7 @@ public class DroneModelDTO {
     public DroneModelDTO() {
     }
 
-    public DroneModelDTO(Long id, String modelName,String modelDescription, WindTolerance windTolerances,
+    public DroneModelDTO(Long id, String modelName, String modelDescription, WindTolerance windTolerances,
                          double maxSafeWindSpeed, int droneCount, DroneType type) {
         this.id = id;
         this.modelName = modelName;

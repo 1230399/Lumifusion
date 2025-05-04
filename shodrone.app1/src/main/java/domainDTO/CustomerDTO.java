@@ -21,7 +21,7 @@ public class CustomerDTO {
     }
 
     public CustomerDTO(Long internID, TypeCostumer type, StatusCostumer status, String vatNumber,
-                      String street, String city, String country,String zipCode, String phoneNumber, String name, String subName, List<RepresentativeDTO> representatives) {
+                       String street, String city, String country, String zipCode, String phoneNumber, String name, String subName, List<RepresentativeDTO> representatives) {
         this.internID = internID;
         this.type = type;
         this.status = status;

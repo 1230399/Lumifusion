@@ -1,7 +1,6 @@
 package domain.droneModel;
 
 import domain.drone.Drone;
-import domain.drone.DroneStatus;
 import domain.drone.SerialNumber;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

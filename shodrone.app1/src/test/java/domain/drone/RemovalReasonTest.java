@@ -30,8 +30,8 @@ public class RemovalReasonTest {
 
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
-            IllegalArgumentException.class,
-            () -> new RemovalReason(tooLongValue)
+                IllegalArgumentException.class,
+                () -> new RemovalReason(tooLongValue)
         );
 
         assertEquals("Removal reason must be less than 255 characters", exception.getMessage());

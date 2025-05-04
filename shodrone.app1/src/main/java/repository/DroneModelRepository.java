@@ -6,7 +6,7 @@ import jakarta.persistence.EntityManager;
 import java.util.List;
 
 public class DroneModelRepository implements Repository<DroneModel, Long> {
-        private final EntityManager entityManager = JPAUtil.getEntityManager();
+    private final EntityManager entityManager = JPAUtil.getEntityManager();
 
 
     @Override
@@ -37,8 +37,9 @@ public class DroneModelRepository implements Repository<DroneModel, Long> {
                 .getSingleResult() > 0;
     }
 
-public DroneModel findByName(String testModel) {
-    return entityManager.createQuery("SELECT d FROM DroneModel d WHERE d.name = :modelName", DroneModel.class)
-            .setParameter("modelName", testModel)
-            .getSingleResult();
-}}
+    public DroneModel findByName(String testModel) {
+        return entityManager.createQuery("SELECT d FROM DroneModel d WHERE d.name = :modelName", DroneModel.class)
+                .setParameter("modelName", testModel)
+                .getSingleResult();
+    }
+}

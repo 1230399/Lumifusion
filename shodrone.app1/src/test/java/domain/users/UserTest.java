@@ -152,19 +152,19 @@ class UserTest {
     void testEquals() {
         // Same email should be equal
         User sameEmailUser = new User(
-            new Email("test@shodrone.com"),
-            new Password("OtherPassword123!"),
-            new Name("Other", "Person"),
-            new PhoneNumber("+1", "5551234567")
+                new Email("test@shodrone.com"),
+                new Password("OtherPassword123!"),
+                new Name("Other", "Person"),
+                new PhoneNumber("+1", "5551234567")
         );
         assertEquals(user, sameEmailUser);
 
         // Different email should not be equal
         User differentEmailUser = new User(
-            new Email("different@shodrone.com"),
-            password,
-            name,
-            phoneNumber
+                new Email("different@shodrone.com"),
+                password,
+                name,
+                phoneNumber
         );
         assertNotEquals(user, differentEmailUser);
 
@@ -182,19 +182,19 @@ class UserTest {
     void testHashCode() {
         // Same email should produce same hashcode
         User sameEmailUser = new User(
-            new Email("test@shodrone.com"),
-            new Password("OtherPassword123!"),
-            new Name("Other", "Person"),
-            new PhoneNumber("+1", "5551234567")
+                new Email("test@shodrone.com"),
+                new Password("OtherPassword123!"),
+                new Name("Other", "Person"),
+                new PhoneNumber("+1", "5551234567")
         );
         assertEquals(user.hashCode(), sameEmailUser.hashCode());
 
         // Different email should produce different hashcode
         User differentEmailUser = new User(
-            new Email("different@shodrone.com"),
-            password,
-            name,
-            phoneNumber
+                new Email("different@shodrone.com"),
+                password,
+                name,
+                phoneNumber
         );
         assertNotEquals(user.hashCode(), differentEmailUser.hashCode());
     }

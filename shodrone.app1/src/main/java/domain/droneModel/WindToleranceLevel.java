@@ -12,7 +12,8 @@ public class WindToleranceLevel {
     @Column(name = "tolerance", nullable = false)
     private double tolerance;
 
-    public WindToleranceLevel() {}
+    public WindToleranceLevel() {
+    }
 
     public WindToleranceLevel(double maxWindSpeed, double tolerance) {
         this.maxWindSpeed = maxWindSpeed;

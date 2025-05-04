@@ -39,8 +39,7 @@
 
                 <Label text="Password:" GridPane.rowIndex="7"/>
                 <PasswordField fx:id="passwordFieldRep" promptText="Password" styleClass="text-field-custom"
-                           GridPane.columnIndex="1" GridPane.rowIndex="7"/>
-
+                               GridPane.columnIndex="1" GridPane.rowIndex="7"/>
 
 
                 <!-- Buttons -->

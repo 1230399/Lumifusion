@@ -1,13 +1,10 @@
 package repository;
 
 import domain.figureCategory.Category;
-import domain.costumer.Customer;
-import domain.representative.Representative;
 import jakarta.persistence.EntityManager;
 import utils.NotificationService;
 
 import java.util.List;
-import java.util.Optional;
 
 public class FigureCategoryRepository implements Repository<Category, Long> {
     private final EntityManager entityManager = JPAUtil.getEntityManager();

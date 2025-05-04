@@ -3,7 +3,6 @@ package controller;
 import domain.users.Role;
 import domain.users.User;
 import domain.valueObjects.Email;
-import org.junit.Before;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -11,7 +10,6 @@ import utils.UnauthorizedException;
 
 import java.util.List;
 
-import static javafx.beans.binding.Bindings.when;
 import static org.junit.jupiter.api.Assertions.*;
 
 
@@ -162,6 +160,7 @@ class AuthControllerTest {
         AuthController authController = new AuthController();
         assertFalse(authController.hasRole(Role.ADMIN));
     }
+
     @Test
     void testEnsurePermissionWithMultipleInvalidRoles() {
         AuthController authController = new AuthController();

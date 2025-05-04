@@ -1,9 +1,9 @@
 package repository;
 
-import domain.drone.DroneStatus;
-import domain.droneModel.DroneModel;
 import domain.drone.Drone;
+import domain.drone.DroneStatus;
 import domain.drone.SerialNumber;
+import domain.droneModel.DroneModel;
 import jakarta.persistence.EntityManager;
 
 import java.util.ArrayList;
@@ -61,7 +61,7 @@ public class DroneRepository implements Repository<Drone, Long> {
                 drones.add(drone);
             }
         }
-        return  drones;
+        return drones;
     }
 
     public boolean existsBySerialNumber(String serialNumber) {

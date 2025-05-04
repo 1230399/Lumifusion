@@ -4,7 +4,7 @@
 }
 
 .alert-dialog .button {
-    -fx-background-color:rgba(0,114,186,255);
+    -fx-background-color: rgba(0, 114, 186, 255);
     -fx-text-fill: white;
     -fx-font-weight: bold;
     -fx-border-radius: 5px;
@@ -13,9 +13,9 @@
 }
 
 .alert-dialog .button:hover {
-    -fx-background-color: rgba(0,114,186,255);
+    -fx-background-color: rgba(0, 114, 186, 255);
 }
 
 .alert-dialog .button:pressed {
-    -fx-background-color: rgba(29,67,132,255);
+    -fx-background-color: rgba(29, 67, 132, 255);
 }

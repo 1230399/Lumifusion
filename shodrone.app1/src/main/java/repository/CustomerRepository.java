@@ -54,12 +54,11 @@ public class CustomerRepository implements Repository<Customer, Long> {
     }
 
     public Optional<Object> findByVatNumber(String vatNumber) {
-        try{
+        try {
             entityManager.getTransaction().begin();
             Customer customer = entityManager.find(Customer.class, Long.parseLong(vatNumber));
             return Optional.of(customer);
-        }
-        catch (Exception e){
+        } catch (Exception e) {
             NotificationService.error(e.getMessage());
         }
         return Optional.empty();
@@ -77,4 +76,5 @@ public class CustomerRepository implements Repository<Customer, Long> {
             }
             NotificationService.error(e.getMessage());
         }
-    }}
+    }
+}

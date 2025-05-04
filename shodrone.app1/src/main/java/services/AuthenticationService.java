@@ -4,7 +4,6 @@ import domain.users.Role;
 import domain.users.User;
 import domain.valueObjects.Email;
 import repository.UserRepository;
-import utils.NotificationService;
 import utils.UnauthorizedException;
 
 import java.util.Optional;
@@ -22,7 +21,7 @@ public class AuthenticationService {
     /**
      * Authenticate a user with email and password
      *
-     * @param email    user email
+     * @param email         user email
      * @param plainPassword plain text password for authentication
      * @return true if authentication was successful
      */

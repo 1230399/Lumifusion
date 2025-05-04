@@ -1,8 +1,8 @@
 package domainDTO.mapper;
 
 
-import domain.droneModel.DroneModel;
 import domain.drone.DroneStatus;
+import domain.droneModel.DroneModel;
 import domainDTO.DroneModelDTO;
 
 import java.util.List;
@@ -30,12 +30,12 @@ public class DroneModelMapper {
                 .count();
 
         return new DroneModelDTO(
-            droneModel.getId(),
-            droneModel.getName(),
-            droneModel.getDescription(),
-            droneModel.getWindTolerance(),
-            droneModel.getWindTolerance().getMaxSafeWindSpeed(),
-            (int) activeDroneCount,
+                droneModel.getId(),
+                droneModel.getName(),
+                droneModel.getDescription(),
+                droneModel.getWindTolerance(),
+                droneModel.getWindTolerance().getMaxSafeWindSpeed(),
+                (int) activeDroneCount,
                 droneModel.getDroneType()
         );
     }

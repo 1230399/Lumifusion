@@ -5,9 +5,7 @@ import domain.drone.DroneStatus;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * DroneModel represents a specific model of drone in the system
@@ -133,7 +131,6 @@ public class DroneModel {
     public WindTolerance getWindTolerance() {
         return windTolerance;
     }
-
 
 
     public void setWindTolerance(WindTolerance windTolerance) {

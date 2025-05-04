@@ -4,6 +4,7 @@ import controller.AuthController;
 import domain.users.Role;
 import domain.valueObjects.Email;
 import utils.UnauthorizedException;
+
 import java.util.Scanner;
 
 /**
@@ -40,6 +41,7 @@ public class MenuUI {
 
     /**
      * Show login UI and process authentication
+     *
      * @return true if login was successful
      */
     private boolean doLogin() {
@@ -88,7 +90,7 @@ public class MenuUI {
         if (authController.isAuthenticated()) {
             try {
                 System.out.println("Currently logged in as: " +
-                    authController.getCurrentUser().getEmail());
+                        authController.getCurrentUser().getEmail());
                 System.out.println("Roles: " + authController.getCurrentUser().getRoles());
             } catch (Exception e) {
                 System.out.println("Error retrieving user information.");
@@ -132,7 +134,7 @@ public class MenuUI {
 
             // CRM roles can access customer management
             if (authController.hasRole(Role.CRM_MANAGER) ||
-                authController.hasRole(Role.CRM_COLLABORATOR)) {
+                    authController.hasRole(Role.CRM_COLLABORATOR)) {
                 optionCount++;
                 System.out.println(optionCount + ". Customer Management");
             }
@@ -156,7 +158,7 @@ public class MenuUI {
     /**
      * Handle the selected menu option
      *
-     * @param choice The selected option
+     * @param choice      The selected option
      * @param optionCount Total number of dynamic options
      */
     private void handleMenuOption(int choice, int optionCount) throws UnauthorizedException {
@@ -180,7 +182,7 @@ public class MenuUI {
     /**
      * Handle role-specific menu options
      *
-     * @param choice The selected option
+     * @param choice      The selected option
      * @param optionCount Total number of options
      */
     private void handleRoleSpecificOptions(int choice, int optionCount) throws UnauthorizedException {
@@ -197,7 +199,7 @@ public class MenuUI {
 
         // CRM roles - Customer Management
         if (authController.hasRole(Role.CRM_MANAGER) ||
-            authController.hasRole(Role.CRM_COLLABORATOR)) {
+                authController.hasRole(Role.CRM_COLLABORATOR)) {
             baseOption++;
             if (choice == baseOption) {
                 openCustomerManagement();
@@ -261,7 +263,7 @@ public class MenuUI {
     /**
      * Generic method to read input from console
      *
-     * @param prompt The message to display to the user
+     * @param prompt     The message to display to the user
      * @param isPassword Whether the input is a password
      * @return The entered string or null if an error occurs
      */

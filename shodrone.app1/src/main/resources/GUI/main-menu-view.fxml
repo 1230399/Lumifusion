@@ -1,85 +1,86 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-
-<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="1202.0" stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.MainMenuGUI">
-   <top>
-      <ToolBar orientation="HORIZONTAL" styleClass="toolbar">
-         <items>
-            <Button onAction="#logoutAction" styleClass="menu-btn-cstm">
-               <graphic>
-                  <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@icons/logout_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-            </Button>
-            <Button fx:id="costumBtn" onAction="#costumersAction" styleClass="menu-btn-cstm" text="Customers">
-               <graphic>
-                  <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@icons/group_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-            </Button>
-            <Button fx:id="showBtn" onAction="#showsAction" styleClass="menu-btn-cstm" text="Shows">
-               <graphic>
-                  <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@icons/theater_comedy_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-            </Button>
-            <Button fx:id="figBtn" onAction="#figuresAction" styleClass="menu-btn-cstm" text="Figures">
-               <graphic>
-                  <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@icons/menu_book_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-            </Button>
-            <Button fx:id="droneBtn" onAction="#dronesAction" styleClass="menu-btn-cstm" text="Drones">
-               <graphic>
-                  <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@icons/precision_manufacturing_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-            </Button>
-            <Button fx:id="calendarBtn" onAction="#calendarAction" styleClass="menu-btn-cstm" text="Calendar">
-               <graphic>
-                  <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@icons/calendar_month_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-            </Button>
-            <Button fx:id="userBtn" onAction="#usersAction" styleClass="menu-btn-cstm" text="Users">
-               <graphic>
-                  <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@icons/manage_accounts_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-            </Button>
-         </items>
-      </ToolBar>
-   </top>
-   <center>
-      <ImageView fitHeight="540.0" fitWidth="700.0" opacity="0.17" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
-         <image>
-            <Image url="@icons/Prancheta%2010.png" />
-         </image>
-      </ImageView>
-   </center>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.BorderPane?>
+<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="1202.0"
+            stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.MainMenuGUI">
+    <top>
+        <ToolBar orientation="HORIZONTAL" styleClass="toolbar">
+            <items>
+                <Button onAction="#logoutAction" styleClass="menu-btn-cstm">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/logout_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="costumBtn" onAction="#costumersAction" styleClass="menu-btn-cstm" text="Customers">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/group_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="showBtn" onAction="#showsAction" styleClass="menu-btn-cstm" text="Shows">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/theater_comedy_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="figBtn" onAction="#figuresAction" styleClass="menu-btn-cstm" text="Figures">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/menu_book_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="droneBtn" onAction="#dronesAction" styleClass="menu-btn-cstm" text="Drones">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/precision_manufacturing_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="calendarBtn" onAction="#calendarAction" styleClass="menu-btn-cstm" text="Calendar">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/calendar_month_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="userBtn" onAction="#usersAction" styleClass="menu-btn-cstm" text="Users">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/manage_accounts_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+            </items>
+        </ToolBar>
+    </top>
+    <center>
+        <ImageView fitHeight="540.0" fitWidth="700.0" opacity="0.17" pickOnBounds="true" preserveRatio="true"
+                   BorderPane.alignment="CENTER">
+            <image>
+                <Image url="@icons/Prancheta%2010.png"/>
+            </image>
+        </ImageView>
+    </center>
 </BorderPane>
