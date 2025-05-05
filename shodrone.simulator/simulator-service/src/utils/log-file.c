@@ -15,12 +15,8 @@ void writeInLog(char* s) {
             return;
         }
     }
-    
-    time_t now = time(NULL);
-    char timestamp[64];
-    strftime(timestamp, sizeof(timestamp), "[%d/%m/%Y %H:%M:%S] ", localtime(&now));
-    
-    fprintf(collision_log, "%s%s\n", timestamp, s);
+        
+    fprintf(collision_log, "%s\n", s);
     
     fflush(collision_log);
 }

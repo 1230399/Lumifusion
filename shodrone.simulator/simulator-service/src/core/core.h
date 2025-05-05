@@ -25,7 +25,8 @@ void alocateSpace(int gridSize);
 void allocateDrones(int droneNumber);
 void freeDrones();
 void freeSpace();
-int initializeSimulation(int droneNumber, int gridSize);
+int initializeSimulation(int droneNumber, int gridSize, int treshold);
 void cleanGrid();
+void writeGlobalInfo(int numDrones, int gridSize, int collisionThreshold);
 
 #endif
