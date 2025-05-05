@@ -1,11 +1,13 @@
 package domain.valueObjects;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
+
 import java.util.Objects;
 
 @Embeddable
 public class NumberOfDrones {
-
+    @Column
     private int value;
 
     protected NumberOfDrones() {

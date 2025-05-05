@@ -1,10 +1,10 @@
 package domain.showRequest;
 
 import domain.costumer.Customer;
+import domain.valueObjects.Description;
 import domain.valueObjects.Duration;
 import domain.valueObjects.Geolocation;
 import domain.valueObjects.NumberOfDrones;
-import domain.valueObjects.RequestDescription;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -32,7 +32,7 @@ public class ShowRequest {
     private Geolocation location;
 
     @Embedded
-    private RequestDescription description;
+    private Description description;
 
     @ElementCollection
     private List<String> figureSequence; // This stores the figures from the catalogue or custom figures
@@ -49,7 +49,7 @@ public class ShowRequest {
                        Duration duration,
                        Schedule schedule,
                        Geolocation location,
-                       RequestDescription description,
+                       Description description,
                        List<String> figureSequence,
                        String exclusivity) {
         if (customer == null || numberOfDrones == null || duration == null ||

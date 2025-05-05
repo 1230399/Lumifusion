@@ -1,10 +1,15 @@
 package domain.valueObjects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
 import java.util.Objects;
 
+@Embeddable
 public class Geolocation {
-
+    @Column
     private final double latitude;
+    @Column
     private final double longitude;
 
     public Geolocation(double latitude, double longitude) {
@@ -12,6 +17,11 @@ public class Geolocation {
             throw new IllegalArgumentException("Invalid coordinates");
         this.latitude = latitude;
         this.longitude = longitude;
+    }
+
+    public Geolocation() {
+        this.latitude = 0;
+        this.longitude = 0;
     }
 
     @Override

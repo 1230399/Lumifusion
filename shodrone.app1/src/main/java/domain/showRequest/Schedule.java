@@ -1,12 +1,17 @@
 package domain.showRequest;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Objects;
 
+@Embeddable
 public class Schedule {
-
+    @Column
     private final LocalDate date;
+    @Column
     private final LocalTime time;
 
     public Schedule(LocalDate date, LocalTime time) {
@@ -14,6 +19,11 @@ public class Schedule {
             throw new IllegalArgumentException("Schedule requires both date and time");
         this.date = date;
         this.time = time;
+    }
+
+    public Schedule() {
+        this.date = null;
+        this.time = null;
     }
 
     @Override

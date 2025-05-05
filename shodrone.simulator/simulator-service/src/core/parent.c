@@ -169,6 +169,7 @@ void handleCollisionSignal() {
 }
 
 /*
-Problemas: Estamos a fazer o handle do sinal vezes no mesmo momento. linhas 151, 143, 78, 88... mas só assum que funciona...
+Problemas: Estamos a fazer o handle do sinal vezes no mesmo momento. linhas 157, 149, 80, 90... mas só assum que funciona...
 Falta implementar o mecanismo de leitura dos scripts - esperando a resposta do prof.
+Descobrir novo sítio onde emprimir as posições dos drones a serem analisados (status).
 */

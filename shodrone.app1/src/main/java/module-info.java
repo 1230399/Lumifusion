@@ -26,4 +26,5 @@ module shodrone.app1 {
     exports graphical.master;
     opens graphical.master to javafx.fxml;
     opens domain.figureCategory;
+    opens domain.showRequest;
 }

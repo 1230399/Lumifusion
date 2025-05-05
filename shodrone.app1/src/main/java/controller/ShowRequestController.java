@@ -2,11 +2,12 @@ package controller;
 
 import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
-import domain.showRequest.*;
+import domain.showRequest.Schedule;
+import domain.showRequest.ShowRequest;
+import domain.valueObjects.Description;
 import domain.valueObjects.Duration;
 import domain.valueObjects.Geolocation;
 import domain.valueObjects.NumberOfDrones;
-import domain.valueObjects.RequestDescription;
 import repository.CustomerRepository;
 import repository.ShowRequestRepository;
 import utils.NotificationService;
@@ -50,7 +51,7 @@ public class ShowRequestController {
 
             NumberOfDrones drones = new NumberOfDrones(numberOfDrones);
             Duration duration = new Duration(durationMinutes);
-            RequestDescription description = new RequestDescription(descriptionText);
+            Description description = new Description(descriptionText);
             Geolocation location = new Geolocation(latitude, longitude);
 
             List<String> figureSequence = handleFiguresFile(figuresFile);
