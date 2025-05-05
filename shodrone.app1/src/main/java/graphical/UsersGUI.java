@@ -256,14 +256,11 @@ public class UsersGUI implements Initializable {
 
     @FXML
     void showsAction(ActionEvent event) {
-        /*
         try {
-            GlobalGUIController.changeScene(FileLocs.SHOWS);
+            GlobalGUIController.changeScene(FileLocs.SHOW);
         } catch (IOException e) {
             NotificationService.error(e.getMessage());
         }
-
-         */
     }
 
     @FXML

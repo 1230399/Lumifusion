@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="572.0" prefWidth="537.0" styleClass="root" stylesheets="@stylesheets/create-styles.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.CreateShowRequestGUI">
+   <center>
+        <GridPane alignment="CENTER" hgap="10" prefWidth="600.0" vgap="10" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+            <children>
+
+                <!-- Customer Info -->
+                <Label text="Number of drones:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="numberOfDronesLabel" promptText="Number of drones" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Duration:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+
+                <Label text="Latitude:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="latitudeLabel" promptText="Latitude" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Label text="Longitude:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+
+                <!-- Buttons -->
+                <HBox alignment="CENTER_RIGHT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="7">
+                    <children>
+                        <Button onAction="#handleCancelAction" styleClass="button-custom" text="Cancel" />
+                        <Button onAction="#continueAction" styleClass="button-custom" text="Continue" />
+                    </children>
+                </HBox>
+                <Label fx:id="vatLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <TextField fx:id="durationLabel" promptText="Duration" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <TextField fx:id="longitudeLabel" promptText="Longitude" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label text="Show date:" GridPane.rowIndex="4" />
+            <DatePicker fx:id="dateField" prefWidth="250.0" promptText="Date" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.rowIndex="4" />
+            <Label text="Description:" GridPane.rowIndex="5" />
+            <TextArea fx:id="descriptionText" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            </children>
+
+
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" maxWidth="240.0" minWidth="100.0" prefWidth="173.0" />
+                <ColumnConstraints hgrow="ALWAYS" maxWidth="1.7976931348623157E308" minWidth="110.0" prefWidth="177.0" />
+            <ColumnConstraints />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+            <RowConstraints />
+                <RowConstraints />
+            <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+            </rowConstraints>
+        </GridPane>
+   </center>
+</BorderPane>

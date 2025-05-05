@@ -209,13 +209,11 @@ public class CustomersGUI {
 
     @FXML
     void showsAction(ActionEvent event) {
-        /*
         try {
-            GlobalGUIController.changeScene(FileLocs.CUSTOMERS);
+            GlobalGUIController.changeScene(FileLocs.SHOW);
         } catch (IOException e) {
             NotificationService.error(e.getMessage());
         }
-         */
     }
 
     @FXML

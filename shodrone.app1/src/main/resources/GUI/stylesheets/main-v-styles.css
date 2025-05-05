@@ -66,11 +66,17 @@
 
 .tab-pane-custom {
     -fx-background-color: white;
+    -fx-tab-min-height: 20px; /* Reduce the height of the tab */
 }
 
 .tab-pane-custom .tab-header-background {
     -fx-background-color: white;
     -fx-border-color: #dedede; /* Added border for the header */
+}
+
+.tab-pane-custom .tab {
+    -fx-padding: 2 8; /* Match padding with toolbar buttons */
+    -fx-font-size: 12px; /* Match font size with toolbar buttons */
 }
 
 .split-pane-custom {

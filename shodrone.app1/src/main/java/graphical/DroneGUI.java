@@ -254,7 +254,11 @@ public class DroneGUI {
 
     @FXML
     void showsAction(ActionEvent event) {
-        // Implement show screen navigation when available
+        try {
+            GlobalGUIController.changeScene(FileLocs.SHOW);
+        } catch (IOException e) {
+            NotificationService.error(e.getMessage());
+        }
     }
 
     @FXML
