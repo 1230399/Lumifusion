@@ -11,6 +11,9 @@ import repository.CustomerRepository;
 import repository.ShowRequestRepository;
 import utils.NotificationService;
 
+import java.io.File;
+import java.util.List;
+
 public class ShowRequestController {
 
     private final CustomerRepository customerRepository;
@@ -28,17 +31,20 @@ public class ShowRequestController {
             String descriptionText,
             double latitude,
             double longitude,
-            Schedule schedule
+            Schedule schedule,
+            File figuresFile,
+            boolean requestNewFigure,
+            String exclusivityRequirements
     ) {
         try {
             Customer customer = customerRepository.findById(customerId);
             if (customer == null) {
-                NotificationService.error("Customer not found.");
+                NotificationService.warning("Customer does not exist.");
                 return;
             }
 
             if (customer.getStatus() == StatusCostumer.DELETED || customer.getStatus() == StatusCostumer.INFRINGEMENT) {
-                NotificationService.error("Cannot create show request for a deleted or infrigement customer.");
+                NotificationService.error("Cannot create show request for a deleted or infringement customer.");
                 return;
             }
 
@@ -47,12 +53,36 @@ public class ShowRequestController {
             RequestDescription description = new RequestDescription(descriptionText);
             Geolocation location = new Geolocation(latitude, longitude);
 
-            ShowRequest request = new ShowRequest(customer, drones, duration, schedule, location, description);
+            List<String> figureSequence = handleFiguresFile(figuresFile);
+
+            String exclusivity = handleExclusivity(requestNewFigure, exclusivityRequirements);
+
+            ShowRequest request = new ShowRequest(customer, drones, duration, schedule, location, description, figureSequence, exclusivity);
+
+            request.setStatus("pending");
+
             showRequestRepository.save(request);
-            NotificationService.info("Show request successfully registered.");
+
+            NotificationService.info("Show request successfully registered with status 'pending'.");
+            NotificationService.info("Figures requested: " + String.join(", ", request.getFigureSequence()));
+            NotificationService.info("Exclusivity requirements: " + request.getExclusivity());
 
         } catch (Exception e) {
             NotificationService.error("Failed to register show request: " + e.getMessage());
         }
+    }
+
+
+    private List<String> handleFiguresFile(File figuresFile) {
+        // Logic to read the .txt file and extract the sequence of figures
+        // For now, this will return an empty list as a placeholder
+        return List.of(); // Implement reading logic for figures here
+    }
+
+    private String handleExclusivity(boolean requestNewFigure, String exclusivityRequirements) {
+        if (requestNewFigure && exclusivityRequirements != null && !exclusivityRequirements.isBlank()) {
+            return exclusivityRequirements;
+        }
+        return "No exclusivity requested"; // Default if no exclusivity is requested
     }
 }
