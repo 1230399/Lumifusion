@@ -2,6 +2,7 @@ package hello;
 
 import controller.CustomerController;
 import controller.DroneController;
+import controller.FigureCategoryController;
 import controller.UserManagementController;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
@@ -16,6 +17,7 @@ public abstract class BootstrapData {
     private static CustomerController customerController = new CustomerController();
     private static UserManagementController userManagementController = new UserManagementController();
     private static DroneController droneController = new DroneController();
+    private static FigureCategoryController figureCategoryController = new FigureCategoryController();
 
     public static void initialize() {
         addCostumsAdnReps();
@@ -23,6 +25,26 @@ public abstract class BootstrapData {
         addDroneTypes();
         addDroneModel();
         addDrones();
+        addCategories();
+    }
+
+    private static void addCategories() {
+        figureCategoryController.addFigureCategory("Birthday");
+        figureCategoryController.addFigureCategory("Graduation");
+        figureCategoryController.addFigureCategory("Corporate");
+        figureCategoryController.addFigureCategory("Family");
+        figureCategoryController.addFigureCategory("Travel");
+        figureCategoryController.addFigureCategory("Nature");
+        figureCategoryController.addFigureCategory("Fashion");
+        figureCategoryController.addFigureCategory("Sports");
+        figureCategoryController.addFigureCategory("Pets");
+        figureCategoryController.addFigureCategory("Art");
+        figureCategoryController.addFigureCategory("Architecture");
+        figureCategoryController.addFigureCategory("Food");
+        figureCategoryController.addFigureCategory("Newborn");
+        figureCategoryController.addFigureCategory("Anniversary");
+        figureCategoryController.addFigureCategory("Music");
+        figureCategoryController.addFigureCategory("Documentary");
     }
 
     protected static void addDroneTypes() {

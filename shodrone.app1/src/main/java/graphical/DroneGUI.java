@@ -263,7 +263,11 @@ public class DroneGUI {
 
     @FXML
     void figuresAction(ActionEvent event) {
-        // Implement figures screen navigation when available
+        try {
+            GlobalGUIController.changeScene(FileLocs.FIGURE);
+        } catch (IOException e) {
+            NotificationService.error(e.getMessage());
+        }
     }
 
     @FXML

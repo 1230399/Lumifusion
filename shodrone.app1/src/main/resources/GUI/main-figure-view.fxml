@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="1202.0"
+            stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.FiguresGUI">
+    <top>
+        <ToolBar orientation="HORIZONTAL" styleClass="toolbar">
+            <items>
+                <Button onAction="#logoutAction" styleClass="menu-btn-cstm">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/logout_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="costumBtn" onAction="#costumersAction" styleClass="menu-btn-cstm" text="Customers">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/group_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="showBtn" onAction="#showsAction" styleClass="menu-btn-cstm" text="Shows">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/theater_comedy_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="figBtn" onAction="#figuresAction" styleClass="menu-btn-cstm" text="Figures">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/menu_book_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="droneBtn" onAction="#dronesAction" styleClass="menu-btn-cstm" text="Drones">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/precision_manufacturing_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="calendarBtn" onAction="#calendarAction" styleClass="menu-btn-cstm" text="Calendar">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/calendar_month_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="userBtn" onAction="#usersAction" styleClass="menu-btn-cstm" text="Users">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/manage_accounts_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+            </items>
+        </ToolBar>
+    </top>
+    <center>
+        <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+            <children>
+                <ToolBar styleClass="toolbar">
+                    <items>
+                        <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false"
+                                onAction="#addNewFigureAction" styleClass="toolbar-button" text="Add new"/>
+                        <Button fx:id="editFigure" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false"
+                                onAction="#editFigureAction" styleClass="toolbar-button" text="Edit"/>
+                        <Button fx:id="removeFigure" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false"
+                                onAction="#removeFigureAction" styleClass="toolbar-button" text="Remove"/>
+                        <TextField fx:id="searchBar" onAction="#searchBarAction" prefWidth="590.0"
+                                   promptText="Search here">
+                            <opaqueInsets>
+                                <Insets/>
+                            </opaqueInsets>
+                            <font>
+                                <Font size="12.0"/>
+                            </font>
+                        </TextField>
+                        <Button fx:id="search" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false"
+                                onAction="#searchBarAction" styleClass="toolbar-button" text="Search"/>
+                    </items>
+                </ToolBar>
+                <HBox VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox>
+                            <children>
+                                <TableView fx:id="figuresTable" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="codeColumn" editable="false" minWidth="-Infinity"
+                                                     prefWidth="110.0" resizable="false" text="Code"/>
+                                        <TableColumn fx:id="descriptionColumn" editable="false" minWidth="-Infinity"
+                                                     prefWidth="291.0" resizable="false" text="Description"/>
+                                        <TableColumn fx:id="typeColumn" editable="false" minWidth="-Infinity"
+                                                     prefWidth="133.0" resizable="false" text="Type"/>
+                                        <TableColumn fx:id="styleColumn" editable="false" minWidth="-Infinity"
+                                                     prefWidth="133.0" resizable="false" text="Style"/>
+                                        <TableColumn fx:id="categoryColumn" editable="false" minWidth="-Infinity"
+                                                     prefWidth="180.0" resizable="false" text="Category"/>
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </VBox>
+                        <VBox HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="Details">
+                                    <font>
+                                        <Font name="System Bold" size="20.0"/>
+                                    </font>
+                                    <VBox.margin>
+                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                                    </VBox.margin>
+                                </Label>
+                                <GridPane>
+                                    <children>
+                                        <Label text="Catalogue Code:"/>
+                                        <Label text="Duration:" GridPane.rowIndex="1"/>
+                                        <Label text="Version:" GridPane.rowIndex="2"/>
+                                        <Label text="DSL Version:" GridPane.rowIndex="3"/>
+                                        <Label fx:id="catalogueCodeLabel" text="nod" wrapText="true"
+                                               GridPane.columnIndex="1"/>
+                                        <Label fx:id="durationLabel" text="nod" wrapText="true" GridPane.columnIndex="1"
+                                               GridPane.rowIndex="1"/>
+                                        <Label fx:id="versionLabel" text="nod" wrapText="true" GridPane.columnIndex="1"
+                                               GridPane.rowIndex="2"/>
+                                        <Label fx:id="dslversionLabel" text="nod" wrapText="true"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                        <Label text="Creator:" GridPane.rowIndex="4"/>
+                                        <Label fx:id="creatorEmailLabel" text="nod" wrapText="true"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                                    </children>
+                                    <columnConstraints>
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="140.0"/>
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="180.0"/>
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints minHeight="-Infinity"/>
+                                        <RowConstraints vgrow="SOMETIMES"/>
+                                        <RowConstraints vgrow="SOMETIMES"/>
+                                        <RowConstraints vgrow="SOMETIMES"/>
+                                        <RowConstraints vgrow="SOMETIMES"/>
+                                    </rowConstraints>
+                                    <VBox.margin>
+                                        <Insets bottom="10.0" left="10.0" right="10.0"/>
+                                    </VBox.margin>
+                                </GridPane>
+                                <Label text="Category manager">
+                                    <font>
+                                        <Font name="System Bold" size="20.0"/>
+                                    </font>
+                                    <VBox.margin>
+                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                                    </VBox.margin>
+                                </Label>
+                                <HBox>
+                                    <children>
+                                        <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false"
+                                                onAction="#addNewCategoryAction" styleClass="toolbar-button"
+                                                text="Create new"/>
+                                        <Button fx:id="editCategory" alignment="CENTER" contentDisplay="CENTER"
+                                                mnemonicParsing="false" onAction="#editCategoryAction"
+                                                styleClass="toolbar-button" text="Edit">
+                                            <HBox.margin>
+                                                <Insets left="5.0"/>
+                                            </HBox.margin>
+                                        </Button>
+                                        <Button fx:id="disableCategory" alignment="CENTER" contentDisplay="CENTER"
+                                                mnemonicParsing="false" onAction="#disableCategoryAction"
+                                                styleClass="toolbar-button" text="Disable/Enable">
+                                            <HBox.margin>
+                                                <Insets left="5.0"/>
+                                            </HBox.margin>
+                                        </Button>
+                                    </children>
+                                    <VBox.margin>
+                                        <Insets bottom="10.0" left="10.0" right="10.0"/>
+                                    </VBox.margin>
+                                </HBox>
+                                <TableView fx:id="categoryTable">
+                                    <columns>
+                                        <TableColumn fx:id="statusCategoryColumn" editable="false" prefWidth="75.0"
+                                                     text="Status"/>
+                                        <TableColumn fx:id="categoryDesignationColumn" prefWidth="277.0"
+                                                     text="Designation"/>
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

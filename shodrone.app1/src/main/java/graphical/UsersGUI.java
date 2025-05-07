@@ -265,14 +265,11 @@ public class UsersGUI implements Initializable {
 
     @FXML
     void figuresAction(ActionEvent event) {
-        /*
         try {
-            GlobalGUIController.changeScene(FileLocs.FIGURES);
+            GlobalGUIController.changeScene(FileLocs.FIGURE);
         } catch (IOException e) {
             NotificationService.error(e.getMessage());
         }
-
-         */
     }
 
     @FXML

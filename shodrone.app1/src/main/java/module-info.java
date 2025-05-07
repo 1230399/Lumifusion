@@ -7,6 +7,7 @@ module shodrone.app1 {
     requires jakarta.cdi;
     requires org.hibernate.orm.core;
     requires jbcrypt;
+    requires java.desktop;
 
     opens graphical to javafx.fxml;
     exports graphical;

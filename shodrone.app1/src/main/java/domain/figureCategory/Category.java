@@ -29,6 +29,10 @@ public class Category {
         this.active = true;
     }
 
+    public void setDesignation(Designation designation) {
+        this.designation = designation;
+    }
+
     public Boolean isActive() {
         return active;
     }

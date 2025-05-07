@@ -13,7 +13,9 @@ public enum FileLocs {
     ADD_DRONE("/GUI/addDrone-view.fxml", 794, 388),
     ADD_MODEL("/GUI/addDroneModel-view.fxml", 430, 454),
     SHOW("/GUI/main-shows-view.fxml", 1202, 727),
-    ADD_SHOW_REQUEST("/GUI/addShowRequest-view.fxml", 537, 572);
+    ADD_SHOW_REQUEST("/GUI/addShowRequest-view.fxml", 537, 572),
+    FIGURE("/GUI/main-figure-view.fxml", 1202, 727),
+    ADD_CATEGORY("/GUI/addCategory-view.fxml", 430, 189);
 
     private final String path;
     private final int i1;

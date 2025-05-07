@@ -6,12 +6,7 @@ import graphical.master.GlobalGUIController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 
@@ -112,14 +107,11 @@ public class ShowsGUI implements Initializable {
 
     @FXML
     void figuresAction(ActionEvent event) {
-        /*
         try {
-            GlobalGUIController.changeScene(FileLocs.FIGURES);
+            GlobalGUIController.changeScene(FileLocs.FIGURE);
         } catch (IOException e) {
             NotificationService.error(e.getMessage());
         }
-
-         */
     }
 
     @FXML
