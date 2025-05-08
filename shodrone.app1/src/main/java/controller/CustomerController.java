@@ -58,13 +58,14 @@ public class CustomerController {
     }
 
     public List<CustomerDTO> getAllCostumers() {
-        //faltam tartamentos de exceções quando não há costumers
-        //Falta o DTO do Customer
         return CustomerMapper.toDTOList(customerRepository.findAll());
     }
 
     public List<RepresentativeDTO> listCustomerRepresentatives(Long cID) {
-        //faltam tartamentos de exceções quando não há o costumer, ou não tem representantes associados
+        if (customerRepository.findById(cID) == null) {
+            NotificationService.error("Customer not found");
+            return null;
+        }
         return RepresentativeMapper.toDTOList(customerRepository.findById(cID).getRepresentatives());
     }
 

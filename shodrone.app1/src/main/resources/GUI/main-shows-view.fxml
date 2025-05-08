@@ -85,7 +85,7 @@
                         <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false"
                                 onAction="#createNewRequestAction" styleClass="toolbar-button" text="Create new"/>
                         <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false"
-                                onAction="#createNewRequestAction" styleClass="toolbar-button" text="Simulate"/>
+                                onAction="#simulateAction" styleClass="toolbar-button" text="Simulate"/>
                         <TextField fx:id="searchBar" onAction="#searchBarAction" prefHeight="25.0" prefWidth="576.0"
                                    promptText="Search here">
                             <opaqueInsets>

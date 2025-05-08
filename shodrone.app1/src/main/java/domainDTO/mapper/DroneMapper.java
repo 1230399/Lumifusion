@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 /**
  * Mapper class to convert between Drone entity and DroneDTO
  */
-public class DroneMapper {
+public abstract class DroneMapper {
 
     /**
      * Convert a Drone entity to DroneDTO

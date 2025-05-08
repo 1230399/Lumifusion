@@ -1,5 +1,6 @@
 package graphical;
 
+import controller.ReportToPDF;
 import domain.users.Role;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
@@ -75,6 +76,12 @@ public class ShowsGUI implements Initializable {
     @FXML
     void searchBarAction(ActionEvent event) {
 
+    }
+
+    @FXML
+    void simulateAction(ActionEvent event) {
+        //AINDA NÃO FEITO
+        ReportToPDF.generateReport("simulate-show-" + System.currentTimeMillis() + ".pdf");
     }
 
     @FXML

@@ -18,7 +18,6 @@ public class FigureCategoryController {
     }
 
     public boolean addFigureCategory(String description) {
-        //verify if the name is unique
         if (!isDesignationUnique(description)) {
             NotificationService.warning("Category designation must be unique");
             return false;
@@ -36,7 +35,6 @@ public class FigureCategoryController {
     }
 
     public List<CategoryDTO> getFigureCategories() {
-        //faltam tartamentos de exceções quando não há categorias
         return CategoryMapper.toDTOList(figureCategoryRepository.findAll());
     }
 
@@ -108,7 +106,6 @@ public class FigureCategoryController {
 
         List<Category> existingCategories = figureCategoryRepository.findAll();
         for (Category category : existingCategories) {
-            // Comparar ignorando maiúsculas/minúsculas e espaços extras
             if (category.getDesignation().getDesignation().trim().equalsIgnoreCase(designation.trim())) {
                 return false;
             }

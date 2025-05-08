@@ -105,8 +105,8 @@ expression
     | NUMBER '*' 'PI'
     ;
 
+NUMBER: [0-9]+ ('.' [0-9]+)?;
 VERSION_NUM: [0-9]+ ('.' [0-9]+)*;
 ID: [a-zA-Z][a-zA-Z0-9]*;
-NUMBER: [0-9]+ ('.' [0-9]+)?;
 WS: [ \t\r\n]+ -> skip;
 COMMENT: '//' ~[\r\n]* -> skip;

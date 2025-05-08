@@ -1,6 +1,7 @@
 package graphical;
 
 import controller.FigureCategoryController;
+import controller.ReportToPDF;
 import domain.users.Role;
 import domainDTO.CategoryDTO;
 import graphical.master.FileLocs;
@@ -128,9 +129,15 @@ public class FiguresGUI implements Initializable {
     }
 
     @FXML
+    void simulateAction(ActionEvent event) {
+        //AINDA NAO FEITO
+        ReportToPDF.generateReport("simulate-figure-" + System.currentTimeMillis() + ".pdf");
+    }
+
+    @FXML
     void addNewCategoryAction(ActionEvent event) throws IOException {
         GlobalGUIController.openNewScene(FileLocs.ADD_CATEGORY, "Add New Category");
-        setupCategoryTable();
+        refreshCategoryTable();
     }
 
     @FXML

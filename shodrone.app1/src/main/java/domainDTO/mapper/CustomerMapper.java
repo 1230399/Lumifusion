@@ -8,7 +8,7 @@ import domainDTO.RepresentativeDTO;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class CustomerMapper {
+public abstract class CustomerMapper {
 
     /**
      * Maps a Customer entity to a CustomerDTO

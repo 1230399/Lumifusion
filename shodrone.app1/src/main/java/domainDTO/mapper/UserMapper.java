@@ -8,7 +8,7 @@ import utils.NotificationService;
 import java.util.ArrayList;
 import java.util.List;
 
-public class UserMapper {
+public abstract class UserMapper {
 
     public static UserDTO toDTO(User user) {
         try {

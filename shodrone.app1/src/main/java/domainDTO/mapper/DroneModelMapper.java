@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 /**
  * Mapper class to convert between DroneModel entity and DroneModelDTO
  */
-public class DroneModelMapper {
+public abstract class DroneModelMapper {
 
     /**
      * Convert a DroneModel entity to DroneModelDTO
