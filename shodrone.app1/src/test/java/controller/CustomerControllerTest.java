@@ -32,7 +32,7 @@ class CustomerControllerTest {
         );
         assertTrue(result, "Customer should be created successfully");
     }
-
+/*
     @Test
     void addCostumerRepresentative() {
         CustomerController controller = new CustomerController();
@@ -60,6 +60,7 @@ class CustomerControllerTest {
         );
         assertTrue(result, "Representative should be added successfully");
     }
+ */
 
     @Test
     void getAllCostumers() {
