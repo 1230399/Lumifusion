@@ -8,25 +8,25 @@ import java.util.Objects;
 @Embeddable
 public class NumberOfDrones {
     @Column
-    private int value;
+    private int nod;
 
     protected NumberOfDrones() {
     }
 
-    public NumberOfDrones(int value) {
-        if (value <= 0) {
+    public NumberOfDrones(int nod) {
+        if (nod <= 0) {
             throw new IllegalArgumentException("Number of drones must be greater than zero.");
         }
-        this.value = value;
+        this.nod = nod;
     }
 
     public boolean sameValueAs(NumberOfDrones other) {
-        return other != null && this.value == other.value;
+        return other != null && this.nod == other.nod;
     }
 
     @Override
     public String toString() {
-        return String.valueOf(value);
+        return String.valueOf(nod);
     }
 
     @Override
@@ -34,11 +34,11 @@ public class NumberOfDrones {
         if (this == o) return true;
         if (!(o instanceof NumberOfDrones)) return false;
         NumberOfDrones that = (NumberOfDrones) o;
-        return value == that.value;
+        return nod == that.nod;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(value);
+        return Objects.hash(nod);
     }
 }

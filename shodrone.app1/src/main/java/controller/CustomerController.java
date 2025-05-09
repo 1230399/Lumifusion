@@ -85,9 +85,10 @@ public class CustomerController {
     public boolean changePhoneNumber(Long cID, Long repID, String newPhoneNumber) {
         Representative r = customerRepository.getRepresentativeById(cID, repID);
         if (r != null) {
+            Long oldUID = userRepository.findByEmail(r.getEmail()).get().getId();
             if (!r.changePhoneNumber(newPhoneNumber)) return false;
             customerRepository.save(customerRepository.findById(cID));
-            if (!userManagementController.changePhone(userRepository.findByEmail(r.getEmail()).get().getId(), newPhoneNumber))
+            if (!userManagementController.changePhone(oldUID, newPhoneNumber))
                 return false;
             return true;
         } else {
@@ -98,9 +99,10 @@ public class CustomerController {
     public boolean changeEmail(Long cID, Long repID, String newMail) {
         Representative r = customerRepository.getRepresentativeById(cID, repID);
         if (r != null) {
+            Long oldUID = userRepository.findByEmail(r.getEmail()).get().getId();
             if (!r.changeEmail(newMail)) return false;
             customerRepository.save(customerRepository.findById(cID));
-            if (!userManagementController.changeEmail(userRepository.findByEmail(r.getEmail()).get().getId(), newMail))
+            if (!userManagementController.changeEmail(oldUID, newMail))
                 return false;
             return true;
         } else {

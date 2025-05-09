@@ -22,9 +22,18 @@ public class ZipCode {
         return zip;
     }
 
-    private void validateZipCode(String va) {
-        if (va == null || !va.matches("\\d{5}(-\\d{4})?")) {
-            throw new IllegalArgumentException("Invalid zip code format. Expected format: 12345 or 12345-6789");
+    /**
+     * Validates that the provided zip code is in a valid format.
+     * Valid formats are:
+     * - US format: 5 digits (12345) or 5 digits followed by hyphen and 4 digits (12345-6789)
+     * - Non-US format: 4 digits (1234) or 4 digits followed by hyphen and 3 digits (1234-567)
+     *
+     * @param zipCode the zip code to validate
+     * @throws IllegalArgumentException if the zip code format is invalid
+     */
+    private void validateZipCode(String zipCode) {
+        if (zipCode == null || !(zipCode.matches("\\d{5}(-\\d{4})?") || zipCode.matches("\\d{4}(-\\d{3})?"))) {
+            throw new IllegalArgumentException("Invalid zip code format. Expected format: 12345 or 12345-6789 or 1234 or 1234-567");
         }
     }
 
