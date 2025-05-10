@@ -41,13 +41,13 @@ shapeDeclaration
     | circumferenceDeclaration
     ;
 
-lineDeclaration: 'Line' ID '(' ID ',' ID ',' ID ')' ';';
+lineDeclaration: 'Line' ID '(' expression ',' expression ',' expression ')' ';';
 
-rectangleDeclaration: 'Rectangle' ID '(' ID ',' ID ',' ID ',' ID ')' ';';
+rectangleDeclaration: 'Rectangle' ID '(' expression ',' expression ',' expression ',' expression ')' ';';
 
-circleDeclaration: 'Circle' ID '(' ID ',' ID ',' ID ')' ';';
+circleDeclaration: 'Circle' ID '(' expression ',' expression ',' expression ')' ';';
 
-circumferenceDeclaration: 'Circumference' ID '(' ID ',' ID ',' ID ')' ';';
+circumferenceDeclaration: 'Circumference' ID '(' expression ',' expression ',' expression ')' ';';
 
 methodCall
     : ID '.' method ';'
@@ -77,13 +77,13 @@ color
     | ID
     ;
 
-move: 'move' '(' coordinate ',' expression ',' ID ')';
+move: 'move' '(' coordinate ',' expression ',' expression ')';
 
-movePos: 'movePos' '(' ID ',' ID ')';
+movePos: 'movePos' '(' expression ',' expression ')';
 
 rotate
-    : 'rotate' '(' ID ',' expression ',' expression ')'
-    | 'rotate' '(' ID ',' ID ',' expression ',' expression ')'
+    : 'rotate' '(' expression ',' expression ',' expression ')'
+    | 'rotate' '(' expression ',' expression ',' expression ',' expression ')'
     ;
 
 groupBlock: 'group' statements 'endgroup';
@@ -95,14 +95,14 @@ afterBlock: 'after' statements 'endafter';
 pauseStatement: 'pause' '(' expression ')' ';';
 
 expression
-    : NUMBER
-    | ID
-    | 'PI'
+    : '(' expression ')'
+    | '-' expression
     | expression op=('*'|'/') expression
     | expression op=('+'|'-') expression
-    | '(' expression ')'
-    | expression '*' expression
     | NUMBER '*' 'PI'
+    | 'PI'
+    | NUMBER
+    | ID
     ;
 
 NUMBER: [0-9]+ ('.' [0-9]+)?;
