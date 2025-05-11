@@ -7,15 +7,26 @@
 #include <unistd.h>
 #include <time.h>
 
+
 typedef struct {
     int x, y, z;
     long timestamp;
 } Position;
 
+typedef enum {
+    SAFE,
+    WARNING
+} DroneStatus;
+
 typedef struct {
     Position position;
+    Position *history;
+    int history_size;
+    int history_capacity;
+    DroneStatus status;
     pid_t pid;
-    int *pipe;
+    int p2c[2]; // pipe pai->filho
+    int c2p[2]; // pipe filho->pai
 } Drone;
 
 extern int ***space;
@@ -23,7 +34,7 @@ extern Drone *drones;
 
 void alocateSpace(int gridSize);
 void allocateDrones(int droneNumber);
-void freeDrones();
+void freeDrones(int droneNumber);
 void freeSpace();
 int initializeSimulation(int droneNumber, int gridSize, int treshold);
 void cleanGrid();
