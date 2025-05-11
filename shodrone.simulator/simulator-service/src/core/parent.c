@@ -92,7 +92,7 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold) {
 
             snprintf(logMessage, sizeof(logMessage), "POSITION: Drone %d is at position (%d, %d, %d) at timestamp %d.", 
                  i + 1, drones[i].position.x, drones[i].position.y, drones[i].position.z, t);
-            writeInLog(logMessage); // escreve o status no log
+            writeInLog(logMessage); // escreve o status no log - isto não será info a mais? retiramos?
         }
 
         // Sincroniza os drones para o próximo timestamp (só avança quando todos terminarem o timestamp atual)
@@ -111,6 +111,11 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold) {
     freeDrones();
     freeSpace();
     writeInLog("INFO: Simulation Completed Successfully!");
+
+    char resultMessage[100];
+    snprintf(resultMessage, sizeof(resultMessage), "SIMULATION-RESULT: Passed with %d collisions.", collisionCount);
+    writeInLog(resultMessage);
+
     return 0;
 }
 
@@ -159,11 +164,15 @@ void handleCollisionSignal() {
 
     if (collisionCount >= treshold) {
         writeInLog("ERROR: Collision threshold exceeded. Terminating simulation.");
+        
         for (int i = 0; i < droneNumber; i++) {
             kill(drones[i].pid, SIGTERM);
         }
         freeDrones();
         freeSpace();
+        char resultMessage[100];
+        snprintf(resultMessage, sizeof(resultMessage), "SIMULATION-RESULT: Failed (threshold exceeded) with %d collisions.", collisionCount);
+        writeInLog(resultMessage);
         exit(1);
     }
 }

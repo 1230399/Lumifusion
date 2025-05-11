@@ -20,7 +20,7 @@ Example:
 ./simulator-service 5 10 3
 ```
 
-This command will start the simulation with 5 drones in a 10x10x10 grid.
+This command will start the simulation with 5 drones in a 10x10x10 grid, with a 3 collision threshold.
 
 ## Logging
 The project includes a logging mechanism that records important events and errors in a report style. The logs are stored in `collision_log.log`. You can check this file for any issues or information regarding the simulation.
