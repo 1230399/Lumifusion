@@ -1,48 +1,56 @@
 package domain.valueObjects;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Embeddable;
 
+import jakarta.persistence.Embeddable;
 import java.util.Objects;
 
 @Embeddable
 public class Duration {
-    @Column
-    private int minutes;
+    private int seconds;
 
-    protected Duration() {
-    }
+    protected Duration() {} // Construtor protegido para JPA
 
-    public Duration(int minutes) {
-        if (minutes <= 0) {
-            throw new IllegalArgumentException("Duration must be greater than zero.");
+    public Duration(int seconds) {
+        if (seconds <= 0) {
+            throw new IllegalArgumentException("Duration must be positive");
         }
-        this.minutes = minutes;
+        if (seconds > 86400) { // 24 horas
+            throw new IllegalArgumentException("Duration cannot exceed 24 hours");
+        }
+        this.seconds = seconds;
     }
 
-    public boolean longerThan(Duration other) {
-        return this.minutes > other.minutes;
+    // Método de fábrica alternativo
+    public static Duration fromMinutes(int minutes) {
+        return new Duration(minutes * 60);
     }
 
-    public boolean sameValueAs(Duration other) {
-        return other != null && this.minutes == other.minutes;
+    public int getSeconds() {
+        return seconds;
     }
 
-    @Override
-    public String toString() {
-        return minutes + " minutes";
+    public int getMinutes() {
+        return seconds / 60;
     }
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof Duration)) return false;
+        if (o == null || getClass() != o.getClass()) return false;
         Duration duration = (Duration) o;
-        return minutes == duration.minutes;
+        return seconds == duration.seconds;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(minutes);
+        return Objects.hash(seconds);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%02d:%02d:%02d",
+                seconds / 3600,
+                (seconds % 3600) / 60,
+                seconds % 60);
     }
 }

@@ -1,44 +1,43 @@
 package domain.valueObjects;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
-
 import java.util.Objects;
 
 @Embeddable
 public class Description {
-    @Column
-    private final String desc;
+    private String text;
 
-    public Description(String desc) {
-        if (desc == null || desc.isBlank())
-            throw new IllegalArgumentException("Description cannot be empty");
-        this.desc = desc;
+    protected Description() {} // Construtor protegido para JPA
+
+    public Description(String text) {
+        if (text == null || text.trim().isEmpty()) {
+            throw new IllegalArgumentException("Description cannot be null or empty");
+        }
+        if (text.length() > 1000) {
+            throw new IllegalArgumentException("Description cannot exceed 1000 characters");
+        }
+        this.text = text.trim();
     }
 
-    public Description() {
-        desc = null;
-    }
-
-    public String getDescription() {
-        return desc;
-    }
-
-    @Override
-    public String toString() {
-        return desc;
+    public String getText() {
+        return text;
     }
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof Description)) return false;
+        if (o == null || getClass() != o.getClass()) return false;
         Description that = (Description) o;
-        return desc.equals(that.desc);
+        return Objects.equals(text, that.text);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(desc);
+        return Objects.hash(text);
+    }
+
+    @Override
+    public String toString() {
+        return text;
     }
 }
