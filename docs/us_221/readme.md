@@ -42,27 +42,64 @@ The customer representative will also be a user of the system (Costumer App). Th
 - **Entity:** Represents concepts with a distinct identity and lifecycle.
 - **Value Object:** Represents immutable, descriptive concepts without identity.
 - **Repository Pattern:** An abstraction layer between domain model and data storage that provides collection-like access to domain objects.
+- **Factory Pattern:** It serves to encapsulate the creation of complex objects or aggregates.
 
 ### 4.3. Acceptance Tests
 
-**Test 1:** *Verifies that it is not possible to ...* -- Acceptance Criteria: US101.1
+**Test 1:** *Verifies that it is possible to create the Representative (linked to a customer)* -- Acceptance Criteria: US221.1
 
-```
-@Test(expected = IllegalArgumentException.class)
-public void ensureXxxxYyyy() {
-	...
-}
+``` java
+    @Test
+    void addCostumerRepresentative() {
+        CustomerController controller = new CustomerController();
+        controller.createCostumer(
+                TypeCostumer.REGULAR,
+                StatusCostumer.CREATED,
+                "ES123456789",
+                "123 Main St",
+                "City",
+                "Ukraine",
+                "1234-000",
+                "123456789",
+                "John",
+                "Doe"
+        );
+        long customerId = controller.findCustomerByVat("ES123456789");
+        boolean result = controller.addCostumerRepresentative(
+                customerId,
+                "Jane",
+                "Smith",
+                "Manager",
+                "jane.smith@example.com",
+                "987654321",
+                "password12A!"
+        );
+        assertTrue(result, "Representative should be added successfully");
+    }
 ````
+
+**Test 2:** *Verify via GUI and H2 database that an error occurs if the system attempts to validate the representative's email domain (e.g., shodrone.com). Email domain validation should not be enforced.* — Acceptance Criteria: US221.2
+
+**Test 3:** *Verify via GUI and H2 database that a new system user is created for each representative added.* — Acceptance Criteria: US221.3
+
 
 ## 5. Implementation
 
-- **Artifacts used/created:** H2, Java, Costumer class, ...
-- **Commit codes:** 7c89f54; 3552818
+- **Artifacts used/created:**  
+    - **H2 Database:** For persistent storage of customer and representative data.  
+    - **Java:** Implementation language for domain and persistence logic.  
+    - **Entities and Values:**  
+        - **Customer**
+        - **Representative**
+    - **Supporting Value Objects:** `Name`, `Position`, `Email`, `PhoneNumber`, `VatNumber`, `Address`.
 
 ## 6. Integration/Demonstration
 
-- I put the paper under water to see if it would get wet.
-- Java testing.
+- **Java Testing:**  
+    The functionality is verified through automated unit and integration tests, ensuring that representatives can be added and linked to customers as specified.
+
+- **Practical Testing in the GUI:**  
+    The feature is also tested in the application's graphical user interface, confirming that CRM collaborators can register new customer representatives through the provided screens and workflows.
 
 ## 7. Observations
 

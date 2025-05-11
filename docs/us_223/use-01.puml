@@ -15,6 +15,8 @@ skinparam PackageBorderColor #87CEEB
 
     entity Email <<Value object>> {
     }
+    entity PhoneNumber <<Value object>> {
+    }
     entity Name <<Value object>> {
     }
 
@@ -23,7 +25,9 @@ package _Costumer_ <<Rectangle>>{
     }
     entity Costumer <<Entity>> <<Root>> {
     }
-    entity StatusCostumer <<Entity>> {
+    entity StatusCostumer <<Value object>> {
+    }
+    entity TypeCostumer <<Value object>> {
     }
     entity VIP {
     }
@@ -35,7 +39,7 @@ package _Costumer_ <<Rectangle>>{
     }
     entity Infrigment {
     }
-    entity Address <<Value object>> {
+    entity Address <<Entity>> {
     }
     entity Street <<Value object>> {
     }
@@ -62,17 +66,19 @@ package _Representative_ <<Rectangle>>{
     Costumer --> Address
     Costumer --> VatNumber
     Costumer --> StatusCostumer
+    Costumer --> TypeCostumer
     Costumer --> "1..*" Employee : {cascade=All}
     Costumer --> "1" PhoneNumber
     Costumer --> "1" Name
 
-    StatusCostumer <-- VIP
-    StatusCostumer <-- Regular
+    TypeCostumer <-- VIP
+    TypeCostumer <-- Regular
     StatusCostumer <-- Created
     StatusCostumer <-- Deleted
     StatusCostumer <-- Infrigment
 
     Employee --> Position
     Employee --> "1" Email
-    Employee --> Name
+    Employee --> "1" PhoneNumber
+    Employee --> "1" Name
 @enduml

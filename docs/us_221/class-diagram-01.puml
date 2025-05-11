@@ -12,58 +12,75 @@ package UI {
     }
 }
 
-package Controller {
-    class RepresentativeController {
-        + getCustomerList(): List<Customer>
-        + addRepresentative(customerId, name, email, vat, position): Representative
+package controller {
+    class CustomerController {
+        - customerRepository: CustomerRepository
+        - userManagementController: UserManagementController
+        - userRepository: UserRepository
+        + createCostumer(type, status, vatNumber, street, city, country, zipCode, phoneNumber, fname, lname): boolean
+        + addCostumerRepresentative(cID, firstName, lastName, position, email, phoneNumber, password): boolean
+        + getAllCostumers(): List<CustomerDTO>
+        + listCustomerRepresentatives(cID): List<RepresentativeDTO>
+        + deativateRepresentative(cID, repID): boolean
+        + changePhoneNumber(cID, repID, newPhoneNumber): boolean
+        + changeEmail(cID, repID, newMail): boolean
+        + findCustomerByVat(vatNumber): Long
+        + verifyEmail(text): boolean
     }
 }
 
-package Repository {
+package repository {
     interface Repository<T, ID> {
         + findById(ID): T
         + findAll(): List<T>
         + save(T): void
+        + update(T): void
     }
-
-    class RepositoryManager {
-        - instance: RepositoryManager
-        + getInstance(): RepositoryManager
-        + getCustomerRepository(): CustomerRepository
-        + getUserRepository(): UserRepository
-    }
-
     class CustomerRepository implements Repository {
-        + getAllCustomers(): List<Customer>
-        + getCustomerById(customerId): Customer
+        + findById(id): Customer
+        + findAll(): List<Customer>
         + save(customer): void
-    }
-
-    class UserRepository implements Repository {
-        + checkIfEmailExists(email): boolean
-        + createCustomerAppUser(representative): void
+        + update(customer): void
+        + getRepresentativeById(cID, repID): Representative
     }
 }
 
-package _Customer {
+package domain.costumer {
     class Customer {
-        - internID: int
-        - status: StatusCustomer
+        - internID: Long
+        - type: TypeCostumer
+        - status: StatusCostumer
+        - vatNumber: VatNumber
         - address: Address
-        - phone: PhoneNumber
+        - phoneNumber: PhoneNumber
         - name: Name
-        - vat: VatNumber
         - representatives: List<Representative>
-        + addRepresentative(name, email, vat, position): Representative
-        + validateRepresentative(rep): boolean
+        + addRepresentative(a: Representative): boolean
+        + getInternID(): Long
+        + getRepresentatives(): List<Representative>
+        + getName(): Name
+        + getPhoneNumber(): PhoneNumber
+        + getAddress(): Address
+        + getVatNumber(): VatNumber
+        + getStatus(): StatusCostumer
+        + getType(): TypeCostumer
     }
 
-    enum StatusCustomer {
-        VIP
-        REGULAR
-        CREATED
-        DELETED
+    enum StatusCostumer {
+        CREATED;
+        DELETED;
         INFRINGEMENT
+    }
+
+    enum TypeCostumer {
+        VIP;
+        REGULAR
+    }
+
+    class VatNumber {
+        - vat: String
+        + isValid(): boolean
+        + getVat(): String
     }
 
     class Address {
@@ -76,75 +93,85 @@ package _Customer {
     class City {
         - city: String
     }
-
     class ZipCode {
         - zip: String
     }
-
     class Street {
         - street: String
     }
-
     class Country {
-        - country: String
-    }
-
-    class VatNumber {
-        - number: String
-        + isValid(): boolean
+        - country: CountryEnum
+        + getCountry(): CountryEnum
+        enum CountryEnum
     }
 }
 
-package _Representative {
+package domain.representative {
     class Representative {
-        - internID: int
+        - internID: Long
         - name: Name
-        - email: Email
         - position: Position
-        - phone: PhoneNumber
-        - active: Boolean
-        + create(name, email, vat, position): Representative
+        - email: Email
+        - phoneNumber: PhoneNumber
+        - active: boolean
+        + disableEmployee(): void
+        + changeEmail(email: String): boolean
+        + changePhoneNumber(phoneNumber: String): boolean
+        + getInternID(): Long
+        + getEmail(): Email
+        + getName(): Name
+        + getPosition(): Position
+        + getPhoneNumber(): PhoneNumber
+        + isActive(): boolean
     }
-
     class Position {
         - position: String
+        + getPosition(): String
     }
 }
-class Email {
-    - mail: String
-    + isValid(): boolean
+
+package domain.valueObjects {
+    class Name {
+        - firstName: String
+        - lastName: String
+        + getFirstName(): String
+        + getLastName(): String
+        + getFullName(): String
+        + isValid(): boolean
+    }
+    class Email {
+        - email: String
+        + isValid(): boolean
+        + getEmail(): String
+    }
+    class PhoneNumber {
+        - number: String
+        + getNumber(): String
+        + isValid(): boolean
+    }
+
 }
-
-class Name {
-    - name: String
-    + isValid(): boolean
-}
-
-class PhoneNumber {
-    - number: int
-    + isValid(): boolean
-}
-
-
 
 ' Relationships
-AddRepresentativeUI ..> RepresentativeController: uses
-RepresentativeController ..> RepositoryManager: uses
-RepresentativeController ..> Customer: uses
-RepositoryManager "1" --> "1" CustomerRepository: manages
-RepositoryManager "1" --> "1" UserRepository: manages
-Customer "1" o-- "*" Representative: has
-Customer ..> StatusCustomer
+AddRepresentativeUI ..> CustomerController: uses
+CustomerController ..> CustomerRepository
+CustomerController ..> Customer
+CustomerRepository "1" --> "*" Customer
+Customer "1" o-- "*" Representative
+Customer ..> StatusCostumer
+Customer ..> TypeCostumer
 Customer ..> Name
 Customer ..> PhoneNumber
-Representative ..> PhoneNumber
-Customer "1" --> "1" Address: has
+Customer ..> Address
+Customer ..> VatNumber
 Address ..> Street
 Address ..> Country
 Address ..> City
 Address ..> ZipCode
-Customer ..> VatNumber
 Representative ..> Email
 Representative ..> Position
 Representative ..> Name
+Representative ..> PhoneNumber
+Representative ..> Customer
+
 @enduml
