@@ -29,13 +29,17 @@ package _Users_ {
 
 package Repository{
 
+    interface Repository<T, ID> {
+        + findById(ID): T
+        + findAll(): List<T>
+        + save(T): void
+    }
+
     class RepositoryManager {
-        - instance: RepositoryManager
-        + getInstance(): RepositoryManager
-        + getUserRepository(): JpaUserRepository
+        + getUserRepository(): UserRepository
     }
 
-    interface UserRepository {
+    interface UserRepository implements Repository {
         +add(user: User): User
         +findByEmail(email: Email): Optional<User>
         +findAll(): List<User>
@@ -43,43 +47,8 @@ package Repository{
         +exists(Email: email): boolean
     }
 
-    class JpaUserRepository {
-        +add(user: User): User
-        +update(User: user):User
-        +findByEmail(email: Email): Optional<User>
-        +findAll(): List<User>
-        +exists(Email: email): boolean
-        }
-
-    abstract JpaRepository {
-        - em: EntityManager
-        +update(entity: T): T
-        +add(entity: T): T
-        +EntityManager(): EntityManager
-    }
-
 }
 
-package Mapper{
-
-    class UserMapper {
-        +toEntity(dto: UserDTO): User
-    }
-
-}
-
-package DTO{
-
-    class UserDTO {
-    -id: Long
-    -email: Email
-    -name: Name
-    -phoneNumber: PhoneNumber
-    -password: String
-    -active: boolean
-    +addRole(role: Role): void
-    }
- }
 package UI{
 
     class RegisterUserUI {
@@ -91,30 +60,18 @@ package UI{
 package Controller{
 
     class RegisterUserController {
-        +isAuthorizedToRegisterUsers(): boolean
-        +registerUser(userDTO: UserDTO): boolean
-        +createDto((email: Email, name: Name, phoneNumber: PhoneNumber, password: Password): UserDTO
+        +createUser(String password, String email, String name, String surname, String phoneNumber): boolean
         }
 }
 
-package Service{
+package Factory{
 
-    class AuthorizationService {
-        +hasPermission(user: User, operation: String): boolean
-        +authorize(role: String): boolean
+    class DomainFactory {
+        +createUser(String password, String email, String name, String surname, String phoneNumber): User
     }
 
 }
 
-package Configuration{
-
-    class SecurityConfig {
-        +configureAuthentication(): void
-        +configureAuthorization(): void
-        +passwordEncoder(): PasswordEncoder
-        +securityFilterChain(): FilterChain
-    }
-}
 
 
     class Email {
@@ -139,18 +96,12 @@ User ..> Name
 User ..> PhoneNumber
 
 RegisterUserUI "1" --> "1" RegisterUserController : uses
-RegisterUserController -> AuthorizationService : uses
 
-RegisterUserController -> UserDTO : creates
-RegisterUserController -> UserMapper : uses
-UserMapper -> User : creates
+RegisterUserController -> DomainFactory : uses
+DomainFactory -> User : creates
 
-JpaUserRepository -> User : has
+UserRepository -> User : has
+RepositoryManager -> UserRepository
 
-RepositoryManager "1" --> "1" JpaUserRepository: manages
-JpaUserRepository -> JpaRepository: extends
-JpaUserRepository -> UserRepository : implements
-AuthorizationService ..> Role : checks
-SecurityConfig ..> AuthorizationService : configure
 
 @enduml

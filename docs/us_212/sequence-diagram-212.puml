@@ -4,7 +4,6 @@ actor "User" as user
 participant ":UserManagementUI" as ui
 participant ":UserManagementController" as controller
 participant ":UserRepository" as repo
-participant ":AuthorizationService" as service
 participant ":UserMapper" as mapper
 participant ":User" as USER
 participant ":UserDTO" as userDto
@@ -19,11 +18,6 @@ activate user
         ui -> controller : getAllUsers()
         activate controller
 
-            controller -> service: isAuthorizedForUserManagement()
-            activate service
-
-            service --> controller: true
-            deactivate service
 
 
             controller -> repo: findAll()

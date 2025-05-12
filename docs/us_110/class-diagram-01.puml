@@ -89,6 +89,9 @@ package _Costumer_ <<Rectangle>> {
         +getRepresentant(): Employee
     }
 
+    entity TypeCostumer <<Value object>> {
+    }
+
     entity VatNumber <<Value object>> {
     }
     entity StatusCostumer <<Entity>> {
@@ -318,19 +321,20 @@ Costumer --> Address
 Costumer --> VatNumber
 Costumer --> StatusCostumer
 Costumer ---> "1..*" Employee : {cascade=All}
-'addRepresentant()
 Costumer ---> "1" PhoneNumber
 Costumer ---> "1" Name
+Costumer --> TypeCostumer
 
-StatusCostumer --> VIP
-StatusCostumer --> Regular
-StatusCostumer --> Created
-StatusCostumer --> Deleted
-StatusCostumer --> Infringement
+TypeCostumer <-- VIP
+TypeCostumer <-- Regular
+StatusCostumer <-- Created
+StatusCostumer <-- Deleted
+StatusCostumer <-- Infringement
 
 Employee --> Position
 Employee ---> "1" Email
 Employee ---> "1" Name
+Employee ---> "1" PhoneNumber
 
 Costumer "1" <--- ShowRequest : {StatusCostumer!=(Deleted&&Infringment)}
 ShowRequest --> RequestDescription

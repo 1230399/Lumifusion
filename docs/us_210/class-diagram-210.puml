@@ -29,33 +29,22 @@ package _Users_ {
 
 package Repository{
 
+    interface Repository<T, ID> {
+        + findById(ID): T
+        + findAll(): List<T>
+        + save(T): void
+    }
+
     class RepositoryManager {
-        - instance: RepositoryManager
-        + getInstance(): RepositoryManager
-        + getUserRepository(): JpaUserRepository
+        + getUserRepository(): UserRepository
     }
 
-    interface UserRepository {
+    interface UserRepository implements Repository {
         +add(user: User): User
         +findByEmail(email: Email): Optional<User>
         +findAll(): List<User>
         +update(User: user):User
         +exists(Email: email): boolean
-    }
-
-    class JpaUserRepository {
-        +add(user: User): User
-        +update(User: user):User
-        +findByEmail(email: Email): Optional<User>
-        +findAll(): List<User>
-        +exists(Email: email): boolean
-        }
-
-    abstract JpaRepository {
-        - em: EntityManager
-        +update(entity: T): T
-        +add(entity: T): T
-        +EntityManager(): EntityManager
     }
 
 }
@@ -90,16 +79,13 @@ package Service{
         +authorize(role: String): boolean
     }
 
-}
-
-package Configuration{
-
-    class SecurityConfig {
-        +configureAuthentication(): void
-        +configureAuthorization(): void
-        +passwordEncoder(): PasswordEncoder
-        +securityFilterChain(): FilterChain
+    class UserSessionService {
+        +login(): void
+        +logout(): void
+        +getCurrentUser(): User
+        +isAuthenticated(): boolean
     }
+
 }
 
 
@@ -128,15 +114,13 @@ LoginUI "1" --> "1" LoginController : uses
 LoginController ..> AuthenticationService : uses
 LoginController ..> AuthorizationService : uses
 
-JpaUserRepository -> User : has
+UserRepository -> User : has
+RepositoryManager -> UserRepository
 
-RepositoryManager "1" --> "1" JpaUserRepository: manages
-JpaUserRepository -> JpaRepository: extends
-JpaUserRepository -> UserRepository : implements
+UserSessionService ..> AuthenticationService : uses
+UserSessionService ..> AuthorizationService : uses
 AuthenticationService ..> User : autentica
-AuthenticationService ..> JpaUserRepository : use
+AuthenticationService ..> UserRepository : use
 AuthorizationService ..> Role : checks
-SecurityConfig ..> AuthenticationService : configura
-SecurityConfig ..> AuthorizationService : configura
 
 @enduml

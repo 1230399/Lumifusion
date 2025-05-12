@@ -1,30 +1,58 @@
 @startuml US210_Sequence_Diagram
 
 actor "User" as user
-participant "LoginUI" as ui
-participant "LoginController" as controller
+participant "UI" as ui
+participant "AuthController" as controller
+participant "UserSessionService" as sessionService
+participant "AuthorizationService" as authzService
+
 participant "AuthenticationService" as authService
 
 
 activate user
 
-    user -> ui : Insert email and password
+    user -> ui : try to access a system function
     activate ui
 
-        ui -> controller**: create
-        ui -> controller : authenticateLogin(email, password)
-        activate controller
 
-                controller -> authService : authenticate(email, password)
+        ui -> controller**: create
+       ui -> controller: ensurePermission(Role...)
+       activate controller
+
+            controller -> sessionService : isAuthenticated()
+            activate sessionService
+
+                sessionService -> authService : isAuthenticated()
                 activate authService
 
-            authService --> controller : authentication result
-            deactivate authService
+                authService --> sessionService : true
+                deactivate authService
 
-            controller --> ui : return result
-        deactivate controller
-    ui --> user : login successful
+            sessionService --> controller: true
+            deactivate sessionService
+
+            controller -> sessionService : hasRole(RoleNecessary)
+            activate sessionService
+
+                sessionService -> authzService: hasRole(RoleNecessary)
+                activate authzService
+
+                authzService -> authService: hasRole(RoleNecessary)
+                activate authService
+
+                authService --> authzService : true
+                deactivate authService
+
+            authzService --> sessionService : true
+            deactivate authzService
+
+            sessionService --> controller : true
+            deactivate sessionService
+
+            controller --> ui : access granted
+            deactivate controller
+
+       ui --> user : access granted
     deactivate ui
 
-deactivate user
 @enduml

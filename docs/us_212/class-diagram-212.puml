@@ -29,36 +29,25 @@ package _Users_ {
 
 package Repository{
 
+    interface Repository<T, ID> {
+        + findById(ID): T
+        + findAll(): List<T>
+        + save(T): void
+    }
+
     class RepositoryManager {
-        - instance: RepositoryManager
-        + getInstance(): RepositoryManager
-        + getUserRepository(): JpaUserRepository
+        + getUserRepository(): UserRepository
     }
 
-    interface UserRepository {
+    interface UserRepository implements Repository {
         +add(user: User): User
         +findByEmail(email: Email): Optional<User>
         +findAll(): List<User>
         +update(User: user):User
         +exists(Email: email): boolean
     }
-
-    class JpaUserRepository {
-        +add(user: User): User
-        +update(User: user):User
-        +findByEmail(email: Email): Optional<User>
-        +findAll(): List<User>
-        +exists(Email: email): boolean
-        }
-
-    abstract JpaRepository {
-        - em: EntityManager
-        +update(entity: T): T
-        +add(entity: T): T
-        +EntityManager(): EntityManager
-    }
-
 }
+
 
 package Mapper{
 
@@ -97,33 +86,13 @@ package Controller{
             +enableUser(id: Long): boolean
             +disableUser(id: Long): boolean
 
-        }
-}
-
-package Service{
-
-    class AuthorizationService {
-        +hasPermission(user: User, operation: String): boolean
-        +authorize(role: String): boolean
-    }
-
-}
-
-package Configuration{
-
-    class SecurityConfig {
-        +configureAuthentication(): void
-        +configureAuthorization(): void
-        +passwordEncoder(): PasswordEncoder
-        +securityFilterChain(): FilterChain
     }
 }
 
-
-    class Email {
+class Email {
         -value: String
         +validate(): boolean
-    }
+}
 
     class Name {
         -value: String
@@ -136,24 +105,21 @@ package Configuration{
     }
 
 
+
+
+
+
 User "1" *-- "1..*" Role : has
 User ..> Email
 User ..> Name
 User ..> PhoneNumber
 
 UserManagementUI "1" --> "1" UserManagementController : uses
-UserManagementController -> AuthorizationService : uses
 
 UserManagementController -> UserDTO : creates
 UserManagementController -> UserMapper : uses
 UserMapper -> User : creates
 
-JpaUserRepository -> User : has
-
-RepositoryManager "1" --> "1" JpaUserRepository: manages
-JpaUserRepository -> JpaRepository: extends
-JpaUserRepository -> UserRepository : implements
-AuthorizationService ..> Role : checks
-SecurityConfig ..> AuthorizationService : configure
-
+UserRepository -> User : has
+RepositoryManager -> UserRepository
 @enduml

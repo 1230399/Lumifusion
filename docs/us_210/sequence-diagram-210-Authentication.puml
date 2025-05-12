@@ -1,38 +1,64 @@
 @startuml US210_Sequence_Diagram
 
 actor "User" as user
-participant "UserManagementUI" as ui
-participant "UserManagementController" as controller
+participant "UI" as ui
+participant "AuthController" as controller
+participant "UserSessionService" as userSessionService
 participant "AuthenticationService" as authService
-participant "AuthorizationService" as authzService
+participant "UserRepository" as userRepo
+participant "User" as u
 
 
 activate user
 
-    user -> ui : try to access a system function
+    user -> ui : Insert email and password
     activate ui
 
-
         ui -> controller**: create
-       ui -> controller: isAuthorizedForUserManagement()
-       activate controller
+        ui -> controller : login(email, password)
+        activate controller
 
-            controller -> authService : getCurrentUser()
-            activate authService
+            controller -> userSessionService : authenticate(email, password)
+            activate userSessionService
 
-                authService --> controller : user
+                userSessionService -> authService : authenticate(email, password)
+                activate authService
+
+                authService -> userRepo: findByEmail(email)
+                activate userRepo
+
+                userRepo --> authService : user
+                deactivate userRepo
+
+                authService -> u : isActive()
+                activate u
+
+                u --> authService : true
+                deactivate u
+
+                authService -> u: getPassword()
+                activate u
+
+                u --> authService : password
+                deactivate u
+
+                authService -> password: checkPassword(password)
+                activate password
+
+                password --> authService : true
+                deactivate password
+
+                authService --> userSessionService : authentication result
                 deactivate authService
 
-            controller -> authzService : hasPermission(user, "USER_MANAGEMENT")
-            activate authzService
+            userSessionService --> controller : authentication result
+            deactivate userSessionService
 
-                authzService --> controller : true
-                deactivate authzService
 
-            controller --> ui : access granted
-            deactivate controller
-
-       ui --> user : access granted
+            controller --> ui : return result
+        deactivate controller
+    ui --> user : login successful
     deactivate ui
 
+deactivate user
 @enduml

@@ -3,11 +3,9 @@
 actor "User" as user
 participant ":RegisterUserUI" as ui
 participant ":RegisterUserController" as controller
+participant ":DomainFactory" as factory
 participant ":UserRepository" as repo
-participant ":AuthorizationService" as service
-participant ":UserMapper" as mapper
 participant ":User" as USER
-participant ":UserDTO" as userDto
 
 
 activate user
@@ -15,45 +13,28 @@ activate user
     user -> ui : Insert user details
     activate ui
 
-        ui -> controller**: create
-        ui -> controller : createDto(email, name, password, phoneNumber)
-        activate controller
+    ui -> controller**: create
 
-            controller -> userDto**: create
-            activate userDto
-
-            userDto --> controller: userDto
-            deactivate userDto
-
-            controller --> ui : userDto
-            deactivate controller
-
-    ui -> controller : registerUser(userDto)
+    ui -> controller : createUser(String password, String email, String name, String surname, String phoneNumber, List<Role> roles)
     activate controller
 
-        controller -> service: isAuthorizedToRegisterUsers()
-        activate service
-
-        service --> controller: true
-        deactivate service
-
-        controller -> repo: exists(userDto.email)
+        controller -> repo: exists(email)
         activate repo
 
         repo -> controller: false
         deactivate repo
 
-        controller -> mapper: toEntity(userDto)
-        activate mapper
+        controller -> factory: createUser(String password, String email, String name, String surname, String phoneNumber)
+        activate factory
 
-            mapper -> USER**: create
+            factory -> USER**: create
             activate USER
 
-            USER --> mapper: user
+            USER --> factory: user
             deactivate USER
 
-        mapper --> controller: user
-        deactivate mapper
+        factory --> controller: user
+        deactivate factory
 
         controller -> repo: add(user)
         activate repo
