@@ -4,10 +4,13 @@ import controller.CustomerController;
 import controller.DroneController;
 import controller.FigureCategoryController;
 import controller.UserManagementController;
+import controller.FigureCatalogueController;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
 import domain.users.Role;
 import domainDTO.CustomerDTO;
+import domain.catalogue.Figure;
+
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -18,6 +21,7 @@ public abstract class BootstrapData {
     private static UserManagementController userManagementController = new UserManagementController();
     private static DroneController droneController = new DroneController();
     private static FigureCategoryController figureCategoryController = new FigureCategoryController();
+
 
     public static void initialize() {
         addCostumsAdnReps();
@@ -171,4 +175,5 @@ public abstract class BootstrapData {
             System.out.println("No customers were created, cannot add representatives.");
         }
     }
+
 }

@@ -29,4 +29,5 @@ module shodrone.app1 {
     opens domain.figureCategory;
     opens domain.showRequest;
     opens repository.interfaces;
+    opens domain.catalogue;
 }

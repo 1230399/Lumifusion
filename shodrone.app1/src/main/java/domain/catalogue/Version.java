@@ -1,11 +1,13 @@
 package domain.catalogue;
 
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import java.util.Objects;
 
 @Embeddable
 public class Version {
+    @Column
     private final String version;
 
     protected Version() {

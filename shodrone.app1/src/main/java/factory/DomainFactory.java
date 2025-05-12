@@ -1,5 +1,6 @@
 package factory;
 
+import domain.catalogue.*;
 import domain.costumer.*;
 import domain.drone.Drone;
 import domain.drone.SerialNumber;
@@ -13,10 +14,7 @@ import domain.figureCategory.Designation;
 import domain.representative.Position;
 import domain.representative.Representative;
 import domain.users.User;
-import domain.valueObjects.Email;
-import domain.valueObjects.Name;
-import domain.valueObjects.Password;
-import domain.valueObjects.PhoneNumber;
+import domain.valueObjects.*;
 import utils.NotificationService;
 
 import java.util.ArrayList;
@@ -216,6 +214,20 @@ public abstract class DomainFactory {
             return new DroneType(name, description);
         } catch (Exception e) {
             NotificationService.error("Error creating drone type: " + e.getMessage());
+            return null;
+        }
+    }
+    public static Figure createFigure(String strCatalogCode, String strVersion, FigureStyle figureStyle, FigureType figureType, String strDescription, int IntDuration, String strDslCode, String strDslVersion, List <Category> listCategory, Customer customer) {
+        try {
+            CatalogCode catalogCode = new CatalogCode(strCatalogCode);
+            Version version = new Version(strVersion);
+            Description description = new Description(strDescription);
+            Duration duration = new Duration(IntDuration);
+            DSLCode dslCode =  new DSLCode(strDslCode);
+            DSLVersion dslVersion = new DSLVersion(strDslVersion);
+            return  new Figure(catalogCode,version,figureStyle,figureType,description,duration,dslCode,dslVersion,listCategory,customer);
+        }catch (Exception e) {
+            NotificationService.error("Error creating figure: " + e.getMessage());
             return null;
         }
     }

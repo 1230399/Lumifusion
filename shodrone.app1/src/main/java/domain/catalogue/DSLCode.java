@@ -1,10 +1,12 @@
 package domain.catalogue;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import java.util.Objects;
 
 @Embeddable
 public class DSLCode {
+    @Column
     private final String code;
 
     protected DSLCode() {

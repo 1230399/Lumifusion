@@ -28,8 +28,7 @@ public class HelloWorld extends Application {
 
     public static void main(String[] args) {
         enableFileLogs();
-        BootstrapData.initialize();
-        launch();
+        BootstrapData.initialize();        launch();
     }
 
     private static void enableFileLogs() {

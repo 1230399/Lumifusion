@@ -1,6 +1,7 @@
 package domain.catalogue;
 
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import java.util.Objects;
 import java.util.regex.Pattern;
@@ -8,6 +9,7 @@ import java.util.regex.Pattern;
 @Embeddable
 public class CatalogCode {
     private static final Pattern CODE_PATTERN = Pattern.compile("^[A-Z]{3}-\\d{4}$");
+    @Column
     private final String code;
 
     protected CatalogCode() {
