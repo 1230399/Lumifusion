@@ -33,6 +33,7 @@ public class Figure {
     @Column
     private DSLVersion dslVersion;
     @Column
+    @ManyToMany
     private List<Category> category;
     @ManyToOne
     private Customer customer;

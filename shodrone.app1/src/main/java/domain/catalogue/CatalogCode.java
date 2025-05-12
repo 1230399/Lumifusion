@@ -10,21 +10,21 @@ import java.util.regex.Pattern;
 public class CatalogCode {
     private static final Pattern CODE_PATTERN = Pattern.compile("^[A-Z]{3}-\\d{4}$");
     @Column
-    private final String code;
+    private final String ccode;
 
     protected CatalogCode() {
-        this.code = null;
+        this.ccode = null;
     }
 
-    public CatalogCode(String code) {
-        if (!CODE_PATTERN.matcher(code).matches()) {
+    public CatalogCode(String ccode) {
+        if (!CODE_PATTERN.matcher(ccode).matches()) {
             throw new IllegalArgumentException("Catalog code must follow the pattern XXX-1234");
         }
-        this.code = code;
+        this.ccode = ccode;
     }
 
-    public String getCode() {
-        return code;
+    public String getCcode() {
+        return ccode;
     }
 
     @Override
@@ -32,16 +32,16 @@ public class CatalogCode {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         CatalogCode that = (CatalogCode) o;
-        return Objects.equals(code, that.code);
+        return Objects.equals(ccode, that.ccode);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(code);
+        return Objects.hash(ccode);
     }
 
     @Override
     public String toString() {
-        return code;
+        return ccode;
     }
 }

@@ -8,21 +8,21 @@ import java.util.Objects;
 @Embeddable
 public class Version {
     @Column
-    private final String version;
+    private final String valueVersion;
 
     protected Version() {
-        this.version = null;
+        this.valueVersion = null;
     }
 
-    public Version(String version) {
-        if (version == null || version.isBlank()) {
+    public Version(String valueVersion) {
+        if (valueVersion == null || valueVersion.isBlank()) {
             throw new IllegalArgumentException("Version cannot be null or empty");
         }
-        this.version = version;
+        this.valueVersion = valueVersion;
     }
 
-    public String getVersion() {
-        return version;
+    public String getValueVersion() {
+        return valueVersion;
     }
 
     @Override
@@ -30,16 +30,16 @@ public class Version {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Version that = (Version) o;
-        return Objects.equals(version, that.version);
+        return Objects.equals(valueVersion, that.valueVersion);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(version);
+        return Objects.hash(valueVersion);
     }
 
     @Override
     public String toString() {
-        return version;
+        return valueVersion;
     }
 }

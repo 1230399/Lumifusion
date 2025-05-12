@@ -19,6 +19,7 @@ public class Representative {
     @Column
     private PhoneNumber phoneNumber;
     @Column
+    @Enumerated(EnumType.STRING)
     private Status active;
 
     public Representative() {

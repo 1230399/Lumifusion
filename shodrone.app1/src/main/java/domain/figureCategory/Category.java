@@ -11,6 +11,7 @@ public class Category {
     @Column
     private Designation designation;
     @Column
+    @Enumerated(EnumType.STRING)
     private Status active;
 
     public Category() {
