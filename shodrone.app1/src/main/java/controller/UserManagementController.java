@@ -36,7 +36,7 @@ public class UserManagementController {
                     user.addRole(role);
                 }
 
-                userRepository.add(user);
+                userRepository.save(user);
                 return true;
             }
             return false;

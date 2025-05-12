@@ -102,7 +102,7 @@ public class DroneController {
             }
             return false;
         } catch (Exception e) {
-            System.out.println("Error creating drone: " + e.getMessage());
+            NotificationService.error("Error creating drone: " + e.getMessage());
             return false;
         }
     }
@@ -125,7 +125,7 @@ public class DroneController {
 
             // Set removal details and update status
             RemovalReason removalReason = new RemovalReason(reason);
-            drone.setRemovalReason(removalReason.getValue());
+            drone.setRemovalReason(removalReason.getRemovalValue());
             drone.setRemovalDate(LocalDate.now().atStartOfDay());
             drone.setDroneStatus(DroneStatus.REMOVED);
 

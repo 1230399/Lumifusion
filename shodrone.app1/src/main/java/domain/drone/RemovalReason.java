@@ -11,15 +11,15 @@ import java.util.Objects;
 @Embeddable
 public class RemovalReason {
 
-    @Column(name = "removal_reason")
-    private String value;
+    @Column
+    private String removalValue;
 
     public RemovalReason() {
     }
 
-    public RemovalReason(String value) {
-        validateReason(value);
-        this.value = value;
+    public RemovalReason(String removalValue) {
+        validateReason(removalValue);
+        this.removalValue = removalValue;
     }
 
     private void validateReason(String value) {
@@ -32,8 +32,8 @@ public class RemovalReason {
         }
     }
 
-    public String getValue() {
-        return value;
+    public String getRemovalValue() {
+        return removalValue;
     }
 
     @Override
@@ -41,16 +41,16 @@ public class RemovalReason {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         RemovalReason that = (RemovalReason) o;
-        return Objects.equals(value, that.value);
+        return Objects.equals(removalValue, that.removalValue);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(value);
+        return Objects.hash(removalValue);
     }
 
     @Override
     public String toString() {
-        return value;
+        return removalValue;
     }
 }

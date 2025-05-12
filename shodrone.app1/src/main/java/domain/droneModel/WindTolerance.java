@@ -13,7 +13,6 @@ import java.util.List;
 public class WindTolerance {
 
     @ElementCollection
-    @CollectionTable(name = "wind_tolerance_levels", joinColumns = @JoinColumn(name = "drone_model_id"))
     private List<WindToleranceLevel> levels = new ArrayList<>();
 
     public WindTolerance() {

@@ -11,7 +11,7 @@ public class RemovalReasonTest {
     public void test_default_constructor_creates_instance_with_null_value() {
         RemovalReason removalReason = new RemovalReason();
 
-        assertNull(removalReason.getValue());
+        assertNull(removalReason.getRemovalValue());
     }
 
     // Default constructor allows JPA/Hibernate to instantiate the entity
@@ -46,7 +46,7 @@ public class RemovalReasonTest {
         RemovalReason removalReason = new RemovalReason(validValue);
 
         // Assert
-        assertEquals(validValue, removalReason.getValue());
+        assertEquals(validValue, removalReason.getRemovalValue());
     }
 
 
@@ -57,7 +57,7 @@ public class RemovalReasonTest {
         RemovalReason removalReason = new RemovalReason(validReason);
 
         assertNotNull(removalReason);
-        assertEquals(validReason, removalReason.getValue());
+        assertEquals(validReason, removalReason.getRemovalValue());
     }
 
     // Getting the value from a RemovalReason object
@@ -66,7 +66,7 @@ public class RemovalReasonTest {
         String expectedValue = "Obsolete model";
         RemovalReason removalReason = new RemovalReason(expectedValue);
 
-        String actualValue = removalReason.getValue();
+        String actualValue = removalReason.getRemovalValue();
 
         assertEquals(expectedValue, actualValue);
         assertEquals(expectedValue, removalReason.toString());
@@ -110,7 +110,7 @@ public class RemovalReasonTest {
         String validSerialNumber = "12345ABC";
         SerialNumber serialNumber = new SerialNumber(validSerialNumber);
 
-        assertEquals("12345ABC", serialNumber.getValue());
+        assertEquals("12345ABC", serialNumber.getSerialValue());
     }
 
     // Creating a SerialNumber with a valid 12-character alphanumeric string
@@ -119,7 +119,7 @@ public class RemovalReasonTest {
         String validSerialNumber = "12345ABCDEFG";
         SerialNumber serialNumber = new SerialNumber(validSerialNumber);
 
-        assertEquals("12345ABCDEFG", serialNumber.getValue());
+        assertEquals("12345ABCDEFG", serialNumber.getSerialValue());
     }
 
     // Creating a SerialNumber with null value throws IllegalArgumentException

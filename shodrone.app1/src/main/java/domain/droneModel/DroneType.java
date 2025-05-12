@@ -6,7 +6,6 @@ import jakarta.persistence.*;
  * Entity representing a type of drone
  */
 @Entity
-@Table(name = "drone_types")
 public class DroneType {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

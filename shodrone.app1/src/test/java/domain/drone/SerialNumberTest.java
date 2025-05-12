@@ -10,7 +10,7 @@ public class SerialNumberTest {
     void testConstructor() {
         String value = "DRN12345";
         SerialNumber serialNumber = new SerialNumber(value);
-        assertEquals(value, serialNumber.getValue());
+        assertEquals(value, serialNumber.getSerialValue());
     }
 
     // Default constructor creates a new SerialNumber instance without parameters
@@ -28,7 +28,7 @@ public class SerialNumberTest {
 
         // Use reflection to check the internal state
         try {
-            java.lang.reflect.Field valueField = SerialNumber.class.getDeclaredField("value");
+            java.lang.reflect.Field valueField = SerialNumber.class.getDeclaredField("SerialValue");
             valueField.setAccessible(true);
             Object value = valueField.get(serialNumber);
 

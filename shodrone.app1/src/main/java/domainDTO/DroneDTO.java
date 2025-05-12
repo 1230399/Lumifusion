@@ -31,14 +31,6 @@ public class DroneDTO {
         this.removalReason = removalReason;
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
 
     public DroneStatus droneStatus() {
         return DroneStatus.valueOf(droneStatus);

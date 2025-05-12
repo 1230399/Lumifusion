@@ -25,7 +25,7 @@ public abstract class DroneMapper {
 
         return new DroneDTO(
                 drone.getId(),
-                drone.getSerialNumber().getValue(),
+                drone.getSerialNumber().getSerialValue(),
                 drone.getDroneStatus().name(),
                 drone.getDroneModel().getName(),
                 drone.getAcquisitionDate().toLocalDate(),

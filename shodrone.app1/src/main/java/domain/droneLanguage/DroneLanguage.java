@@ -7,21 +7,19 @@ import jakarta.persistence.*;
  * Represents a drone language used for programming drone operations
  */
 @Entity
-@Table(name = "drone_languages")
 public class DroneLanguage {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "language_name", nullable = false)
+    @Column( nullable = false)
     private String languageName;
 
-    @Column(name = "version", nullable = false)
+    @Column(nullable = false)
     private String version;
 
     @ManyToOne
-    @JoinColumn(name = "drone_model_id")
     private DroneModel droneModel;
 
     public DroneLanguage() {

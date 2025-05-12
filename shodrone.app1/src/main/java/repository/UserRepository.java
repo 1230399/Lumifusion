@@ -20,7 +20,23 @@ public class UserRepository implements Repository<User, Long> {
 
     @Override
     public void save(User entity) {
-        add(entity);
+        try {
+            entityManager.getTransaction().begin();
+            if (entity.getId() == null) {
+                entityManager.persist(entity);
+            } else {
+                entityManager.merge(entity);
+            }
+            entityManager.getTransaction().commit();
+        } catch (Exception e) {
+            if (entityManager.getTransaction().isActive()) {
+                entityManager.getTransaction().rollback();
+            }
+            throw e;
+        } finally {
+            entityManager.clear();
+        }
+
     }
 
     @Override
@@ -49,25 +65,7 @@ public class UserRepository implements Repository<User, Long> {
         }
     }
 
-    public User add(User entity) {
-        try {
-            entityManager.getTransaction().begin();
-            if (entity.getId() == null) {
-                entityManager.persist(entity);
-            } else {
-                entity = entityManager.merge(entity);
-            }
-            entityManager.getTransaction().commit();
-            return entity;
-        } catch (Exception e) {
-            if (entityManager.getTransaction().isActive()) {
-                entityManager.getTransaction().rollback();
-            }
-            throw e;
-        } finally {
-            entityManager.clear();
-        }
-    }
+
 
     public User update(User user) {
         try {

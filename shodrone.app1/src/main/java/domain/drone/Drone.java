@@ -9,7 +9,6 @@ import java.time.LocalDateTime;
  * Drone entity represents a physical drone in the inventory
  */
 @Entity
-@Table(name = "drones")
 public class Drone {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,19 +22,19 @@ public class Drone {
     private DroneStatus droneStatus;
 
     @ManyToOne
-    @JoinColumn(name = "drone_model_id", nullable = false)
+    @JoinColumn( nullable = false)
     private DroneModel droneModel;
 
-    @Column(name = "removal_reason")
+    @Column
     private String removalReason;
 
-    @Column(name = "removal_date")
+    @Column
     private LocalDateTime removalDate;
 
-    @Column(name = "maintenance_date")
+    @Column
     private LocalDateTime maintenanceDate;
 
-    @Column(name = "acquisition_date", nullable = false)
+    @Column( nullable = false)
     private LocalDateTime acquisitionDate;
 
     // Default constructor required by JPA

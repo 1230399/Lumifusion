@@ -12,7 +12,6 @@ import java.util.List;
  * It holds information about the drone type and wind tolerance behavior
  */
 @Entity
-@Table(name = "drone_models")
 public class DroneModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,10 +27,10 @@ public class DroneModel {
     private WindTolerance windTolerance;
 
     @ManyToOne
-    @JoinColumn(name = "drone_type_id", nullable = false)
+    @JoinColumn( nullable = false)
     private DroneType droneType;
 
-    @OneToMany(mappedBy = "droneModel", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany( cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Drone> drones = new ArrayList<>();
 
     // Default constructor required by JPA

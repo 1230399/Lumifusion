@@ -285,12 +285,11 @@ class UserManagementControllerTest {
         }
 
         @Override
-        public User add(User user) {
+        public void save(User user) {
             if (user.getId() == null) {
                 user.setId((long) (users.size() + 1));
             }
             users.add(user);
-            return user;
         }
 
         @Override
