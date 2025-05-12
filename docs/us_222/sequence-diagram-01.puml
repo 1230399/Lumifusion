@@ -6,49 +6,39 @@ skinparam shadowing false
 autonumber
 
 actor "CRM" as USER
-participant ":UI" as UI
-participant ":Controller" as CTRL
-participant "repoManager\n:RepositoryManager" as REPOS
-participant "customerRepo:\nRepository" as CustomerRepo
-participant "customer\n:Customer" as CUSTOMER
+participant "CustomersGUI" as UI
+participant "CustomerController" as CTRL
+participant "CustomerRepository" as REPO
+participant "Customer" as CUSTOMER
+participant "RepresentativeDTO" as REPDTO
 
 activate USER
-    USER -> UI : list customer representatives
+    USER -> UI : select customer and request representatives
     activate UI
-        UI -> CTRL** : create
-        UI -> CTRL : getCustomerList()
+        UI -> CTRL : listCustomerRepresentatives(customerId)
         activate CTRL
-            CTRL -> REPOS : getCustomerRepository()
-            activate REPOS
-            REPOS --> CTRL: customerRepo
-            deactivate REPOS
-            CTRL -> CustomerRepo : getAllCustomers()
-            activate CustomerRepo
-            CustomerRepo --> CTRL : customerList
-            deactivate CustomerRepo
-            CTRL --> UI : customerList
+            CTRL -> REPO : findById(customerId)
+            activate REPO
+            REPO --> CTRL : Customer
+            deactivate REPO
+
+            alt customer found
+                CTRL -> CUSTOMER : getRepresentatives()
+                activate CUSTOMER
+                CUSTOMER --> CTRL : List<Representative>
+                deactivate CUSTOMER
+
+                CTRL -> REPDTO : RepresentativeMapper.toDTOList(List<Representative>)
+                activate REPDTO
+                REPDTO --> CTRL : List<RepresentativeDTO>
+                deactivate REPDTO
+
+                CTRL --> UI : List<RepresentativeDTO>
+            else customer not found
+                CTRL --> UI : error ("Customer not found")
+            end
         deactivate CTRL
-        UI --> USER : show customers for selection
-    deactivate UI
-
-    USER -> UI : select customer
-    activate UI
-        UI -> CTRL : getRepresentatives(customerId)
-        activate CTRL
-            CTRL -> CustomerRepo : getCustomerById(customerId)
-            activate CustomerRepo
-            CustomerRepo --> CTRL : customer
-            deactivate CustomerRepo
-
-            CTRL -> CUSTOMER : getRepresentatives()
-            activate CUSTOMER
-            CUSTOMER --> CTRL : representatives
-            deactivate CUSTOMER
-
-            CTRL --> UI : representatives
-        deactivate CTRL
-
-        UI --> USER : display list of representatives
+        UI --> USER : display representatives or error
     deactivate UI
 deactivate USER
 @enduml

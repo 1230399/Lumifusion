@@ -43,24 +43,56 @@ As a CRM Collaborator, I want to list all customer representatives of a given cu
 
 ### 4.3. Acceptance Tests
 
-**Test 1:** *Verifies that it is not possible to ...* -- Acceptance Criteria: US101.1
+**Test 1:** *Verifies that the returned list contains a representative.*
 
-```
-@Test(expected = IllegalArgumentException.class)
-public void ensureXxxxYyyy() {
-	...
-}
+``` java
+    @Test
+    void listCustomerRepresentatives() {
+        CustomerController controller = new CustomerController();
+        controller.createCostumer(
+                TypeCostumer.REGULAR,
+                StatusCostumer.CREATED,
+                "PT123456789",
+                "123 Main St",
+                "City",
+                "Portugal",
+                "1234-999",
+                "123456789",
+                "John",
+                "Doe"
+        );
+        long customerId = controller.findCustomerByVat("PT123456789");
+        controller.addCostumerRepresentative(
+                customerId,
+                "Jane",
+                "Smith",
+                "Manager",
+                "jane.smith@example.com",
+                "987654321",
+                "password123A!"
+        );
+        assertNotNull(controller.listCustomerRepresentatives(customerId), "Representative list should not be null");
+    }
 ````
 
 ## 5. Implementation
 
-- **Artifacts used/created:** H2, Java, getRepresentatives() method/function, ...
-- **Commit codes:** 
+- **Artifacts used/created:**  
+    - **H2 Database:** For persistent storage of customer and representative data.  
+    - **Java:** Implementation language for domain and persistence logic.  
+    - **Entities and Values:**  
+        - **Customer**
+        - **Representative**
+    - **Supporting Value Objects:** `Name`, `Position`, `Email`, `PhoneNumber`.
+
 
 ## 6. Integration/Demonstration
 
-- I put the paper under water to see if it would get wet.
-- Java testing.
+- **Java Testing:**  
+    The functionality is verified through automated unit and integration tests, ensuring that representatives can be added and linked to customers as specified.
+
+- **Practical Testing in the GUI:**  
+    The feature is also tested in the application's graphical user interface, confirming that CRM collaborators can list customer representatives through the provided screens and workflows.
 
 ## 7. Observations
 

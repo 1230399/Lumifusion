@@ -82,6 +82,19 @@ The customer representative will also be a user of the system (Costumer App). Th
 
 **Test 3:** *Verify via GUI and H2 database that a new system user is created for each representative added.* — Acceptance Criteria: US221.3
 
+**Test 4:** *Verify all the inputed data on the value objects.*
+``` java
+    public class EmailTest
+````
+``` java
+    public class NameTest
+````
+``` java
+    public class PhoneNumberTest
+````
+``` java
+    public class PositionTest
+````
 
 ## 5. Implementation
 
@@ -91,7 +104,7 @@ The customer representative will also be a user of the system (Costumer App). Th
     - **Entities and Values:**  
         - **Customer**
         - **Representative**
-    - **Supporting Value Objects:** `Name`, `Position`, `Email`, `PhoneNumber`, `VatNumber`, `Address`.
+    - **Supporting Value Objects:** `Name`, `Position`, `Email`, `PhoneNumber`.
 
 ## 6. Integration/Demonstration
 

@@ -36,7 +36,12 @@ package repository {
         + save(T): void
         + update(T): void
     }
-    class CustomerRepository implements Repository {
+    interface _CustomerRepository{
+        + getRepresentativeById(Long cID, Long rID): Representative
+        + findByVatNumber(String vat): Customer
+    }
+
+    class CustomerRepository implements Repository, _CustomerRepository {
         + findById(id): Customer
         + findAll(): List<Customer>
         + save(customer): void
@@ -113,7 +118,7 @@ package domain.representative {
         - position: Position
         - email: Email
         - phoneNumber: PhoneNumber
-        - active: boolean
+        - active: Status
         + disableEmployee(): void
         + changeEmail(email: String): boolean
         + changePhoneNumber(phoneNumber: String): boolean
@@ -122,11 +127,16 @@ package domain.representative {
         + getName(): Name
         + getPosition(): Position
         + getPhoneNumber(): PhoneNumber
-        + isActive(): boolean
+        + isActive(): Status
     }
     class Position {
         - position: String
         + getPosition(): String
+    }
+
+    enum Status {
+        ACTIVE;
+        DISMISSED
     }
 }
 
@@ -173,5 +183,6 @@ Representative ..> Position
 Representative ..> Name
 Representative ..> PhoneNumber
 Representative ..> Customer
+Representative ..> Status
 
 @enduml

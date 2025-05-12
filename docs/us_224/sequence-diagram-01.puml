@@ -6,100 +6,74 @@ skinparam shadowing false
 autonumber
 
 actor "CRM" as USER
-participant ":UI" as UI
-participant ":Controller" as CTRL
-participant "repoManager\n:RepositoryManager" as REPOS
-participant "customerRepo:\nRepository" as CustomerRepo
-participant "customer\n:Customer" as CUSTOMER
-participant "representative\n:Representative" as REP
+participant "CustomersGUI" as UI
+participant "CustomerController" as CTRL
+participant "CustomerRepository" as CustomerRepo
+participant "UserRepository" as UserRepo
+participant "Customer" as CUSTOMER
+participant "Representative" as REP
+participant "UserManagementController" as UMC
 
 activate USER
-    USER -> UI : edit customer representative
-    activate UI
-        UI -> CTRL** : create
-        UI -> CTRL : getCustomerList()
-        activate CTRL
-            CTRL -> REPOS : getCustomerRepository()
-            activate REPOS
-            REPOS --> CTRL: customerRepo
-            deactivate REPOS
-            CTRL -> CustomerRepo : getAllCustomers()
-            activate CustomerRepo
-            CustomerRepo --> CTRL : customerList
-            deactivate CustomerRepo
-            CTRL --> UI : customerList
-        deactivate CTRL
-        UI --> USER : show customers for selection
-    deactivate UI
-
     USER -> UI : select customer
     activate UI
-        UI -> CTRL : getRepresentatives(customerId)
+        UI -> CTRL : listCustomerRepresentatives(customerId)
         activate CTRL
-            CTRL -> CustomerRepo : getCustomerById(customerId)
+            CTRL -> CustomerRepo : findById(customerId)
             activate CustomerRepo
-            CustomerRepo --> CTRL : customer
+            CustomerRepo --> CTRL : Customer
             deactivate CustomerRepo
 
-            CTRL -> CUSTOMER : getRepresentatives()
-            activate CUSTOMER
-            CUSTOMER --> CTRL : representatives
-            deactivate CUSTOMER
+            alt customer found
+                CTRL -> CUSTOMER : getRepresentatives()
+                activate CUSTOMER
+                CUSTOMER --> CTRL : List<Representative>
+                deactivate CUSTOMER
 
-            CTRL --> UI : representatives
+                CTRL --> UI : List<Representative>
+            else customer not found
+                CTRL --> UI : error ("Customer not found")
+            end
         deactivate CTRL
-
-        UI --> USER : display list of representatives
+        UI --> USER : display representatives or error
     deactivate UI
 
     USER -> UI : select representative to deactivate
-        activate UI
-            UI -> CTRL : getRepresentativeDetails(customerId, repId)
-            activate CTRL
-                CTRL -> CustomerRepo : getCustomerById(customerId)
-                activate CustomerRepo
-                CustomerRepo --> CTRL : customer
-                deactivate CustomerRepo
+    activate UI
+        UI -> CTRL : deativateRepresentative(customerId, repId)
+        activate CTRL
+            CTRL -> CustomerRepo : getRepresentativeById(customerId, repId)
+            activate CustomerRepo
+            CustomerRepo --> CTRL : Representative
+            deactivate CustomerRepo
 
-                CTRL -> CUSTOMER : getRepresentative(repId)
-                activate CUSTOMER
-                CUSTOMER --> CTRL : representative
-                deactivate CUSTOMER
-
-                CTRL --> UI : representativeDetails
-            deactivate CTRL
-
-            UI --> USER : display representative details with deactivate option
-        deactivate UI
-
-        USER -> UI : click deactivate representative
-        activate UI
-            UI -> CTRL : deactivateRepresentative(customerId, repId)
-            activate CTRL
-                CTRL -> CustomerRepo : getCustomerById(customerId)
-                activate CustomerRepo
-                CustomerRepo --> CTRL : customer
-                deactivate CustomerRepo
-
-                CTRL -> CUSTOMER : getRepresentative()
-                activate CUSTOMER
-                CUSTOMER --> CTRL : representative
-                deactivate CUSTOMER
-
-                CTRL -> REP : setActive(false)
+            alt representative found
+                CTRL -> REP : disableEmployee()
                 activate REP
-                REP --> CTRL : success
+                REP --> CTRL : void
                 deactivate REP
 
-                CTRL -> CustomerRepo : updateCustomer(customer)
+                CTRL -> CustomerRepo : save(Customer)
                 activate CustomerRepo
                 CustomerRepo --> CTRL : success
                 deactivate CustomerRepo
 
-                CTRL --> UI : success
-            deactivate CTRL
+                CTRL -> UserRepo : findByEmail(repEmail)
+                activate UserRepo
+                UserRepo --> CTRL : User
+                deactivate UserRepo
 
-            UI --> USER : confirm representative deactivated
-        deactivate UI
-    deactivate USER
-    @enduml
+                CTRL -> UMC : disableUser(userId)
+                activate UMC
+                UMC --> CTRL : success/failure
+                deactivate UMC
+
+                CTRL --> UI : success/failure
+            else representative not found
+                CTRL --> UI : error ("Representative not found")
+            end
+        deactivate CTRL
+        UI --> USER : display result
+    deactivate UI
+deactivate USER
+@enduml

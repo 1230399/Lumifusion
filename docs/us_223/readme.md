@@ -34,6 +34,8 @@ As a CRM Collaborator, I want to edit the information (email and phone number) o
 
 ![Sequence Diagram](sequence-diagram-01.svg "Sequence Diagram")
 
+![Sequence Diagram](sequence-diagram-02.svg "Sequence Diagram")
+
 ### 4.2. Applied Patterns
 - **Aggregate Pattern:** Organizes related entities to maintain consistency.
 - **Ubiquitous Language:** Ensures consistent terminology across the design and implementation.
@@ -43,24 +45,98 @@ As a CRM Collaborator, I want to edit the information (email and phone number) o
 
 ### 4.3. Acceptance Tests
 
-**Test 1:** *Verifies that it is not possible to ...* -- Acceptance Criteria: US101.1
+**Test 1:** *Verify for valid inputs.*
 
-```
-@Test(expected = IllegalArgumentException.class)
-public void ensureXxxxYyyy() {
-	...
-}
+``` java
+    @Test
+    void changePhoneNumber() {
+        CustomerController controller = new CustomerController();
+        controller.createCostumer(
+                TypeCostumer.REGULAR,
+                StatusCostumer.INFRINGEMENT,
+                "PT123456789",
+                "123 Main St",
+                "City",
+                "Portugal",
+                "12345-0000",
+                "123456789",
+                "John",
+                "Doe"
+        );
+        long customerId = controller.findCustomerByVat("PT123456789");
+        controller.addCostumerRepresentative(
+                customerId,
+                "Jane",
+                "Smith",
+                "Manager",
+                "jane.smith@example.com",
+                "987654321",
+                "password123A!"
+        );
+        long repId = controller.listCustomerRepresentatives(customerId).get(0).internID;
+        boolean result = controller.changePhoneNumber(customerId, repId, "111222333");
+        assertTrue(result, "Phone number should be changed successfully");
+        assertEquals("111222333", controller.listCustomerRepresentatives(customerId).get(0).phoneNumber.getNumber(), "Phone number should be changed successfully");
+    }
+
+    @Test
+    void changeEmail() {
+        CustomerController controller = new CustomerController();
+        controller.createCostumer(
+                TypeCostumer.REGULAR,
+                StatusCostumer.CREATED,
+                "PT123456789",
+                "123 Main St",
+                "City",
+                "Portugal",
+                "1234-000",
+                "123456789",
+                "John",
+                "Doe"
+        );
+        long customerId = controller.findCustomerByVat("PT123456789");
+        controller.addCostumerRepresentative(
+                customerId,
+                "Jane",
+                "Smith",
+                "Manager",
+                "jane.smith@example.com",
+                "987654321",
+                "password123A!"
+        );
+        long repId = controller.listCustomerRepresentatives(customerId).get(0).internID;
+        boolean result = controller.changeEmail(customerId, repId, "new.email@example.com");
+        assertTrue(result, "Email should be changed successfully");
+        assertEquals("new.email@example.com", controller.listCustomerRepresentatives(customerId).get(0).email.getEmail(), "Email should be changed successfully");
+    }
+````
+
+**Test 2:** *Verify all the inputed data on the value objects.*
+``` java
+    public class EmailTest
+````
+``` java
+    public class PhoneNumberTest
 ````
 
 ## 5. Implementation
 
-- **Artifacts used/created:** H2, Java, getRepresentatives() method/function, ...
-- **Commit codes:** 
+- **Artifacts used/created:**
+    - **H2 Database:** For persistent storage of customer and representative data.
+    - **Java:** Implementation language for domain and persistence logic.
+    - **Entities and Values:**
+        - **Customer**
+        - **Representative**
+    - **Supporting Value Objects:** `Name`, `Position`, `Email`, `PhoneNumber`.
+
 
 ## 6. Integration/Demonstration
 
-- I put the paper under water to see if it would get wet.
-- Java testing.
+- **Java Testing:**  
+  The functionality is verified through automated unit and integration tests, ensuring that representative's info stays up-to-date.
+
+- **Practical Testing in the GUI:**  
+  The feature is also tested in the application's graphical user interface, confirming that CRM collaborators can edit customer representative's info.
 
 ## 7. Observations
 

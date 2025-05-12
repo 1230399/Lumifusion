@@ -56,6 +56,12 @@ package _Representative_ <<Rectangle>>{
     }
     entity Position <<Value object>> {
     }
+    entity Status <<Value object>> {
+    }
+    entity Active {
+    }
+    entity Dismissed {
+    }
 }
 
     Address --> Street
@@ -81,4 +87,8 @@ package _Representative_ <<Rectangle>>{
     Employee --> "1" Email
     Employee --> "1" PhoneNumber
     Employee --> "1" Name
+    Employee --> Status
+
+    Status --> Active
+    Status --> Dismissed
 @enduml
