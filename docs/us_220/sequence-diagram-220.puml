@@ -1,0 +1,108 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+actor "CRM" as USER
+participant ":UI" as UI
+participant "CustomerController" as CTRL
+participant "UserManagementController" as UMC
+participant "CustomerRepository" as CustomerRepo
+participant "UserRepository" as UserRepo
+participant "DomainFactory" as Factory
+participant "Customer" as CUSTOMER
+participant "Representative" as REP
+participant "User" as u
+
+
+activate USER
+
+    USER -> UI : Insert costumer and Representative data
+    activate UI
+
+        UI -> CTRL : createCostumer(TypeCostumer type, StatusCostumer status, String vatNumber, String street, String city, String country, String zipCode, String phoneNumber, String fname, String lname)
+        activate CTRL
+
+            CTRL -> Factory : createCustomer(TypeCostumer type, StatusCostumer status, String vatNumber, String street, String city, String country, String zipCode, String phoneNumber, String fname, String lname)
+            activate Factory
+
+            Factory -> CTRL : Customer
+            deactivate Factory
+
+            CTRL -> CustomerRepo : save(Customer)
+            activate CustomerRepo
+
+            CustomerRepo --> CTRL : Customer
+            deactivate CustomerRepo
+
+        CTRL -> CTRL: addCostumerRepresentative(long cID, String firstName, String lastName, String position, String email, String phoneNumber, String password)
+
+        CTRL -> CustomerRepo: findById(cID)
+        activate CustomerRepo
+
+        CustomerRepo --> CTRL : Customer
+        deactivate CustomerRepo
+
+            CTRL -> Factory : createRepresentative(String firstName, String lastName, String position, String email, String phoneNumber, String password)
+            activate Factory
+
+                Factory -> REP**: create
+                activate REP
+
+                REP --> Factory : Representative
+                deactivate REP
+
+            Factory -> CTRL : Representative
+            deactivate Factory
+
+            CTRL -> CustomerRepo : update(Customer)
+            activate CustomerRepo
+
+            CustomerRepo --> CTRL : Customer
+            deactivate CustomerRepo
+
+            CTRL -> UMC: registerUser(String email, String password, String name, String surname, String phoneNumber, Role.CUSTOMER)
+            activate UMC
+
+                UMC -> UserRepo : exists(email)
+                activate UserRepo
+
+                UserRepo --> UMC : false
+                deactivate UserRepo
+
+                UMC -> Factory : createUser(password, email, name, surname, phoneNumber)
+                activate Factory
+
+                Factory -> u**: create
+                activate u
+
+                u --> Factory : User
+                deactivate u
+
+                Factory --> UMC : User
+                deactivate Factory
+
+                UMC -> u: addRole(Role.CUSTOMER)
+                activate u
+
+                u --> UMC : User
+                deactivate u
+
+                UMC -> UserRepo : add(User)
+                activate UserRepo
+
+                UserRepo --> UMC : User
+                deactivate UserRepo
+
+            UMC --> CTRL : success
+            deactivate UMC
+
+        CTRL --> UI : success
+        deactivate CTRL
+
+    UI --> USER : show result
+    deactivate UI
+deactivate USER
+@enduml

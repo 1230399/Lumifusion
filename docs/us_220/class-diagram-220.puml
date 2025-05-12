@@ -1,0 +1,182 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+package UI {
+    class AddRepresentativeUI {
+        + display()
+        + requestData()
+        + showConfirmation()
+        + showResult()
+    }
+}
+
+package controller {
+    class CustomerController {
+        - customerRepository: CustomerRepository
+        - userManagementController: UserManagementController
+        - userRepository: UserRepository
+        + createCostumer(type, status, vatNumber, street, city, country, zipCode, phoneNumber, fname, lname): boolean
+        + addCostumerRepresentative(cID, firstName, lastName, position, email, phoneNumber, password): boolean
+        + getAllCostumers(): List<CustomerDTO>
+        + listCustomerRepresentatives(cID): List<RepresentativeDTO>
+        + deativateRepresentative(cID, repID): boolean
+        + changePhoneNumber(cID, repID, newPhoneNumber): boolean
+        + changeEmail(cID, repID, newMail): boolean
+        + findCustomerByVat(vatNumber): Long
+        + verifyEmail(text): boolean
+    }
+}
+
+package repository {
+    interface Repository<T, ID> {
+        + findById(ID): T
+        + findAll(): List<T>
+        + save(T): void
+        + update(T): void
+    }
+    interface _CustomerRepository{
+        + getRepresentativeById(Long cID, Long rID): Representative
+        + findByVatNumber(String vat): Customer
+    }
+
+    class CustomerRepository implements Repository, _CustomerRepository {
+        + findById(id): Customer
+        + findAll(): List<Customer>
+        + save(customer): void
+        + update(customer): void
+        + getRepresentativeById(cID, repID): Representative
+    }
+}
+
+package domain.costumer {
+    class Customer {
+        - internID: Long
+        - type: TypeCostumer
+        - status: StatusCostumer
+        - vatNumber: VatNumber
+        - address: Address
+        - phoneNumber: PhoneNumber
+        - name: Name
+        - representatives: List<Representative>
+        + addRepresentative(a: Representative): boolean
+        + getInternID(): Long
+        + getRepresentatives(): List<Representative>
+        + getName(): Name
+        + getPhoneNumber(): PhoneNumber
+        + getAddress(): Address
+        + getVatNumber(): VatNumber
+        + getStatus(): StatusCostumer
+        + getType(): TypeCostumer
+    }
+
+    enum StatusCostumer {
+        CREATED;
+        DELETED;
+        INFRINGEMENT
+    }
+
+    enum TypeCostumer {
+        VIP;
+        REGULAR
+    }
+
+    class VatNumber {
+        - vat: String
+        + isValid(): boolean
+        + getVat(): String
+    }
+
+    class Address {
+        - city: City
+        - zip: ZipCode
+        - street: Street
+        - country: Country
+    }
+
+    class City {
+        - city: String
+    }
+    class ZipCode {
+        - zip: String
+    }
+    class Street {
+        - street: String
+    }
+    class Country {
+        - country: CountryEnum
+        + getCountry(): CountryEnum
+        enum CountryEnum
+    }
+}
+
+package domain.representative {
+    class Representative {
+        - internID: Long
+        - name: Name
+        - position: Position
+        - email: Email
+        - phoneNumber: PhoneNumber
+        - active: boolean
+        + disableEmployee(): void
+        + changeEmail(email: String): boolean
+        + changePhoneNumber(phoneNumber: String): boolean
+        + getInternID(): Long
+        + getEmail(): Email
+        + getName(): Name
+        + getPosition(): Position
+        + getPhoneNumber(): PhoneNumber
+        + isActive(): boolean
+    }
+    class Position {
+        - position: String
+        + getPosition(): String
+    }
+}
+
+package domain.valueObjects {
+    class Name {
+        - firstName: String
+        - lastName: String
+        + getFirstName(): String
+        + getLastName(): String
+        + getFullName(): String
+        + isValid(): boolean
+    }
+    class Email {
+        - email: String
+        + isValid(): boolean
+        + getEmail(): String
+    }
+    class PhoneNumber {
+        - number: String
+        + getNumber(): String
+        + isValid(): boolean
+    }
+
+}
+
+' Relationships
+AddRepresentativeUI ..> CustomerController: uses
+CustomerController ..> CustomerRepository
+CustomerController ..> Customer
+CustomerRepository "1" --> "*" Customer
+Customer "1" o-- "*" Representative
+Customer ..> StatusCostumer
+Customer ..> TypeCostumer
+Customer ..> Name
+Customer ..> PhoneNumber
+Customer ..> Address
+Customer ..> VatNumber
+Address ..> Street
+Address ..> Country
+Address ..> City
+Address ..> ZipCode
+Representative ..> Email
+Representative ..> Position
+Representative ..> Name
+Representative ..> PhoneNumber
+Representative ..> Customer
+
+@enduml

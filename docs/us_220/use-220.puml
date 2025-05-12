@@ -1,0 +1,84 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+'skinparam linetype ortho
+skinparam horizontalSpacing 50
+skinparam verticalSpacing 50
+skinparam padding 10
+hide circle
+hide methods
+left to right direction
+
+skinparam PackageBackgroundColor #ADD8E6
+skinparam PackageBorderColor #87CEEB
+
+    entity Email <<Value object>> {
+    }
+    entity PhoneNumber <<Value object>> {
+    }
+    entity Name <<Value object>> {
+    }
+
+package _Costumer_ <<Rectangle>>{
+    entity VatNumber <<Value object>> {
+    }
+    entity Costumer <<Entity>> <<Root>> {
+    }
+    entity StatusCostumer <<Value object>> {
+    }
+    entity TypeCostumer <<Value object>> {
+    }
+    entity VIP {
+    }
+    entity Regular {
+    }
+    entity Created {
+    }
+    entity Deleted {
+    }
+    entity Infrigment {
+    }
+    entity Address <<Entity>> {
+    }
+    entity Street <<Value object>> {
+    }
+    entity Country <<Value object>> {
+    }
+    entity City <<Value object>> {
+    }
+    entity ZipCode <<Value object>> {
+    }
+}
+
+package _Representative_ <<Rectangle>>{
+    entity Employee <<Entity>> <<Root>> {
+    }
+    entity Position <<Value object>> {
+    }
+}
+
+    Address --> Street
+    Address --> Country
+    Address --> City
+    Address --> ZipCode
+
+    Costumer --> Address
+    Costumer --> VatNumber
+    Costumer --> StatusCostumer
+    Costumer --> TypeCostumer
+    Costumer --> "1..*" Employee : {cascade=All}
+    Costumer --> "1" PhoneNumber
+    Costumer --> "1" Name
+
+    TypeCostumer <-- VIP
+    TypeCostumer <-- Regular
+    StatusCostumer <-- Created
+    StatusCostumer <-- Deleted
+    StatusCostumer <-- Infrigment
+
+    Employee --> Position
+    Employee --> "1" Email
+    Employee --> "1" PhoneNumber
+    Employee --> "1" Name
+@enduml
