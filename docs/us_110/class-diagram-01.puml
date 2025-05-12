@@ -53,7 +53,7 @@ package _Users_ <<Rectangle>> {
     entity CRM_Collaborator {
         +registerCustomer(Customer c): void
         +registerRepresentant(Employee e): void
-        +listRepresentant(): List<Employee>
+        +listRepresentant(): List<Representative>
         +registerShowRequest(ShowRequest req): void
         +addFigureToProposal(Figure f, ShowProposal sp): void
         +addVideoToShowProposal(Figure f, ShowProposal sp): void
@@ -86,7 +86,7 @@ package _Costumer_ <<Rectangle>> {
         +getEmail(): Email
         +getPhoneNumber(): PhoneNumber
         +getStatus(): StatusCostumer
-        +getRepresentant(): Employee
+        +getRepresentant(): Representative
     }
 
     entity TypeCostumer <<Value object>> {
@@ -124,7 +124,7 @@ package _Costumer_ <<Rectangle>> {
 
 ' Agrupamento Representative
 package _Representative_ <<Rectangle>> {
-    entity Employee <<Entity>> <<Root>> {
+    entity Representative <<Entity>> <<Root>> {
         +getName(): Name
         +getEmail(): Email
         +getPosition(): Position
@@ -320,7 +320,7 @@ Address --> ZipCode
 Costumer --> Address
 Costumer --> VatNumber
 Costumer --> StatusCostumer
-Costumer ---> "1..*" Employee : {cascade=All}
+Costumer ---> "1..*" Representative : {cascade=All}
 Costumer ---> "1" PhoneNumber
 Costumer ---> "1" Name
 Costumer --> TypeCostumer
@@ -331,10 +331,10 @@ StatusCostumer <-- Created
 StatusCostumer <-- Deleted
 StatusCostumer <-- Infringement
 
-Employee --> Position
-Employee ---> "1" Email
-Employee ---> "1" Name
-Employee ---> "1" PhoneNumber
+Representative --> Position
+Representative ---> "1" Email
+Representative ---> "1" Name
+Representative ---> "1" PhoneNumber
 
 Costumer "1" <--- ShowRequest : {StatusCostumer!=(Deleted&&Infringment)}
 ShowRequest --> RequestDescription
