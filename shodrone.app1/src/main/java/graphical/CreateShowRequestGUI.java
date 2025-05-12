@@ -31,6 +31,9 @@ public class CreateShowRequestGUI {
     private TextField longitudeLabel;
 
     @FXML
+    private TextField clientMail;
+
+    @FXML
     void handleCancelAction(ActionEvent event) {
 
     }
