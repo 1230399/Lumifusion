@@ -3,13 +3,12 @@ package services;
 import domain.catalogue.*;
 import domain.costumer.Customer;
 import domain.valueObjects.Description;
-import domain.valueObjects.Duration;
 import domainDTO.FigureDTO;
 import domainDTO.mapper.FigureMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import repository.FigureRepository;
+import repository.interfaces.FigureRepository;
 
 import java.util.*;
 

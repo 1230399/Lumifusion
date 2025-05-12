@@ -36,7 +36,12 @@ package repository {
         + save(T): void
         + update(T): void
     }
-    class CustomerRepository implements Repository {
+    interface _CustomerRepository{
+        + getRepresentativeById(Long cID, Long rID): Representative
+        + findByVatNumber(String vat): Customer
+    }
+
+    class CustomerRepository implements Repository, _CustomerRepository {
         + findById(id): Customer
         + findAll(): List<Customer>
         + save(customer): void

@@ -14,10 +14,14 @@ public class VatNumber {
     }
 
     public VatNumber(String vat) {
-        if (vat == null || !vat.matches("^[A-Z]{2}[A-Z0-9]{2,12}$")) {
+        if (vat == null) {
+            throw new IllegalArgumentException("VAT can't be null.");
+        }
+        vat = vat.toUpperCase();
+        if (!vat.matches("^[A-Z]{2}[A-Z0-9]{2,12}$")) {
             throw new IllegalArgumentException("Invalid VAT number format. Expected format: 2-letter country code followed by 2–12 alphanumeric characters.");
         }
-        this.vat = vat.toUpperCase();
+        this.vat = vat;
     }
 
     public String getVat() {

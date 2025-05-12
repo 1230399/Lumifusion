@@ -12,10 +12,10 @@ class RepresentativeTest {
     @Test
     void disableEmployee() {
         Representative representative = new Representative(
-            new Name("John", "Doe"),
-            new Position("Manager"),
-            new Email("john.doe@example.com"),
-            new PhoneNumber("123456789")
+                new Name("John", "Doe"),
+                new Position("Manager"),
+                new Email("john.doe@example.com"),
+                new PhoneNumber("123456789")
         );
 
         assertTrue(representative.isActive());
@@ -26,44 +26,44 @@ class RepresentativeTest {
     @Test
     void changeEmail() {
         Representative representative = new Representative(
-            new Name("John", "Doe"),
-            new Position("Manager"),
-            new Email("john.doe@example.com"),
-            new PhoneNumber("123456789")
+                new Name("John", "Doe"),
+                new Position("Manager"),
+                new Email("john.doe@example.com"),
+                new PhoneNumber("123456789")
         );
 
-        boolean result = representative.changeEmail("new.email@example.com");
-        assertTrue(result);
+        representative.changeEmail(new Email("new.email@example.com"));
         assertEquals("new.email@example.com", representative.getEmail().toString());
 
-        result = representative.changeEmail("invalid-email");
-        assertFalse(result);
+        assertThrows(IllegalArgumentException.class, () -> {
+            representative.changeEmail(new Email("invalid-email"));
+        });
     }
 
     @Test
     void changePhoneNumber() {
         Representative representative = new Representative(
-            new Name("John", "Doe"),
-            new Position("Manager"),
-            new Email("john.doe@example.com"),
-            new PhoneNumber("123456789")
+                new Name("John", "Doe"),
+                new Position("Manager"),
+                new Email("john.doe@example.com"),
+                new PhoneNumber("123456789")
         );
 
-        boolean result = representative.changePhoneNumber("987654321");
-        assertTrue(result);
+        representative.changePhoneNumber(new PhoneNumber("987654321"));
         assertEquals("+351 987654321", representative.getPhoneNumber().toString());
 
-        result = representative.changePhoneNumber("invalid-phone");
-        assertFalse(result);
+        assertThrows(IllegalArgumentException.class, () -> {
+            representative.changePhoneNumber(new PhoneNumber("invalid-phone"));
+        });
     }
 
     @Test
     void getInternID() {
         Representative representative = new Representative(
-            new Name("John", "Doe"),
-            new Position("Manager"),
-            new Email("john.doe@example.com"),
-            new PhoneNumber("123456789")
+                new Name("John", "Doe"),
+                new Position("Manager"),
+                new Email("john.doe@example.com"),
+                new PhoneNumber("123456789")
         );
 
         assertNull(representative.getInternID()); // Assuming ID is null before persistence
@@ -73,10 +73,10 @@ class RepresentativeTest {
     void getName() {
         Name name = new Name("John", "Doe");
         Representative representative = new Representative(
-            name,
-            new Position("Manager"),
-            new Email("john.doe@example.com"),
-            new PhoneNumber("123456789")
+                name,
+                new Position("Manager"),
+                new Email("john.doe@example.com"),
+                new PhoneNumber("123456789")
         );
 
         assertEquals(name, representative.getName());
@@ -86,10 +86,10 @@ class RepresentativeTest {
     void getPosition() {
         Position position = new Position("Manager");
         Representative representative = new Representative(
-            new Name("John", "Doe"),
-            position,
-            new Email("john.doe@example.com"),
-            new PhoneNumber("123456789")
+                new Name("John", "Doe"),
+                position,
+                new Email("john.doe@example.com"),
+                new PhoneNumber("123456789")
         );
 
         assertEquals(position, representative.getPosition());
@@ -99,10 +99,10 @@ class RepresentativeTest {
     void getEmail() {
         Email email = new Email("john.doe@example.com");
         Representative representative = new Representative(
-            new Name("John", "Doe"),
-            new Position("Manager"),
-            email,
-            new PhoneNumber("123456789")
+                new Name("John", "Doe"),
+                new Position("Manager"),
+                email,
+                new PhoneNumber("123456789")
         );
 
         assertEquals(email, representative.getEmail());
@@ -112,10 +112,10 @@ class RepresentativeTest {
     void getPhoneNumber() {
         PhoneNumber phoneNumber = new PhoneNumber("123456789");
         Representative representative = new Representative(
-            new Name("John", "Doe"),
-            new Position("Manager"),
-            new Email("john.doe@example.com"),
-            phoneNumber
+                new Name("John", "Doe"),
+                new Position("Manager"),
+                new Email("john.doe@example.com"),
+                phoneNumber
         );
 
         assertEquals(phoneNumber, representative.getPhoneNumber());
@@ -124,10 +124,10 @@ class RepresentativeTest {
     @Test
     void isActive() {
         Representative representative = new Representative(
-            new Name("John", "Doe"),
-            new Position("Manager"),
-            new Email("john.doe@example.com"),
-            new PhoneNumber("123456789")
+                new Name("John", "Doe"),
+                new Position("Manager"),
+                new Email("john.doe@example.com"),
+                new PhoneNumber("123456789")
         );
 
         assertTrue(representative.isActive());

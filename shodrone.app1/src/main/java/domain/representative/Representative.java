@@ -4,7 +4,6 @@ import domain.valueObjects.Email;
 import domain.valueObjects.Name;
 import domain.valueObjects.PhoneNumber;
 import jakarta.persistence.*;
-import utils.NotificationService;
 
 @Entity
 public class Representative {
@@ -37,24 +36,12 @@ public class Representative {
         this.active = false;
     }
 
-    public boolean changeEmail(String email) {
-        try {
-            this.email = new Email(email);
-            return true;
-        } catch (Exception e) {
-            NotificationService.error(e.getMessage());
-            return false;
-        }
+    public void changeEmail(Email email) {
+        this.email = email;
     }
 
-    public boolean changePhoneNumber(String phoneNumber) {
-        try {
-            this.phoneNumber = new PhoneNumber(phoneNumber);
-            return true;
-        } catch (Exception e) {
-            NotificationService.error(e.getMessage());
-            return false;
-        }
+    public void changePhoneNumber(PhoneNumber phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 
     public Long getInternID() {

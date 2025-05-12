@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.*?>
+<?import javafx.scene.text.*?>
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
-<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="1202.0"
-            stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/8"
-            xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.ShowsGUI">
+
+<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="1202.0" stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.ShowsGUI">
     <top>
         <ToolBar orientation="HORIZONTAL" styleClass="toolbar">
             <items>
@@ -15,7 +16,7 @@
                     <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@icons/logout_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                                <Image url="@icons/logout_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
                             </image>
                         </ImageView>
                     </graphic>
@@ -24,7 +25,7 @@
                     <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@icons/group_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                                <Image url="@icons/group_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
                             </image>
                         </ImageView>
                     </graphic>
@@ -33,7 +34,7 @@
                     <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@icons/theater_comedy_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                                <Image url="@icons/theater_comedy_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
                             </image>
                         </ImageView>
                     </graphic>
@@ -42,7 +43,7 @@
                     <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@icons/menu_book_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                                <Image url="@icons/menu_book_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
                             </image>
                         </ImageView>
                     </graphic>
@@ -51,7 +52,7 @@
                     <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@icons/precision_manufacturing_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                                <Image url="@icons/precision_manufacturing_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
                             </image>
                         </ImageView>
                     </graphic>
@@ -60,7 +61,7 @@
                     <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@icons/calendar_month_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                                <Image url="@icons/calendar_month_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
                             </image>
                         </ImageView>
                     </graphic>
@@ -69,7 +70,7 @@
                     <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@icons/manage_accounts_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                                <Image url="@icons/manage_accounts_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
                             </image>
                         </ImageView>
                     </graphic>
@@ -82,84 +83,75 @@
             <children>
                 <ToolBar styleClass="toolbar">
                     <items>
-                        <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false"
-                                onAction="#createNewRequestAction" styleClass="toolbar-button" text="Create new"/>
-                        <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false"
-                                onAction="#simulateAction" styleClass="toolbar-button" text="Simulate"/>
-                        <TextField fx:id="searchBar" onAction="#searchBarAction" prefHeight="25.0" prefWidth="576.0"
-                                   promptText="Search here">
+                        <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#createNewRequestAction" styleClass="toolbar-button" text="Create new" />
+                        <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#simulateAction" styleClass="toolbar-button" text="Simulate" />
+                        <TextField fx:id="searchBar" onAction="#searchBarAction" prefHeight="25.0" prefWidth="576.0" promptText="Search here">
                             <opaqueInsets>
-                                <Insets/>
+                                <Insets />
                             </opaqueInsets>
                             <font>
-                                <Font size="12.0"/>
+                                <Font size="12.0" />
                             </font>
                         </TextField>
-                        <Button fx:id="search" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false"
-                                onAction="#searchBarAction" styleClass="toolbar-button" text="Search"/>
+                        <Button fx:id="search" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#searchBarAction" styleClass="toolbar-button" text="Search" />
                     </items>
                 </ToolBar>
                 <HBox VBox.vgrow="ALWAYS">
                     <children>
                         <TableView fx:id="tableShows">
                             <columns>
-                                <TableColumn fx:id="statusShowColumn" editable="false" minWidth="-Infinity"
-                                             prefWidth="98.0" resizable="false" text="Status"/>
-                                <TableColumn fx:id="descriptionShowColumn" editable="false" minWidth="-Infinity"
-                                             prefWidth="332.0" resizable="false" text="Description"/>
-                                <TableColumn fx:id="customerShowColumn" editable="false" minWidth="-Infinity"
-                                             prefWidth="186.0" resizable="false" text="Customer"/>
+                        <TableColumn fx:id="idShowColumn" editable="false" minWidth="-Infinity" prefWidth="98.0" resizable="false" text="ID" />
+                                <TableColumn fx:id="statusShowColumn" editable="false" minWidth="-Infinity" prefWidth="98.0" resizable="false" text="Status" />
+                                <TableColumn fx:id="descriptionShowColumn" editable="false" minWidth="-Infinity" prefWidth="332.0" resizable="false" text="Description" />
+                                <TableColumn fx:id="customerShowColumn" editable="false" minWidth="-Infinity" prefWidth="186.0" resizable="false" text="Customer" />
                             </columns>
                         </TableView>
-                        <VBox HBox.hgrow="ALWAYS">
+                        <VBox prefWidth="0.0" HBox.hgrow="ALWAYS">
                             <children>
                                 <Label text="Show Figures">
                                     <font>
-                                        <Font name="System Bold" size="20.0"/>
+                                        <Font name="System Bold" size="20.0" />
                                     </font>
                                     <VBox.margin>
-                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                     </VBox.margin>
                                 </Label>
                                 <ListView fx:id="showFiguresListView">
                                     <VBox.margin>
-                                        <Insets bottom="10.0" left="10.0" right="10.0"/>
+                                        <Insets bottom="10.0" left="10.0" right="10.0" />
                                     </VBox.margin>
                                 </ListView>
                                 <Label text="Show Info">
                                     <font>
-                                        <Font name="System Bold" size="20.0"/>
+                                        <Font name="System Bold" size="20.0" />
                                     </font>
                                     <VBox.margin>
-                                        <Insets bottom="10.0" left="10.0" right="10.0"/>
+                                        <Insets bottom="10.0" left="10.0" right="10.0" />
                                     </VBox.margin>
                                 </Label>
                                 <GridPane>
                                     <columnConstraints>
-                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="150.0"/>
-                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="414.0"/>
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="150.0" />
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="414.0" />
                                     </columnConstraints>
                                     <rowConstraints>
-                                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES"/>
-                                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES"/>
-                                        <RowConstraints vgrow="SOMETIMES"/>
-                                        <RowConstraints vgrow="SOMETIMES"/>
+                                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                        <RowConstraints vgrow="SOMETIMES" />
+                                        <RowConstraints vgrow="SOMETIMES" />
                                     </rowConstraints>
                                     <VBox.margin>
-                                        <Insets bottom="10.0" left="10.0" right="10.0"/>
+                                        <Insets bottom="10.0" left="10.0" right="10.0" />
                                     </VBox.margin>
                                     <children>
-                                        <Label text="Number of drones:"/>
-                                        <Label text="Duration:" GridPane.rowIndex="1"/>
-                                        <Label text="Location:" GridPane.rowIndex="2"/>
-                                        <Label text="Schedule:" GridPane.rowIndex="3"/>
-                                        <Label fx:id="numberOfDronesLabel" text="nod" GridPane.columnIndex="1"/>
-                                        <Label fx:id="durationLabel" text="nod" GridPane.columnIndex="1"
-                                               GridPane.rowIndex="1"/>
-                                        <Label fx:id="locationLabel" text="nod" GridPane.columnIndex="1"
-                                               GridPane.rowIndex="2"/>
-                                        <Label fx:id="scheduleLabel" text="nod" GridPane.columnIndex="1"
-                                               GridPane.rowIndex="3"/>
+                                        <Label text="Number of drones:" />
+                                        <Label text="Duration:" GridPane.rowIndex="1" />
+                                        <Label text="Location:" GridPane.rowIndex="2" />
+                                        <Label text="Schedule:" GridPane.rowIndex="3" />
+                                        <Label fx:id="numberOfDronesLabel" text="nod" GridPane.columnIndex="1" />
+                                        <Label fx:id="durationLabel" text="nod" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                        <Label fx:id="locationLabel" text="nod" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                        <Label fx:id="scheduleLabel" text="nod" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                                     </children>
                                 </GridPane>
                             </children>

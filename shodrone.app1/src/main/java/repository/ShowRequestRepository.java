@@ -2,6 +2,7 @@ package repository;
 
 import domain.showRequest.ShowRequest;
 import jakarta.persistence.EntityManager;
+import repository.interfaces.Repository;
 import utils.NotificationService;
 
 import java.util.List;

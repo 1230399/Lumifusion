@@ -4,7 +4,7 @@ import domain.catalogue.*;
 import domain.costumer.Customer;
 import domainDTO.FigureDTO;
 import domainDTO.mapper.FigureMapper;
-import repository.FigureRepository;
+import repository.interfaces.FigureRepository;
 
 import java.text.Normalizer;
 import java.util.*;

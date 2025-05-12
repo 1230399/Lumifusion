@@ -66,6 +66,9 @@ public class ShowsGUI implements Initializable {
     private TableColumn<?, ?> customerShowColumn;
 
     @FXML
+    private TableColumn<?, ?> idShowColumn;
+
+    @FXML
     private Button figBtn;
 
     @FXML

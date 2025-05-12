@@ -6,6 +6,7 @@ import domain.costumer.TypeCostumer;
 import domain.representative.Representative;
 import domain.users.Role;
 import domain.valueObjects.Email;
+import domain.valueObjects.PhoneNumber;
 import domainDTO.CustomerDTO;
 import domainDTO.RepresentativeDTO;
 import domainDTO.mapper.CustomerMapper;
@@ -86,7 +87,13 @@ public class CustomerController {
         Representative r = customerRepository.getRepresentativeById(cID, repID);
         if (r != null) {
             Long oldUID = userRepository.findByEmail(r.getEmail()).get().getId();
-            if (!r.changePhoneNumber(newPhoneNumber)) return false;
+            try {
+                PhoneNumber d = new PhoneNumber(newPhoneNumber);
+                r.changePhoneNumber(d);
+            } catch (Exception e) {
+                NotificationService.error(e.getMessage());
+                return false;
+            }
             customerRepository.save(customerRepository.findById(cID));
             if (!userManagementController.changePhone(oldUID, newPhoneNumber))
                 return false;
@@ -100,7 +107,13 @@ public class CustomerController {
         Representative r = customerRepository.getRepresentativeById(cID, repID);
         if (r != null) {
             Long oldUID = userRepository.findByEmail(r.getEmail()).get().getId();
-            if (!r.changeEmail(newMail)) return false;
+            try {
+                Email d = new Email(newMail);
+                r.changeEmail(d);
+            } catch (Exception e) {
+                NotificationService.error(e.getMessage());
+                return false;
+            }
             customerRepository.save(customerRepository.findById(cID));
             if (!userManagementController.changeEmail(oldUID, newMail))
                 return false;

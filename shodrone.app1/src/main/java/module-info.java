@@ -28,4 +28,5 @@ module shodrone.app1 {
     opens graphical.master to javafx.fxml;
     opens domain.figureCategory;
     opens domain.showRequest;
+    opens repository.interfaces;
 }

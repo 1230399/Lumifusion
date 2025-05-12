@@ -2,6 +2,7 @@ package repository;
 
 import domain.droneModel.DroneType;
 import jakarta.persistence.EntityManager;
+import repository.interfaces.Repository;
 
 import java.util.List;
 

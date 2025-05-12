@@ -1,17 +1,20 @@
 INFO: Global Information:
-- Total number of drones: 7
+- Total number of drones: 5
 - Threshold: 3
 - Grid size: 10*10*10
-- Simulation date and time: 2025-05-11 15:23:38
+- Simulation date and time: 2025-05-11 23:01:04
 INFO: 3D matrix successfully allocated.
 INFO: Drones successfully allocated.
-POSITION: Drone 1 is at position (1, 1, 1) at timestamp 0.
-COLLISION: Drone 2 collided with Drone 1 at position (1, 1, 1). Timestamp: 0.
-POSITION: Drone 2 is at position (0, 0, 0) at timestamp 0.
-COLLISION: Drone 3 collided with Drone 1 at position (1, 1, 1). Timestamp: 0.
-POSITION: Drone 3 is at position (0, 0, 0) at timestamp 0.
-COLLISION: Drone 4 collided with Drone 1 at position (1, 1, 1). Timestamp: 0.
+COLLISION: Drone 2 collided with Drone 1 at position (0, 0, 0). Timestamp: 0.
+COLLISION: Drone 3 collided with Drone 1 at position (0, 0, 0). Timestamp: 0.
+COLLISION: Drone 4 collided with Drone 1 at position (0, 0, 0). Timestamp: 0.
 ERROR: Collision threshold exceeded. Terminating simulation.
+INFO: Final status of drones:
+- Drone 1 is WARNING.
+- Drone 2 is WARNING.
+- Drone 3 is WARNING.
+- Drone 4 is WARNING.
+- Drone 5 is SAFE.
 INFO: Drones successfully freed.
 INFO: 3D matrix successfully freed.
 SIMULATION-RESULT: Failed (threshold exceeded) with 3 collisions.

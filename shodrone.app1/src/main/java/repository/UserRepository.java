@@ -4,6 +4,7 @@ package repository;
 import domain.users.User;
 import domain.valueObjects.Email;
 import jakarta.persistence.EntityManager;
+import repository.interfaces.Repository;
 import utils.NotificationService;
 
 import java.util.List;

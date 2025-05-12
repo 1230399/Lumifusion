@@ -1,4 +1,4 @@
-package repository;
+package repository.interfaces;
 
 import domain.catalogue.Figure;
 import domain.catalogue.FigureStyle;

@@ -3,12 +3,13 @@ package repository;
 import domain.costumer.Customer;
 import domain.representative.Representative;
 import jakarta.persistence.EntityManager;
+import repository.interfaces.Repository;
 import utils.NotificationService;
 
 import java.util.List;
 import java.util.Optional;
 
-public class CustomerRepository implements Repository<Customer, Long> {
+public class CustomerRepository implements Repository<Customer, Long>, repository.interfaces.CustomerRepository {
     private final EntityManager entityManager = JPAUtil.getEntityManager();
 
     @Override
@@ -43,6 +44,7 @@ public class CustomerRepository implements Repository<Customer, Long> {
         }
     }
 
+    @Override
     public Representative getRepresentativeById(Long cId, Long rId) {
         List<Representative> representatives = findById(cId).getRepresentatives();
         for (Representative r : representatives) {
@@ -53,15 +55,15 @@ public class CustomerRepository implements Repository<Customer, Long> {
         return null;
     }
 
-    public Optional<Object> findByVatNumber(String vatNumber) {
+    @Override
+    public Customer findByVatNumber(String vatNumber) {
         try {
             entityManager.getTransaction().begin();
-            Customer customer = entityManager.find(Customer.class, Long.parseLong(vatNumber));
-            return Optional.of(customer);
+            return entityManager.find(Customer.class, Long.parseLong(vatNumber));
         } catch (Exception e) {
             NotificationService.error(e.getMessage());
         }
-        return Optional.empty();
+        return null;
     }
 
     public void update(Customer c) {
