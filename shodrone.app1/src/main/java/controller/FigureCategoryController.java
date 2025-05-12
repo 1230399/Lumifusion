@@ -2,6 +2,7 @@ package controller;
 
 import domain.figureCategory.Category;
 import domain.figureCategory.Designation;
+import domain.figureCategory.Status;
 import domainDTO.CategoryDTO;
 import domainDTO.mapper.CategoryMapper;
 import factory.DomainFactory;
@@ -62,10 +63,7 @@ public class FigureCategoryController {
 
     public boolean isCatEnabled(Long id) {
         Category r = figureCategoryRepository.findById(id);
-        if (r != null) {
-            return r.isActive();
-        }
-        return false;
+        return r != null && r.isActive() == Status.ACTIVE;
     }
 
     public boolean updateCategoryDesignation(Long internID, String newDesignation) {

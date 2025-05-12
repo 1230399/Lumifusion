@@ -11,29 +11,29 @@ public class Category {
     @Column
     private Designation designation;
     @Column
-    private Boolean active;
+    private Status active;
 
     public Category() {
     }
 
     public Category(Designation designation) {
         this.designation = designation;
-        this.active = true;
+        this.active = Status.ACTIVE;
     }
 
     public void disableCategory() {
-        this.active = false;
+        this.active = Status.INACTIVE;
     }
 
     public void enableCategory() {
-        this.active = true;
+        this.active = Status.ACTIVE;
     }
 
     public void setDesignation(Designation designation) {
         this.designation = designation;
     }
 
-    public Boolean isActive() {
+    public Status isActive() {
         return active;
     }
 

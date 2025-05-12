@@ -255,7 +255,7 @@ public class FiguresGUI implements Initializable {
                 new SimpleStringProperty(data.getValue().designation.getDesignation()));
 
         statusCategoryColumn.setCellValueFactory(data ->
-                new SimpleStringProperty(data.getValue().active ? "Active" : "Disabled"));
+                new SimpleStringProperty(data.getValue().active.toString()));
 
         categoryTable.setItems(categoryList);
 

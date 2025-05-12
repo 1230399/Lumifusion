@@ -19,7 +19,7 @@ public class Representative {
     @Column
     private PhoneNumber phoneNumber;
     @Column
-    private boolean active;
+    private Status active;
 
     public Representative() {
     }
@@ -29,11 +29,11 @@ public class Representative {
         this.position = position;
         this.email = email;
         this.phoneNumber = phoneNumber;
-        this.active = true;
+        this.active = Status.ACTIVE;
     }
 
     public void disableEmployee() {
-        this.active = false;
+        this.active = Status.DISSMISSED;
     }
 
     public void changeEmail(Email email) {
@@ -64,7 +64,7 @@ public class Representative {
         return phoneNumber;
     }
 
-    public boolean isActive() {
+    public Status isActive() {
         return active;
     }
 

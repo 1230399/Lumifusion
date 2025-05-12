@@ -284,7 +284,7 @@ public class CustomersGUI {
         mailColumnReps.setCellValueFactory(data ->
                 new SimpleStringProperty(data.getValue().email.getEmail()));
         statusColumnReps.setCellValueFactory(data ->
-                new SimpleStringProperty(data.getValue().active ? "Active" : "Disabled"));
+                new SimpleStringProperty(data.getValue().active.toString()));
 
         customersTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             boolean selected = newVal != null;
