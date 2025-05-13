@@ -1,0 +1,164 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+top to bottom direction
+skinparam linetype polyline
+
+package _DroneModel_ {
+
+    class DroneModel {
+    -id:Long
+    -name:String
+    -description:String
+    -windTolerance: WindTolerance
+    -droneType:DroneType
+    -drones: List<Drone>
+    -droneLanguage: DroneLanguage
+    +addDrone(Drone: drone): void
+    +removeDrone(Drone: drone): void
+    +getActiveDrones(): List<Drone>
+    }
+
+    class DroneType {
+    -id:Long
+    -name:String
+    -description:String
+    }
+
+    class WindTolerance {
+    -leves: List<WindToleranceLevel>
+    }
+    class WindToleranceLevel {
+    -maxWindSpeed: Double
+    -tolerance: Double
+    }
+
+}
+
+package _DroneLanguage_ {
+    class DroneLanguage{
+    -id:Long
+    -languageName:String
+    -version:String
+    }
+}
+
+package _Drone_ {
+    class Drone {
+    -id:Long
+    -serialNumber: SerialNumber
+    -droneStatus: DroneStatus
+    -droneModel: DroneModel
+    -droneLanguage: DroneLanguage
+    -removalReason: RemovalReason
+    -removalDate : LocalDateTime
+    -maintenanceDate: LocalDateTime
+    -acquisitionDate: LocalDateTime
+    +markAsBroken(): void
+    +sendToMaintenance(): void
+    +markAsActive(): void
+    +removeDrone(String: reason): void
+    }
+
+    class SerialNumber {
+    -serialNumber: String
+    }
+
+    Enum DroneStatus {
+    ACTIVE,
+    BROKEN,
+    MAINTENANCE,
+    REMOVED
+    }
+
+    class RemovalReason {
+    -reason: String
+    }
+
+}
+
+
+package Repository{
+
+    interface Repository<T, ID> {
+        + findById(ID): T
+        + findAll(): List<T>
+        + save(T): void
+    }
+
+    class RepositoryManager {
+        + getDroneRepository(): UserRepository
+    }
+
+    interface DroneModelRepository implements Repository {
+        +save(drone: DroneModel): void
+        +findById(Id: String): DroneModel
+        +findAll(): List<DroneModel>
+        +existsByName(String: modelName): boolean
+    }
+
+    interface DroneTypeRepository implements Repository {
+    +findById(Id: String): DroneType
+    +findAll(): List<DroneType>
+    +save(droneType: DroneType): void
+    +findbyName(String: name): DroneType
+    +findAllNames(): List<String>
+    }
+
+
+}
+
+package UI{
+
+    class AddDroneModelGUI {
+        +initialize(URL location, ResourceBundle resources): void
+    }
+
+}
+
+package Controller{
+
+    class DroneController {
+        +createDroneModel(String modelName, Map<Double, Double> windTolerances, String description, String droneTypeName): boolean
+        }
+}
+
+package Factory{
+
+    class DomainFactory {
+        +createDroneModel(String modelName, String description, WindTolerance windTolerance, DroneType droneType): DroneModel
+        +createWindTolerance(Map<Double, Double> windTolerances): WindTolerance
+    }
+
+}
+
+Drone "*" --> "1" DroneModel: has
+
+DroneModel "*" ..> "1" DroneLanguage: has
+DroneModel "*" ..> "1" DroneType: has
+DroneModel ..> WindTolerance : has
+WindTolerance "1" --> "1..*" WindToleranceLevel: has
+
+Drone ..> SerialNumber : has
+Drone ..> DroneStatus : has
+Drone ..> RemovalReason : has
+
+
+AddDroneModelGUI "1" --> "1" DroneController : uses
+
+DroneController -> DomainFactory : uses
+DroneController -> DroneModelRepository : uses
+DroneController -> DroneTypeRepository : uses
+
+
+DomainFactory -> Drone : creates
+
+DroneModelRepository -> DroneModel : has
+DroneTypeRepository -> DroneType: has
+
+RepositoryManager -> DroneModelRepository
+RepositoryManager -> DroneTypeRepository
+
+
+
+@enduml

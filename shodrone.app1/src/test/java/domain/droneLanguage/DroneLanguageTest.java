@@ -27,12 +27,11 @@ public class DroneLanguageTest {
         List<WindToleranceLevel> levels = new ArrayList<>();
         levels.add(new WindToleranceLevel(5.0, 2.0));
         WindTolerance windTolerance = new WindTolerance(levels);
+        droneLanguage = new DroneLanguage("Python", "3.9");
 
-        droneModel = new DroneModel("Model X", "Testing model", windTolerance, droneType);
+        droneModel = new DroneModel("Model X", "Testing model", windTolerance, droneType,droneLanguage);
         droneModel.setId(1L);
 
-        // Criar DroneLanguage
-        droneLanguage = new DroneLanguage("Python", "3.9");
     }
 
     @Test
@@ -41,14 +40,12 @@ public class DroneLanguageTest {
         assertNull(language.getId());
         assertNull(language.getLanguageName());
         assertNull(language.getVersion());
-        assertNull(language.getDroneModel());
     }
 
     @Test
     void testConstructorWithParameters() {
         assertEquals("Python", droneLanguage.getLanguageName());
         assertEquals("3.9", droneLanguage.getVersion());
-        assertNull(droneLanguage.getDroneModel());
     }
 
     @Test
@@ -68,9 +65,6 @@ public class DroneLanguageTest {
         droneLanguage.setVersion(version);
         assertEquals(version, droneLanguage.getVersion());
 
-        // Testar DroneModel
-        droneLanguage.setDroneModel(droneModel);
-        assertEquals(droneModel, droneLanguage.getDroneModel());
     }
 
     @Test

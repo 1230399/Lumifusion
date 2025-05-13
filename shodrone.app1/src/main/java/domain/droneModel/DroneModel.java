@@ -2,7 +2,9 @@ package domain.droneModel;
 
 import domain.drone.Drone;
 import domain.drone.DroneStatus;
+import domain.droneLanguage.DroneLanguage;
 import jakarta.persistence.*;
+import repository.DroneLanguageRepository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,6 +35,9 @@ public class DroneModel {
     @OneToMany( cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Drone> drones = new ArrayList<>();
 
+    @ManyToOne
+    private DroneLanguage droneLanguage;
+
     // Default constructor required by JPA
     public DroneModel() {
     }
@@ -45,11 +50,12 @@ public class DroneModel {
      * @param windTolerance Wind tolerance behavior for this model
      * @param droneType     Type of drone
      */
-    public DroneModel(String name, String description, WindTolerance windTolerance, DroneType droneType) {
+    public DroneModel(String name, String description, WindTolerance windTolerance, DroneType droneType, DroneLanguage droneLanguage) {
         this.name = name;
         this.description = description;
         this.windTolerance = windTolerance;
         this.droneType = droneType;
+        this.droneLanguage = droneLanguage;
     }
 
     /**
@@ -150,6 +156,13 @@ public class DroneModel {
 
     public void setDrones(List<Drone> drones) {
         this.drones = drones;
+    }
+
+    public DroneLanguage getDroneLanguage() {
+        return droneLanguage;
+    }
+    public void setDroneLanguage(DroneLanguage droneLanguage) {
+        this.droneLanguage = droneLanguage;
     }
 
     @Override

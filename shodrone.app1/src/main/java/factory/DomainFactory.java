@@ -3,6 +3,7 @@ package factory;
 import domain.catalogue.*;
 import domain.costumer.*;
 import domain.drone.Drone;
+import domain.drone.RemovalReason;
 import domain.drone.SerialNumber;
 import domain.droneLanguage.DroneLanguage;
 import domain.droneModel.DroneModel;
@@ -132,7 +133,7 @@ public abstract class DomainFactory {
     }
 
 
-    public static DroneModel createDroneModel(String modelName, String description, WindTolerance windTolerance, DroneType droneType) {
+    public static DroneModel createDroneModel(String modelName, String description, WindTolerance windTolerance, DroneType droneType, DroneLanguage language) {
         try {
 
             if (windTolerance == null) {
@@ -151,8 +152,13 @@ public abstract class DomainFactory {
                 return null;
             }
 
+            if (language == null) {
+                NotificationService.error("Language cannot be null");
+                return null;
+            }
 
-            return new DroneModel(modelName, description, windTolerance, droneType);
+
+            return new DroneModel(modelName, description, windTolerance, droneType, language);
         } catch (Exception e) {
             NotificationService.error(e.getMessage());
             return null;
@@ -236,4 +242,12 @@ public abstract class DomainFactory {
 
 
 
+    public static RemovalReason createReason(String reason) {
+        try{
+            return new RemovalReason(reason);
+        }catch (Exception e){
+            NotificationService.error("Error creating reason: " + e.getMessage());
+            return null;
+        }
+    }
 }

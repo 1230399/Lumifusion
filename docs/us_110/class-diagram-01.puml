@@ -261,6 +261,8 @@ package _Drone_ <<Rectangle>> {
 
     entity SerialNumber <<Entity>> {
     }
+    entity RemovalReason <<Entity>> {
+    }
     entity DroneStatus <<Entity>> {
     }
     entity Removed {
@@ -281,6 +283,10 @@ package _DroneModel_ <<Rectangle>> {
     }
 
     entity DroneType <<Entity>> {
+    }
+    entity WindTolerance <<Entity>> {
+    }
+    entity WindToleranceLevel <<Entity>> {
     }
 }
 
@@ -383,12 +389,18 @@ Figure --> "1..*" Simulation
 DroneModel --* DroneType
 DroneModel "1" <-- Drone
 DroneModel "1..*" <-- DroneLanguage
+
+DroneModel -> WindTolerance
+WindTolerance -> WindToleranceLevel
+
 ' addDrone()
 
 DroneLanguage <-- DroneLanguageValidator
 
 Drone --> SerialNumber
 Drone --> DroneStatus
+Drone --> RemovalReason
+
 
 DroneStatus --> Removed
 DroneStatus --> Active

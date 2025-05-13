@@ -5,14 +5,18 @@ import domain.drone.Drone;
 import domain.drone.DroneStatus;
 import domain.drone.RemovalReason;
 import domain.drone.SerialNumber;
+import domain.droneLanguage.DroneLanguage;
 import domain.droneModel.DroneModel;
 import domain.droneModel.DroneType;
 import domain.droneModel.WindTolerance;
 import domainDTO.DroneDTO;
+import domainDTO.DroneLanguageDTO;
 import domainDTO.DroneModelDTO;
+import domainDTO.mapper.DroneLanguageMapper;
 import domainDTO.mapper.DroneMapper;
 import domainDTO.mapper.DroneModelMapper;
 import factory.DomainFactory;
+import repository.DroneLanguageRepository;
 import repository.DroneModelRepository;
 import repository.DroneRepository;
 import repository.DroneTypeRepository;
@@ -21,17 +25,20 @@ import utils.NotificationService;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 
 public class DroneController {
     private final DroneRepository droneRepository;
     private final DroneModelRepository droneModelRepository;
     private final DroneTypeRepository droneTypeRepository;
+    private final DroneLanguageRepository droneLanguageRepository;
 
     public DroneController() {
         this.droneRepository = new DroneRepository();
         this.droneModelRepository = new DroneModelRepository();
         this.droneTypeRepository = new DroneTypeRepository();
+        this.droneLanguageRepository = new DroneLanguageRepository();
     }
 
     public boolean createDroneType(String name, String description) {
@@ -49,7 +56,7 @@ public class DroneController {
     }
 
 
-    public boolean createDroneModel(String modelName, Map<Double, Double> windTolerances, String description, String droneTypeName) {
+    public boolean createDroneModel(String modelName, Map<Double, Double> windTolerances, String description, String droneTypeName, String languageCode) {
         try {
             if (droneModelRepository.existsByName(modelName)) {
                 NotificationService.error("Drone model with name " + modelName + " already exists!");
@@ -64,7 +71,17 @@ public class DroneController {
 
             // Create the drone model
             DroneType droneType = droneTypeRepository.findByName(droneTypeName);
-            DroneModel droneModel = DomainFactory.createDroneModel(modelName, description, windTolerance, droneType);
+            if (droneType == null) {
+                NotificationService.error("Drone type with name " + droneTypeName + " does not exist!");
+                return false;
+            }
+            DroneLanguage droneLanguage = droneLanguageRepository.findByName(languageCode);
+            if (droneLanguage == null) {
+                NotificationService.error("Drone language with code " + languageCode + " does not exist!");
+                return false;
+            }
+
+            DroneModel droneModel = DomainFactory.createDroneModel(modelName, description, windTolerance, droneType, droneLanguage);
             if (droneModel != null) {
                 droneModelRepository.save(droneModel);
                 //NotificationService.info("Drone model created successfully: " + modelName);
@@ -72,7 +89,8 @@ public class DroneController {
             }
             return false;
         } catch (Exception e) {
-            System.out.println("Error creating drone model: " + modelName + " " + e.getMessage());
+            NotificationService.error("Error creating drone model: " + modelName + " " + e.getMessage());
+            System.out.println(e);
             return false;
         }
     }
@@ -88,7 +106,7 @@ public class DroneController {
             }
 
             // Check if a drone with this serial number already exists
-            if (droneRepository.existsBySerialNumber(serialNumber)) {
+            if (droneRepository.existsBySerialNumber(new SerialNumber(serialNumber))) {
                 //NotificationService.error("Drone with serial number " + serialNumber + " already exists!");
                 return false;
             }
@@ -124,8 +142,8 @@ public class DroneController {
             }
 
             // Set removal details and update status
-            RemovalReason removalReason = new RemovalReason(reason);
-            drone.setRemovalReason(removalReason.getRemovalValue());
+            RemovalReason removalReason = DomainFactory.createReason(reason);
+            drone.setRemovalReason(removalReason);
             drone.setRemovalDate(LocalDate.now().atStartOfDay());
             drone.setDroneStatus(DroneStatus.REMOVED);
 
@@ -252,5 +270,27 @@ public class DroneController {
 
     public List<DroneDTO> getAllDrones() {
         return DroneMapper.toDTOList(droneRepository.findAll());
+    }
+
+    public void addDroneLanguage(DroneLanguage droneLanguage) {
+        try {
+            if (droneLanguage == null) {
+                NotificationService.error("Drone language cannot be null");
+                return;
+            }
+            droneLanguageRepository.save(droneLanguage);
+        }catch (Exception e) {
+            NotificationService.error("Error adding drone language: " + e.getMessage());
+        }
+    }
+
+    public List<DroneLanguageDTO> getAllDroneLanguages() {
+        return DroneLanguageMapper.toDTOList(droneLanguageRepository.findAll());
+    }
+
+    public List<String> getDroneLanguagesNames() {
+        return droneLanguageRepository.findAll().stream()
+                .map(DroneLanguage::getLanguageName)
+                .collect(Collectors.toList());
     }
 }

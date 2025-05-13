@@ -13,14 +13,11 @@ public class DroneLanguage {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column( nullable = false)
+    @Column( nullable = false, unique = true)
     private String languageName;
 
     @Column(nullable = false)
     private String version;
-
-    @ManyToOne
-    private DroneModel droneModel;
 
     public DroneLanguage() {
     }
@@ -54,13 +51,7 @@ public class DroneLanguage {
         this.version = version;
     }
 
-    public DroneModel getDroneModel() {
-        return droneModel;
-    }
 
-    public void setDroneModel(DroneModel droneModel) {
-        this.droneModel = droneModel;
-    }
 
     @Override
     public boolean equals(Object o) {

@@ -29,18 +29,18 @@ public class AddDroneModelGUI implements Initializable {
     @FXML
     private TextArea descriptionField;
     @FXML
-    private ComboBox<String> droneTypeComboBox;
+    private ComboBox<String> droneTypeComboBox, languageComboBox;
     @FXML
     private GridPane windToleranceGrid;
     @FXML
-    private Label modelNameLabel, windToleranceLabel;
+    private Label modelNameLabel, windToleranceLabel, droneLanguageLabel;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         // Load drone types
         List<String> droneTypes = droneTypeRepository.findAllNames();
         droneTypeComboBox.setItems(FXCollections.observableArrayList(droneTypes));
-
+        languageComboBox.setItems(FXCollections.observableArrayList(controller.getDroneLanguagesNames()));
         setupTooltips();
         setupValidationListeners();
 
@@ -51,6 +51,7 @@ public class AddDroneModelGUI implements Initializable {
     private void setupTooltips() {
         installTooltip(modelNameLabel, modelNameField, new Tooltip("Model name must:\n- Be unique\n- Have at least 3 characters\n- Not contain special characters"));
         installTooltip(windToleranceLabel, windToleranceGrid, new Tooltip("Wind tolerance must:\n- Have at least 3 levels\n-Have the wind velocity and the maximum Altitude"));
+        installTooltip(droneLanguageLabel, languageComboBox, new Tooltip("Select a language"));
     }
 
     private void installTooltip(Label windToleranceLabel, GridPane windToleranceGrid, Tooltip tooltip) {
@@ -76,6 +77,7 @@ public class AddDroneModelGUI implements Initializable {
     private void setupValidationListeners() {
         modelNameField.textProperty().addListener((obs, oldVal, newVal) -> validateNameField());
         droneTypeComboBox.valueProperty().addListener((obs, oldVal, newVal) -> validateComboBox());
+        languageComboBox.valueProperty().addListener((obs, oldVal, newVal) -> validateComboBox());
         for (ToleranceEntry entry : toleranceEntries) {
             entry.windSpeedField.textProperty().addListener((obs, oldVal, newVal) -> validateToleranceEntries());
             entry.maxAltitudeField.textProperty().addListener((obs, oldVal, newVal) -> validateToleranceEntries());
@@ -97,6 +99,11 @@ public class AddDroneModelGUI implements Initializable {
             droneTypeComboBox.setBorder(ERROR_BORDER);
             return false;
         }
+        if (languageComboBox.getValue() == null) {
+            languageComboBox.setBorder(ERROR_BORDER);
+            return false;
+        }
+        languageComboBox.setBorder(DEFAULT_BORDER);
         droneTypeComboBox.setBorder(DEFAULT_BORDER);
         return true;
     }
@@ -211,6 +218,7 @@ public class AddDroneModelGUI implements Initializable {
             String modelName = modelNameField.getText().trim();
             String description = descriptionField.getText().trim();
             String droneType = droneTypeComboBox.getValue();
+            String language = languageComboBox.getValue();
 
             // Build wind tolerance map
             Map<Double, Double> windTolerances = new HashMap<>();
@@ -221,7 +229,7 @@ public class AddDroneModelGUI implements Initializable {
                 windTolerances.put(windSpeed, maxAltitude);
             }
 
-            boolean created = controller.createDroneModel(modelName, windTolerances, description, droneType);
+            boolean created = controller.createDroneModel(modelName, windTolerances, description, droneType, language);
 
             if (created) {
                 NotificationService.info("Drone model created successfully.");

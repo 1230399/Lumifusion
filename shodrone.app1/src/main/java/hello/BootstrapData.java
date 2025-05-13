@@ -10,10 +10,12 @@ import domain.catalogue.FigureType;
 import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
+import domain.droneLanguage.DroneLanguage;
 import domain.figureCategory.Category;
 import domain.figureCategory.Designation;
 import domain.users.Role;
 import domainDTO.CustomerDTO;
+import factory.DomainFactory;
 import repository.CustomerRepository;
 
 
@@ -33,11 +35,14 @@ public abstract class BootstrapData {
         addCostumsAdnReps();
         addUsers();
         addDroneTypes();
+        addDroneLanguage();
         addDroneModel();
         addDrones();
         addCategories();
         addFigures();
     }
+
+
 
     private static void addCategories() {
         figureCategoryController.addFigureCategory("Birthday");
@@ -67,6 +72,24 @@ public abstract class BootstrapData {
         boolean success6 = droneController.createDroneType("Hybrid", "Have 4 rotors and can take off and land vertically");
     }
 
+    protected static void addDroneLanguage() {
+        DroneLanguage droneLanguage1 = DomainFactory.createDroneLanguage("Python", "1.0");
+        DroneLanguage droneLanguage2 = DomainFactory.createDroneLanguage("Java", "1.0");
+        DroneLanguage droneLanguage3 = DomainFactory.createDroneLanguage("C++", "1.0");
+        DroneLanguage droneLanguage4 = DomainFactory.createDroneLanguage("JavaScript", "1.0");
+        DroneLanguage droneLanguage5 = DomainFactory.createDroneLanguage("C#", "1.0");
+        DroneLanguage droneLanguage6 = DomainFactory.createDroneLanguage("PHP", "1.0");
+
+        droneController.addDroneLanguage(droneLanguage1);
+        droneController.addDroneLanguage(droneLanguage2);
+        droneController.addDroneLanguage(droneLanguage3);
+        droneController.addDroneLanguage(droneLanguage4);
+        droneController.addDroneLanguage(droneLanguage5);
+        droneController.addDroneLanguage(droneLanguage6);
+
+
+    }
+
     protected static void addDroneModel() {
         HashMap<Double, Double> windTolerances1 = new HashMap<>();
         windTolerances1.put(5.0, 0.5);
@@ -86,12 +109,12 @@ public abstract class BootstrapData {
         windTolerances3.put(16.0, 1.6);
         windTolerances3.put(22.0, 2.2);
 
-        boolean success1 = droneController.createDroneModel("HeliX112", windTolerances1, "Advanced helicopter drone with exceptional stability", "Helicopter");
-        boolean success2 = droneController.createDroneModel("QuadPro500", windTolerances2, "Professional grade quadcopter for aerial photography", "Quadcopter");
-        boolean success3 = droneController.createDroneModel("WingMaster200", windTolerances1, "High-speed fixed-wing drone for long-range missions", "Fixed-wing");
-        boolean success4 = droneController.createDroneModel("OctaForce800", windTolerances3, "Heavy-duty multirotor for industrial applications", "Multi rotor");
-        boolean success5 = droneController.createDroneModel("VTOLite300", windTolerances2, "Versatile VTOL drone for urban operations", "VTOL");
-        boolean success6 = droneController.createDroneModel("HybridOne400", windTolerances3, "Advanced hybrid drone with extended flight capabilities", "Hybrid");
+        boolean success1 = droneController.createDroneModel("HeliX112", windTolerances1, "Advanced helicopter drone with exceptional stability", "Helicopter",droneController.getAllDroneLanguages().get(0).languageName);
+        boolean success2 = droneController.createDroneModel("QuadPro500", windTolerances2, "Professional grade quadcopter for aerial photography", "Quadcopter",droneController.getAllDroneLanguages().get(1).languageName);
+        boolean success3 = droneController.createDroneModel("WingMaster200", windTolerances1, "High-speed fixed-wing drone for long-range missions", "Fixed-wing",droneController.getAllDroneLanguages().get(2).languageName);
+        boolean success4 = droneController.createDroneModel("OctaForce800", windTolerances3, "Heavy-duty multirotor for industrial applications", "Multi rotor",droneController.getAllDroneLanguages().get(3).languageName);
+        boolean success5 = droneController.createDroneModel("VTOLite300", windTolerances2, "Versatile VTOL drone for urban operations", "VTOL",droneController.getAllDroneLanguages().get(4).languageName);
+        boolean success6 = droneController.createDroneModel("HybridOne400", windTolerances3, "Advanced hybrid drone with extended flight capabilities", "Hybrid",droneController.getAllDroneLanguages().get(5).languageName);
     }
 
     protected static void addDrones() {

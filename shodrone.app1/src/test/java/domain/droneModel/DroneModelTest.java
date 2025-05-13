@@ -2,6 +2,7 @@ package domain.droneModel;
 
 import domain.drone.Drone;
 import domain.drone.SerialNumber;
+import domain.droneLanguage.DroneLanguage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -29,8 +30,11 @@ public class DroneModelTest {
         droneType.setId(1L);
         droneType.setName("Quadcopter");
 
+        // Criar DroneLanguage
+        DroneLanguage droneLanguage = new DroneLanguage("Python", "3.9");
+
         // Criar DroneModel
-        droneModel = new DroneModel("Model X", "High performance drone", windTolerance, droneType);
+        droneModel = new DroneModel("Model X", "High performance drone", windTolerance, droneType,droneLanguage);
         droneModel.setId(1L);
     }
 

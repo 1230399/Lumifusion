@@ -1,5 +1,6 @@
 package domain.drone;
 
+import domain.droneLanguage.DroneLanguage;
 import domain.droneModel.DroneModel;
 import domain.droneModel.DroneType;
 import domain.droneModel.WindTolerance;
@@ -35,8 +36,10 @@ public class DroneTest {
         droneType.setId(1L);
         droneType.setName("Quadcopter");
 
+        DroneLanguage droneLanguage = new DroneLanguage("Python", "3.9");
+
         // Criar DroneModel
-        droneModel = new DroneModel("Model X", "High performance drone", windTolerance, droneType);
+        droneModel = new DroneModel("Model X", "High performance drone", windTolerance, droneType,droneLanguage);
         droneModel.setId(1L);
 
         // Criar Drone
@@ -118,13 +121,13 @@ public class DroneTest {
         newLevels.add(new WindToleranceLevel(7.0, 3.0));
         WindTolerance newWindTolerance = new WindTolerance(newLevels);
 
-        DroneModel newDroneModel = new DroneModel("Model Y", "New drone model", newWindTolerance, newDroneType);
+        DroneModel newDroneModel = new DroneModel("Model Y", "New drone model", newWindTolerance, newDroneType,new DroneLanguage("Python", "3.9"));
         drone.setDroneModel(newDroneModel);
         assertEquals(newDroneModel, drone.getDroneModel());
 
         // Testar RemovalReason
         String removalReason = "Damaged beyond repair";
-        drone.setRemovalReason(removalReason);
+        drone.setRemovalReason(new RemovalReason(removalReason));
         assertEquals(removalReason, drone.getRemovalReason());
 
         // Testar RemovalDate

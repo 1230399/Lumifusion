@@ -26,7 +26,7 @@ public class Drone {
     private DroneModel droneModel;
 
     @Column
-    private String removalReason;
+    private RemovalReason removalReason;
 
     @Column
     private LocalDateTime removalDate;
@@ -84,7 +84,7 @@ public class Drone {
      */
     public void removeDrone(String reason) {
         this.droneStatus = DroneStatus.REMOVED;
-        this.removalReason = reason;
+        this.removalReason = new RemovalReason(reason);
         this.removalDate = LocalDateTime.now();
     }
 
@@ -122,10 +122,13 @@ public class Drone {
     }
 
     public String getRemovalReason() {
-        return removalReason;
+        if (removalReason == null) {
+            return null;
+        }
+        return removalReason.getRemovalValue();
     }
 
-    public void setRemovalReason(String removalReason) {
+    public void setRemovalReason(RemovalReason removalReason) {
         this.removalReason = removalReason;
     }
 
