@@ -62,7 +62,7 @@ public abstract class GlobalGUIController {
         Image icon = new Image(Objects.requireNonNull(GlobalGUIController.class.getResourceAsStream("/GUI/icons/Prancheta 8.png")));
         stage.getIcons().add(icon);
         stage.setResizable(false);
-        stage.show();
+        stage.showAndWait();
         return loader;
     }
 

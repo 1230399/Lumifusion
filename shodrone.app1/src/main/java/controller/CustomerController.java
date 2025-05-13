@@ -132,6 +132,15 @@ public class CustomerController {
         return null;
     }
 
+    public CustomerDTO findCustomerByID(Long id) {
+        for (Customer ct : customerRepository.findAll()) {
+            if (ct.getInternID()==id) {
+                return CustomerMapper.toDTO(ct);
+            }
+        }
+        return null;
+    }
+
     public boolean verifyEmail(String text) {
         return userRepository.findAll().stream().anyMatch(user -> user.getEmail().getEmail().equals(text));
     }

@@ -1,10 +1,6 @@
 package hello;
 
-import controller.CustomerController;
-import controller.DroneController;
-import controller.FigureCategoryController;
-import controller.UserManagementController;
-import controller.FigureCatalogueController;
+import controller.*;
 import domain.catalogue.FigureStyle;
 import domain.catalogue.FigureType;
 import domain.costumer.Customer;
@@ -29,6 +25,7 @@ public abstract class BootstrapData {
     private static UserManagementController userManagementController = new UserManagementController();
     private static DroneController droneController = new DroneController();
     private static FigureCategoryController figureCategoryController = new FigureCategoryController();
+    private static ShowRequestController showRequestController = new ShowRequestController();
 
 
     public static void initialize() {
@@ -162,6 +159,12 @@ public abstract class BootstrapData {
                     }
                 });
     }
+
+   // protected static void addShowRequests() {
+     //   boolean success1= showRequestController.registerShowRequest();
+
+
+   // }
 
     // 2. Modify the BootstrapData.java to check for successful customer creation
     protected static void addCostumsAdnReps() {

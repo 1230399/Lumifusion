@@ -20,9 +20,9 @@ public class ShowRequestController {
     private final CustomerRepository customerRepository;
     private final ShowRequestRepository showRequestRepository;
 
-    public ShowRequestController(CustomerRepository customerRepository, ShowRequestRepository showRequestRepository) {
-        this.customerRepository = customerRepository;
-        this.showRequestRepository = showRequestRepository;
+    public ShowRequestController() {
+        this.customerRepository = new CustomerRepository();
+        this.showRequestRepository = new ShowRequestRepository();
     }
 
     /**
@@ -62,57 +62,20 @@ public class ShowRequestController {
     }
 
     /**
-     * Overloaded method: registers a show request with primitive parameters.
+     * Lists all show requests.
      */
-    public void registerShowRequest(
-            String vatNumber,
-            int numberOfDrones,
-            int durationMinutes,
-            String descriptionText,
-            double latitude,
-            double longitude,
-            LocalDate date,
-            LocalTime time,
-            boolean hasNewFigure,
-            boolean figureExclusive,
-            int exclusivityMonths,
-            String newFigureDescription
-    ) {
-        Customer customer = customerRepository.findByVatNumber(vatNumber);
-        if (customer == null) {
-            NotificationService.warning("Cliente não encontrado com o VAT fornecido.");
-            return;
-        }
-
-        ShowRequestDTO dto = new ShowRequestDTO();
-        dto.setCustomerId(customer.getInternID());
-        dto.setCustomerName(customer.getName().toString());
-        dto.setNumberOfDrones(numberOfDrones);
-        dto.setDurationSeconds(durationMinutes * 60);
-        dto.setDescription(descriptionText);
-        dto.setLatitude(latitude);
-        dto.setLongitude(longitude);
-        dto.setScheduleDate(date);
-        dto.setScheduleTime(time);
-        dto.setShowRequestIdentifier(generateShowRequestId());
-        dto.setStatus(Status.NOT_SIMULATED);
-
-        // new figure fields
-        dto.setHasNewFigure(hasNewFigure);
-        dto.setFigureExclusive(figureExclusive);
-        if (hasNewFigure && figureExclusive) {
-            dto.setExclusivityDurationMonths(exclusivityMonths);
-        }
-        dto.setNewFigureDescription(newFigureDescription);
-
-        // delegate
-        registerShowRequest(dto);
+    public List<ShowRequestDTO> listAllShowRequests() {
+        List<ShowRequest> requests = showRequestRepository.findAll();
+        return ShowRequestMapper.toDTOList(requests);
     }
 
     /**
      * Lists all show requests for a given customer's VAT.
      */
     public List<ShowRequestDTO> listShowRequestsByCustomer(String vatNumber) {
+        if (vatNumber == null || vatNumber.isBlank()) {
+            return listAllShowRequests();
+        }
         Customer customer = customerRepository.findByVatNumber(vatNumber);
         if (customer == null) {
             NotificationService.warning("Cliente não encontrado.");

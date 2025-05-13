@@ -1,9 +1,15 @@
 package graphical;
 
+import controller.CustomerController;
 import controller.ReportToPDF;
+import controller.ShowRequestController;
 import domain.users.Role;
+import domainDTO.ShowRequestDTO;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -13,6 +19,7 @@ import utils.UnauthorizedException;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class ShowsGUI implements Initializable {
@@ -36,7 +43,20 @@ public class ShowsGUI implements Initializable {
     private Button costumBtn;
 
     @FXML
-    private TableView<?> tableShows;
+    private TableView<ShowRequestDTO> tableShows;
+
+    @FXML
+    private TableColumn<ShowRequestDTO, String> idShowColumn;
+
+    @FXML
+    private TableColumn<ShowRequestDTO, String> customerShowColumn;
+
+    @FXML
+    private TableColumn<ShowRequestDTO, String> statusShowColumn;
+
+    @FXML
+    private ListView<ShowRequestDTO> showFiguresListView;
+
 
     @FXML
     private Label durationLabel;
@@ -54,26 +74,32 @@ public class ShowsGUI implements Initializable {
     private Button edit;
 
     @FXML
-    private ListView<?> showFiguresListView;
-
-    @FXML
-    private TableColumn<?, ?> statusShowColumn;
-
-    @FXML
     private TextField searchBar;
-
-    @FXML
-    private TableColumn<?, ?> customerShowColumn;
-
-    @FXML
-    private TableColumn<?, ?> idShowColumn;
 
     @FXML
     private Button figBtn;
 
+    private final ShowRequestController showRequestController = new ShowRequestController();
+    private final CustomerController customerController = new CustomerController();
+
+    private void loadShowRequests() {
+        List<ShowRequestDTO> showRequests = showRequestController.listAllShowRequests();
+        ObservableList<ShowRequestDTO> observableList = FXCollections.observableArrayList(showRequests);
+        tableShows.setItems(observableList);
+        showFiguresListView.setItems(observableList); // mesmo conteúdo na ListView
+    }
+
+    private void fillDetailLabels(ShowRequestDTO show) {
+        durationLabel.setText(show.getDurationSeconds() / 60 + " min");
+        scheduleLabel.setText(show.getScheduleDate() + " " + show.getScheduleTime());
+        numberOfDronesLabel.setText(String.valueOf(show.getNumberOfDrones()));
+        locationLabel.setText(show.getLatitude() + ", " + show.getLongitude());
+    }
+
     @FXML
     void createNewRequestAction(ActionEvent event) throws IOException {
         GlobalGUIController.openNewScene(FileLocs.ADD_SHOW_REQUEST, "Create New Show Request");
+        loadShowRequests();
     }
 
     @FXML
@@ -211,5 +237,25 @@ public class ShowsGUI implements Initializable {
         } catch (UnauthorizedException e) {
             throw new RuntimeException(e);
         }
+
+        idShowColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getShowRequestIdentifier()));
+        customerShowColumn.setCellValueFactory(data -> new SimpleStringProperty(customerController.findCustomerByID(data.getValue().getCustomerId()).name.getFullName()));
+        statusShowColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus().name()));
+
+        showFiguresListView.setCellFactory(listView -> new ListCell<>() {
+            @Override
+            protected void updateItem(ShowRequestDTO item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.getShowRequestIdentifier());
+            }
+        });
+
+        showFiguresListView.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal != null) {
+                fillDetailLabels(newVal);
+            }
+        });
+
+        loadShowRequests();
     }
 }

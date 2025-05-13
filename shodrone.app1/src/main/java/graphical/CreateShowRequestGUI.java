@@ -54,7 +54,7 @@ public class CreateShowRequestGUI {
     public void initialize() {
         CustomerRepository customerRepository = new CustomerRepository();
         ShowRequestRepository showRequestRepository = new ShowRequestRepository();
-        showRequestController = new ShowRequestController(customerRepository, showRequestRepository);
+        showRequestController = new ShowRequestController();
 
         dateField.setValue(LocalDate.now());
         setupValidationListeners();
