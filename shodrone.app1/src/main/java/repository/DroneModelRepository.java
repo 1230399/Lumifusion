@@ -6,7 +6,7 @@ import repository.interfaces.Repository;
 
 import java.util.List;
 
-public class DroneModelRepository implements Repository<DroneModel, Long> {
+public class DroneModelRepository implements Repository<DroneModel, Long>, repository.interfaces.DroneModelRepository {
     private final EntityManager entityManager = JPAUtil.getEntityManager();
 
 
@@ -32,12 +32,14 @@ public class DroneModelRepository implements Repository<DroneModel, Long> {
         }
     }
 
+    @Override
     public boolean existsByName(String modelName) {
         return entityManager.createQuery("SELECT COUNT(d) FROM DroneModel d WHERE d.name = :modelName", Long.class)
                 .setParameter("modelName", modelName)
                 .getSingleResult() > 0;
     }
 
+    @Override
     public DroneModel findByName(String testModel) {
         return entityManager.createQuery("SELECT d FROM DroneModel d WHERE d.name = :modelName", DroneModel.class)
                 .setParameter("modelName", testModel)

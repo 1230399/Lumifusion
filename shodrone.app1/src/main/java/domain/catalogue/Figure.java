@@ -14,30 +14,30 @@ public class Figure {
     @Column
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long internID;
-    @Column
+    @Column(nullable = false)
     private  CatalogCode catalogCode;
-    @Column
+    @Column(nullable = false)
     private Version version;
-    @Column
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private FigureStyle style;
-    @Column
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private FigureType type;
-    @Column
+    @Column(nullable = false)
     private Description description;
-    @Column
+    @Column(nullable = false)
     private Duration duration;
-    @Column
+    @Column(nullable = false)
     private DSLCode dslCode;
-    @Column
+    @Column(nullable = false)
     private DSLVersion dslVersion;
-    @Column
+    @Column(nullable = false)
     @ManyToMany
     private List<Category> category;
     @ManyToOne
     private Customer customer;
-    @Column
+    @Column(nullable = false)
     @Enumerated (EnumType.STRING)
     private Status status;
 

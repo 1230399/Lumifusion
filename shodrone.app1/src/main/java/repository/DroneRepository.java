@@ -11,9 +11,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class DroneRepository implements Repository<Drone, Long> {
+public class DroneRepository implements Repository<Drone, Long>, repository.interfaces.DroneRepository {
     private final EntityManager entityManager = JPAUtil.getEntityManager();
-
 
     @Override
     public Drone findById(Long id) {
@@ -37,6 +36,7 @@ public class DroneRepository implements Repository<Drone, Long> {
         }
     }
 
+    @Override
     public Drone findBySerialNumber(SerialNumber serialNumber) {
         return entityManager.createQuery("SELECT d FROM Drone d WHERE d.serialNumber = :serialNumber", Drone.class)
                 .setParameter("serialNumber", serialNumber)
@@ -54,6 +54,7 @@ public class DroneRepository implements Repository<Drone, Long> {
         }
     }
 
+    @Override
     public List<Drone> findActiveByModel(DroneModel model) {
         List<Drone> drones = new ArrayList<>();
 
@@ -65,6 +66,7 @@ public class DroneRepository implements Repository<Drone, Long> {
         return drones;
     }
 
+    @Override
     public boolean existsBySerialNumber(String serialNumber) {
         try {
             findBySerialNumber(new SerialNumber(serialNumber));

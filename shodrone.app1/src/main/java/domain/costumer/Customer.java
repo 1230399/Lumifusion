@@ -14,21 +14,21 @@ public class Customer {
     @Column
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long internID;
-    @Column
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private TypeCostumer type;
-    @Column
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private StatusCostumer status;
-    @Column
+    @Column(nullable = false)
     private VatNumber vatNumber;
     @ManyToOne(cascade = CascadeType.ALL) // Ensure address is persisted
     private Address address;
-    @Column
+    @Column(nullable = false)
     private PhoneNumber phoneNumber;
-    @Column
+    @Column(nullable = false)
     private Name name;
-    @Column
+    @Column(nullable = false)
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Representative> representatives = new ArrayList<>();
 

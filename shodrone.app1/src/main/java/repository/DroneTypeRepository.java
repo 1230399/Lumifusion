@@ -6,7 +6,7 @@ import repository.interfaces.Repository;
 
 import java.util.List;
 
-public class DroneTypeRepository implements Repository<DroneType, Long> {
+public class DroneTypeRepository implements Repository<DroneType, Long>, repository.interfaces.DroneTypeRepository {
     private final EntityManager entityManager = JPAUtil.getEntityManager();
 
 
@@ -32,12 +32,14 @@ public class DroneTypeRepository implements Repository<DroneType, Long> {
         }
     }
 
+    @Override
     public DroneType findByName(String droneTypeName) {
         return entityManager.createQuery("SELECT d FROM DroneType d WHERE d.name = :name", DroneType.class)
                 .setParameter("name", droneTypeName)
                 .getSingleResult();
     }
 
+    @Override
     public List<String> findAllNames() {
         return entityManager.createQuery("SELECT d.name FROM DroneType d", String.class).getResultList();
     }

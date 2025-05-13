@@ -11,7 +11,7 @@ import utils.NotificationService;
 import java.util.List;
 import java.util.Optional;
 
-public class FigureRepository implements Repository<Figure,Long>{
+public class FigureRepository implements Repository<Figure,Long>, repository.interfaces.FigureRepository {
 
 
     private EntityManager entityManager;
@@ -37,7 +37,7 @@ public class FigureRepository implements Repository<Figure,Long>{
         }
     }
 
-
+    @Override
     public Optional<Figure> findByCatalogCode(String catalogCode) {
         TypedQuery<Figure> query = entityManager.createQuery(
                 "SELECT f FROM Figure f WHERE f.catalogCode.code = :code", Figure.class);
@@ -45,7 +45,7 @@ public class FigureRepository implements Repository<Figure,Long>{
         return query.getResultStream().findFirst();
     }
 
-
+    @Override
     public Figure findById(Long aLong) {
         return entityManager.find(Figure.class, aLong);
     }
@@ -55,12 +55,12 @@ public class FigureRepository implements Repository<Figure,Long>{
         return entityManager.createQuery("SELECT f FROM Figure f", Figure.class).getResultList();
     }
 
-
+    @Override
     public void deleteByCatalogCode(String catalogCode) {
         findByCatalogCode(catalogCode).ifPresent(entityManager::remove);
     }
 
-
+    @Override
     public boolean existsByCatalogCode(String catalogCode) {
         TypedQuery<Long> query = entityManager.createQuery(
                 "SELECT COUNT(f) FROM Figure f WHERE f.catalogCode.code = :code", Long.class);
@@ -68,7 +68,7 @@ public class FigureRepository implements Repository<Figure,Long>{
         return query.getSingleResult() > 0;
     }
 
-
+    @Override
     public List<Figure> findByType(FigureType type) {
         TypedQuery<Figure> query = entityManager.createQuery(
                 "SELECT f FROM Figure f WHERE f.type = :type", Figure.class);
@@ -76,7 +76,7 @@ public class FigureRepository implements Repository<Figure,Long>{
         return query.getResultList();
     }
 
-
+    @Override
     public List<Figure> findByStyle(FigureStyle style) {
         TypedQuery<Figure> query = entityManager.createQuery(
                 "SELECT f FROM Figure f WHERE f.style = :style", Figure.class);
@@ -84,7 +84,7 @@ public class FigureRepository implements Repository<Figure,Long>{
         return query.getResultList();
     }
 
-
+    @Override
     public List<Figure> findByCustomerId(Long customerId) {
         TypedQuery<Figure> query = entityManager.createQuery(
                 "SELECT f FROM Figure f WHERE f.customer.internID = :customerId", Figure.class);
@@ -92,7 +92,7 @@ public class FigureRepository implements Repository<Figure,Long>{
         return query.getResultList();
     }
 
-
+    @Override
     public List<Figure> findPublicFigures() {
         return entityManager.createQuery(
                         "SELECT f FROM Figure f WHERE f.type = domain.catalogue.FigureType.PUBLIC", Figure.class)

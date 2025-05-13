@@ -1,0 +1,47 @@
+[Name]
+[Address]
+[VatNumber]
+[ProposalNumer]/[Date]
+[Link]
+[Value (money)]
+[Name]
+
+[page break]
+
+[ProposalNumer]
+[GPS]
+[Date]
+[Time]
+[Duration]
+[GPS]
+[Model] - [Quantity]
+[Position (number)] – [Figure Name]
+
+----------------------------------------------------------------------
+
+[António Manuel]
+[Rua Clementino 332]
+[PT888476354]
+[SR-00RR00RR]/[00/00/0000] //Proposal number é SR-8letras ou numeros em maiuscula
+[www.google.com]
+[3289.9]
+[Ricardo - CRM Manager]
+
+[page break]
+
+[SR-00RR00RR]
+[50,50] //[-90 a 90, -180 a 180]
+[00/00/0000]
+[00:00] //formato 24h
+[19]
+[Helix X112] - [6]
+[4 Motor drone] - [43]
+[LED Drone] - [564]
+[Adjustment drone] - [4]
+...
+[1] – [FG-RR00RR00] //Name figure is FG-8letras ou numeros em maiuscula
+[2] – [FG-RR00RR00]
+[3] – [FG-RR00RR00]
+[4] – [FG-RR00RR00]
+[5] – [FG-RR00RR00]
+...

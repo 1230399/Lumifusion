@@ -10,15 +10,15 @@ public class Representative {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long internID;
-    @Column
+    @Column(nullable = false)
     private Name name;
-    @Column
+    @Column(nullable = false)
     private Position position;
-    @Column
+    @Column(nullable = false)
     private Email email;
-    @Column
+    @Column(nullable = false)
     private PhoneNumber phoneNumber;
-    @Column
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private Status active;
 
