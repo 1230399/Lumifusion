@@ -6,36 +6,36 @@ autonumber
 
 actor "Show Designer" as USER
 participant ":UI" as UI
-participant ":Controller" as CTRL
-participant "repoManager\n:RepositoryManager" as REPOS
-participant "categoryRepo:\nFigureCategoryRepository" as CATEGORY_REPO
+participant ":FigureCategoryController" as CTRL
+participant "DomainFactory" as FACTORY
+participant ":FigureCategoryRepository" as REPO
 
 activate USER
     USER -> UI : request to add figure category
     activate UI
 
-        UI -> CTRL : addCategory(name)
+        UI -> CTRL : addFigureCategory(designation)
         activate CTRL
 
-            CTRL -> REPOS : getFigureCategoryRepository()
-            activate REPOS
-            REPOS --> CTRL : categoryRepo
-            deactivate REPOS
+            CTRL -> REPO : findAll()
+            activate REPO
+            REPO --> CTRL : list<Category>
+            deactivate REPO
 
-            CTRL -> CATEGORY_REPO : existsByNameIgnoreCase(name)
-            activate CATEGORY_REPO
-            CATEGORY_REPO --> CTRL : boolean (exists)
-            deactivate CATEGORY_REPO
+            alt designation is unique
+                CTRL -> FACTORY : createCategory(designation)
+                activate FACTORY
+                FACTORY --> CTRL : Category
+                deactivate FACTORY
 
-            alt exists == false
-                CTRL -> CATEGORY_REPO : save(new FigureCategory(name))
-                activate CATEGORY_REPO
-                CATEGORY_REPO --> CTRL : success
-                deactivate CATEGORY_REPO
+                CTRL -> REPO : save(Category)
+                activate REPO
+                REPO --> CTRL : void
+                deactivate REPO
 
                 CTRL --> UI : success
-            else exists == true
-                CTRL --> UI : error (name already exists)
+            else designation exists
+                CTRL --> UI : error (designation must be unique)
             end
 
         deactivate CTRL

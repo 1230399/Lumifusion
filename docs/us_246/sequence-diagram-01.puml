@@ -4,37 +4,53 @@ skinparam packageStyle rectangle
 skinparam shadowing false
 autonumber
 
+actor "Show Designer" as USER
 participant ":UI" as UI
-participant ":Controller" as CTRL
-participant "repoManager\n:RepositoryManager" as REPO
-participant "figureRepo:\nFigureRepository" as FIGURE_REPO
-participant "figure\n:Figure" as FIGURE
+participant ":FigureCategoryController" as CTRL
+participant ":FigureCategoryRepository" as REPO
+participant "Category" as CATEGORY
 
-activate UI
-    UI -> CTRL : editFigureCategory(figureId, newData)
-    activate CTRL
+activate USER
+    USER -> UI : request to edit category name
+    activate UI
 
-        CTRL -> REPO : getFigureRepository()
-        activate REPO
-        REPO --> CTRL : figureRepo
-        deactivate REPO
+        UI -> CTRL : updateCategoryDesignation(categoryId, newDesignation)
+        activate CTRL
 
-        CTRL -> FIGURE_REPO : findById(figureId)
-        activate FIGURE_REPO
-        FIGURE_REPO --> CTRL : figure
-        deactivate FIGURE_REPO
+            CTRL -> REPO : findById(categoryId)
+            activate REPO
+            REPO --> CTRL : Category
+            deactivate REPO
 
-        CTRL -> FIGURE : updateCategory(newData)
-        activate FIGURE
-        FIGURE --> CTRL : success
-        deactivate FIGURE
+            alt category found
+                CTRL -> REPO : findAll()
+                activate REPO
+                REPO --> CTRL : list<Category>
+                deactivate REPO
 
-        CTRL -> FIGURE_REPO : save(figure)
-        activate FIGURE_REPO
-        FIGURE_REPO --> CTRL : success
-        deactivate FIGURE_REPO
+                alt newDesignation is unique
 
-        CTRL --> UI : show success
-    deactivate CTRL
-deactivate UI
+
+                    CTRL -> CATEGORY : setDesignation(Designation)
+                    activate CATEGORY
+                    CATEGORY --> CTRL : void
+                    deactivate CATEGORY
+
+                    CTRL -> REPO : save(Category)
+                    activate REPO
+                    REPO --> CTRL : success
+                    deactivate REPO
+
+                    CTRL --> UI : show success
+                else newDesignation exists
+                    CTRL --> UI : error (designation must be unique)
+                end
+            else category not found
+                CTRL --> UI : error ("Category not found")
+            end
+
+        deactivate CTRL
+    UI --> USER : show result
+    deactivate UI
+deactivate USER
 @enduml

@@ -47,6 +47,24 @@ package _Catalogue_ <<Rectangle>> {
 
 }
 
+package FigureCategory <<Rectangle>> {
+    entity Category <<Entity>> <<Root>> {
+    }
+
+    entity Designation <<Value Object>> {
+    }
+
+    entity Status <<Value Object>> {
+    }
+
+    entity Active {
+    }
+
+    entity Inactive {
+    }
+
+}
+
 ' Ligações
 Figure --> Duration
 Figure --> FigureStyle
@@ -54,12 +72,18 @@ Figure --> Description
 Figure --> CatalogCode
 Figure --> Version
 Figure --> FigureType
+Figure --> "1..*" Category
 
-FigureStyle --> Dynamic
-FigureStyle --> Static
+FigureStyle <-- Dynamic
+FigureStyle <-- Static
 
-FigureType --> Exclusive
-FigureType --> Public
+FigureType <-- Exclusive
+FigureType <-- Public
+
+Category --> Designation
+Category --> Status
+Active --> Status
+Inactive --> Status
 
 
 @enduml

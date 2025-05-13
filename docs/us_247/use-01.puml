@@ -12,14 +12,49 @@ left to right direction
 
 skinparam PackageBackgroundColor #ADD8E6
 skinparam PackageBorderColor #87CEEB
+
+
+' Objetos de valor necessários
+entity Description <<Value object>> {
+}
+entity CatalogCode <<Value object>> {
+}
+entity Version <<Value object>> {
+}
+
+' Pacote do Catálogo
 package _Catalogue_ <<Rectangle>> {
-    entity FigureCategory <<Entity>> <<Root>> {
+    entity Figure <<Entity>> <<Root>> {
     }
 
-    entity CategoryName <<Value object>> {
+    entity FigureStyle <<Entity>> {
     }
 
-    entity CategoryStatus <<Entity>> {
+    entity Dynamic {
+    }
+
+    entity Static {
+    }
+
+    entity FigureType <<Entity>> {
+    }
+
+    entity Exclusive {
+    }
+
+    entity Public {
+    }
+
+}
+
+package FigureCategory <<Rectangle>> {
+    entity Category <<Entity>> <<Root>> {
+    }
+
+    entity Designation <<Value Object>> {
+    }
+
+    entity Status <<Value Object>> {
     }
 
     entity Active {
@@ -27,18 +62,28 @@ package _Catalogue_ <<Rectangle>> {
 
     entity Inactive {
     }
+
 }
 
-package _Figure_ <<Rectangle>> {
-    entity Figure <<Entity>> <<Root>> {
-    }
-}
+' Ligações
+Figure --> Duration
+Figure --> FigureStyle
+Figure --> Description
+Figure --> CatalogCode
+Figure --> Version
+Figure --> FigureType
+Figure --> "1..*" Category
 
-' Relationships
-Figure --> "1" FigureCategory
-FigureCategory --> CategoryName
-FigureCategory --> CategoryStatus
-CategoryStatus --> Active
-CategoryStatus --> Inactive
+FigureStyle <-- Dynamic
+FigureStyle <-- Static
+
+FigureType <-- Exclusive
+FigureType <-- Public
+
+Category --> Designation
+Category --> Status
+Active --> Status
+Inactive --> Status
+
 
 @enduml

@@ -7,28 +7,22 @@ autonumber
 
 actor "CRM / Show Designer" as USER
 participant ":UI" as UI
-participant ":Controller" as CTRL
-participant "repoManager\n:RepositoryManager" as REPOS
-participant "categoryRepo:\nFigureCategoryRepository" as CATEGORY_REPO
+participant ":FigureCategoryController" as CTRL
+participant ":FigureCategoryRepository" as REPO
 
 activate USER
     USER -> UI : request to list figure categories
     activate UI
 
-        UI -> CTRL : listCategories()
+        UI -> CTRL : getFigureCategories()
         activate CTRL
 
-            CTRL -> REPOS : getFigureCategoryRepository()
-            activate REPOS
-            REPOS --> CTRL : categoryRepo
-            deactivate REPOS
+            CTRL -> REPO : findAll()
+            activate REPO
+            REPO --> CTRL : List<Category>
+            deactivate REPO
 
-            CTRL -> CATEGORY_REPO : findAll()
-            activate CATEGORY_REPO
-            CATEGORY_REPO --> CTRL : List<FigureCategory>
-            deactivate CATEGORY_REPO
-
-        CTRL --> UI : List<FigureCategory>
+        CTRL --> UI : List<CategoryDTO>
         deactivate CTRL
 
     UI --> USER : display category list (name + status)

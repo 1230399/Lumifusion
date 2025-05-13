@@ -19,7 +19,6 @@ Inactivated categories cannot be used in new figures.
 - **US248.1:** The user must be able to select an existing figure category.
 - **US248.2:** The user can toggle the status (activate/inactivate) of the category.
 - **US248.3:** The system persists the new status correctly.
-- **US248.4:** Inactivated categories cannot be used for creating new figures.
 
 ### Dependencies/References:
 
@@ -49,28 +48,34 @@ Inactivated categories cannot be used in new figures.
 
 ### 4.3. Acceptance Tests
 
-**Test 1:** *Verifies that it is not possible to ...* -- Acceptance Criteria: US101.1
+**Test 1:** *Verify all the inputed data.*
 
-```
-@Test(expected = IllegalArgumentException.class)
-public void ensureXxxxYyyy() {
-	...
-}
+``` java
+    public class CategoryTest
+````
+``` java
+    public class DesignationTest
 ````
 
 ## 5. Implementation
 
-- **Artifacts used/created:** H2, Java, FigureCategory, CategoryStatus
-- **Commit codes:** 0b9832
+- **Artifacts used/created:**
+    - **H2 Database:** For persistent storage of customer and representative data.
+    - **Java:** Implementation language for domain and persistence logic.
+    - **Entities and Values:**
+        - **Category**
+        - **Designation**
+        - **Status**
+
 
 ## 6. Integration/Demonstration
 
-- UI shows list of figure categories with their current status (Active/Inactive).
-- User selects a category and toggles the status.
-- The system updates the category and persists it.
-- Java testing.
+- **Java Testing:**  
+  The functionality is verified through automated unit and integration tests, ensuring that all figure categories are updated.
+
+- **Practical Testing in the GUI:**  
+  The feature is also tested in the application's graphical user interface, confirming that Show Designers can update categories.
 
 ## 7. Observations
 
-- This change must not delete the category — it only updates the CategoryStatus.
-- The systems prevents selection of Inactive categories when creating figures.
+- *none*

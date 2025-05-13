@@ -13,7 +13,13 @@ package UI {
 
 package Controller {
     class FigureCategoryController {
-        + addCategory(name: String): void
+        + addFigureCategory(description: String): boolean
+        + getFigureCategories(): List<CategoryDTO>
+        + deactivateFigureCategory(id: Long): boolean
+        + activateFigureCategory(id: Long): boolean
+        + isCatEnabled(id: Long): boolean
+        + updateCategoryDesignation(id: Long, newDesignation: String): boolean
+        + isDesignationUnique(designation: String): boolean
     }
 }
 
@@ -24,31 +30,41 @@ package Repository {
         + save(T): void
     }
 
-    class RepositoryManager {
-        + getFigureCategoryRepository(): FigureCategoryRepository
-    }
-
     class FigureCategoryRepository implements Repository {
-        + existsByNameIgnoreCase(name: String): boolean
-        + save(category: FigureCategory): void
+        + findById(id: Long): Category
+        + findAll(): List<Category>
+        + save(category: Category): void
     }
 }
 
-package _Catalogue {
-    class FigureCategory {
-        - name: CategoryName
-        + getName(): CategoryName
+package Domain {
+    class Category {
+        - id: Long
+        - designation: Designation
+        - active: Status
+        + disableCategory(): void
+        + enableCategory(): void
+        + setDesignation(designation: Designation): void
+        + isActive(): Status
+        + getDesignation(): Designation
+        + getId(): Long
     }
 
-    class CategoryName {
-        - name: String
-        + isValid(): boolean
+    class Designation {
+        - designation: String
+        + getDesignation(): String
+    }
+
+    enum Status {
+        ACTIVE
+        INACTIVE
     }
 }
 
 AddFigureCategoryUI ..> FigureCategoryController: uses
-FigureCategoryController ..> RepositoryManager: uses
-RepositoryManager --> FigureCategoryRepository
-FigureCategoryRepository --> FigureCategory
-FigureCategory --> CategoryName
+FigureCategoryController ..> FigureCategoryRepository: uses
+FigureCategoryRepository --> Category
+Category --> Designation
+Category --> Status
+
 @enduml

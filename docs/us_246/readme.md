@@ -16,7 +16,7 @@ As a Show Designer, I want to edit an existing figure category in the figure cat
 
 ### Acceptance Criteria:
 - **US246.1:** The user must be able to select an existing category.
-- **US246.2:** The user can edit properties like type, style, or description of the figure category.
+- **US246.2:** The user can edit properties.
 - **US246.3:** The system must validate updated information
 - **US246.4:** Changes are saved if validation succeeds.
 
@@ -48,28 +48,34 @@ As a Show Designer, I want to edit an existing figure category in the figure cat
 
 ### 4.3. Acceptance Tests
 
-**Test 1:** *Verifies that it is not possible to ...* -- Acceptance Criteria: US101.1
+**Test 1:** *Verify all the inputed data.*
 
-```
-@Test(expected = IllegalArgumentException.class)
-public void ensureXxxxYyyy() {
-	...
-}
+``` java
+    public class CategoryTest
+````
+``` java
+    public class DesignationTest
 ````
 
 ## 5. Implementation
 
-- **Artifacts used/created:** H2, Java, Figure, FigureRepository
-- **Commit codes:** 0b9832
+- **Artifacts used/created:**
+    - **H2 Database:** For persistent storage of category and figure data.
+    - **Java:** Implementation language for domain and persistence logic.
+    - **Entities and Values:**
+        - **Category**
+        - **Designation**
+        - **Status**
+
 
 ## 6. Integration/Demonstration
 
-- The UI retrieves a figure category for editing.
-- The user modifies the type, style, or description. 
-- The system updates the figure category if validation passes.
-- Java testing.
+- **Java Testing:**  
+  The functionality is verified through automated unit and integration tests, ensuring that all figure categories are updated.
+
+- **Practical Testing in the GUI:**  
+  The feature is also tested in the application's graphical user interface, confirming that Show Designers can update categories.
 
 ## 7. Observations
 
-- Only categories that already exist should be editable.
-- Any change in type/style must not invalidate existing references.
+- *none*

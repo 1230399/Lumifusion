@@ -4,8 +4,8 @@ skinparam shadowing false
 skinparam linetype polyline
 
 package UI {
-    class ManageFigureCategoryStatusUI {
-        + displayCategories()
+    class AddFigureCategoryUI {
+        + displayForm()
         + showSuccess()
         + showError()
     }
@@ -13,7 +13,13 @@ package UI {
 
 package Controller {
     class FigureCategoryController {
-        + toggleCategoryStatus(id: String): void
+        + addFigureCategory(description: String): boolean
+        + getFigureCategories(): List<CategoryDTO>
+        + deactivateFigureCategory(id: Long): boolean
+        + activateFigureCategory(id: Long): boolean
+        + isCatEnabled(id: Long): boolean
+        + updateCategoryDesignation(id: Long, newDesignation: String): boolean
+        + isDesignationUnique(designation: String): boolean
     }
 }
 
@@ -24,46 +30,41 @@ package Repository {
         + save(T): void
     }
 
-    class RepositoryManager {
-        + getFigureCategoryRepository(): FigureCategoryRepository
-    }
-
     class FigureCategoryRepository implements Repository {
-        + findById(id: String): FigureCategory
-        + save(category: FigureCategory): void
+        + findById(id: Long): Category
+        + findAll(): List<Category>
+        + save(category: Category): void
     }
 }
 
-package _Catalogue {
-    class FigureCategory {
-        - name: CategoryName
-        - status: CategoryStatus
-        + getName(): CategoryName
-        + getStatus(): CategoryStatus
-        + toggleStatus(): void
+package Domain {
+    class Category {
+        - id: Long
+        - designation: Designation
+        - active: Status
+        + disableCategory(): void
+        + enableCategory(): void
+        + setDesignation(designation: Designation): void
+        + isActive(): Status
+        + getDesignation(): Designation
+        + getId(): Long
     }
 
-    class CategoryName {
-        - name: String
-        + isValid(): boolean
+    class Designation {
+        - designation: String
+        + getDesignation(): String
     }
 
-    class CategoryStatus {
-    }
-
-    class Active {
-    }
-
-    class Inactive {
+    enum Status {
+        ACTIVE
+        INACTIVE
     }
 }
 
-ManageFigureCategoryStatusUI ..> FigureCategoryController: uses
-FigureCategoryController ..> RepositoryManager: uses
-RepositoryManager --> FigureCategoryRepository
-FigureCategoryRepository --> FigureCategory
-FigureCategory --> CategoryName
-FigureCategory --> CategoryStatus
-CategoryStatus --> Active
-CategoryStatus --> Inactive
+AddFigureCategoryUI ..> FigureCategoryController: uses
+FigureCategoryController ..> FigureCategoryRepository: uses
+FigureCategoryRepository --> Category
+Category --> Designation
+Category --> Status
+
 @enduml

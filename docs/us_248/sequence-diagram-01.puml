@@ -4,37 +4,49 @@ skinparam packageStyle rectangle
 skinparam shadowing false
 autonumber
 
+actor "CRM / Show Designer" as USER
 participant ":UI" as UI
-participant ":Controller" as CTRL
-participant "repoManager\n:RepositoryManager" as REPO
-participant "categoryRepo:\nFigureCategoryRepository" as CATEGORY_REPO
-participant "category\n:FigureCategory" as CATEGORY
+participant ":FigureCategoryController" as CTRL
+participant ":FigureCategoryRepository" as REPO
+participant "Category" as CATEGORY
 
-activate UI
-    UI -> CTRL : toggleCategoryStatus(categoryId)
-    activate CTRL
+activate USER
+    USER -> UI : request to activate/deactivate category
+    activate UI
 
-        CTRL -> REPO : getFigureCategoryRepository()
-        activate REPO
-        REPO --> CTRL : categoryRepo
-        deactivate REPO
+        UI -> CTRL : deactivateFigureCategory(categoryId) / activateFigureCategory(categoryId)
+        activate CTRL
 
-        CTRL -> CATEGORY_REPO : findById(categoryId)
-        activate CATEGORY_REPO
-        CATEGORY_REPO --> CTRL : category
-        deactivate CATEGORY_REPO
+            CTRL -> REPO : findById(categoryId)
+            activate REPO
+            REPO --> CTRL : Category
+            deactivate REPO
 
-        CTRL -> CATEGORY : toggleStatus()
-        activate CATEGORY
-        CATEGORY --> CTRL : statusChanged
-        deactivate CATEGORY
+            alt category found
+                alt deactivate
+                    CTRL -> CATEGORY : disableCategory()
+                    activate CATEGORY
+                    CATEGORY --> CTRL : void
+                    deactivate CATEGORY
+                else activate
+                    CTRL -> CATEGORY : enableCategory()
+                    activate CATEGORY
+                    CATEGORY --> CTRL : void
+                    deactivate CATEGORY
+                end
 
-        CTRL -> CATEGORY_REPO : save(category)
-        activate CATEGORY_REPO
-        CATEGORY_REPO --> CTRL : success
-        deactivate CATEGORY_REPO
+                CTRL -> REPO : save(Category)
+                activate REPO
+                REPO --> CTRL : success
+                deactivate REPO
 
-        CTRL --> UI : show success
-    deactivate CTRL
-deactivate UI
+                CTRL --> UI : show success
+            else category not found
+                CTRL --> UI : error ("Category not found")
+            end
+
+        deactivate CTRL
+    UI --> USER : show result
+    deactivate UI
+deactivate USER
 @enduml

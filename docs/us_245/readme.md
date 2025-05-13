@@ -18,7 +18,6 @@ The category name must be unique (not case sensitive).
 ### Acceptance Criteria:
 - **US245.1:** Show Designer can submit a new category name.
 - **US245.2:** System must validate that no existing category (ignoring case) has the same name.
-- **US245.3:** If validation passes, the category is saved successfully.
 - **US245.3:** If the name already exists (case-insensitive match), the system shows an error.
 
 ### Dependencies/References:
@@ -49,25 +48,33 @@ The category name must be unique (not case sensitive).
 
 ### 4.3. Acceptance Tests
 
-**Test 1:** *Verifies that it is not possible to ...* -- Acceptance Criteria: US101.1
+**Test 1:** *Verify all the inputed data.*
 
-```
-@Test(expected = IllegalArgumentException.class)
-public void ensureXxxxYyyy() {
-	...
-}
+``` java
+    public class CategoryTest
+````
+``` java
+    public class DesignationTest
 ````
 
 ## 5. Implementation
 
-- **Artifacts used/created:** H2, Java, FigureCategory, CategoryName, FigureCategoryRepository, FigureCategoryController
-- **Commit codes:** 0b9832
+- **Artifacts used/created:**
+    - **H2 Database:** For persistent storage of category and figure data.
+    - **Java:** Implementation language for domain and persistence logic.
+    - **Entities and Values:**
+        - **Category**
+        - **Designation**
+        - **Status**
+
 
 ## 6. Integration/Demonstration
 
-- UI asks for new figure category name.
-- Backend verifies if name exists case-insensitively. If not, saves and confirms. Otherwise, shows an error about duplicate name.
-- Java testing.
+- **Java Testing:**  
+  The functionality is verified through automated unit and integration tests, ensuring that all figure categories are added.
+
+- **Practical Testing in the GUI:**  
+  The feature is also tested in the application's graphical user interface, confirming that Show Designers can add new categories.
 
 ## 7. Observations
 

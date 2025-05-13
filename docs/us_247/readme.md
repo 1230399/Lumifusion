@@ -18,7 +18,6 @@ The category status information should be provided.
 ### Acceptance Criteria:
 - **US247.1:** The system lists all figure categories.
 - **US247.2:** The list must show category name and its current status (active/inactive).
-- **US247.3:** Inactive categories may appear in the list but are not selectable in new figure creation flows.
 
 ### Dependencies/References:
 
@@ -52,32 +51,34 @@ The category status information should be provided.
 
 ### 4.3. Acceptance Tests
 
-**Test 1:** *Verifies that it is not possible to ...* -- Acceptance Criteria: US
+**Test 1:** *Verify all the inputed data.*
 
-```
-@Test(expected = IllegalArgumentException.class)
-public void ensureXxxxYyyy() {
-	...
-}
-
+``` java
+    public class CategoryTest
+````
+``` java
+    public class DesignationTest
 ````
 
 ## 5. Implementation
 
-- **Artifacts used/created:** H2, Java
-- **Classes Created/Modified:** FigureCategory, CategoryName, CategoryStatus, FigureCategoryRepository, ListFigureCategoriesController, FigureCategoryDTO
-- **Commit codes:** 0b9832
+- **Artifacts used/created:**
+    - **H2 Database:** For persistent storage of category and figure data.
+    - **Java:** Implementation language for domain and persistence logic.
+    - **Entities and Values:**
+        - **Category**
+        - **Designation**
+        - **Status**
+
 
 ## 6. Integration/Demonstration
 
-- UI shows a table or list view with name and status columns.
-- Testing validated through controller unit tests
+- **Java Testing:**  
+  The functionality is verified through automated unit and integration tests, ensuring that all figure categories are listed.
+
+- **Practical Testing in the GUI:**  
+  The feature is also tested in the application's graphical user interface, confirming that Show Designers can see categories.
 
 ## 7. Observations
 
-- Future enhancement could include filtering by status.
-
-- Listing should be sorted alphabetically by default.
-
-- Must ensure that category names are not duplicated in database (case-insensitive check).
-
+- *none*
