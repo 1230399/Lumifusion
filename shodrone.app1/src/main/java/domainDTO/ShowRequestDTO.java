@@ -28,7 +28,7 @@ public class ShowRequestDTO {
     public boolean hasProposal;
     private boolean hasNewFigure;
     private boolean figureExclusive;
-    private int exclusivityDurationSeconds;
+    private int exclusivityDurationMonths;
     private String newFigureDescription;
 
     public ShowRequestDTO() {
@@ -163,9 +163,9 @@ public class ShowRequestDTO {
     public boolean isFigureExclusive() { return figureExclusive; }
     public void setFigureExclusive(boolean figureExclusive) { this.figureExclusive = figureExclusive; }
 
-    public int getExclusivityDurationSeconds() { return exclusivityDurationSeconds; }
-    public void setExclusivityDurationSeconds(int exclusivityDurationSeconds) {
-        this.exclusivityDurationSeconds = exclusivityDurationSeconds;
+    public int getExclusivityDurationMonths() { return exclusivityDurationMonths; }
+    public void setExclusivityDurationMonths(int exclusivityDurationMonths) {
+        this.exclusivityDurationMonths = exclusivityDurationMonths;
     }
 
     public String getNewFigureDescription() { return newFigureDescription; }

@@ -54,8 +54,8 @@ public class ShowRequestController {
             ShowRequest request = ShowRequestMapper.toEntity(dto, customer);
             showRequestRepository.save(request);
 
+            // Show only one notification with the ID
             NotificationService.info("Show request registrado com sucesso. ID: " + request.getShowRequestIdentifier());
-            NotificationService.info("Status do show request: " + request.getStatus());
         } catch (Exception e) {
             NotificationService.error("Falha ao registrar show request: " + e.getMessage());
         }
@@ -75,7 +75,7 @@ public class ShowRequestController {
             LocalTime time,
             boolean hasNewFigure,
             boolean figureExclusive,
-            int exclusivityMinutes,
+            int exclusivityMonths,
             String newFigureDescription
     ) {
         Customer customer = customerRepository.findByVatNumber(vatNumber);
@@ -101,7 +101,7 @@ public class ShowRequestController {
         dto.setHasNewFigure(hasNewFigure);
         dto.setFigureExclusive(figureExclusive);
         if (hasNewFigure && figureExclusive) {
-            dto.setExclusivityDurationSeconds(exclusivityMinutes * 60);
+            dto.setExclusivityDurationMonths(exclusivityMonths);
         }
         dto.setNewFigureDescription(newFigureDescription);
 
@@ -158,7 +158,7 @@ public class ShowRequestController {
             LocalTime time,
             boolean hasNewFigure,
             boolean figureExclusive,
-            int exclusivityMinutes,
+            int exclusivityMonths,
             String newFigureDescription
     ) {
         ShowRequest existingRequest = showRequestRepository.findById(showRequestId);
@@ -175,11 +175,10 @@ public class ShowRequestController {
         dto.setScheduleDate(date);
         dto.setScheduleTime(time);
 
-        // new figure fields
         dto.setHasNewFigure(hasNewFigure);
         dto.setFigureExclusive(figureExclusive);
         if (hasNewFigure && figureExclusive) {
-            dto.setExclusivityDurationSeconds(exclusivityMinutes * 60);
+            dto.setExclusivityDurationMonths(exclusivityMonths);
         }
         dto.setNewFigureDescription(newFigureDescription);
 

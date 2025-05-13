@@ -28,7 +28,6 @@ public class ShowRequestRepository implements Repository<ShowRequest, Long> {
                 .getResultList();
     }
 
-
     @Override
     public void save(ShowRequest entity) {
         try {

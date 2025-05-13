@@ -119,85 +119,86 @@ public class CreateShowRequestGUI {
         StringBuilder errorMessages = new StringBuilder();
 
         if (numberOfDronesLabel.getText().isEmpty()) {
-            errorMessages.append("- Número de drones é obrigatório\n");
+            errorMessages.append("- Number of drones is mandatory\n");
         }
 
         if (durationLabel.getText().isEmpty()) {
-            errorMessages.append("- Duração é obrigatória\n");
+            errorMessages.append("- Duration is mandatory\n");
         }
 
         if (latitudeLabel.getText().isEmpty()) {
-            errorMessages.append("- Latitude é obrigatória\n");
+            errorMessages.append("- Latitude is mandatory\n");
         } else {
             try {
                 double lat = Double.parseDouble(latitudeLabel.getText());
                 if (lat < -90 || lat > 90) {
-                    errorMessages.append("- Latitude deve estar entre -90 e 90\n");
+                    errorMessages.append("- Latitude must be between -90 and 90\n");
                 }
             } catch (NumberFormatException e) {
-                errorMessages.append("- Latitude deve ser um número válido\n");
+                errorMessages.append("- Latitude must be a valid number\n");
             }
         }
 
         if (longitudeLabel.getText().isEmpty()) {
-            errorMessages.append("- Longitude é obrigatória\n");
+            errorMessages.append("- Longitude is mandatory\n");
         } else {
             try {
                 double lon = Double.parseDouble(longitudeLabel.getText());
                 if (lon < -180 || lon > 180) {
-                    errorMessages.append("- Longitude deve estar entre -180 e 180\n");
+                    errorMessages.append("- Longitude must be between -180 and 180\n");
                 }
             } catch (NumberFormatException e) {
-                errorMessages.append("- Longitude deve ser um número válido\n");
+                errorMessages.append("- Longitude must be a valid number\n");
             }
         }
 
         if (dateField.getValue() == null) {
-            errorMessages.append("- Data é obrigatória\n");
+            errorMessages.append("- Date is mandatory\n");
         } else if (dateField.getValue().isBefore(LocalDate.now())) {
-            errorMessages.append("- A data não pode ser anterior à data atual\n");
+            errorMessages.append("- The date can't be before the present day\n");
         }
 
         if (descriptionText.getText().isEmpty()) {
-            errorMessages.append("- Descrição é obrigatória\n");
+            errorMessages.append("- Description is mandatory\n");
         }
 
         if (hasNewFigureCheckBox.isSelected()) {
             if (newFigureDescriptionField.getText().isEmpty()) {
-                errorMessages.append("- Descrição da nova figura é obrigatória.\n");
+                errorMessages.append("- Description of the new figure is mandatory.\n");
             }
 
             if (figureExclusiveCheckBox.isSelected()) {
                 String exclusivity = exclusivityDurationField.getText();
                 if (exclusivity.isEmpty()) {
-                    errorMessages.append("- Duração da exclusividade é obrigatória.\n");
+                    errorMessages.append("- Exclusivity duration is mandatory\n");
                 } else {
                     try {
                         int minutes = Integer.parseInt(exclusivity);
                         if (minutes <= 0) {
-                            errorMessages.append("- Duração da exclusividade deve ser maior que 0.\n");
+                            errorMessages.append("- Exclusivity duration must be more than 0.\n");
                         }
                     } catch (NumberFormatException e) {
-                        errorMessages.append("- Duração da exclusividade deve ser um número válido.\n");
+                        errorMessages.append("- Exclusivity duration must be a valid number.\n");
                     }
                 }
             }
         }
 
         if (errorMessages.length() > 0) {
-            showAlert("Erros de Validação", "Corrija os seguintes erros:", errorMessages.toString());
+            NotificationService.warning("Validation errors:\n" + errorMessages);
             return false;
         }
 
         return true;
     }
 
+
     private void createShowRequest() {
         try {
             ShowRequestDTO dto = new ShowRequestDTO();
 
-            dto.setCustomerId(1L); // Valor temporário
-            dto.setCustomerName("Cliente Exemplo"); // Valor temporário
+            dto.setCustomerId(1L); // Temporary
+            dto.setCustomerName("Cliente Exemplo"); // Temporary
 
             dto.setNumberOfDrones(Integer.parseInt(numberOfDronesLabel.getText()));
             dto.setDurationSeconds(Integer.parseInt(durationLabel.getText()) * 60);
@@ -208,57 +209,28 @@ public class CreateShowRequestGUI {
             dto.setScheduleTime(LocalTime.now());
             dto.setStatus(Status.NOT_SIMULATED);
 
-            // Novos campos para nova figura
             dto.setHasNewFigure(hasNewFigureCheckBox.isSelected());
 
             if (hasNewFigureCheckBox.isSelected()) {
                 dto.setFigureExclusive(figureExclusiveCheckBox.isSelected());
 
-                int exclusivitySeconds = 0;
+                int exclusivityMonths = 0;
                 if (figureExclusiveCheckBox.isSelected() && !exclusivityDurationField.getText().isEmpty()) {
-                    exclusivitySeconds = Integer.parseInt(exclusivityDurationField.getText()) * 60;
+                    exclusivityMonths = Integer.parseInt(exclusivityDurationField.getText()) * 60;
                 }
 
-                dto.setExclusivityDurationSeconds(exclusivitySeconds);
+                dto.setExclusivityDurationMonths(exclusivityMonths);
                 dto.setNewFigureDescription(newFigureDescriptionField.getText());
             }
 
             showRequestController.registerShowRequest(dto);
 
-            showAlert("Sucesso", "Show Request Criado", "O show request foi criado com sucesso!");
-            handleCancelAction(null);
+            Stage stage = (Stage) numberOfDronesLabel.getScene().getWindow();
+            stage.close();
 
         } catch (Exception e) {
-            showAlert("Erro", "Erro ao criar Show Request", "Ocorreu um erro: " + e.getMessage());
+            NotificationService.error("Error creating Show Request:\n" + e.getMessage());
         }
     }
 
-    private void showAlert(String title, String header, String content) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(header);
-        alert.setContentText(content);
-        alert.showAndWait();
-    }
-
-    public void showNotification(String message, String type) {
-        Alert.AlertType alertType;
-
-        switch (type.toLowerCase()) {
-            case "error":
-                alertType = Alert.AlertType.ERROR;
-                break;
-            case "warning":
-                alertType = Alert.AlertType.WARNING;
-                break;
-            default:
-                alertType = Alert.AlertType.INFORMATION;
-        }
-
-        Alert alert = new Alert(alertType);
-        alert.setTitle(type.substring(0, 1).toUpperCase() + type.substring(1));
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
-    }
 }

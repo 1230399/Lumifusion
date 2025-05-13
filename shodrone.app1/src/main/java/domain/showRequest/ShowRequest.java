@@ -1,10 +1,7 @@
 package domain.showRequest;
 
 import domain.costumer.Customer;
-import domain.valueObjects.Description;
-import domain.valueObjects.Duration;
-import domain.valueObjects.Geolocation;
-import domain.valueObjects.NumberOfDrones;
+import domain.valueObjects.*;
 import jakarta.persistence.*;
 
 import java.util.Objects;
@@ -48,8 +45,8 @@ public class ShowRequest {
     @Column
     private Boolean figureExclusive;
 
-    @Column
-    private Integer exclusivityDurationSeconds;
+    @Embedded
+    private ExclusivityDuration exclusivityDuration;
 
     @Embedded
     @AttributeOverrides({
@@ -177,12 +174,12 @@ public class ShowRequest {
         this.figureExclusive = figureExclusive;
     }
 
-    public Integer getExclusivityDurationSeconds() {
-        return exclusivityDurationSeconds;
+    public ExclusivityDuration getExclusivityDuration() {
+        return exclusivityDuration;
     }
 
-    public void setExclusivityDurationSeconds(Integer exclusivityDurationSeconds) {
-        this.exclusivityDurationSeconds = exclusivityDurationSeconds;
+    public void setExclusivityDuration(ExclusivityDuration exclusivityDuration) {
+        this.exclusivityDuration = exclusivityDuration;
     }
 
     public Description getNewFigureDescription() {
@@ -197,7 +194,6 @@ public class ShowRequest {
         return hasProposal;
     }
 
-    // equals & hashCode
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

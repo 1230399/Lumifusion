@@ -2,10 +2,7 @@ package domainDTO.mapper;
 
 import domain.costumer.Customer;
 import domain.showRequest.ShowRequest;
-import domain.valueObjects.Description;
-import domain.valueObjects.Duration;
-import domain.valueObjects.Geolocation;
-import domain.valueObjects.NumberOfDrones;
+import domain.valueObjects.*;
 import domain.showRequest.Schedule;
 import domainDTO.ShowRequestDTO;
 
@@ -45,12 +42,13 @@ public abstract class ShowRequestMapper {
                 showRequest.hasProposal()
         );
 
-        // map new-figure fields
         dto.setHasNewFigure(showRequest.isHasNewFigure());
         dto.setFigureExclusive(showRequest.getFigureExclusive() != null && showRequest.getFigureExclusive());
-        dto.setExclusivityDurationSeconds(
-                showRequest.getExclusivityDurationSeconds() != null ? showRequest.getExclusivityDurationSeconds() : 0
+
+        dto.setExclusivityDurationMonths(
+                showRequest.getExclusivityDuration() != null ? showRequest.getExclusivityDuration().getMonths() : 0
         );
+
         dto.setNewFigureDescription(
                 showRequest.getNewFigureDescription() != null
                         ? showRequest.getNewFigureDescription().getText()
@@ -107,11 +105,14 @@ public abstract class ShowRequestMapper {
             showRequest.markProposalCreated();
         }
 
-        // handle new-figure fields
         showRequest.setHasNewFigure(dto.isHasNewFigure());
         if (dto.isHasNewFigure()) {
             showRequest.setFigureExclusive(dto.isFigureExclusive());
-            showRequest.setExclusivityDurationSeconds(dto.getExclusivityDurationSeconds());
+
+            if (dto.getExclusivityDurationMonths() > 0) {
+                showRequest.setExclusivityDuration(new ExclusivityDuration(dto.getExclusivityDurationMonths()));
+            }
+
             if (dto.getNewFigureDescription() != null) {
                 showRequest.setNewFigureDescription(new Description(dto.getNewFigureDescription()));
             }
@@ -132,7 +133,6 @@ public abstract class ShowRequestMapper {
             return existingShowRequest;
         }
 
-        // Only update if the show request is editable
         if (existingShowRequest.isEditable()) {
             existingShowRequest.setNumberOfDrones(new NumberOfDrones(dto.getNumberOfDrones()));
             existingShowRequest.setDuration(new Duration(dto.getDurationSeconds()));
@@ -140,18 +140,22 @@ public abstract class ShowRequestMapper {
             existingShowRequest.setLocation(new Geolocation(dto.getLatitude(), dto.getLongitude()));
             existingShowRequest.setDescription(new Description(dto.getDescription()));
 
-            // new-figure fields when editable
             existingShowRequest.setHasNewFigure(dto.isHasNewFigure());
             if (dto.isHasNewFigure()) {
                 existingShowRequest.setFigureExclusive(dto.isFigureExclusive());
-                existingShowRequest.setExclusivityDurationSeconds(dto.getExclusivityDurationSeconds());
+
+                if (dto.getExclusivityDurationMonths() > 0) {
+                    existingShowRequest.setExclusivityDuration(new ExclusivityDuration(dto.getExclusivityDurationMonths()));
+                } else {
+                    existingShowRequest.setExclusivityDuration(null);
+                }
+
                 if (dto.getNewFigureDescription() != null) {
                     existingShowRequest.setNewFigureDescription(new Description(dto.getNewFigureDescription()));
                 }
             }
         }
 
-        // These fields can always be updated regardless of editable status
         existingShowRequest.setStatus(dto.getStatus());
         existingShowRequest.setShowRequestIdentifier(dto.getShowRequestIdentifier());
 
