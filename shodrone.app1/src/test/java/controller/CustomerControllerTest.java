@@ -166,7 +166,7 @@ class CustomerControllerTest {
         long repId = controller.listCustomerRepresentatives(customerId).get(0).internID;
         boolean result = controller.changePhoneNumber(customerId, repId, "111222333");
         assertTrue(result, "Phone number should be changed successfully");
-        assertEquals("111222333", controller.listCustomerRepresentatives(customerId).get(0).phoneNumber.getNumber(), "Phone number should be changed successfully");
+        assertEquals("111222333", controller.listCustomerRepresentatives(customerId).get(0).phoneNumber, "Phone number should be changed successfully");
     }
 
     @Test
@@ -197,7 +197,7 @@ class CustomerControllerTest {
         long repId = controller.listCustomerRepresentatives(customerId).get(0).internID;
         boolean result = controller.changeEmail(customerId, repId, "new.email@example.com");
         assertTrue(result, "Email should be changed successfully");
-        assertEquals("new.email@example.com", controller.listCustomerRepresentatives(customerId).get(0).email.getEmail(), "Email should be changed successfully");
+        assertEquals("new.email@example.com", controller.listCustomerRepresentatives(customerId).get(0).email, "Email should be changed successfully");
     }
 
     @Test
