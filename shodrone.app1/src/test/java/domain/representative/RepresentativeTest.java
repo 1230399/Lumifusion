@@ -130,8 +130,8 @@ class RepresentativeTest {
                 new PhoneNumber("123456789")
         );
 
-        assertTrue(representative.isActive()==Status.ACTIVE);
+        assertTrue(representative.isActive() == Status.ACTIVE);
         representative.disableEmployee();
-        assertFalse(representative.isActive()==Status.ACTIVE);
+        assertFalse(representative.isActive() == Status.ACTIVE);
     }
 }

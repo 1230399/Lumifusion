@@ -165,10 +165,10 @@ public class DroneGUI {
                 DroneModelDTO selectedModel = droneModelsTable.getSelectionModel().getSelectedItem();
                 if (selectedModel != null) {
                     loadDronesForModel(selectedModel);
-                    // Load initial data
-                    loadDroneModels();
-                    loadDrones();
                 }
+                // Load initial data
+                loadDroneModels();
+                loadDrones();
             }
         }
     }
@@ -186,10 +186,10 @@ public class DroneGUI {
             DroneModelDTO selectedModel = droneModelsTable.getSelectionModel().getSelectedItem();
             if (selectedModel != null) {
                 loadDronesForModel(selectedModel);
-                // Load initial data
-                loadDroneModels();
-                loadDrones();
             }
+            // Load initial data
+            loadDroneModels();
+            loadDrones();
         }
     }
 
@@ -206,10 +206,10 @@ public class DroneGUI {
             DroneModelDTO selectedModel = droneModelsTable.getSelectionModel().getSelectedItem();
             if (selectedModel != null) {
                 loadDronesForModel(selectedModel);
-                // Load initial data
-                loadDroneModels();
-                loadDrones();
             }
+            // Load initial data
+            loadDroneModels();
+            loadDrones();
         }
     }
 
@@ -226,10 +226,9 @@ public class DroneGUI {
             DroneModelDTO selectedModel = droneModelsTable.getSelectionModel().getSelectedItem();
             if (selectedModel != null) {
                 loadDronesForModel(selectedModel);
-                // Load initial data
-                loadDroneModels();
-                loadDrones();
             }
+            loadDroneModels();
+            loadDrones();
         }
     }
 
@@ -379,17 +378,23 @@ public class DroneGUI {
     }
 
     private void loadDroneModels() {
+        DroneController controller = new DroneController();
         List<DroneModelDTO> models = controller.getAllDroneModels();
+        dronesTable.getItems().clear();
         droneModelsTable.getItems().setAll(models);
     }
 
     private void loadDrones() {
+        DroneController controller = new DroneController();
         List<DroneDTO> drones = controller.getAllDrones();
+        dronesTable.getItems().clear();
         dronesTable.getItems().setAll(drones);
     }
 
     private void loadDronesForModel(DroneModelDTO model) {
+        DroneController controller = new DroneController();
         List<DroneDTO> drones = controller.listActiveDronesByModel(model.getId());
+        dronesTable.getItems().clear();
         dronesTable.getItems().setAll(drones);
     }
 

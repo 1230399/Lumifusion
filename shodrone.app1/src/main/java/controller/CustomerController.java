@@ -134,7 +134,7 @@ public class CustomerController {
 
     public CustomerDTO findCustomerByID(Long id) {
         for (Customer ct : customerRepository.findAll()) {
-            if (ct.getInternID()==id) {
+            if (ct.getInternID() == id) {
                 return CustomerMapper.toDTO(ct);
             }
         }

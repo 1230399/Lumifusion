@@ -16,7 +16,6 @@ import domain.representative.Position;
 import domain.representative.Representative;
 import domain.users.User;
 import domain.valueObjects.*;
-import domainDTO.FigureDTO;
 import utils.NotificationService;
 
 import java.util.ArrayList;
@@ -224,28 +223,27 @@ public abstract class DomainFactory {
             return null;
         }
     }
-    public static Figure createFigure(String strCatalogCode, String strVersion, FigureStyle figureStyle, FigureType figureType, String strDescription, int IntDuration, String strDslCode, String strDslVersion, List <Category> listCategory, Customer customer) {
+
+    public static Figure createFigure(String strCatalogCode, String strVersion, FigureStyle figureStyle, FigureType figureType, String strDescription, int IntDuration, String strDslCode, String strDslVersion, List<Category> listCategory, Customer customer) {
         try {
             CatalogCode catalogCode = new CatalogCode(strCatalogCode);
             Version version = new Version(strVersion);
             Description description = new Description(strDescription);
             Duration duration = new Duration(IntDuration);
-            DSLCode dslCode =  new DSLCode(strDslCode);
+            DSLCode dslCode = new DSLCode(strDslCode);
             DSLVersion dslVersion = new DSLVersion(strDslVersion);
-            return  new Figure(catalogCode,version,figureStyle,figureType,description,duration,dslCode,dslVersion,listCategory,customer);
-        }catch (Exception e) {
+            return new Figure(catalogCode, version, figureStyle, figureType, description, duration, dslCode, dslVersion, listCategory, customer);
+        } catch (Exception e) {
             NotificationService.error("Error creating figure: " + e.getMessage());
             return null;
         }
     }
 
 
-
-
     public static RemovalReason createReason(String reason) {
-        try{
+        try {
             return new RemovalReason(reason);
-        }catch (Exception e){
+        } catch (Exception e) {
             NotificationService.error("Error creating reason: " + e.getMessage());
             return null;
         }

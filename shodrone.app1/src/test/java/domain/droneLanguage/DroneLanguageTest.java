@@ -29,7 +29,7 @@ public class DroneLanguageTest {
         WindTolerance windTolerance = new WindTolerance(levels);
         droneLanguage = new DroneLanguage("Python", "3.9");
 
-        droneModel = new DroneModel("Model X", "Testing model", windTolerance, droneType,droneLanguage);
+        droneModel = new DroneModel("Model X", "Testing model", windTolerance, droneType, droneLanguage);
         droneModel.setId(1L);
 
     }

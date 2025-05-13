@@ -20,10 +20,11 @@ import java.util.ResourceBundle;
 public class AddRepresentativeGUI implements Initializable {
 
     private final CustomerController controller = new CustomerController();
-    private CustomerDTO customer;
+    private static CustomerDTO customer;
 
-    void setCustomer(CustomerDTO customer) {
-        this.customer = customer;
+    public static void setCustomer(CustomerDTO customer) {
+        AddRepresentativeGUI.customer = customer;
+        //System.out.println("Customer set: " + (customer != null ? customer.getInternID() : "null"));
     }
 
 
@@ -67,7 +68,6 @@ public class AddRepresentativeGUI implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-
         setupTooltips();
         setupValidationListeners();
     }
@@ -192,14 +192,20 @@ public class AddRepresentativeGUI implements Initializable {
         }
 
         try {
-
-            if (customer == null) return;
+            // Verificar se customer foi definido e mostrar mensagem de erro se não foi
+            if (customer == null) {
+                NotificationService.error("No customer selected. Cannot add representative.");
+                return;
+            }
 
             if (controller.verifyEmail(repEmailField.getText())) {
                 emailInfoLabel.setBorder(ERROR_BORDER);
                 NotificationService.error("Email already in use.");
                 return;
             }
+
+            // Adicionar logging para debug
+            //System.out.println("Attempting to add representative for customer ID: " + customer.getInternID());
 
             boolean success = controller.addCostumerRepresentative(
                     customer.getInternID(),
@@ -211,23 +217,23 @@ public class AddRepresentativeGUI implements Initializable {
                     passwordFieldRep.getText()
             );
 
-
             if (success) {
                 NotificationService.info("Representative created successfully.");
-                closeWindow();
             } else {
-
-                NotificationService.info("Failed to create representative.");
+                // Fornecer uma mensagem mais detalhada
+                NotificationService.error("Failed to create representative. Please check customer information and try again.");
             }
         } catch (Exception e) {
-
-            NotificationService.info("Error: " + e.getMessage());
+            // Melhorar o feedback de erro mostrando a mensagem exata
+            NotificationService.error("Error: " + e.getMessage());
+            // Adicionar log para debug
+            //e.printStackTrace();
+        } finally {
+            closeWindow();
         }
     }
 
     private void closeWindow() {
         ((Stage) repFirstNameField.getScene().getWindow()).close();
     }
-
-
 }

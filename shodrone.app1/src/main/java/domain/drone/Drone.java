@@ -22,7 +22,7 @@ public class Drone {
     private DroneStatus droneStatus;
 
     @ManyToOne
-    @JoinColumn( nullable = false)
+    @JoinColumn(nullable = false)
     private DroneModel droneModel;
 
     @Column
@@ -34,7 +34,7 @@ public class Drone {
     @Column
     private LocalDateTime maintenanceDate;
 
-    @Column( nullable = false)
+    @Column(nullable = false)
     private LocalDateTime acquisitionDate;
 
     // Default constructor required by JPA

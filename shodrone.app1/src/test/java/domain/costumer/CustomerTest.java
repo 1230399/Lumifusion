@@ -13,16 +13,16 @@ class CustomerTest {
     @Test
     void addRepresentative() {
         Customer customer = DomainFactory.createCostumer(
-            TypeCostumer.VIP,
-            StatusCostumer.CREATED,
-            "PT123456789",
-            "123 Street",
-            "City",
-            "Portugal",
-            "8884-000",
-            "123456789",
-            "John",
-            "Doe"
+                TypeCostumer.VIP,
+                StatusCostumer.CREATED,
+                "PT123456789",
+                "123 Street",
+                "City",
+                "Portugal",
+                "8884-000",
+                "123456789",
+                "John",
+                "Doe"
         );
         Representative representative = new Representative();
         boolean result = customer.addRepresentative(representative);
@@ -35,16 +35,16 @@ class CustomerTest {
     @Test
     void getInternID() {
         Customer customer = DomainFactory.createCostumer(
-            TypeCostumer.VIP,
-            StatusCostumer.CREATED,
-            "PT123456789",
-            "123 Street",
-            "City",
-            "Portugal",
-            "7777-333",
-            "123456789",
-            "John",
-            "Doe"
+                TypeCostumer.VIP,
+                StatusCostumer.CREATED,
+                "PT123456789",
+                "123 Street",
+                "City",
+                "Portugal",
+                "7777-333",
+                "123456789",
+                "John",
+                "Doe"
         );
         assertNull(customer.getInternID()); // Assuming ID is null before persistence
     }
@@ -54,16 +54,16 @@ class CustomerTest {
         Representative representative1 = new Representative();
         Representative representative2 = new Representative();
         Customer customer = DomainFactory.createCostumer(
-            TypeCostumer.REGULAR,
-            StatusCostumer.CREATED,
-            "PT123456789",
-            "123 Street",
-            "City",
-            "Portugal",
-            "7777-333",
-            "123456789",
-            "John",
-            "Doe"
+                TypeCostumer.REGULAR,
+                StatusCostumer.CREATED,
+                "PT123456789",
+                "123 Street",
+                "City",
+                "Portugal",
+                "7777-333",
+                "123456789",
+                "John",
+                "Doe"
         );
         customer.addRepresentative(representative1);
         customer.addRepresentative(representative2);
@@ -77,16 +77,16 @@ class CustomerTest {
     @Test
     void getName() {
         Customer customer = DomainFactory.createCostumer(
-            TypeCostumer.REGULAR,
-            StatusCostumer.INFRINGEMENT,
-            "PT123456789",
-            "123 Street",
-            "City",
-            "Portugal",
-            "7777-333",
-            "123456789",
-            "John",
-            "Doe"
+                TypeCostumer.REGULAR,
+                StatusCostumer.INFRINGEMENT,
+                "PT123456789",
+                "123 Street",
+                "City",
+                "Portugal",
+                "7777-333",
+                "123456789",
+                "John",
+                "Doe"
         );
         assertEquals("John Doe", customer.getName().toString());
     }
@@ -94,16 +94,16 @@ class CustomerTest {
     @Test
     void getPhoneNumber() {
         Customer customer = DomainFactory.createCostumer(
-            TypeCostumer.REGULAR,
-            StatusCostumer.DELETED,
-            "PT123456789",
-            "123 Street",
-            "City",
-            "Portugal",
-            "7777-333",
-            "123456789",
-            "John",
-            "Doe"
+                TypeCostumer.REGULAR,
+                StatusCostumer.DELETED,
+                "PT123456789",
+                "123 Street",
+                "City",
+                "Portugal",
+                "7777-333",
+                "123456789",
+                "John",
+                "Doe"
         );
         assertEquals("+351 123456789", customer.getPhoneNumber().toString());
     }
@@ -111,33 +111,33 @@ class CustomerTest {
     @Test
     void getAddress() {
         Customer customer = DomainFactory.createCostumer(
-            TypeCostumer.VIP,
-            StatusCostumer.INFRINGEMENT,
-            "PT123456789",
-            "123 Street",
-            "City",
-            "Portugal",
-            "7789-000",
-            "123456789",
-            "John",
-            "Doe"
+                TypeCostumer.VIP,
+                StatusCostumer.INFRINGEMENT,
+                "PT123456789",
+                "123 Street",
+                "City",
+                "Portugal",
+                "7789-000",
+                "123456789",
+                "John",
+                "Doe"
         );
-        assertEquals("123 Street, City, Portugal", customer.getAddress().getStreet().getStreet()+", "+customer.getAddress().getCity().getCity()+", "+customer.getAddress().getCountry().getCountry().getName());
+        assertEquals("123 Street, City, Portugal", customer.getAddress().getStreet().getStreet() + ", " + customer.getAddress().getCity().getCity() + ", " + customer.getAddress().getCountry().getCountry().getName());
     }
 
     @Test
     void getVatNumber() {
         Customer customer = DomainFactory.createCostumer(
-            TypeCostumer.REGULAR,
-            StatusCostumer.CREATED,
-            "PT123456789",
-            "123 Street",
-            "City",
-            "Portugal",
-            "9999-000",
-            "123456789",
-            "John",
-            "Doe"
+                TypeCostumer.REGULAR,
+                StatusCostumer.CREATED,
+                "PT123456789",
+                "123 Street",
+                "City",
+                "Portugal",
+                "9999-000",
+                "123456789",
+                "John",
+                "Doe"
         );
         assertEquals("PT123456789", customer.getVatNumber().toString());
     }
@@ -145,16 +145,16 @@ class CustomerTest {
     @Test
     void getStatus() {
         Customer customer = DomainFactory.createCostumer(
-            TypeCostumer.VIP,
-            StatusCostumer.CREATED,
-            "PT123456789",
-            "123 Street",
-            "City",
-            "Portugal",
-            "9999-000",
-            "123456789",
-            "John",
-            "Doe"
+                TypeCostumer.VIP,
+                StatusCostumer.CREATED,
+                "PT123456789",
+                "123 Street",
+                "City",
+                "Portugal",
+                "9999-000",
+                "123456789",
+                "John",
+                "Doe"
         );
         assertEquals(StatusCostumer.CREATED, customer.getStatus());
     }
@@ -162,16 +162,16 @@ class CustomerTest {
     @Test
     void getType() {
         Customer customer = DomainFactory.createCostumer(
-            TypeCostumer.REGULAR,
-            StatusCostumer.CREATED,
-            "PT123456789",
-            "123 Street",
-            "City",
-            "Spain",
-            "8888-498",
-            "123456789",
-            "John",
-            "Doe"
+                TypeCostumer.REGULAR,
+                StatusCostumer.CREATED,
+                "PT123456789",
+                "123 Street",
+                "City",
+                "Spain",
+                "8888-498",
+                "123456789",
+                "John",
+                "Doe"
         );
         assertEquals(TypeCostumer.REGULAR, customer.getType());
     }

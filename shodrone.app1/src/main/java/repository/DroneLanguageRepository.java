@@ -32,9 +32,9 @@ public class DroneLanguageRepository implements Repository<DroneLanguage, Long> 
 
     }
 
-public DroneLanguage findByName(String languageName) {
-    return entityManager.createQuery("from DroneLanguage where languageName = :name", DroneLanguage.class)
-            .setParameter("name", languageName)
-            .getSingleResult();
-}
+    public DroneLanguage findByName(String languageName) {
+        return entityManager.createQuery("from DroneLanguage where languageName = :name", DroneLanguage.class)
+                .setParameter("name", languageName)
+                .getSingleResult();
+    }
 }

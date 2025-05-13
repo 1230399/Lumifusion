@@ -3,7 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<BorderPane prefHeight="330.0" prefWidth="400.0" styleClass="root" stylesheets="@stylesheets/create-styles.css"
+<BorderPane prefHeight="474.0" prefWidth="417.0" styleClass="root" stylesheets="@stylesheets/create-styles.css"
             xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="graphical.AddRepresentativeGUI">
 
@@ -69,6 +69,7 @@
             <columnConstraints>
                 <ColumnConstraints halignment="RIGHT" minWidth="100.0"/>
                 <ColumnConstraints hgrow="ALWAYS" minWidth="250.0"/>
+                <ColumnConstraints/>
             </columnConstraints>
             <rowConstraints>
                 <RowConstraints/>

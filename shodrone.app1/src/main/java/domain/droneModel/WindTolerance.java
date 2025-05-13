@@ -1,9 +1,7 @@
 package domain.droneModel;
 
-import jakarta.persistence.CollectionTable;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Embeddable;
-import jakarta.persistence.JoinColumn;
 
 import java.util.ArrayList;
 import java.util.Comparator;

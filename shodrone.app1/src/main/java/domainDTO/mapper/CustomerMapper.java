@@ -73,7 +73,7 @@ public abstract class CustomerMapper {
                 representative.getPosition().toString(),
                 representative.getEmail().toString(),
                 representative.getPhoneNumber().toString(),
-                representative.isActive()
+                representative.isActive().toString()
         );
     }
 }

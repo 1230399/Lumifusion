@@ -2,13 +2,15 @@ package domain.valueObjects;
 
 
 import jakarta.persistence.Embeddable;
+
 import java.util.Objects;
 
 @Embeddable
 public class Duration {
     private int seconds;
 
-    protected Duration() {} // Construtor protegido para JPA
+    protected Duration() {
+    } // Construtor protegido para JPA
 
     public Duration(int seconds) {
         if (seconds <= 0) {

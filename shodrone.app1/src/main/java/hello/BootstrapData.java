@@ -14,8 +14,6 @@ import domainDTO.CustomerDTO;
 import factory.DomainFactory;
 import repository.CustomerRepository;
 
-
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -38,7 +36,6 @@ public abstract class BootstrapData {
         addCategories();
         addFigures();
     }
-
 
 
     private static void addCategories() {
@@ -106,12 +103,12 @@ public abstract class BootstrapData {
         windTolerances3.put(16.0, 1.6);
         windTolerances3.put(22.0, 2.2);
 
-        boolean success1 = droneController.createDroneModel("HeliX112", windTolerances1, "Advanced helicopter drone with exceptional stability", "Helicopter",droneController.getAllDroneLanguages().get(0).languageName);
-        boolean success2 = droneController.createDroneModel("QuadPro500", windTolerances2, "Professional grade quadcopter for aerial photography", "Quadcopter",droneController.getAllDroneLanguages().get(1).languageName);
-        boolean success3 = droneController.createDroneModel("WingMaster200", windTolerances1, "High-speed fixed-wing drone for long-range missions", "Fixed-wing",droneController.getAllDroneLanguages().get(2).languageName);
-        boolean success4 = droneController.createDroneModel("OctaForce800", windTolerances3, "Heavy-duty multirotor for industrial applications", "Multi rotor",droneController.getAllDroneLanguages().get(3).languageName);
-        boolean success5 = droneController.createDroneModel("VTOLite300", windTolerances2, "Versatile VTOL drone for urban operations", "VTOL",droneController.getAllDroneLanguages().get(4).languageName);
-        boolean success6 = droneController.createDroneModel("HybridOne400", windTolerances3, "Advanced hybrid drone with extended flight capabilities", "Hybrid",droneController.getAllDroneLanguages().get(5).languageName);
+        boolean success1 = droneController.createDroneModel("HeliX112", windTolerances1, "Advanced helicopter drone with exceptional stability", "Helicopter", droneController.getAllDroneLanguages().get(0).languageName);
+        boolean success2 = droneController.createDroneModel("QuadPro500", windTolerances2, "Professional grade quadcopter for aerial photography", "Quadcopter", droneController.getAllDroneLanguages().get(1).languageName);
+        boolean success3 = droneController.createDroneModel("WingMaster200", windTolerances1, "High-speed fixed-wing drone for long-range missions", "Fixed-wing", droneController.getAllDroneLanguages().get(2).languageName);
+        boolean success4 = droneController.createDroneModel("OctaForce800", windTolerances3, "Heavy-duty multirotor for industrial applications", "Multi rotor", droneController.getAllDroneLanguages().get(3).languageName);
+        boolean success5 = droneController.createDroneModel("VTOLite300", windTolerances2, "Versatile VTOL drone for urban operations", "VTOL", droneController.getAllDroneLanguages().get(4).languageName);
+        boolean success6 = droneController.createDroneModel("HybridOne400", windTolerances3, "Advanced hybrid drone with extended flight capabilities", "Hybrid", droneController.getAllDroneLanguages().get(5).languageName);
     }
 
     protected static void addDrones() {
@@ -160,11 +157,11 @@ public abstract class BootstrapData {
                 });
     }
 
-   // protected static void addShowRequests() {
-     //   boolean success1= showRequestController.registerShowRequest();
+    // protected static void addShowRequests() {
+    //   boolean success1= showRequestController.registerShowRequest();
 
 
-   // }
+    // }
 
     // 2. Modify the BootstrapData.java to check for successful customer creation
     protected static void addCostumsAdnReps() {

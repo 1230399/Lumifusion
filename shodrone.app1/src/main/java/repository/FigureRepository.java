@@ -11,7 +11,7 @@ import utils.NotificationService;
 import java.util.List;
 import java.util.Optional;
 
-public class FigureRepository implements Repository<Figure,Long>, repository.interfaces.FigureRepository {
+public class FigureRepository implements Repository<Figure, Long>, repository.interfaces.FigureRepository {
 
 
     private EntityManager entityManager;

@@ -279,7 +279,7 @@ public class DroneController {
                 return;
             }
             droneLanguageRepository.save(droneLanguage);
-        }catch (Exception e) {
+        } catch (Exception e) {
             NotificationService.error("Error adding drone language: " + e.getMessage());
         }
     }

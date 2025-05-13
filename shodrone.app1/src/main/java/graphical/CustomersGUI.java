@@ -175,8 +175,8 @@ public class CustomersGUI {
         CustomerDTO selected = customersTable.getSelectionModel().getSelectedItem();
         if (selected == null) return;
 
-        AddRepresentativeGUI controller = GlobalGUIController.openNewScene(FileLocs.ADD_REP, "Add Representative").getController();
-        controller.setCustomer(selected);
+        AddRepresentativeGUI.setCustomer(selected);
+        GlobalGUIController.openNewScene(FileLocs.ADD_REP, "Add Representative");
         loadRepresentativesForCustomer(selected);
     }
 
@@ -276,15 +276,15 @@ public class CustomersGUI {
         addressColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().address.getStreet().getStreet()));
 
         nameColumnReps.setCellValueFactory(data ->
-                new SimpleStringProperty(data.getValue().name.getFirstName() + " " + data.getValue().name.getLastName()));
+                new SimpleStringProperty(data.getValue().name));
         positionColumnReps.setCellValueFactory(data ->
-                new SimpleStringProperty(data.getValue().position.getPosition()));
+                new SimpleStringProperty(data.getValue().position));
         phoneColumnReps.setCellValueFactory(data ->
-                new SimpleStringProperty(data.getValue().phoneNumber.getNumber()));
+                new SimpleStringProperty(data.getValue().phoneNumber));
         mailColumnReps.setCellValueFactory(data ->
-                new SimpleStringProperty(data.getValue().email.getEmail()));
+                new SimpleStringProperty(data.getValue().email));
         statusColumnReps.setCellValueFactory(data ->
-                new SimpleStringProperty(data.getValue().active.toString()));
+                new SimpleStringProperty(data.getValue().active));
 
         customersTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             boolean selected = newVal != null;
@@ -310,7 +310,9 @@ public class CustomersGUI {
     }
 
     private void loadRepresentativesForCustomer(CustomerDTO customer) {
+        CustomerController controller = new CustomerController();
         List<RepresentativeDTO> reps = controller.listCustomerRepresentatives(customer.getInternID());
+        repsTable.getItems().clear();
         repsTable.getItems().setAll(reps);
     }
 

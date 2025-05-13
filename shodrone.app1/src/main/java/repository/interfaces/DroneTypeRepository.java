@@ -6,5 +6,6 @@ import java.util.List;
 
 public interface DroneTypeRepository {
     DroneType findByName(String droneTypeName);
+
     List<String> findAllNames();
 }

@@ -162,7 +162,7 @@ public class FiguresGUI implements Initializable {
             grid.setPadding(new Insets(20, 150, 10, 10));
 
             TextField designationField = new TextField();
-            designationField.setText(selectedCategory.designation.getDesignation());
+            designationField.setText(selectedCategory.designation);
 
             grid.add(new Label("Designation:"), 0, 0);
             grid.add(designationField, 1, 0);
@@ -252,7 +252,7 @@ public class FiguresGUI implements Initializable {
         categoryList = FXCollections.observableArrayList();
 
         categoryDesignationColumn.setCellValueFactory(data ->
-                new SimpleStringProperty(data.getValue().designation.getDesignation()));
+                new SimpleStringProperty(data.getValue().designation));
 
         statusCategoryColumn.setCellValueFactory(data ->
                 new SimpleStringProperty(data.getValue().active.toString()));

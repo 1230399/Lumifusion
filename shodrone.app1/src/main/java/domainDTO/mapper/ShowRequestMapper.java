@@ -1,9 +1,9 @@
 package domainDTO.mapper;
 
 import domain.costumer.Customer;
+import domain.showRequest.Schedule;
 import domain.showRequest.ShowRequest;
 import domain.valueObjects.*;
-import domain.showRequest.Schedule;
 import domainDTO.ShowRequestDTO;
 
 import java.util.List;
@@ -74,7 +74,7 @@ public abstract class ShowRequestMapper {
      * Creates a new ShowRequest entity from the data in the ShowRequestDTO
      * Note: This method is intended for creating new entities and doesn't set the ID
      *
-     * @param dto The ShowRequestDTO containing the data
+     * @param dto      The ShowRequestDTO containing the data
      * @param customer The associated Customer entity
      * @return A new ShowRequest entity
      */
@@ -125,7 +125,7 @@ public abstract class ShowRequestMapper {
      * Updates an existing ShowRequest entity with data from a ShowRequestDTO
      *
      * @param existingShowRequest The ShowRequest entity to update
-     * @param dto The ShowRequestDTO containing the updated data
+     * @param dto                 The ShowRequestDTO containing the updated data
      * @return The updated ShowRequest entity
      */
     public static ShowRequest updateEntity(ShowRequest existingShowRequest, ShowRequestDTO dto) {

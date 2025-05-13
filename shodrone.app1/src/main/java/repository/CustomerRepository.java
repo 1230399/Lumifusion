@@ -7,7 +7,6 @@ import repository.interfaces.Repository;
 import utils.NotificationService;
 
 import java.util.List;
-import java.util.Optional;
 
 public class CustomerRepository implements Repository<Customer, Long>, repository.interfaces.CustomerRepository {
     private final EntityManager entityManager = JPAUtil.getEntityManager();

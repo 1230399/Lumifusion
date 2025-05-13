@@ -66,7 +66,6 @@ public class UserRepository implements Repository<User, Long> {
     }
 
 
-
     public User update(User user) {
         try {
             entityManager.getTransaction().begin();

@@ -6,10 +6,10 @@ import jakarta.persistence.Embeddable;
 @Embeddable
 public class WindToleranceLevel {
 
-    @Column( nullable = false)
+    @Column(nullable = false)
     private double maxWindSpeed;
 
-    @Column( nullable = false)
+    @Column(nullable = false)
     private double tolerance;
 
     public WindToleranceLevel() {

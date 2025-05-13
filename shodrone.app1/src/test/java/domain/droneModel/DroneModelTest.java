@@ -56,6 +56,7 @@ public class DroneModelTest {
         assertEquals(newLanguage.getLanguageName(), actualLanguage.getLanguageName());
         assertEquals(newLanguage.getVersion(), actualLanguage.getVersion());
     }
+
     @Test
     void testDefaultConstructor() {
         DroneModel model = new DroneModel();

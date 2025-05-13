@@ -1,10 +1,11 @@
 package domain.catalogue;
 
-import domain.figureCategory.Category;
-import domain.valueObjects.Duration;
-import domain.valueObjects.Description;
 import domain.costumer.Customer;
+import domain.figureCategory.Category;
+import domain.valueObjects.Description;
+import domain.valueObjects.Duration;
 import jakarta.persistence.*;
+
 import java.util.List;
 
 
@@ -15,7 +16,7 @@ public class Figure {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long internID;
     @Column(nullable = false)
-    private  CatalogCode catalogCode;
+    private CatalogCode catalogCode;
     @Column(nullable = false)
     private Version version;
     @Column(nullable = false)
@@ -38,12 +39,12 @@ public class Figure {
     @ManyToOne
     private Customer customer;
     @Column(nullable = false)
-    @Enumerated (EnumType.STRING)
+    @Enumerated(EnumType.STRING)
     private Status status;
 
 
     public Figure(CatalogCode catalogCode, Version version, FigureStyle style, FigureType type, Description description, Duration duration, DSLCode dslCode, DSLVersion dslVersion, List<Category> category, Customer customer) {
-        if(type == FigureType.EXCLUSIVE && customer != null ){
+        if (type == FigureType.EXCLUSIVE && customer != null) {
             this.catalogCode = catalogCode;
             this.version = version;
             this.style = style;
@@ -68,14 +69,17 @@ public class Figure {
             this.category = category;
             this.customer = null;
             status = Status.ACTIVATED;
-        }else{
+        } else {
             throw new IllegalArgumentException("Figure requires customer or type EXCLUSIVE");
         }
     }
 
     public Figure() {
     }
-    public void decommissionFigure(){ status = Status.DEACTIVATED;}
+
+    public void decommissionFigure() {
+        status = Status.DEACTIVATED;
+    }
 
     public Status getStatus() {
         return status;

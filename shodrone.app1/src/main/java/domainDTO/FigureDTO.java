@@ -1,16 +1,12 @@
 package domainDTO;
 
 import domain.catalogue.*;
-import domain.catalogue.Version;
 import domain.costumer.Customer;
 import domain.figureCategory.Category;
 import domain.valueObjects.Description;
 import domain.valueObjects.Duration;
-import jakarta.persistence.*;
 
 import java.util.List;
-import java.util.Objects;
-import java.util.Set;
 
 public class FigureDTO {
     public Long internID;
@@ -24,7 +20,7 @@ public class FigureDTO {
     public DSLVersion dslVersion;
     public List<Category> category;
     public Customer customer;
-    public  Status status;
+    public Status status;
 
     public FigureDTO(Long internID, CatalogCode catalogCode, Version version, FigureStyle style, FigureType type, Description description, Duration duration, DSLCode dslCode, DSLVersion dslVersion, List<Category> category, Customer customer, Status status) {
         this.internID = internID;

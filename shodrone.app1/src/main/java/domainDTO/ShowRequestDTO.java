@@ -1,16 +1,9 @@
 package domainDTO;
 
 import domain.showRequest.Status;
-import domain.valueObjects.Description;
-import domain.valueObjects.Duration;
-import domain.valueObjects.Geolocation;
-import domain.valueObjects.NumberOfDrones;
-import domain.showRequest.Schedule;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.List;
 
 public class ShowRequestDTO {
     public Long id;
@@ -157,18 +150,34 @@ public class ShowRequestDTO {
         this.hasProposal = hasProposal;
     }
 
-    public boolean isHasNewFigure() { return hasNewFigure; }
-    public void setHasNewFigure(boolean hasNewFigure) { this.hasNewFigure = hasNewFigure; }
+    public boolean isHasNewFigure() {
+        return hasNewFigure;
+    }
 
-    public boolean isFigureExclusive() { return figureExclusive; }
-    public void setFigureExclusive(boolean figureExclusive) { this.figureExclusive = figureExclusive; }
+    public void setHasNewFigure(boolean hasNewFigure) {
+        this.hasNewFigure = hasNewFigure;
+    }
 
-    public int getExclusivityDurationMonths() { return exclusivityDurationMonths; }
+    public boolean isFigureExclusive() {
+        return figureExclusive;
+    }
+
+    public void setFigureExclusive(boolean figureExclusive) {
+        this.figureExclusive = figureExclusive;
+    }
+
+    public int getExclusivityDurationMonths() {
+        return exclusivityDurationMonths;
+    }
+
     public void setExclusivityDurationMonths(int exclusivityDurationMonths) {
         this.exclusivityDurationMonths = exclusivityDurationMonths;
     }
 
-    public String getNewFigureDescription() { return newFigureDescription; }
+    public String getNewFigureDescription() {
+        return newFigureDescription;
+    }
+
     public void setNewFigureDescription(String newFigureDescription) {
         this.newFigureDescription = newFigureDescription;
     }

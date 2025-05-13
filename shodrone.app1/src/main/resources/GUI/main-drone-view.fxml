@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 <BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="1202.0"
-            stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/17.0.12"
+            stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/8"
             xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.DroneGUI">
     <top>
         <ToolBar orientation="HORIZONTAL" styleClass="toolbar">
@@ -117,16 +117,19 @@
                         </ToolBar>
                         <TableView fx:id="dronesTable" VBox.vgrow="ALWAYS">
                             <columns>
-                                <TableColumn fx:id="serialNumberColumn" minWidth="-Infinity" prefWidth="200.0"
-                                             resizable="false" text="Serial Number"/>
-                                <TableColumn fx:id="droneModelColumn" minWidth="-Infinity" prefWidth="300.0"
-                                             resizable="false" text="Model"/>
-                                <TableColumn fx:id="droneStatusColumn" minWidth="-Infinity" prefWidth="150.0"
-                                             resizable="false" text="Status"/>
-                                <TableColumn fx:id="removalReasonColumn" minWidth="-Infinity" prefWidth="350.0"
-                                             resizable="false" text="Removal Reason"/>
-                                <TableColumn fx:id="removalDateColumn" minWidth="-Infinity" prefWidth="200.0"
-                                             resizable="false" text="Removal Date"/>
+                                <TableColumn fx:id="serialNumberColumn" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="200.0" resizable="false"
+                                             text="Serial Number"/>
+                                <TableColumn fx:id="droneModelColumn" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="300.0" resizable="false" text="Model"/>
+                                <TableColumn fx:id="droneStatusColumn" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="150.0" resizable="false" text="Status"/>
+                                <TableColumn fx:id="removalReasonColumn" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="350.0" resizable="false"
+                                             text="Removal Reason"/>
+                                <TableColumn fx:id="removalDateColumn" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="199.0" resizable="false"
+                                             text="Removal Date"/>
                             </columns>
                         </TableView>
                     </children>
@@ -156,12 +159,15 @@
                         </ToolBar>
                         <TableView fx:id="droneModelsTable" VBox.vgrow="ALWAYS">
                             <columns>
-                                <TableColumn fx:id="modelNameColumn" editable="false" minWidth="-Infinity"
-                                             prefWidth="400.0" resizable="false" text="Model Name"/>
-                                <TableColumn fx:id="modelDescriptionColumn" editable="false" minWidth="-Infinity"
-                                             prefWidth="600.0" resizable="false" text="Description"/>
-                                <TableColumn fx:id="modelTypeColumn" editable="false" minWidth="-Infinity"
-                                             prefWidth="200.0" resizable="false" text="Drone Type"/>
+                                <TableColumn fx:id="modelNameColumn" editable="false" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="400.0" resizable="false"
+                                             text="Model Name"/>
+                                <TableColumn fx:id="modelDescriptionColumn" editable="false"
+                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="545.0"
+                                             resizable="false" text="Description"/>
+                                <TableColumn fx:id="modelTypeColumn" editable="false" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="248.0" resizable="false"
+                                             text="Drone Type"/>
                             </columns>
                         </TableView>
                     </children>

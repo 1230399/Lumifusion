@@ -1,8 +1,5 @@
 package controller;
 
-import domainDTO.mapper.FigureMapper;
-import domain.catalogue.CatalogCode;
-import domain.figureCategory.Designation;
 import domain.catalogue.Figure;
 import domain.catalogue.FigureStyle;
 import domain.catalogue.FigureType;
@@ -33,10 +30,11 @@ public class FigureCatalogueController {
     public FigureCatalogueController(FigureRepository repository) {
         this.figureRepository = repository;
     }
+
     // US233 - Add Figure to the catalogue
-    public boolean createFigure(String strCatalogCode, String strVersion, FigureStyle figureStyle, FigureType figureType, String strDescription, int IntDuration, String strDslCode, String strDslVersion, List <Category> listCategory, Customer customer) {
+    public boolean createFigure(String strCatalogCode, String strVersion, FigureStyle figureStyle, FigureType figureType, String strDescription, int IntDuration, String strDslCode, String strDslVersion, List<Category> listCategory, Customer customer) {
         try {
-            Figure figure = DomainFactory.createFigure(strCatalogCode,strVersion,figureStyle, figureType, strDescription, IntDuration, strDslCode, strDslVersion, listCategory, customer);
+            Figure figure = DomainFactory.createFigure(strCatalogCode, strVersion, figureStyle, figureType, strDescription, IntDuration, strDslCode, strDslVersion, listCategory, customer);
             if (figure == null) return false;
             figureRepository.save(figure);
             return true;
@@ -45,16 +43,18 @@ public class FigureCatalogueController {
             return false;
         }
     }
+
     public List<FigureDTO> getFigureCatalogue() {
         return FigureMapper.toDTOList(figureRepository.findAll());
     }
+
     public boolean decommissionFigure(Long figID) {
         Figure figure = figureRepository.findById(figID);
-        if(figure != null){
+        if (figure != null) {
             figure.decommissionFigure();
             figureRepository.save(figure);
             return true;
-        }else{
+        } else {
             return false;
         }
     }

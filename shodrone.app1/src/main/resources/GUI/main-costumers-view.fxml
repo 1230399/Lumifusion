@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
 <BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="1202.0"
-            stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/17.0.12"
+            stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/8"
             xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.CustomersGUI">
     <top>
         <ToolBar orientation="HORIZONTAL" styleClass="toolbar">
@@ -109,18 +109,19 @@
                         </ToolBar>
                         <TableView fx:id="customersTable" VBox.vgrow="ALWAYS">
                             <columns>
-                                <TableColumn fx:id="statusColumn" editable="false" minWidth="-Infinity"
-                                             prefWidth="110.0" resizable="false" text="Status"/>
-                                <TableColumn fx:id="nameColumn" editable="false" minWidth="-Infinity" prefWidth="291.0"
-                                             resizable="false" text="Name"/>
-                                <TableColumn fx:id="typeColumn" editable="false" minWidth="-Infinity" prefWidth="110.0"
-                                             resizable="false" text="Type"/>
-                                <TableColumn fx:id="vatColumn" editable="false" minWidth="-Infinity" prefWidth="177.0"
-                                             resizable="false" text="VAT Number"/>
-                                <TableColumn fx:id="addressColumn" editable="false" minWidth="-Infinity"
-                                             prefWidth="356.0" resizable="false" text="Address"/>
-                                <TableColumn fx:id="phoneColumn" editable="false" minWidth="-Infinity" prefWidth="155.0"
-                                             resizable="false" text="Phone"/>
+                                <TableColumn fx:id="statusColumn" editable="false" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="110.0" resizable="false" text="Status"/>
+                                <TableColumn fx:id="nameColumn" editable="false" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="291.0" resizable="false" text="Name"/>
+                                <TableColumn fx:id="typeColumn" editable="false" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="110.0" resizable="false" text="Type"/>
+                                <TableColumn fx:id="vatColumn" editable="false" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="177.0" resizable="false"
+                                             text="VAT Number"/>
+                                <TableColumn fx:id="addressColumn" editable="false" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="356.0" resizable="false" text="Address"/>
+                                <TableColumn fx:id="phoneColumn" editable="false" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="155.0" resizable="false" text="Phone"/>
                             </columns>
                         </TableView>
                     </children>
@@ -154,16 +155,16 @@
                         </ToolBar>
                         <TableView fx:id="repsTable" VBox.vgrow="ALWAYS">
                             <columns>
-                                <TableColumn fx:id="statusColumnReps" minWidth="-Infinity" prefWidth="67.0"
-                                             resizable="false" text="Status"/>
-                                <TableColumn fx:id="nameColumnReps" minWidth="-Infinity" prefWidth="445.0"
-                                             resizable="false" text="Name"/>
-                                <TableColumn fx:id="positionColumnReps" minWidth="-Infinity" prefWidth="170.0"
-                                             resizable="false" text="Position"/>
-                                <TableColumn fx:id="phoneColumnReps" minWidth="-Infinity" prefWidth="197.0"
-                                             resizable="false" text="Phone"/>
-                                <TableColumn fx:id="mailColumnReps" minWidth="-Infinity" prefWidth="320.0"
-                                             resizable="false" text="E-Mail"/>
+                                <TableColumn fx:id="statusColumnReps" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="67.0" resizable="false" text="Status"/>
+                                <TableColumn fx:id="nameColumnReps" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="445.0" resizable="false" text="Name"/>
+                                <TableColumn fx:id="positionColumnReps" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="170.0" resizable="false" text="Position"/>
+                                <TableColumn fx:id="phoneColumnReps" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="197.0" resizable="false" text="Phone"/>
+                                <TableColumn fx:id="mailColumnReps" maxWidth="1.7976931348623157E308"
+                                             minWidth="-Infinity" prefWidth="320.0" resizable="false" text="E-Mail"/>
                             </columns>
                         </TableView>
                     </children>

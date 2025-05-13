@@ -8,6 +8,8 @@ import java.util.List;
 
 public interface DroneRepository {
     Drone findBySerialNumber(SerialNumber serialNumber);
+
     List<Drone> findActiveByModel(DroneModel model);
+
     boolean existsBySerialNumber(String serialNumber);
 }

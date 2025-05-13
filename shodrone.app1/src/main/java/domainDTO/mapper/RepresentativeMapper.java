@@ -18,8 +18,8 @@ public abstract class RepresentativeMapper {
                 representative.getName().getLastName(),
                 representative.getPosition().getPosition(),
                 representative.getEmail().getEmail(),
-                representative.getPhoneNumber().getNumber(),
-                representative.isActive()
+                representative.getPhoneNumber().toString(),
+                representative.isActive().toString()
         );
     }
 

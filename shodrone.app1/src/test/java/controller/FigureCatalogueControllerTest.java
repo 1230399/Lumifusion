@@ -1,18 +1,5 @@
 package controller;
 
-import domain.catalogue.CatalogCode;
-import domain.costumer.Customer;
-import domainDTO.FigureDTO;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.DisplayName;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
-
 /**
  * Test class for FigureCatalogueController
  */

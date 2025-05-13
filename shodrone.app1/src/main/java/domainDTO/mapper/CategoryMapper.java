@@ -15,7 +15,7 @@ public abstract class CategoryMapper {
         return new CategoryDTO(
                 domain.getId(),
                 domain.getDesignation().getDesignation(),
-                domain.isActive()
+                domain.isActive().toString()
         );
     }
 

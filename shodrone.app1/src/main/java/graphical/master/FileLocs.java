@@ -9,7 +9,7 @@ public enum FileLocs {
     USERS("/GUI/main-users-view.fxml", 1202, 727),
     ADD_COSTUMER("/GUI/addCustomer-view.fxml", 400, 700),
     ADD_USER("/GUI/addUser-view.fxml", 400, 300),
-    ADD_REP("/GUI/addRep-view.fxml", 400, 330),
+    ADD_REP("/GUI/addRep-view.fxml", 417, 474),
     ADD_DRONE("/GUI/addDrone-view.fxml", 794, 388),
     ADD_MODEL("/GUI/addDroneModel-view.fxml", 430, 630),
     SHOW("/GUI/main-shows-view.fxml", 1202, 727),

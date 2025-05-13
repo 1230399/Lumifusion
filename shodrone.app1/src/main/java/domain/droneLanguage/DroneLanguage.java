@@ -1,6 +1,5 @@
 package domain.droneLanguage;
 
-import domain.droneModel.DroneModel;
 import jakarta.persistence.*;
 
 /**
@@ -13,7 +12,7 @@ public class DroneLanguage {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column( nullable = false, unique = true)
+    @Column(nullable = false, unique = true)
     private String languageName;
 
     @Column(nullable = false)
@@ -50,7 +49,6 @@ public class DroneLanguage {
     public void setVersion(String version) {
         this.version = version;
     }
-
 
 
     @Override

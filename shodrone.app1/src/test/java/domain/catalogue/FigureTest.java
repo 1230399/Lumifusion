@@ -1,17 +1,5 @@
 package domain.catalogue;
 
-import domain.costumer.*;
-import domain.costumer.StatusCostumer;
-import domain.costumer.TypeCostumer;
-import domain.figureCategory.Category;
-import domain.valueObjects.Description;
-import domain.valueObjects.Duration;
-import org.junit.jupiter.api.Test;
-
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
-
 class FigureTest {
 
    /* private CatalogCode validCatalogCode = new CatalogCode("ABC-1234");

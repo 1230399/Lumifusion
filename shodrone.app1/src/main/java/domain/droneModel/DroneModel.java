@@ -4,7 +4,6 @@ import domain.drone.Drone;
 import domain.drone.DroneStatus;
 import domain.droneLanguage.DroneLanguage;
 import jakarta.persistence.*;
-import repository.DroneLanguageRepository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,10 +28,10 @@ public class DroneModel {
     private WindTolerance windTolerance;
 
     @ManyToOne
-    @JoinColumn( nullable = false)
+    @JoinColumn(nullable = false)
     private DroneType droneType;
 
-    @OneToMany( cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Drone> drones = new ArrayList<>();
 
     @ManyToOne
@@ -161,6 +160,7 @@ public class DroneModel {
     public DroneLanguage getDroneLanguage() {
         return droneLanguage;
     }
+
     public void setDroneLanguage(DroneLanguage droneLanguage) {
         this.droneLanguage = droneLanguage;
     }

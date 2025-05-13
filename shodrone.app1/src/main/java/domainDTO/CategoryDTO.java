@@ -1,16 +1,13 @@
 package domainDTO;
 
-import domain.figureCategory.Designation;
-import domain.figureCategory.Status;
-
 public class CategoryDTO {
     public Long internID;
-    public Designation designation;
-    public Status active;
+    public String designation;
+    public String active;
 
-    public CategoryDTO(Long id, String designation, Status active) {
+    public CategoryDTO(Long id, String designation, String active) {
         this.internID = id;
-        this.designation = new Designation(designation);
+        this.designation = designation;
         this.active = active;
     }
 }

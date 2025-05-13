@@ -1,13 +1,15 @@
 package domain.valueObjects;
 
 import jakarta.persistence.Embeddable;
+
 import java.util.Objects;
 
 @Embeddable
 public class Description {
     private String text;
 
-    protected Description() {} // Construtor protegido para JPA
+    protected Description() {
+    } // Construtor protegido para JPA
 
     public Description(String text) {
         if (text == null || text.trim().isEmpty()) {

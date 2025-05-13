@@ -1,9 +1,7 @@
 package domainDTO.mapper;
 
 
-import domain.drone.Drone;
 import domain.droneLanguage.DroneLanguage;
-import domainDTO.DroneDTO;
 import domainDTO.DroneLanguageDTO;
 
 import java.util.List;
