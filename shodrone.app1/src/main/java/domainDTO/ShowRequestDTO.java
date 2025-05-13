@@ -26,6 +26,10 @@ public class ShowRequestDTO {
     public String description;
     public Status status;
     public boolean hasProposal;
+    private boolean hasNewFigure;
+    private boolean figureExclusive;
+    private int exclusivityDurationSeconds;
+    private String newFigureDescription;
 
     public ShowRequestDTO() {
     }
@@ -151,5 +155,21 @@ public class ShowRequestDTO {
 
     public void setHasProposal(boolean hasProposal) {
         this.hasProposal = hasProposal;
+    }
+
+    public boolean isHasNewFigure() { return hasNewFigure; }
+    public void setHasNewFigure(boolean hasNewFigure) { this.hasNewFigure = hasNewFigure; }
+
+    public boolean isFigureExclusive() { return figureExclusive; }
+    public void setFigureExclusive(boolean figureExclusive) { this.figureExclusive = figureExclusive; }
+
+    public int getExclusivityDurationSeconds() { return exclusivityDurationSeconds; }
+    public void setExclusivityDurationSeconds(int exclusivityDurationSeconds) {
+        this.exclusivityDurationSeconds = exclusivityDurationSeconds;
+    }
+
+    public String getNewFigureDescription() { return newFigureDescription; }
+    public void setNewFigureDescription(String newFigureDescription) {
+        this.newFigureDescription = newFigureDescription;
     }
 }

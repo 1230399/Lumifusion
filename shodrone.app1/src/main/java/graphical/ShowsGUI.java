@@ -51,6 +51,9 @@ public class ShowsGUI implements Initializable {
     private Button search;
 
     @FXML
+    private Button edit;
+
+    @FXML
     private ListView<?> showFiguresListView;
 
     @FXML
@@ -58,9 +61,6 @@ public class ShowsGUI implements Initializable {
 
     @FXML
     private TextField searchBar;
-
-    @FXML
-    private TableColumn<?, ?> descriptionShowColumn;
 
     @FXML
     private TableColumn<?, ?> customerShowColumn;
@@ -78,6 +78,11 @@ public class ShowsGUI implements Initializable {
 
     @FXML
     void searchBarAction(ActionEvent event) {
+
+    }
+
+    @FXML
+    void editAction(ActionEvent event) {
 
     }
 

@@ -94,21 +94,21 @@
                             </font>
                         </TextField>
                         <Button fx:id="search" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#searchBarAction" styleClass="toolbar-button" text="Search" />
+                  <Button fx:id="edit" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#editAction" styleClass="toolbar-button" text="Edit" />
                     </items>
                 </ToolBar>
                 <HBox VBox.vgrow="ALWAYS">
                     <children>
-                        <TableView fx:id="tableShows">
+                        <TableView fx:id="tableShows" prefHeight="616.0" prefWidth="616.0">
                             <columns>
-                        <TableColumn fx:id="idShowColumn" editable="false" minWidth="-Infinity" prefWidth="98.0" resizable="false" text="ID" />
-                                <TableColumn fx:id="statusShowColumn" editable="false" minWidth="-Infinity" prefWidth="98.0" resizable="false" text="Status" />
-                                <TableColumn fx:id="descriptionShowColumn" editable="false" minWidth="-Infinity" prefWidth="332.0" resizable="false" text="Description" />
-                                <TableColumn fx:id="customerShowColumn" editable="false" minWidth="-Infinity" prefWidth="186.0" resizable="false" text="Customer" />
+                        <TableColumn fx:id="idShowColumn" editable="false" minWidth="-Infinity" prefWidth="134.0" resizable="false" text="ID" />
+                                <TableColumn fx:id="statusShowColumn" editable="false" minWidth="-Infinity" prefWidth="173.0" resizable="false" text="Status" />
+                                <TableColumn fx:id="customerShowColumn" editable="false" minWidth="-Infinity" prefWidth="308.0" resizable="false" text="Customer" />
                             </columns>
                         </TableView>
-                        <VBox prefWidth="0.0" HBox.hgrow="ALWAYS">
+                        <VBox HBox.hgrow="ALWAYS">
                             <children>
-                                <Label text="Show Figures">
+                                <Label text="Figure Sequence">
                                     <font>
                                         <Font name="System Bold" size="20.0" />
                                     </font>

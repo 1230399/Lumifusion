@@ -2,7 +2,6 @@ package domainDTO.mapper;
 
 import domain.costumer.Customer;
 import domain.showRequest.ShowRequest;
-import domain.showRequest.Status;
 import domain.valueObjects.Description;
 import domain.valueObjects.Duration;
 import domain.valueObjects.Geolocation;
@@ -30,7 +29,7 @@ public abstract class ShowRequestMapper {
         String customerName = customer != null ? customer.getName().toString() : "";
         Long customerId = customer != null ? customer.getInternID() : null;
 
-        return new ShowRequestDTO(
+        ShowRequestDTO dto = new ShowRequestDTO(
                 showRequest.identity(),
                 showRequest.getShowRequestIdentifier(),
                 customerId,
@@ -45,6 +44,20 @@ public abstract class ShowRequestMapper {
                 showRequest.getStatus(),
                 showRequest.hasProposal()
         );
+
+        // map new-figure fields
+        dto.setHasNewFigure(showRequest.isHasNewFigure());
+        dto.setFigureExclusive(showRequest.getFigureExclusive() != null && showRequest.getFigureExclusive());
+        dto.setExclusivityDurationSeconds(
+                showRequest.getExclusivityDurationSeconds() != null ? showRequest.getExclusivityDurationSeconds() : 0
+        );
+        dto.setNewFigureDescription(
+                showRequest.getNewFigureDescription() != null
+                        ? showRequest.getNewFigureDescription().getText()
+                        : null
+        );
+
+        return dto;
     }
 
     /**
@@ -94,6 +107,16 @@ public abstract class ShowRequestMapper {
             showRequest.markProposalCreated();
         }
 
+        // handle new-figure fields
+        showRequest.setHasNewFigure(dto.isHasNewFigure());
+        if (dto.isHasNewFigure()) {
+            showRequest.setFigureExclusive(dto.isFigureExclusive());
+            showRequest.setExclusivityDurationSeconds(dto.getExclusivityDurationSeconds());
+            if (dto.getNewFigureDescription() != null) {
+                showRequest.setNewFigureDescription(new Description(dto.getNewFigureDescription()));
+            }
+        }
+
         return showRequest;
     }
 
@@ -116,6 +139,16 @@ public abstract class ShowRequestMapper {
             existingShowRequest.setSchedule(new Schedule(dto.getScheduleDate(), dto.getScheduleTime()));
             existingShowRequest.setLocation(new Geolocation(dto.getLatitude(), dto.getLongitude()));
             existingShowRequest.setDescription(new Description(dto.getDescription()));
+
+            // new-figure fields when editable
+            existingShowRequest.setHasNewFigure(dto.isHasNewFigure());
+            if (dto.isHasNewFigure()) {
+                existingShowRequest.setFigureExclusive(dto.isFigureExclusive());
+                existingShowRequest.setExclusivityDurationSeconds(dto.getExclusivityDurationSeconds());
+                if (dto.getNewFigureDescription() != null) {
+                    existingShowRequest.setNewFigureDescription(new Description(dto.getNewFigureDescription()));
+                }
+            }
         }
 
         // These fields can always be updated regardless of editable status

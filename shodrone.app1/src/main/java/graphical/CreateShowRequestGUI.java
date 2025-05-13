@@ -5,11 +5,7 @@ import domain.showRequest.Status;
 import domainDTO.ShowRequestDTO;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
 import repository.CustomerRepository;
 import repository.ShowRequestRepository;
@@ -17,7 +13,6 @@ import utils.NotificationService;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.ArrayList;
 
 public class CreateShowRequestGUI {
 
@@ -42,6 +37,18 @@ public class CreateShowRequestGUI {
     @FXML
     private TextField longitudeLabel;
 
+    @FXML
+    private CheckBox hasNewFigureCheckBox;
+
+    @FXML
+    private CheckBox figureExclusiveCheckBox;
+
+    @FXML
+    private TextField exclusivityDurationField;
+
+    @FXML
+    private TextArea newFigureDescriptionField;
+
     private ShowRequestController showRequestController;
 
     public void initialize() {
@@ -51,6 +58,22 @@ public class CreateShowRequestGUI {
 
         dateField.setValue(LocalDate.now());
         setupValidationListeners();
+
+        // Inicializa estados dos campos de nova figura
+        hasNewFigureCheckBox.setSelected(false);
+        figureExclusiveCheckBox.setDisable(true);
+        exclusivityDurationField.setDisable(true);
+        newFigureDescriptionField.setDisable(true);
+
+        hasNewFigureCheckBox.selectedProperty().addListener((obs, oldVal, newVal) -> {
+            figureExclusiveCheckBox.setDisable(!newVal);
+            exclusivityDurationField.setDisable(!newVal);
+            newFigureDescriptionField.setDisable(!newVal);
+        });
+
+        figureExclusiveCheckBox.selectedProperty().addListener((obs, oldVal, newVal) -> {
+            exclusivityDurationField.setDisable(!newVal || !hasNewFigureCheckBox.isSelected());
+        });
     }
 
     private void setupValidationListeners() {
@@ -81,7 +104,6 @@ public class CreateShowRequestGUI {
 
     @FXML
     void handleCancelAction(ActionEvent event) {
-        // Fecha a janela atual
         Stage stage = (Stage) numberOfDronesLabel.getScene().getWindow();
         stage.close();
     }
@@ -140,6 +162,27 @@ public class CreateShowRequestGUI {
             errorMessages.append("- Descrição é obrigatória\n");
         }
 
+        if (hasNewFigureCheckBox.isSelected()) {
+            if (newFigureDescriptionField.getText().isEmpty()) {
+                errorMessages.append("- Descrição da nova figura é obrigatória.\n");
+            }
+
+            if (figureExclusiveCheckBox.isSelected()) {
+                String exclusivity = exclusivityDurationField.getText();
+                if (exclusivity.isEmpty()) {
+                    errorMessages.append("- Duração da exclusividade é obrigatória.\n");
+                } else {
+                    try {
+                        int minutes = Integer.parseInt(exclusivity);
+                        if (minutes <= 0) {
+                            errorMessages.append("- Duração da exclusividade deve ser maior que 0.\n");
+                        }
+                    } catch (NumberFormatException e) {
+                        errorMessages.append("- Duração da exclusividade deve ser um número válido.\n");
+                    }
+                }
+            }
+        }
 
         if (errorMessages.length() > 0) {
             showAlert("Erros de Validação", "Corrija os seguintes erros:", errorMessages.toString());
@@ -165,16 +208,28 @@ public class CreateShowRequestGUI {
             dto.setScheduleTime(LocalTime.now());
             dto.setStatus(Status.NOT_SIMULATED);
 
+            // Novos campos para nova figura
+            dto.setHasNewFigure(hasNewFigureCheckBox.isSelected());
+
+            if (hasNewFigureCheckBox.isSelected()) {
+                dto.setFigureExclusive(figureExclusiveCheckBox.isSelected());
+
+                int exclusivitySeconds = 0;
+                if (figureExclusiveCheckBox.isSelected() && !exclusivityDurationField.getText().isEmpty()) {
+                    exclusivitySeconds = Integer.parseInt(exclusivityDurationField.getText()) * 60;
+                }
+
+                dto.setExclusivityDurationSeconds(exclusivitySeconds);
+                dto.setNewFigureDescription(newFigureDescriptionField.getText());
+            }
+
             showRequestController.registerShowRequest(dto);
 
-            showAlert("Sucesso", "Show Request Criado",
-                    "O show request foi criado com sucesso!");
-
+            showAlert("Sucesso", "Show Request Criado", "O show request foi criado com sucesso!");
             handleCancelAction(null);
 
         } catch (Exception e) {
-            showAlert("Erro", "Erro ao criar Show Request",
-                    "Ocorreu um erro ao criar o show request: " + e.getMessage());
+            showAlert("Erro", "Erro ao criar Show Request", "Ocorreu um erro: " + e.getMessage());
         }
     }
 

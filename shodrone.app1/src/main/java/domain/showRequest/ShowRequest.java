@@ -7,7 +7,6 @@ import domain.valueObjects.Geolocation;
 import domain.valueObjects.NumberOfDrones;
 import jakarta.persistence.*;
 
-import java.util.List;
 import java.util.Objects;
 
 @Entity
@@ -42,16 +41,26 @@ public class ShowRequest {
     @Enumerated(EnumType.STRING)
     private Status status;
 
+    // New figure fields
+    @Column(nullable = false)
+    private boolean hasNewFigure = false;
+
+    @Column
+    private Boolean figureExclusive;
+
+    @Column
+    private Integer exclusivityDurationSeconds;
+
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "text", column = @Column(name = "new_figure_description"))
+    })
+    private Description newFigureDescription;
+
+    @Column(nullable = false)
     private boolean hasProposal = false;
 
-    public boolean isEditable() {
-        return !hasProposal;
-    }
-
-    public void markProposalCreated() {
-        this.hasProposal = true;
-    }
-
+    // Constructors
     protected ShowRequest() {
     }
 
@@ -62,8 +71,9 @@ public class ShowRequest {
                        Geolocation location,
                        Description description) {
         if (customer == null || numberOfDrones == null || duration == null ||
-                schedule == null || location == null || description == null)
+                schedule == null || location == null || description == null) {
             throw new IllegalArgumentException("ShowRequest requires all fields");
+        }
 
         this.customer = customer;
         this.numberOfDrones = numberOfDrones;
@@ -71,14 +81,25 @@ public class ShowRequest {
         this.schedule = schedule;
         this.location = location;
         this.description = description;
-        this.status = Status.NOT_SIMULATED; // Default status
+        this.status = Status.NOT_SIMULATED;
         this.hasProposal = false;
     }
 
+    // Identity
     public Long identity() {
         return id;
     }
 
+    // Editable check
+    public boolean isEditable() {
+        return !hasProposal;
+    }
+
+    public void markProposalCreated() {
+        this.hasProposal = true;
+    }
+
+    // Getters & Setters
     public String getShowRequestIdentifier() {
         return showRequestIdentifier;
     }
@@ -87,39 +108,6 @@ public class ShowRequest {
         this.showRequestIdentifier = showRequestIdentifier;
     }
 
-    public void setStatus(Status status) {
-        this.status = status;
-    }
-
-    public Status getStatus() {
-        return status;
-    }
-
-    public boolean hasProposal() {
-        return hasProposal;
-    }
-
-    public void setNumberOfDrones(NumberOfDrones drones) {
-        this.numberOfDrones = drones;
-    }
-
-    public void setDuration(Duration duration) {
-        this.duration = duration;
-    }
-
-    public void setDescription(Description description) {
-        this.description = description;
-    }
-
-    public void setLocation(Geolocation location) {
-        this.location = location;
-    }
-
-    public void setSchedule(Schedule schedule) {
-        this.schedule = schedule;
-    }
-
-    // Métodos adicionais necessários para o mapper
     public Customer getCustomer() {
         return customer;
     }
@@ -128,22 +116,88 @@ public class ShowRequest {
         return numberOfDrones;
     }
 
+    public void setNumberOfDrones(NumberOfDrones numberOfDrones) {
+        this.numberOfDrones = numberOfDrones;
+    }
+
     public Duration getDuration() {
         return duration;
+    }
+
+    public void setDuration(Duration duration) {
+        this.duration = duration;
     }
 
     public Schedule getSchedule() {
         return schedule;
     }
 
+    public void setSchedule(Schedule schedule) {
+        this.schedule = schedule;
+    }
+
     public Geolocation getLocation() {
         return location;
+    }
+
+    public void setLocation(Geolocation location) {
+        this.location = location;
     }
 
     public Description getDescription() {
         return description;
     }
 
+    public void setDescription(Description description) {
+        this.description = description;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
+    // New figure getters/setters
+    public boolean isHasNewFigure() {
+        return hasNewFigure;
+    }
+
+    public void setHasNewFigure(boolean hasNewFigure) {
+        this.hasNewFigure = hasNewFigure;
+    }
+
+    public Boolean getFigureExclusive() {
+        return figureExclusive;
+    }
+
+    public void setFigureExclusive(Boolean figureExclusive) {
+        this.figureExclusive = figureExclusive;
+    }
+
+    public Integer getExclusivityDurationSeconds() {
+        return exclusivityDurationSeconds;
+    }
+
+    public void setExclusivityDurationSeconds(Integer exclusivityDurationSeconds) {
+        this.exclusivityDurationSeconds = exclusivityDurationSeconds;
+    }
+
+    public Description getNewFigureDescription() {
+        return newFigureDescription;
+    }
+
+    public void setNewFigureDescription(Description newFigureDescription) {
+        this.newFigureDescription = newFigureDescription;
+    }
+
+    public boolean hasProposal() {
+        return hasProposal;
+    }
+
+    // equals & hashCode
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
