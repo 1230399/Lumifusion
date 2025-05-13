@@ -226,6 +226,9 @@ public class ShowsGUI implements Initializable {
                     calendarBtn.setDisable(false);
                     // outros permanecem como estavam
                 }
+                case CUSTOMER -> {
+                    calendarBtn.setDisable(false);
+                }
             }
         }
     }

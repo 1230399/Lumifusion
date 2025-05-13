@@ -12,10 +12,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class FigureRepository implements Repository<Figure, Long>, repository.interfaces.FigureRepository {
-
-
-    private EntityManager entityManager;
-
+    private final EntityManager entityManager = JPAUtil.getEntityManager();
 
     @Override
     public void save(Figure figure) {
@@ -41,7 +38,7 @@ public class FigureRepository implements Repository<Figure, Long>, repository.in
     @Override
     public Optional<Figure> findByCatalogCode(String catalogCode) {
         TypedQuery<Figure> query = entityManager.createQuery(
-                "SELECT f FROM Figure f WHERE f.catalogCode.code = :code", Figure.class);
+                "SELECT f FROM Figure f WHERE f.catalogCode.ccode = :code", Figure.class);
         query.setParameter("code", catalogCode);
         return query.getResultStream().findFirst();
     }
@@ -64,7 +61,7 @@ public class FigureRepository implements Repository<Figure, Long>, repository.in
     @Override
     public boolean existsByCatalogCode(String catalogCode) {
         TypedQuery<Long> query = entityManager.createQuery(
-                "SELECT COUNT(f) FROM Figure f WHERE f.catalogCode.code = :code", Long.class);
+                "SELECT COUNT(f) FROM Figure f WHERE f.catalogCode.ccode = :code", Long.class);
         query.setParameter("code", catalogCode);
         return query.getSingleResult() > 0;
     }

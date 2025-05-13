@@ -343,6 +343,9 @@ public class UsersGUI implements Initializable {
                     calendarBtn.setDisable(false);
                     // outros permanecem como estavam
                 }
+                case CUSTOMER -> {
+                    calendarBtn.setDisable(false);
+                }
             }
         }
     }

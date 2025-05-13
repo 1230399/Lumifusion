@@ -372,6 +372,9 @@ public class CustomersGUI {
                     calendarBtn.setDisable(false);
                     // outros permanecem como estavam
                 }
+                case CUSTOMER -> {
+                    calendarBtn.setDisable(false);
+                }
             }
         }
     }

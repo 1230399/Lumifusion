@@ -1,9 +1,5 @@
 package domainDTO;
 
-import domain.costumer.*;
-import domain.valueObjects.Name;
-import domain.valueObjects.PhoneNumber;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,9 +22,9 @@ public class CustomerDTO {
         this.type = type;
         this.status = status;
         this.vatNumber = vatNumber;
-        this.address = street+" "+city+" "+country+" "+zipCode;
-        this.phoneNumber =phoneNumber;
-        this.name = name+" "+subName;
+        this.address = street + " " + city + " " + country + " " + zipCode;
+        this.phoneNumber = phoneNumber;
+        this.name = name + " " + subName;
         this.representatives = representatives;
     }
 }
