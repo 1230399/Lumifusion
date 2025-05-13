@@ -16,6 +16,7 @@ public class FigureRepository implements Repository<Figure,Long>, repository.int
 
     private EntityManager entityManager;
 
+
     @Override
     public void save(Figure figure) {
         try {

@@ -5,11 +5,17 @@ import controller.DroneController;
 import controller.FigureCategoryController;
 import controller.UserManagementController;
 import controller.FigureCatalogueController;
+import domain.catalogue.FigureStyle;
+import domain.catalogue.FigureType;
+import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
+import domain.figureCategory.Category;
+import domain.figureCategory.Designation;
 import domain.users.Role;
 import domainDTO.CustomerDTO;
-import domain.catalogue.Figure;
+import repository.CustomerRepository;
+
 
 
 import java.util.ArrayList;
@@ -30,6 +36,7 @@ public abstract class BootstrapData {
         addDroneModel();
         addDrones();
         addCategories();
+        addFigures();
     }
 
     private static void addCategories() {
@@ -176,4 +183,75 @@ public abstract class BootstrapData {
         }
     }
 
+    protected static void addFigures() {
+        List<CustomerDTO> customers = customerController.getAllCostumers();
+        if (customers.isEmpty()) {
+            System.out.println("Nenhum cliente disponível para criar figuras.");
+            return;
+        }
+
+        // Acessar diretamente o repositório para obter os Customer reais
+        CustomerRepository customerRepository = new CustomerRepository();
+
+        Customer customer1 = customerRepository.findById(customers.get(0).internID);
+
+        // Criação de categorias
+        List<Category> categories1 = new ArrayList<>();
+        categories1.add(new Category(new Designation("Graduation")));
+        categories1.add(new Category(new Designation("Family")));
+
+        List<Category> categories2 = new ArrayList<>();
+        categories2.add(new Category(new Designation("Nature")));
+
+        List<Category> categories3 = new ArrayList<>();
+        categories3.add(new Category(new Designation("Birthday")));
+
+        FigureCatalogueController figureCatalogueController = new FigureCatalogueController();
+
+        // Figura EXCLUSIVE (com cliente)
+        figureCatalogueController.createFigure(
+                "FG-01010101",
+                "1",
+                FigureStyle.CLASSIC,
+                FigureType.EXCLUSIVE,
+                "Graduation photo of the class of 2025.",
+                45,
+                "DSL001",
+                "1",
+                categories1,
+                customer1
+        );
+
+        // Figura PUBLIC (sem cliente)
+        figureCatalogueController.createFigure(
+                "FG-02020202",
+                "1",
+                FigureStyle.DYNAMIC,
+                FigureType.PUBLIC,
+                "Panoramic view of mountain ranges at sunrise.",
+                30,
+                "DSL002",
+                "1",
+                categories2,
+                null
+        );
+
+        // Outra figura EXCLUSIVE (com segundo cliente, se existir)
+        if (customers.size() > 1) {
+            Customer customer2 = customerRepository.findById(customers.get(1).internID);
+
+            figureCatalogueController.createFigure(
+                    "FG-03030303",
+                    "2",
+                    FigureStyle.STATIC,
+                    FigureType.EXCLUSIVE,
+                    "Group birthday celebration with balloons and cake.",
+                    60,
+                    "DSL003",
+                    "2",
+                    categories3,
+                    customer2
+            );
+        }
+    }
 }

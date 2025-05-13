@@ -15,6 +15,7 @@ import domain.representative.Position;
 import domain.representative.Representative;
 import domain.users.User;
 import domain.valueObjects.*;
+import domainDTO.FigureDTO;
 import utils.NotificationService;
 
 import java.util.ArrayList;
@@ -231,6 +232,8 @@ public abstract class DomainFactory {
             return null;
         }
     }
+
+
 
 
 }

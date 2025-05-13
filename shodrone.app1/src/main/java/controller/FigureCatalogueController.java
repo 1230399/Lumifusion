@@ -1,6 +1,8 @@
 package controller;
 
+import domainDTO.mapper.FigureMapper;
 import domain.catalogue.CatalogCode;
+import domain.figureCategory.Designation;
 import domain.catalogue.Figure;
 import domain.catalogue.FigureStyle;
 import domain.catalogue.FigureType;
@@ -12,7 +14,9 @@ import factory.DomainFactory;
 import repository.FigureRepository;
 import utils.NotificationService;
 
+import java.text.Normalizer;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Controller for figure catalogue operations.
@@ -25,6 +29,10 @@ public class FigureCatalogueController {
     }
 
 
+    // Construtor para testes ou injeção de dependência
+    public FigureCatalogueController(FigureRepository repository) {
+        this.figureRepository = repository;
+    }
     // US233 - Add Figure to the catalogue
     public boolean createFigure(String strCatalogCode, String strVersion, FigureStyle figureStyle, FigureType figureType, String strDescription, int IntDuration, String strDslCode, String strDslVersion, List <Category> listCategory, Customer customer) {
         try {
@@ -51,7 +59,7 @@ public class FigureCatalogueController {
         }
     }
 
-    /*
+
     public List<FigureDTO> searchFigure(Category category, String keyword) {
         List<Figure> figures = figureRepository.findAll();
 
@@ -65,24 +73,33 @@ public class FigureCatalogueController {
 
                     boolean matchesKeyword = true;
                     if (normalizedKeyword != null && !normalizedKeyword.isBlank()) {
-                        String normalizedName = normalize(fig.getCategory().);
-                        String normalizedDescription = normalize(fig.getDescription());
-                        matchesKeyword = normalizedName.contains(normalizedKeyword)
-                                || normalizedDescription.contains(normalizedKeyword);
+                        // Verifica se alguma categoria da figura tem nome compatível
+                        boolean categoryNameMatches = fig.getCategory() != null &&
+                                fig.getCategory().stream()
+                                        .map(cat -> normalize(cat.getDesignation().getDesignation()))
+                                        .anyMatch(name -> name.contains(normalizedKeyword));
+
+                        // Verifica se a descrição da figura tem texto compatível
+                        String normalizedDescription = fig.getDescription() != null
+                                ? normalize(fig.getDescription().getText())
+                                : "";
+
+                        matchesKeyword = categoryNameMatches || normalizedDescription.contains(normalizedKeyword);
                     }
 
                     return matchesCategory && matchesKeyword;
                 })
-                .map(this::convertToDTO)
+                .map(FigureMapper::toDTO)
                 .collect(Collectors.toList());
     }
+
 
     // Helper: remove accents and convert to lowercase
     private String normalize(String input) {
         return Normalizer.normalize(input, Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "")  // Remove diacritics
                 .toLowerCase();            // Case insensitive
-    }*/
+    }
 
 
 }
