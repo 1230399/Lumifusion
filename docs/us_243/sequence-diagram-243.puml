@@ -1,0 +1,63 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+actor " Drone Tech" as ADM
+participant ":UI" as UI
+participant ":DroneController" as CTRL
+participant ":DroneModelRepository" as DroneModelRepository
+participant ":DroneRepository" as DroneRepository
+participant ":DroneMapper" as DroneMapper
+participant ":DroneDTO" as DroneDTO
+
+activate ADM
+
+    ADM -> UI : asks to list all Drone by selected DroneModel
+    activate UI
+
+        UI -> CTRL** : create
+
+        UI -> CTRL : listActiveDronesByModel(Long modelId)
+        activate CTRL
+
+            CTRL -> DroneModelRepository : findById(modelId)
+            activate DroneModelRepository
+
+            DroneModelRepository --> CTRL: droneModel
+            deactivate DroneModelRepository
+
+            CTRL -> DroneRepository: findActiveByModel(droneModel)
+            activate DroneRepository
+
+            DroneRepository --> CTRL: droneList
+            deactivate DroneRepository
+
+            CTRL -> DroneMapper: toDTOList(droneList)
+            activate DroneMapper
+
+                loop for each drone in droneList
+
+                DroneMapper -> DroneDTO** : create
+                activate DroneDTO
+
+                DroneDTO --> DroneMapper: droneDTO
+                deactivate DroneDTO
+
+                end
+
+            DroneMapper --> CTRL: droneDTOList
+            deactivate DroneMapper
+
+
+         CTRL --> UI: droneDTOList
+         deactivate CTRL
+
+    UI --> ADM: result
+    deactivate UI
+
+
+
+@enduml

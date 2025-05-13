@@ -1,0 +1,77 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+actor " Drone Tech" as ADM
+participant ":UI" as UI
+participant ":DroneController" as CTRL
+participant ":DroneModelRepository" as DroneModelRepository
+participant ":DroneRepository" as DroneRepository
+participant ":DomainFactory" as DomainFactory
+participant ":RemovalReason" as RemovalReason
+participant ":Drone" as Drone
+
+activate ADM
+
+    ADM -> UI : asks to remove Drone from inventory
+    activate UI
+
+        UI -> CTRL** : create
+
+        UI -> CTRL : removeDroneFromInventory(String serialNumber, String reason)
+        activate CTRL
+
+            CTRL -> DroneRepository: findBySerialNumber(serialNumber)
+            activate DroneRepository
+
+            DroneRepository --> CTRL: drone
+            deactivate DroneRepository
+
+            CTRL -> DomainFactory: createReason(reason)
+            activate DomainFactory
+
+                DomainFactory -> RemovalReason** : create
+                activate RemovalReason
+
+                RemovalReason --> DomainFactory: RemovalReason
+                deactivate RemovalReason
+
+            DomainFactory --> CTRL: RemovalReason
+            deactivate DomainFactory
+
+            CTRL -> Drone: setRemovalReason(RemovalReason)
+            activate Drone
+
+            Drone --> CTRL: drone
+            deactivate Drone
+
+            CTRL -> Drone: setRemovalDate(LocalDate.now().atStartOfDay())
+            activate Drone
+
+            Drone --> CTRL: drone
+            deactivate Drone
+
+            CTRL -> Drone: setDroneStatus(DroneStatus.REMOVED)
+            activate Drone
+
+            Drone -> CTRL: drone
+            deactivate Drone
+
+            CTRL -> DroneRepository : update(drone)
+            activate DroneRepository
+
+            DroneRepository --> CTRL: result
+            deactivate
+
+         CTRL --> UI: true
+         deactivate CTRL
+
+    UI --> ADM: result
+    deactivate UI
+
+
+
+@enduml

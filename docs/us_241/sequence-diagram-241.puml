@@ -1,0 +1,64 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+actor " Drone Tech" as ADM
+participant ":UI" as UI
+participant ":DroneController" as CTRL
+participant ":DroneModelRepository" as DroneModelRepository
+participant ":DroneRepository" as DroneRepository
+participant ":DomainFactory" as DomainFactory
+participant ":Drone" as Drone
+
+activate ADM
+
+    ADM -> UI : asks to add Drone to Inventory
+    activate UI
+
+        UI -> CTRL** : create
+
+        UI -> CTRL : addDroneToInventory(Long modelId, String serialNumber)
+        activate CTRL
+
+            CTRL -> DroneModelRepository : findById(modelId)
+            activate DroneModelRepository
+
+            DroneModelRepository --> CTRL: droneModel
+            deactivate DroneModelRepository
+
+            CTRL -> DroneRepository: existsBySerialNumber(serialNumber)
+            activate DroneRepository
+
+            DroneRepository --> CTRL: false
+            deactivate DroneRepository
+
+            CTRL -> DomainFactory: createDrone(droneModel, serialNumber)
+            activate DomainFactory
+
+                DomainFactory -> Drone** : create
+                activate Drone
+
+                Drone --> DomainFactory: drone
+                deactivate Drone
+
+            DomainFactory --> CTRL: drone
+            deactivate DomainFactory
+
+            CTRL -> DroneRepository : save(drone)
+            activate DroneRepository
+
+            DroneRepository --> CTRL: result
+            deactivate
+
+         CTRL --> UI: true
+         deactivate CTRL
+
+    UI --> ADM: result
+    deactivate UI
+
+
+
+@enduml

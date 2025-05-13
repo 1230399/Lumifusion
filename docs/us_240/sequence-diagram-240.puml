@@ -1,0 +1,84 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+actor " Drone Tech" as ADM
+participant ":UI" as UI
+participant ":DroneController" as CTRL
+participant ":DroneModelRepository" as DroneModelRepository
+participant ":DroneTypeRepository" as DroneTypeRepository
+participant ":DroneLanguageRepository" as DroneLanguageRepository
+participant ":DomainFactory" as DomainFactory
+participant ":WindTolerance" as WindTolerance
+participant ":DroneModel" as DroneModel
+
+activate ADM
+
+    ADM -> UI : asks to create a new Drone Model
+    activate UI
+
+        UI -> CTRL** : create
+
+        UI -> CTRL : createDroneModel(String modelName, Map<Double, Double> windTolerances, String description, String droneTypeName, String languageCode)
+        activate CTRL
+
+            CTRL -> DroneModelRepository : existsByName(modelName)
+            activate DroneModelRepository
+
+            DroneModelRepository --> CTRL: false
+            deactivate DroneModelRepository
+
+            CTRL -> DomainFactory : createWindTolerance(windTolerances)
+            activate DomainFactory
+
+                DomainFactory -> WindTolerance** : create
+                activate WindTolerance
+
+                WindTolerance --> DomainFactory: windTolerance
+                deactivate WindTolerance
+
+            DomainFactory --> CTRL: windTolerance
+            deactivate DomainFactory
+
+            CTRL -> DroneTypeRepository : findByName(droneTypeName)
+            activate DroneTypeRepository
+
+            DroneTypeRepository --> CTRL: droneType
+            deactivate DroneTypeRepository
+
+            CTRL -> DroneLanguageRepository : findByName(languageCode)
+            activate DroneLanguageRepository
+
+            DroneLanguageRepository --> CTRL: droneLanguage
+            deactivate DroneLanguageRepository
+
+            CTRL -> DomainFactory : createDroneModel(modelName, description, windTolerance, droneType, droneLanguage)
+            activate DomainFactory
+
+                DomainFactory -> DroneModel** : create
+                activate DroneModel
+
+                DroneModel --> DomainFactory: droneModel
+                deactivate DroneModel
+
+            DomainFactory --> CTRL: droneModel
+            deactivate DomainFactory
+
+            CTRL -> DroneModelRepository : save(droneModel)
+            activate DroneModelRepository
+
+            DroneModelRepository --> CTRL: result
+            deactivate
+
+         CTRL --> UI: true
+         deactivate CTRL
+
+    UI --> ADM: result
+    deactivate UI
+
+
+
+@enduml
