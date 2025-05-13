@@ -208,7 +208,7 @@ public class AddRepresentativeGUI implements Initializable {
             //System.out.println("Attempting to add representative for customer ID: " + customer.getInternID());
 
             boolean success = controller.addCostumerRepresentative(
-                    customer.getInternID(),
+                    customer.internID,
                     repFirstNameField.getText(),
                     repLastNameField.getText(),
                     repPositionField.getText(),

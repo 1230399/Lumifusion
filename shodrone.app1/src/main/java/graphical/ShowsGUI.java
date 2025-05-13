@@ -239,7 +239,7 @@ public class ShowsGUI implements Initializable {
         }
 
         idShowColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getShowRequestIdentifier()));
-        customerShowColumn.setCellValueFactory(data -> new SimpleStringProperty(customerController.findCustomerByID(data.getValue().getCustomerId()).name.getFullName()));
+        customerShowColumn.setCellValueFactory(data -> new SimpleStringProperty(customerController.findCustomerByID(data.getValue().getCustomerId()).name));
         statusShowColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus().name()));
 
         showFiguresListView.setCellFactory(listView -> new ListCell<>() {

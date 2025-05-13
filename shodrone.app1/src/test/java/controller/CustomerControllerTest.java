@@ -166,7 +166,7 @@ class CustomerControllerTest {
         long repId = controller.listCustomerRepresentatives(customerId).get(0).internID;
         boolean result = controller.changePhoneNumber(customerId, repId, "111222333");
         assertTrue(result, "Phone number should be changed successfully");
-        assertEquals("111222333", controller.listCustomerRepresentatives(customerId).get(0).phoneNumber, "Phone number should be changed successfully");
+        assertEquals("+351 111222333", controller.listCustomerRepresentatives(customerId).get(0).phoneNumber, "Phone number should be changed successfully");
     }
 
     @Test

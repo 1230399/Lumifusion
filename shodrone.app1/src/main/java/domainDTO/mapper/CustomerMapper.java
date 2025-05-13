@@ -27,14 +27,14 @@ public abstract class CustomerMapper {
 
         return new CustomerDTO(
                 customer.getInternID(),
-                customer.getType(),
-                customer.getStatus(),
+                customer.getType().toString(),
+                customer.getStatus().toString(),
                 customer.getVatNumber().getVat(),
                 customer.getAddress().getStreet().getStreet(),
                 customer.getAddress().getCity().getCity(),
                 customer.getAddress().getCountry().toString(),
                 customer.getAddress().getZipCode().getZip(),
-                customer.getPhoneNumber().getNumber(),
+                customer.getPhoneNumber().toString(),
                 customer.getName().getFirstName(),
                 customer.getName().getLastName(),
                 representativeDTOs

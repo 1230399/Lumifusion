@@ -111,16 +111,12 @@ public class CustomersGUI {
         }
 
         List<CustomerDTO> customers = controller.getAllCostumers().stream()
-                .filter(c -> c.vatNumber.getVat().toLowerCase().contains(query) ||
-                        c.getName().getFirstName().toLowerCase().contains(query) ||
-                        c.getName().getLastName().toLowerCase().contains(query) ||
-                        c.type.name().toLowerCase().contains(query) ||
-                        c.status.name().toLowerCase().contains(query) ||
-                        c.address.getCountry().getCountry().getName().toLowerCase().contains(query) ||
-                        c.address.getCity().getCity().toLowerCase().contains(query) ||
-                        c.address.getStreet().getStreet().toLowerCase().contains(query) ||
-                        c.address.getZipCode().getZip().toLowerCase().contains(query) ||
-                        c.phoneNumber.getNumber().toLowerCase().contains(query)
+                .filter(c -> c.vatNumber.toLowerCase().contains(query) ||
+                        c.name.toLowerCase().contains(query) ||
+                        c.type.toLowerCase().contains(query) ||
+                        c.status.toLowerCase().contains(query) ||
+                        c.address.toLowerCase().contains(query) ||
+                        c.phoneNumber.toLowerCase().contains(query)
                 )
                 .toList();
 
@@ -142,7 +138,7 @@ public class CustomersGUI {
 
         String newPhone = showTextInput("Edit Phone", "Enter new phone number:");
         if (newPhone != null && !newPhone.trim().isEmpty()) {
-            controller.changePhoneNumber(selectedCustomer.getInternID(), selectedRep.internID, newPhone);
+            controller.changePhoneNumber(selectedCustomer.internID, selectedRep.internID, newPhone);
             loadRepresentativesForCustomer(selectedCustomer); // Refresh table
         }
     }
@@ -155,7 +151,7 @@ public class CustomersGUI {
 
         String newEmail = showTextInput("Edit Email", "Enter new email address:");
         if (newEmail != null && !newEmail.trim().isEmpty()) {
-            controller.changeEmail(selectedCustomer.getInternID(), selectedRep.internID, newEmail);
+            controller.changeEmail(selectedCustomer.internID, selectedRep.internID, newEmail);
             loadRepresentativesForCustomer(selectedCustomer); // Refresh table
         }
     }
@@ -166,7 +162,7 @@ public class CustomersGUI {
         RepresentativeDTO selectedRep = repsTable.getSelectionModel().getSelectedItem();
         if (selectedCustomer == null || selectedRep == null) return;
 
-        controller.deativateRepresentative(selectedCustomer.getInternID(), selectedRep.internID);
+        controller.deativateRepresentative(selectedCustomer.internID, selectedRep.internID);
         loadRepresentativesForCustomer(selectedCustomer); // Refresh table
     }
 
@@ -263,17 +259,18 @@ public class CustomersGUI {
         removeCostumer.setDisable(true);
         addRep.setDisable(true);
         editCostumer.setDisable(true);
+        repsTable.setDisable(true);
         editPhoneRepButton.setDisable(true);
         editMailRepButton.setDisable(true);
         disableRepButton.setDisable(true);
 
         nameColumn.setCellValueFactory(data -> new SimpleStringProperty(
-                data.getValue().getName().getFirstName() + " " + data.getValue().getName().getLastName()));
-        vatColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().vatNumber.getVat()));
-        phoneColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getPhoneNumber().getNumber()));
-        typeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().type.name()));
-        statusColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().status.name()));
-        addressColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().address.getStreet().getStreet()));
+                data.getValue().name));
+        vatColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().vatNumber));
+        phoneColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().phoneNumber));
+        typeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().type));
+        statusColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().status));
+        addressColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().address));
 
         nameColumnReps.setCellValueFactory(data ->
                 new SimpleStringProperty(data.getValue().name));
@@ -311,7 +308,7 @@ public class CustomersGUI {
 
     private void loadRepresentativesForCustomer(CustomerDTO customer) {
         CustomerController controller = new CustomerController();
-        List<RepresentativeDTO> reps = controller.listCustomerRepresentatives(customer.getInternID());
+        List<RepresentativeDTO> reps = controller.listCustomerRepresentatives(customer.internID);
         repsTable.getItems().clear();
         repsTable.getItems().setAll(reps);
     }
