@@ -21,6 +21,14 @@ public class ShowRequestRepository implements Repository<ShowRequest, Long> {
         return entityManager.createQuery("SELECT s FROM ShowRequest s", ShowRequest.class).getResultList();
     }
 
+    public List<ShowRequest> findByCustomerId(Long customerId) {
+        return entityManager.createQuery(
+                        "SELECT sr FROM ShowRequest sr WHERE sr.customer.id = :customerId", ShowRequest.class)
+                .setParameter("customerId", customerId)
+                .getResultList();
+    }
+
+
     @Override
     public void save(ShowRequest entity) {
         try {

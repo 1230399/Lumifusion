@@ -39,8 +39,8 @@
                 <DatePicker fx:id="dateField" prefWidth="250.0" promptText="Date" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.rowIndex="5" />
                 <Label text="Description:" GridPane.rowIndex="6" />
                 <TextArea fx:id="descriptionText" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-            <TextField fx:id="clientMail" promptText="Client email" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-            <Label text="Client email:" GridPane.rowIndex="4" />
+            <TextField fx:id="clientVAT" promptText="Client VAT Number" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <Label text="Client VAT Number:" GridPane.rowIndex="4" />
             </children>
 
 

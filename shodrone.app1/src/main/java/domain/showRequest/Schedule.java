@@ -26,6 +26,15 @@ public class Schedule {
         this.time = null;
     }
 
+    // Adicionando getters para acessar a data e hora
+    public LocalDate getDate() {
+        return date;
+    }
+
+    public LocalTime getTime() {
+        return time;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

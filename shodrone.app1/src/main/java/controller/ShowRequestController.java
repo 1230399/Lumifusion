@@ -4,16 +4,22 @@ import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.showRequest.Schedule;
 import domain.showRequest.ShowRequest;
+import domain.showRequest.Status;
 import domain.valueObjects.Description;
 import domain.valueObjects.Duration;
 import domain.valueObjects.Geolocation;
 import domain.valueObjects.NumberOfDrones;
+import domainDTO.ShowRequestDTO;
+import domainDTO.mapper.ShowRequestMapper;
 import repository.CustomerRepository;
 import repository.ShowRequestRepository;
 import utils.NotificationService;
 
-import java.io.File;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class ShowRequestController {
 
@@ -25,65 +31,130 @@ public class ShowRequestController {
         this.showRequestRepository = showRequestRepository;
     }
 
+    public void registerShowRequest(ShowRequestDTO dto) {
+        try {
+            Customer customer = customerRepository.findByVatNumber(dto.getCustomerId().toString());
+            if (customer == null) {
+                NotificationService.warning("Cliente não encontrado com o VAT fornecido.");
+                return;
+            }
+
+            if (customer.getStatus() == StatusCostumer.DELETED || customer.getStatus() == StatusCostumer.INFRINGEMENT) {
+                NotificationService.error("Não é possível criar um show request para um cliente excluído ou em infração.");
+                return;
+            }
+
+            if (dto.getShowRequestIdentifier() == null || dto.getShowRequestIdentifier().isEmpty()) {
+                dto.setShowRequestIdentifier(generateShowRequestId());
+            }
+
+            if (dto.getStatus() == null) {
+                dto.setStatus(Status.NOT_SIMULATED);
+            }
+
+            ShowRequest request = ShowRequestMapper.toEntity(dto, customer);
+
+            showRequestRepository.save(request);
+
+            NotificationService.info("Show request registrado com sucesso. ID: " + request.getShowRequestIdentifier());
+            NotificationService.info("Status do show request: " + request.getStatus());
+
+        } catch (Exception e) {
+            NotificationService.error("Falha ao registrar show request: " + e.getMessage());
+        }
+    }
+
     public void registerShowRequest(
-            long customerId,
+            String vatNumber,
             int numberOfDrones,
             int durationMinutes,
             String descriptionText,
             double latitude,
             double longitude,
-            Schedule schedule,
-            File figuresFile,
-            boolean requestNewFigure,
-            String exclusivityRequirements
+            LocalDate date,
+            LocalTime time
     ) {
+        Customer customer = customerRepository.findByVatNumber(vatNumber);
+        if (customer == null) {
+            NotificationService.warning("Cliente não encontrado com o VAT fornecido.");
+            return;
+        }
+
+        ShowRequestDTO dto = new ShowRequestDTO();
+        dto.setCustomerId(customer.getInternID());
+        dto.setCustomerName(customer.getName().toString());
+        dto.setNumberOfDrones(numberOfDrones);
+        dto.setDurationSeconds(durationMinutes * 60); // Convertendo para segundos
+        dto.setDescription(descriptionText);
+        dto.setLatitude(latitude);
+        dto.setLongitude(longitude);
+        dto.setScheduleDate(date);
+        dto.setScheduleTime(time);
+        dto.setShowRequestIdentifier(generateShowRequestId());
+        dto.setStatus(Status.NOT_SIMULATED);
+        registerShowRequest(dto);
+    }
+
+    public List<ShowRequestDTO> listShowRequestsByCustomer(String vatNumber) {
+        Customer customer = customerRepository.findByVatNumber(vatNumber);
+        if (customer == null) {
+            NotificationService.warning("Cliente não encontrado.");
+            return List.of();
+        }
+        List<ShowRequest> requests = showRequestRepository.findByCustomerId(customer.getInternID());
+        return ShowRequestMapper.toDTOList(requests);
+    }
+
+    public void editShowRequest(ShowRequestDTO dto) {
+        ShowRequest existingRequest = showRequestRepository.findById(dto.getId());
+        if (existingRequest == null) {
+            NotificationService.warning("Show request não encontrado.");
+            return;
+        }
+
+        if (!existingRequest.isEditable()) {
+            NotificationService.error("Este show request já possui uma proposta e não pode ser editado.");
+            return;
+        }
+
         try {
-            Customer customer = customerRepository.findById(customerId);
-            if (customer == null) {
-                NotificationService.warning("Customer does not exist.");
-                return;
-            }
-
-            if (customer.getStatus() == StatusCostumer.DELETED || customer.getStatus() == StatusCostumer.INFRINGEMENT) {
-                NotificationService.error("Cannot create show request for a deleted or infringement customer.");
-                return;
-            }
-
-            NumberOfDrones drones = new NumberOfDrones(numberOfDrones);
-            Duration duration = new Duration(durationMinutes);
-            Description description = new Description(descriptionText);
-            Geolocation location = new Geolocation(latitude, longitude);
-
-            List<String> figureSequence = handleFiguresFile(figuresFile);
-
-            String exclusivity = handleExclusivity(requestNewFigure, exclusivityRequirements);
-
-            ShowRequest request = new ShowRequest(customer, drones, duration, schedule, location, description, figureSequence, exclusivity);
-
-            request.setStatus("pending");
-
-            showRequestRepository.save(request);
-
-            NotificationService.info("Show request successfully registered with status 'pending'.");
-            NotificationService.info("Figures requested: " + String.join(", ", request.getFigureSequence()));
-            NotificationService.info("Exclusivity requirements: " + request.getExclusivity());
-
+            ShowRequest updatedRequest = ShowRequestMapper.updateEntity(existingRequest, dto);
+            showRequestRepository.save(updatedRequest);
+            NotificationService.info("Show request atualizado com sucesso.");
         } catch (Exception e) {
-            NotificationService.error("Failed to register show request: " + e.getMessage());
+            NotificationService.error("Falha ao atualizar show request: " + e.getMessage());
         }
     }
 
+    public void editShowRequest(
+            long showRequestId,
+            int numberOfDrones,
+            int durationMinutes,
+            String descriptionText,
+            double latitude,
+            double longitude,
+            LocalDate date,
+            LocalTime time
+    ) {
+        ShowRequest existingRequest = showRequestRepository.findById(showRequestId);
+        if (existingRequest == null) {
+            NotificationService.warning("Show request não encontrado.");
+            return;
+        }
 
-    private List<String> handleFiguresFile(File figuresFile) {
-        // Logic to read the .txt file and extract the sequence of figures
-        // For now, this will return an empty list as a placeholder
-        return List.of(); // Implement reading logic for figures here
+        ShowRequestDTO dto = ShowRequestMapper.toDTO(existingRequest);
+        dto.setNumberOfDrones(numberOfDrones);
+        dto.setDurationSeconds(durationMinutes * 60);
+        dto.setDescription(descriptionText);
+        dto.setLatitude(latitude);
+        dto.setLongitude(longitude);
+        dto.setScheduleDate(date);
+        dto.setScheduleTime(time);
+
+        editShowRequest(dto);
     }
 
-    private String handleExclusivity(boolean requestNewFigure, String exclusivityRequirements) {
-        if (requestNewFigure && exclusivityRequirements != null && !exclusivityRequirements.isBlank()) {
-            return exclusivityRequirements;
-        }
-        return "No exclusivity requested"; // Default if no exclusivity is requested
+    private String generateShowRequestId() {
+        return "SR-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
     }
 }

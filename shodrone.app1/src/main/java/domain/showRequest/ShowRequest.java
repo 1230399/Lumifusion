@@ -8,6 +8,7 @@ import domain.valueObjects.NumberOfDrones;
 import jakarta.persistence.*;
 
 import java.util.List;
+import java.util.Objects;
 
 @Entity
 public class ShowRequest {
@@ -15,6 +16,9 @@ public class ShowRequest {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(unique = true, nullable = false)
+    private String showRequestIdentifier;
 
     @ManyToOne(optional = false)
     private Customer customer;
@@ -34,12 +38,19 @@ public class ShowRequest {
     @Embedded
     private Description description;
 
-    @ElementCollection
-    private List<String> figureSequence; // This stores the figures from the catalogue or custom figures
+    @Column
+    @Enumerated(EnumType.STRING)
+    private Status status;
 
-    private String exclusivity; // Stores customer exclusivity requirements
+    private boolean hasProposal = false;
 
-    private String status; // Show request status, e.g., "pending", "approved", etc.
+    public boolean isEditable() {
+        return !hasProposal;
+    }
+
+    public void markProposalCreated() {
+        this.hasProposal = true;
+    }
 
     protected ShowRequest() {
     }
@@ -49,9 +60,7 @@ public class ShowRequest {
                        Duration duration,
                        Schedule schedule,
                        Geolocation location,
-                       Description description,
-                       List<String> figureSequence,
-                       String exclusivity) {
+                       Description description) {
         if (customer == null || numberOfDrones == null || duration == null ||
                 schedule == null || location == null || description == null)
             throw new IllegalArgumentException("ShowRequest requires all fields");
@@ -62,28 +71,90 @@ public class ShowRequest {
         this.schedule = schedule;
         this.location = location;
         this.description = description;
-        this.figureSequence = figureSequence;
-        this.exclusivity = exclusivity;
-        this.status = "pending"; // Default status
+        this.status = Status.NOT_SIMULATED; // Default status
+        this.hasProposal = false;
     }
 
     public Long identity() {
         return id;
     }
 
-    public void setStatus(String status) {
+    public String getShowRequestIdentifier() {
+        return showRequestIdentifier;
+    }
+
+    public void setShowRequestIdentifier(String showRequestIdentifier) {
+        this.showRequestIdentifier = showRequestIdentifier;
+    }
+
+    public void setStatus(Status status) {
         this.status = status;
     }
 
-    public String getStatus() {
+    public Status getStatus() {
         return status;
     }
 
-    public List<String> getFigureSequence() {
-        return figureSequence;
+    public boolean hasProposal() {
+        return hasProposal;
     }
 
-    public String getExclusivity() {
-        return exclusivity;
+    public void setNumberOfDrones(NumberOfDrones drones) {
+        this.numberOfDrones = drones;
+    }
+
+    public void setDuration(Duration duration) {
+        this.duration = duration;
+    }
+
+    public void setDescription(Description description) {
+        this.description = description;
+    }
+
+    public void setLocation(Geolocation location) {
+        this.location = location;
+    }
+
+    public void setSchedule(Schedule schedule) {
+        this.schedule = schedule;
+    }
+
+    // Métodos adicionais necessários para o mapper
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public NumberOfDrones getNumberOfDrones() {
+        return numberOfDrones;
+    }
+
+    public Duration getDuration() {
+        return duration;
+    }
+
+    public Schedule getSchedule() {
+        return schedule;
+    }
+
+    public Geolocation getLocation() {
+        return location;
+    }
+
+    public Description getDescription() {
+        return description;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        ShowRequest that = (ShowRequest) o;
+        return Objects.equals(id, that.id) ||
+                Objects.equals(showRequestIdentifier, that.showRequestIdentifier);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, showRequestIdentifier);
     }
 }
