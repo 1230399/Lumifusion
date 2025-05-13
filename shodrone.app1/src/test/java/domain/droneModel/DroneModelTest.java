@@ -34,10 +34,28 @@ public class DroneModelTest {
         DroneLanguage droneLanguage = new DroneLanguage("Python", "3.9");
 
         // Criar DroneModel
-        droneModel = new DroneModel("Model X", "High performance drone", windTolerance, droneType,droneLanguage);
+        droneModel = new DroneModel("Model X", "High performance drone", windTolerance, droneType, droneLanguage);
         droneModel.setId(1L);
     }
 
+    @Test
+    void testGetDroneLanguage() {
+        DroneLanguage expectedLanguage = new DroneLanguage("Python", "3.9");
+        DroneLanguage actualLanguage = droneModel.getDroneLanguage();
+
+        assertEquals(expectedLanguage.getLanguageName(), actualLanguage.getLanguageName());
+        assertEquals(expectedLanguage.getVersion(), actualLanguage.getVersion());
+    }
+
+    @Test
+    void testSetDroneLanguage() {
+        DroneLanguage newLanguage = new DroneLanguage("Java", "17");
+        droneModel.setDroneLanguage(newLanguage);
+
+        DroneLanguage actualLanguage = droneModel.getDroneLanguage();
+        assertEquals(newLanguage.getLanguageName(), actualLanguage.getLanguageName());
+        assertEquals(newLanguage.getVersion(), actualLanguage.getVersion());
+    }
     @Test
     void testDefaultConstructor() {
         DroneModel model = new DroneModel();
