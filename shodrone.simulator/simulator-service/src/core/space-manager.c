@@ -29,7 +29,7 @@ void alocateSpace(int size) {
                 writeInLog("ERROR: failed to allocate memory for the 3D space (level 3).");
                 exit(1);
             }
-            memset(space[i][j], 0, gridSize * sizeof(int));
+            memset(space[i][j], -1, gridSize * sizeof(int));
         }
     }
     writeInLog("INFO: 3D matrix successfully allocated.");
@@ -54,10 +54,9 @@ void allocateDrones(int droneNumber) {
     }
 
     for (int i = 0; i < droneNumber; i++) {
-    drones[i].index = i;
-    drones[i].id = get_drone_id_by_index_from_csv(i);
-    drones[i].status = UNVERIFIED;
-
+        drones[i].index = i;
+        drones[i].id = get_drone_id_by_index_from_csv(i);
+        drones[i].status = UNVERIFIED;
     }
 
     writeInLog("INFO: Drones successfully allocated.");
@@ -72,7 +71,7 @@ void cleanGrid() {
     for (int i = 0; i < gridSize; i++) {
         for (int j = 0; j < gridSize; j++) {
             for (int k = 0; k < gridSize; k++) {
-                space[i][j][k] = 0;
+                space[i][j][k] = -1;
             }
         }
     }

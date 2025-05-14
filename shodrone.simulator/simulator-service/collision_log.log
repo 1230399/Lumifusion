@@ -1,20 +1,30 @@
 INFO: Global Information:
-- Total number of drones: 4
-- Threshold: 3
+- Total number of drones: 6
+- Threshold: 30
 - Grid size: 100*100*100
-- Simulation date and time: 2025-05-14 18:04:57
+- Simulation date and time: 2025-05-14 22:09:11
 INFO: 3D matrix successfully allocated.
 INFO: Drones successfully allocated.
-COLLISION: Drone 1 collided with Drone 0 at position (10, 20, 5). Timestamp: 0.
-COLLISION: Drone 3 collided with Drone 0 at position (10, 20, 5). Timestamp: 0.
-COLLISION: Drone 1 collided with Drone 0 at position (14, 24, 9). Timestamp: 4.
-ERROR: Collision threshold exceeded. Terminating simulation.
+COLLISION: Drone bravo collided with Drone alpha at position (10, 20, 5). Timestamp: 0.
+COLLISION: Drone delta collided with Drone alpha at position (10, 20, 5). Timestamp: 0.
+COLLISION: Drone echo collided with Drone charlie at position (12, 18, 7). Timestamp: 0.
+COLLISION: Drone foxtrot collided with Drone alpha at position (10, 20, 5). Timestamp: 0.
+COLLISION: Drone echo collided with Drone alpha at position (11, 21, 6). Timestamp: 1.
+COLLISION: Drone foxtrot collided with Drone bravo at position (16, 26, 11). Timestamp: 1.
+COLLISION: Drone echo collided with Drone alpha at position (12, 22, 7). Timestamp: 2.
+COLLISION: Drone echo collided with Drone alpha at position (13, 23, 8). Timestamp: 3.
+COLLISION: Drone foxtrot collided with Drone alpha at position (13, 23, 8). Timestamp: 3.
+COLLISION: Drone bravo collided with Drone alpha at position (14, 24, 9). Timestamp: 4.
+COLLISION: Drone echo collided with Drone alpha at position (14, 24, 9). Timestamp: 4.
 INFO: Final status of drones:
-- Drone 0 is WARNING.
-- Drone 1 is WARNING.
-- Drone 2 is UNVERIFIED.
-- Drone 3 is WARNING.
+- Drone alpha is WARNING.
+- Drone bravo is WARNING.
+- Drone charlie is WARNING.
+- Drone delta is WARNING.
+- Drone echo is WARNING.
+- Drone foxtrot is WARNING.
 
 INFO: Drones successfully freed.
 INFO: 3D matrix successfully freed.
-SIMULATION-RESULT: Failed (threshold exceeded) with 3 collisions.
+INFO: Simulation Completed Successfully!
+SIMULATION-RESULT: Passed with 11 collisions.

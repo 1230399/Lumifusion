@@ -17,6 +17,7 @@ int timesteps;
 void executeMovementScript(int droneI);
 int checkCollision(int x, int y, int z, int droneId, int timestamp);
 void handleCollisionSignal();
+void handleSyncSignal();
 void logFinalStatus();
 char* getDroneIdByIndex(int index);
 
@@ -43,8 +44,8 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
     }
 
     for (int i = 0; i < droneNumber; i++) {
-        int p2c[2], c2p[2];
-        if (pipe(p2c) == -1 || pipe(c2p) == -1) {
+        int c2p[2];
+        if (pipe(c2p) == -1) {
             writeInLog("ERROR: Failed to create pipes.");
             perror("ERROR: Failed to create pipes.");
             free(drones);
@@ -60,22 +61,17 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
         }
 
         drones[i].pid = pid;
-        // pai para o filho - sinal de continuar
-        drones[i].p2c[0] = p2c[0];
-        drones[i].p2c[1] = p2c[1];
         // filho para o pai - posições
         drones[i].c2p[0] = c2p[0];
         drones[i].c2p[1] = c2p[1];
 
         if (pid == 0) {
-            // FILHO: fecha escrita do pai->filho e leitura do filho->pai
-            close(p2c[1]);
+            // FILHO: fecha leitura do filho->pai
             close(c2p[0]);
             executeMovementScript(i);
             exit(0);
         } else {
-            // PAI: fecha leitura do pai->filho e escrita do filho->pai
-            close(p2c[0]);
+            // PAI: fecha escrita do filho->pai
             close(c2p[1]);
         }
     }
@@ -85,26 +81,29 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
         cleanGrid();
         for (int i = 0; i < droneNumber; i++) {
             char buffer[256];
+            // leitura do pipe
             read(drones[i].c2p[0], buffer, sizeof(buffer));
             int x, y, z;
             long timestamp;
             sscanf(buffer, "%d %d %d %ld", &x, &y, &z, &timestamp);
 
-            if (checkCollision(x, y, z, i + 1, timestamp) == 0) { // indexação do drone começa em 1
+            if (checkCollision(x, y, z, i, timestamp) == 0) {
                 drones[i].position.x = x;
                 drones[i].position.y = y;
                 drones[i].position.z = z;
                 drones[i].position.timestamp = timestamp;
-                space[x][y][z] = i+1;         
+                space[x][y][z] = i;         
             } else {
+                // se houver colisão, manda o sinal para o drone
                 kill(drones[i].pid, SIGUSR1);
+                // aumenta o numero de colisões
                 collisionCount++;
 
-                
-
+                // verifica o threshold
 				if (collisionCount >= treshold) {
                     writeInLog("ERROR: Collision threshold exceeded. Terminating simulation.");
                     for (int j = 0; j < droneNumber; j++) {
+                        // termina os processos dos drones (sinal SIGTERM)
                         kill(drones[j].pid, SIGTERM);
                     }
                     logFinalStatus();
@@ -116,14 +115,10 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
                     exit(1);
                 }
             }
-            /*
-            char logMessage[256];
-            snprintf(logMessage, sizeof(logMessage), "POSITION: Drone %d is at position (%d, %d, %d) at timestamp %ld.", i + 1, drones[i].position.x, drones[i].position.y, drones[i].position.z, drones[i].position.timestamp);
-            writeInLog(logMessage);*/
         }
-        // Sincroniza os drones para o próximo timestamp
+        // Sincroniza os drones para o próximo timestamp usando sinal SIGCONT
         for (int i = 0; i < droneNumber; i++) {
-            write(drones[i].p2c[1], "SYNC", 5);
+            kill(drones[i].pid, SIGCONT);
         }
     }
 
@@ -139,7 +134,6 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
             drones[i].status = SAFE;
         }
     }
-
     logFinalStatus(); // Loga o status final dos drones
 
     // Libera os recursos alocados
@@ -155,8 +149,11 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
 }
 
 void executeMovementScript(int droneI) {
-    srand(time(NULL) + droneI);
-    for (long t = 0; t <timesteps; t++) { 
+    // Instala handler para SIGCONT - sincronização
+    signal(SIGCONT, handleSyncSignal);
+
+    for (long t = 0; t < timesteps; t++) { 
+        // vai buscar a posição do droneI no tempo t
         Position pos = get_drone_position_by_index_and_timestep(droneI, t);
         int x = pos.x;
         int y = pos.y;
@@ -166,35 +163,34 @@ void executeMovementScript(int droneI) {
         snprintf(position, sizeof(position), "%d %d %d %ld", x, y, z, t);
         write(drones[droneI].c2p[1], position, strlen(position) + 1);
 
-        char syncBuffer[5];
-        read(drones[droneI].p2c[0], syncBuffer, sizeof(syncBuffer));
+        // Espera pelo sinal SIGCONT do pai - tratado no handler vazio
+        pause();
     }
-    // Fecha os pipes antes de terminar o processo
+    // Fecha o pipe antes de terminar o processo
     close(drones[droneI].c2p[1]);
-    close(drones[droneI].p2c[0]);
 }
 
 int checkCollision(int x, int y, int z, int droneId, int timestamp) {
     // Se houver um drone naquele local, e se não for o mesmo drone, registra a colisão
-    if (space[x][y][z] != 0 && space[x][y][z] != droneId) {
+    if (space[x][y][z] !=-1 && space[x][y][z] != droneId) {
         int otherDroneId = space[x][y][z];
         char logMessage[256];
-        snprintf(logMessage, sizeof(logMessage), "COLLISION: Drone %s collided with Drone %s at position (%d, %d, %d). Timestamp: %d.", getDroneIdByIndex(droneId-1), getDroneIdByIndex(otherDroneId-1), x, y, z, timestamp);
+        snprintf(logMessage, sizeof(logMessage), "COLLISION: Drone %s collided with Drone %s at position (%d, %d, %d). Timestamp: %d.", getDroneIdByIndex(droneId), getDroneIdByIndex(otherDroneId), x, y, z, timestamp);
         writeInLog(logMessage);
         // Imprime erro a vermelho no terminal
         fprintf(stderr, "\033[1;31m%s\033[0m\n", logMessage);
 
         // Set status of both drones to WARNING
-        if (droneId > 0 && droneId <= droneNumber) {
-            drones[droneId - 1].status = WARNING;
+        if (droneId >= 0 && droneId <= droneNumber) {
+            drones[droneId].status = WARNING;
         }
-        if (otherDroneId > 0 && otherDroneId <= droneNumber) {
-            drones[otherDroneId - 1].status = WARNING;
+        if (otherDroneId >= 0 && otherDroneId <= droneNumber) {
+            drones[otherDroneId].status = WARNING;
         }
 
         return 1; // Retorna flag 1 - há colisão
     } else {
-        space[x][y][z] = droneId;
+        //space[x][y][z] = droneId;
         return 0; // Sem colisão
     }
 }
@@ -211,6 +207,10 @@ void handleCollisionSignal() {
     // DÚVIDA: O que fazer?
 
     sigprocmask(SIG_SETMASK, &old_mask, NULL);
+}
+
+void handleSyncSignal() {
+    return;
 }
 
 void logFinalStatus(){

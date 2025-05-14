@@ -24,10 +24,7 @@ typedef struct {
     char *id;                // String ID for the drone
     DroneStatus status;
     Position position;
-    int history_size;
-    int history_capacity;
     pid_t pid;
-    int p2c[2];              // pipe parent->child
     int c2p[2];              // pipe child->parent
 } Drone;
 
