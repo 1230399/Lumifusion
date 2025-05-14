@@ -17,7 +17,7 @@ After building the project, you can run the simulator by executing the generated
 
 Example:
 ```
-./simulator-service 5 10 3
+./simulator-service files/drone-movements.csv 3
 ```
 
 This command will start the simulation with 5 drones in a 10x10x10 grid, with a 3 collision threshold.

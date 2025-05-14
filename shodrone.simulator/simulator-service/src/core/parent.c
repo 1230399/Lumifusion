@@ -13,18 +13,21 @@
 int collisionCount = 0;
 int droneNumber;
 int treshold;
+int timesteps;
 void executeMovementScript(int droneI);
 int checkCollision(int x, int y, int z, int droneId, int timestamp);
 void handleCollisionSignal();
 void logFinalStatus();
+char* getDroneIdByIndex(int index);
 
-int initializeSimulation(int numDrones, int gridSize, int collisionThreshold) {
+int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, int maxTimesteps) {
     writeGlobalInfo(numDrones, gridSize, collisionThreshold);
     // Alocações de espaço e inicialização para a grid e os drones
     alocateSpace(gridSize);
     allocateDrones(numDrones);
     droneNumber = numDrones;
     treshold = collisionThreshold;
+    timesteps = maxTimesteps;
 
     // Configuração do sinal para lidar com colisões
     struct sigaction sa;
@@ -77,7 +80,7 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold) {
         }
     }
 
-    for (int t = 0; t < 5; t++) {
+    for (int t = 0; t < timesteps; t++) {
         // faz reset da grid
         cleanGrid();
         for (int i = 0; i < droneNumber; i++) {
@@ -92,45 +95,20 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold) {
                 drones[i].position.y = y;
                 drones[i].position.z = z;
                 drones[i].position.timestamp = timestamp;
-                space[x][y][z] = i + 1;
-
-                // Add historical position
-				if (drones[i].history_size >= drones[i].history_capacity) {
-                    drones[i].history_capacity *= 2;
-                    drones[i].history = realloc(drones[i].history, drones[i].history_capacity * sizeof(Position));
-
-                if (!drones[i].history) {
-						perror("Failed to expand drone history");
-						exit(1);
-				    }
-				}
-				drones[i].history[drones[i].history_size++] = drones[i].position;
-
-
-
+                space[x][y][z] = i+1;         
             } else {
                 kill(drones[i].pid, SIGUSR1);
                 collisionCount++;
 
-                // Add historical position
-				if (drones[i].history_size >= drones[i].history_capacity) {
-                    drones[i].history_capacity *= 2;
-                    drones[i].history = realloc(drones[i].history, drones[i].history_capacity * sizeof(Position));
+                
 
-                if (!drones[i].history) {
-						perror("Failed to expand drone history");
-						exit(1);
-				    }
-				}
-				drones[i].history[drones[i].history_size++] = drones[i].position;
-
-					if (collisionCount >= treshold) {
+				if (collisionCount >= treshold) {
                     writeInLog("ERROR: Collision threshold exceeded. Terminating simulation.");
                     for (int j = 0; j < droneNumber; j++) {
                         kill(drones[j].pid, SIGTERM);
                     }
                     logFinalStatus();
-                    freeDrones(droneNumber);
+                    freeDrones();
                     freeSpace();
                     char resultMessage[100];
                     snprintf(resultMessage, sizeof(resultMessage), "SIMULATION-RESULT: Failed (threshold exceeded) with %d collisions.", collisionCount);
@@ -165,7 +143,7 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold) {
     logFinalStatus(); // Loga o status final dos drones
 
     // Libera os recursos alocados
-    freeDrones(droneNumber);
+    freeDrones();
     freeSpace();
     writeInLog("INFO: Simulation Completed Successfully!");
 
@@ -178,10 +156,12 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold) {
 
 void executeMovementScript(int droneI) {
     srand(time(NULL) + droneI);
-    for (long t = 0; t <5; t++) { // para testes, 5 iterações -- ver com o prof
-        //int x = (int)t, y = (int)t, z = (int)t;
-        int x = droneI, y = droneI, z = 8;
-
+    for (long t = 0; t <timesteps; t++) { 
+        Position pos = get_drone_position_by_index_and_timestep(droneI, t);
+        int x = pos.x;
+        int y = pos.y;
+        int z = pos.z;
+        
         char position[256];
         snprintf(position, sizeof(position), "%d %d %d %ld", x, y, z, t);
         write(drones[droneI].c2p[1], position, strlen(position) + 1);
@@ -199,7 +179,7 @@ int checkCollision(int x, int y, int z, int droneId, int timestamp) {
     if (space[x][y][z] != 0 && space[x][y][z] != droneId) {
         int otherDroneId = space[x][y][z];
         char logMessage[256];
-        snprintf(logMessage, sizeof(logMessage), "COLLISION: Drone %d collided with Drone %d at position (%d, %d, %d). Timestamp: %d.", droneId, otherDroneId, x, y, z, timestamp);
+        snprintf(logMessage, sizeof(logMessage), "COLLISION: Drone %s collided with Drone %s at position (%d, %d, %d). Timestamp: %d.", getDroneIdByIndex(droneId-1), getDroneIdByIndex(otherDroneId-1), x, y, z, timestamp);
         writeInLog(logMessage);
         // Imprime erro a vermelho no terminal
         fprintf(stderr, "\033[1;31m%s\033[0m\n", logMessage);
@@ -245,11 +225,12 @@ void logFinalStatus(){
             statusStr = "WARNING";
         else
             statusStr = "UNVERIFIED";
-        snprintf(statusMsg, sizeof(statusMsg), "- Drone %d is %s.", i + 1, statusStr);
+        snprintf(statusMsg, sizeof(statusMsg), "- Drone %s is %s.", getDroneIdByIndex(i), statusStr);
         writeInLog(statusMsg);
     }
 }
 
-/*
-Falta implementar o mecanismo de leitura dos scripts - esperando a resposta do prof.
-*/
+char* getDroneIdByIndex(int index) {
+    if (drones == NULL || index < 0) return NULL;
+    return drones[index].id;
+}

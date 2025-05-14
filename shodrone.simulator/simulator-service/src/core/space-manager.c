@@ -54,25 +54,16 @@ void allocateDrones(int droneNumber) {
     }
 
     for (int i = 0; i < droneNumber; i++) {
+    drones[i].index = i;
+    drones[i].id = get_drone_id_by_index_from_csv(i);
     drones[i].status = UNVERIFIED;
-    drones[i].history_capacity = 100;
-	drones[i].history_size = 0;
-	drones[i].history = malloc(drones[i].history_capacity * sizeof(Position));
-	if (!drones[i].history) {
-		perror("Failed to allocate drone history");
-		exit(1);
-	}
+
     }
 
     writeInLog("INFO: Drones successfully allocated.");
 }
 
-void freeDrones(int droneNumber) {
-	for (int i = 0; i < droneNumber; i++) {
-    if (drones[i].history) {
-        free(drones[i].history);
-    }
-	}
+void freeDrones() {
     free(drones);
     writeInLog("\nINFO: Drones successfully freed.");
 }
