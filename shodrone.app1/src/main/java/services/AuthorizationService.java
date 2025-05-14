@@ -4,17 +4,24 @@ import domain.users.Role;
 import domain.users.User;
 import utils.UnauthorizedException;
 
-
+/**
+ * Service for user authorization and permission checks.
+ */
 public class AuthorizationService {
 
     private final AuthenticationService authenticationService;
 
+    /**
+     * Constructs the AuthorizationService.
+     *
+     * @param authenticationService the authentication service
+     */
     public AuthorizationService(AuthenticationService authenticationService) {
         this.authenticationService = authenticationService;
     }
 
     /**
-     * Check if the current user has the required role
+     * Check if the current user has the required role.
      *
      * @param requiredRole the role required to perform an action
      * @return true if user has the required role
@@ -28,7 +35,7 @@ public class AuthorizationService {
     }
 
     /**
-     * Ensures that the current user has the required role to perform an action
+     * Ensures that the current user has the required role to perform an action.
      *
      * @param requiredRole the role required to perform an action
      * @throws UnauthorizedException if user doesn't have the required role
@@ -38,7 +45,7 @@ public class AuthorizationService {
     }
 
     /**
-     * Get the currently authenticated user
+     * Get the currently authenticated user.
      *
      * @return the authenticated user
      * @throws UnauthorizedException if no user is authenticated
@@ -51,7 +58,7 @@ public class AuthorizationService {
     }
 
     /**
-     * Check if a user is authenticated
+     * Check if a user is authenticated.
      *
      * @return true if a user is authenticated
      */

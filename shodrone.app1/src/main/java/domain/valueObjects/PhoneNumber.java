@@ -5,6 +5,9 @@ import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
 
+/**
+ * Value object representing a phone number with country code.
+ */
 @Embeddable
 public class PhoneNumber {
     @Column
@@ -12,12 +15,20 @@ public class PhoneNumber {
     @Column
     private final String number;
 
+    /**
+     * Protected constructor for JPA.
+     */
     protected PhoneNumber() {
         this.countryCode = null;
         this.number = null;
     }
 
-
+    /**
+     * Constructs a PhoneNumber with country code and number.
+     *
+     * @param countryCode the country code (e.g., "+351")
+     * @param number      the phone number
+     */
     public PhoneNumber(String countryCode, String number) {
         validateCountryCode(countryCode);
         validatePhoneNumber(number);
@@ -26,6 +37,11 @@ public class PhoneNumber {
         this.number = number;
     }
 
+    /**
+     * Constructs a PhoneNumber with default country code "+351".
+     *
+     * @param number the phone number
+     */
     public PhoneNumber(String number) {
         this("+351", number);
     }
@@ -59,10 +75,20 @@ public class PhoneNumber {
         }
     }
 
+    /**
+     * Gets the country code.
+     *
+     * @return the country code
+     */
     public String getCountryCode() {
         return countryCode;
     }
 
+    /**
+     * Gets the phone number.
+     *
+     * @return the phone number
+     */
     public String getNumber() {
         return number;
     }

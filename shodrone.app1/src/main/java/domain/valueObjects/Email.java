@@ -5,6 +5,9 @@ import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
 
+/**
+ * Value object representing an email address.
+ */
 @Embeddable
 public class Email {
     @Column
@@ -13,11 +16,20 @@ public class Email {
     private final String domain;
     private static final String COMPANY_DOMAIN = "shodrone.com";
 
+    /**
+     * Protected constructor for JPA.
+     */
     protected Email() {
         this.email = null;
         this.domain = null;
     }
 
+    /**
+     * Constructs an Email with validation and optional domain check.
+     *
+     * @param email      the email address
+     * @param fromDomain if true, must be a company email
+     */
     public Email(String email, boolean fromDomain) {
         if (email == null || email.trim().isEmpty()) {
             throw new IllegalArgumentException("Email cannot be null or empty.");
@@ -36,6 +48,11 @@ public class Email {
         this.domain = extractedDomain;
     }
 
+    /**
+     * Constructs an Email with validation.
+     *
+     * @param email the email address
+     */
     public Email(String email) {
         this(email, false);
     }
@@ -48,10 +65,20 @@ public class Email {
         return email.substring(email.indexOf('@') + 1);
     }
 
+    /**
+     * Gets the email address.
+     *
+     * @return the email
+     */
     public String getEmail() {
         return email;
     }
 
+    /**
+     * Gets the domain part of the email.
+     *
+     * @return the domain
+     */
     public String getDomain() {
         return domain;
     }

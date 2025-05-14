@@ -5,15 +5,26 @@ import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
 
+/**
+ * Value object representing a city name.
+ */
 @Embeddable
 public class City {
     @Column
     private final String city;
 
+    /**
+     * Protected constructor for JPA.
+     */
     protected City() {
         this.city = null;
     }
 
+    /**
+     * Constructs a City with validation.
+     *
+     * @param city the city name
+     */
     public City(String city) {
         validateCity(city);
         this.city = city;
@@ -41,6 +52,11 @@ public class City {
         return city.matches("^[A-Za-zÀ-ÖØ-öø-ÿ\\s\\-'.]+$");
     }
 
+    /**
+     * Gets the city name.
+     *
+     * @return the city name
+     */
     public String getCity() {
         return city;
     }

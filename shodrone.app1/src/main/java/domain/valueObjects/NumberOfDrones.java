@@ -5,14 +5,25 @@ import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
 
+/**
+ * Value object representing the number of drones.
+ */
 @Embeddable
 public class NumberOfDrones {
     @Column
     private int nod;
 
+    /**
+     * Protected constructor for JPA.
+     */
     protected NumberOfDrones() {
     }
 
+    /**
+     * Constructs a NumberOfDrones with validation.
+     *
+     * @param nod the number of drones
+     */
     public NumberOfDrones(int nod) {
         if (nod <= 0) {
             throw new IllegalArgumentException("Number of drones must be greater than zero.");
@@ -20,6 +31,12 @@ public class NumberOfDrones {
         this.nod = nod;
     }
 
+    /**
+     * Checks if this value is the same as another NumberOfDrones.
+     *
+     * @param other the other NumberOfDrones
+     * @return true if same value
+     */
     public boolean sameValueAs(NumberOfDrones other) {
         return other != null && this.nod == other.nod;
     }

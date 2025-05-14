@@ -2,14 +2,24 @@ package domain.valueObjects;
 
 import jakarta.persistence.Embeddable;
 
+/**
+ * Value object representing the exclusivity duration in months.
+ */
 @Embeddable
 public class ExclusivityDuration {
     private Integer months;
 
-    // Required by JPA
+    /**
+     * Protected constructor for JPA.
+     */
     protected ExclusivityDuration() {
     }
 
+    /**
+     * Constructs an ExclusivityDuration with validation.
+     *
+     * @param months the number of months
+     */
     public ExclusivityDuration(Integer months) {
         if (months == null || months <= 0) {
             throw new IllegalArgumentException("Exclusivity duration must be a positive number of months");
@@ -17,6 +27,11 @@ public class ExclusivityDuration {
         this.months = months;
     }
 
+    /**
+     * Gets the number of months.
+     *
+     * @return the months
+     */
     public Integer getMonths() {
         return months;
     }
@@ -27,8 +42,11 @@ public class ExclusivityDuration {
     }
 
     /**
-     * Converts seconds to months (approximately)
-     * This is used for backward compatibility during migration
+     * Converts seconds to months (approximately).
+     * This is used for backward compatibility during migration.
+     *
+     * @param seconds the duration in seconds
+     * @return an ExclusivityDuration object
      */
     public static ExclusivityDuration fromSeconds(Integer seconds) {
         if (seconds == null || seconds <= 0) {
@@ -40,8 +58,10 @@ public class ExclusivityDuration {
     }
 
     /**
-     * Converts months to seconds (approximately)
-     * This is used for backward compatibility during migration
+     * Converts months to seconds (approximately).
+     * This is used for backward compatibility during migration.
+     *
+     * @return the duration in seconds
      */
     public int toSeconds() {
         // Approximate conversion: 1 month = 30 days = 2,592,000 seconds

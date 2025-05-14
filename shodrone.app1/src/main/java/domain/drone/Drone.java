@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 /**
- * Drone entity represents a physical drone in the inventory
+ * Entity representing a physical drone in the inventory.
  */
 @Entity
 public class Drone {
@@ -37,14 +37,16 @@ public class Drone {
     @Column(nullable = false)
     private LocalDateTime acquisitionDate;
 
-    // Default constructor required by JPA
+    /**
+     * Default constructor required by JPA.
+     */
     public Drone() {
         this.droneStatus = DroneStatus.ACTIVE;
         this.acquisitionDate = LocalDateTime.now();
     }
 
     /**
-     * Create a new drone
+     * Create a new drone.
      *
      * @param serialNumber Serial number of the drone
      * @param droneModel   The model of this drone
@@ -56,14 +58,14 @@ public class Drone {
     }
 
     /**
-     * Mark a drone as broken
+     * Mark a drone as broken.
      */
     public void markAsBroken() {
         this.droneStatus = DroneStatus.BROKEN;
     }
 
     /**
-     * Send drone to maintenance
+     * Send drone to maintenance.
      */
     public void sendToMaintenance() {
         this.droneStatus = DroneStatus.MAINTENANCE;
@@ -71,14 +73,14 @@ public class Drone {
     }
 
     /**
-     * Mark drone as active after maintenance
+     * Mark drone as active after maintenance.
      */
     public void markAsActive() {
         this.droneStatus = DroneStatus.ACTIVE;
     }
 
     /**
-     * Remove drone from inventory
+     * Remove drone from inventory.
      *
      * @param reason Reason for removal
      */

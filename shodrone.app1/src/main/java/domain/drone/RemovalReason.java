@@ -6,7 +6,7 @@ import jakarta.persistence.Embeddable;
 import java.util.Objects;
 
 /**
- * Value object representing the reason for removing a drone from inventory
+ * Value object representing the reason for removing a drone from inventory.
  */
 @Embeddable
 public class RemovalReason {
@@ -14,9 +14,17 @@ public class RemovalReason {
     @Column
     private String removalValue;
 
+    /**
+     * Default constructor for JPA.
+     */
     public RemovalReason() {
     }
 
+    /**
+     * Constructs a RemovalReason with validation.
+     *
+     * @param removalValue the reason string
+     */
     public RemovalReason(String removalValue) {
         validateReason(removalValue);
         this.removalValue = removalValue;
@@ -32,8 +40,12 @@ public class RemovalReason {
         }
     }
 
+    /**
+     * Gets the removal reason string.
+     *
+     * @return the removal reason
+     */
     public String getRemovalValue() {
-
         return removalValue;
     }
 

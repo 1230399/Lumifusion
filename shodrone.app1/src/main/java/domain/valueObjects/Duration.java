@@ -1,36 +1,61 @@
 package domain.valueObjects;
 
-
 import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
 
+/**
+ * Value object representing a duration in seconds.
+ */
 @Embeddable
 public class Duration {
     private int seconds;
 
+    /**
+     * Protected constructor for JPA.
+     */
     protected Duration() {
-    } // Construtor protegido para JPA
+    }
 
+    /**
+     * Constructs a Duration with validation.
+     *
+     * @param seconds the duration in seconds
+     */
     public Duration(int seconds) {
         if (seconds <= 0) {
             throw new IllegalArgumentException("Duration must be positive");
         }
-        if (seconds > 86400) { // 24 horas
+        if (seconds > 86400) { // 24 hours
             throw new IllegalArgumentException("Duration cannot exceed 24 hours");
         }
         this.seconds = seconds;
     }
 
-    // Método de fábrica alternativo
+    /**
+     * Factory method to create a Duration from minutes.
+     *
+     * @param minutes the duration in minutes
+     * @return a Duration object
+     */
     public static Duration fromMinutes(int minutes) {
         return new Duration(minutes * 60);
     }
 
+    /**
+     * Gets the duration in seconds.
+     *
+     * @return the duration in seconds
+     */
     public int getSeconds() {
         return seconds;
     }
 
+    /**
+     * Gets the duration in minutes.
+     *
+     * @return the duration in minutes
+     */
     public int getMinutes() {
         return seconds / 60;
     }

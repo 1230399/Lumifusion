@@ -6,6 +6,9 @@ import jakarta.persistence.*;
 
 import java.util.Objects;
 
+/**
+ * Entity representing a show request.
+ */
 @Entity
 public class ShowRequest {
 
@@ -57,10 +60,22 @@ public class ShowRequest {
     @Column(nullable = false)
     private boolean hasProposal = false;
 
-    // Constructors
+    /**
+     * Default constructor for JPA.
+     */
     protected ShowRequest() {
     }
 
+    /**
+     * Constructs a ShowRequest with required fields.
+     *
+     * @param customer       the customer
+     * @param numberOfDrones number of drones
+     * @param duration       duration
+     * @param schedule       schedule
+     * @param location       geolocation
+     * @param description    description
+     */
     public ShowRequest(Customer customer,
                        NumberOfDrones numberOfDrones,
                        Duration duration,
@@ -82,21 +97,31 @@ public class ShowRequest {
         this.hasProposal = false;
     }
 
-    // Identity
+    /**
+     * Gets the identity (ID) of the show request.
+     *
+     * @return the ID
+     */
     public Long identity() {
         return id;
     }
 
-    // Editable check
+    /**
+     * Checks if the show request is editable (no proposal yet).
+     *
+     * @return true if editable
+     */
     public boolean isEditable() {
         return !hasProposal;
     }
 
+    /**
+     * Marks that a proposal has been created for this show request.
+     */
     public void markProposalCreated() {
         this.hasProposal = true;
     }
 
-    // Getters & Setters
     public String getShowRequestIdentifier() {
         return showRequestIdentifier;
     }
@@ -157,7 +182,6 @@ public class ShowRequest {
         this.status = status;
     }
 
-    // New figure getters/setters
     public boolean isHasNewFigure() {
         return hasNewFigure;
     }

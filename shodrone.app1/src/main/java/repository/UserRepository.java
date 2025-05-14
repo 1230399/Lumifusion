@@ -11,13 +11,17 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * The interface User repository.
+ * Repository for User entities, providing CRUD operations and queries by email.
  */
 public class UserRepository implements Repository<User, Long> {
 
     private final EntityManager entityManager = JPAUtil.getEntityManager();
 
-
+    /**
+     * Saves or updates a User entity.
+     *
+     * @param entity the User to save
+     */
     @Override
     public void save(User entity) {
         try {
@@ -39,11 +43,22 @@ public class UserRepository implements Repository<User, Long> {
 
     }
 
+    /**
+     * Finds a User by its ID.
+     *
+     * @param aLong the user ID
+     * @return the User or null if not found
+     */
     @Override
     public User findById(Long aLong) {
         return entityManager.find(User.class, aLong);
     }
 
+    /**
+     * Finds all User entities.
+     *
+     * @return list of all users
+     */
     @Override
     public List<User> findAll() {
         return entityManager.createQuery("SELECT u FROM User u", User.class)
@@ -51,6 +66,12 @@ public class UserRepository implements Repository<User, Long> {
 
     }
 
+    /**
+     * Finds a User by email.
+     *
+     * @param email the email value object
+     * @return an Optional containing the User if found, or empty
+     */
     public Optional<User> findByEmail(Email email) {
         try {
             return entityManager.createQuery("SELECT u FROM User u WHERE u.email = :email", User.class)
@@ -65,7 +86,12 @@ public class UserRepository implements Repository<User, Long> {
         }
     }
 
-
+    /**
+     * Updates a User entity.
+     *
+     * @param user the User to update
+     * @return the updated User
+     */
     public User update(User user) {
         try {
             entityManager.getTransaction().begin();
@@ -82,6 +108,12 @@ public class UserRepository implements Repository<User, Long> {
         }
     }
 
+    /**
+     * Deletes a User entity.
+     *
+     * @param user the User to delete
+     * @return true if deleted, false otherwise
+     */
     public boolean delete(User user) {
         try {
             entityManager.getTransaction().begin();
@@ -98,6 +130,12 @@ public class UserRepository implements Repository<User, Long> {
         }
     }
 
+    /**
+     * Checks if a User exists by email.
+     *
+     * @param email the email value object
+     * @return true if exists, false otherwise
+     */
     public boolean exists(Email email) {
         return findByEmail(email).isPresent();
     }

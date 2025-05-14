@@ -4,19 +4,27 @@ import domain.users.User;
 import domain.valueObjects.Email;
 import utils.UnauthorizedException;
 
-
+/**
+ * Service for managing the current user session.
+ */
 public class UserSessionService {
 
     private final AuthenticationService authenticationService;
     private final AuthorizationService authorizationService;
 
+    /**
+     * Constructs the UserSessionService.
+     *
+     * @param authenticationService the authentication service
+     * @param authorizationService  the authorization service
+     */
     public UserSessionService(AuthenticationService authenticationService, AuthorizationService authorizationService) {
         this.authenticationService = authenticationService;
         this.authorizationService = authorizationService;
     }
 
     /**
-     * Login a user with email and password
+     * Login a user with email and password.
      *
      * @param email         user email
      * @param plainPassword plain text password for authentication
@@ -27,14 +35,14 @@ public class UserSessionService {
     }
 
     /**
-     * Logout the current user
+     * Logout the current user.
      */
     public void logout() {
         authenticationService.logout();
     }
 
     /**
-     * Get the currently authenticated user
+     * Get the currently authenticated user.
      *
      * @return the authenticated user
      * @throws UnauthorizedException if no user is authenticated
@@ -44,7 +52,7 @@ public class UserSessionService {
     }
 
     /**
-     * Check if a user is authenticated
+     * Check if a user is authenticated.
      *
      * @return true if a user is authenticated
      */

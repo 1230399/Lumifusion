@@ -8,18 +8,25 @@ import utils.UnauthorizedException;
 
 import java.util.Optional;
 
-
+/**
+ * Service for user authentication and session management.
+ */
 public class AuthenticationService {
 
     private final UserRepository userRepository;
     private User currentUser = null;
 
+    /**
+     * Constructs the AuthenticationService.
+     *
+     * @param userRepository the user repository
+     */
     public AuthenticationService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
     /**
-     * Authenticate a user with email and password
+     * Authenticate a user with email and password.
      *
      * @param email         user email
      * @param plainPassword plain text password for authentication
@@ -48,7 +55,7 @@ public class AuthenticationService {
     }
 
     /**
-     * Check if user is authenticated
+     * Check if user is authenticated.
      *
      * @return true if user is authenticated
      */
@@ -57,7 +64,7 @@ public class AuthenticationService {
     }
 
     /**
-     * Get the currently authenticated user
+     * Get the currently authenticated user.
      *
      * @return the authenticated user or null if no user is authenticated
      */
@@ -66,14 +73,14 @@ public class AuthenticationService {
     }
 
     /**
-     * Logout the current user
+     * Logout the current user.
      */
     public void logout() {
         this.currentUser = null;
     }
 
     /**
-     * Check if the current user has a specific role
+     * Check if the current user has a specific role.
      *
      * @param role the role to check
      * @return true if the user has the role
@@ -88,7 +95,7 @@ public class AuthenticationService {
     }
 
     /**
-     * Ensure the current user has the required role
+     * Ensure the current user has the required role.
      *
      * @param role the required role
      * @throws UnauthorizedException if the user doesn't have the required role

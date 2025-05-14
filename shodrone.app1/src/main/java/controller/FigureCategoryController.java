@@ -11,13 +11,25 @@ import utils.NotificationService;
 
 import java.util.List;
 
+/**
+ * Controller for managing figure categories.
+ */
 public class FigureCategoryController {
     private final FigureCategoryRepository figureCategoryRepository;
 
+    /**
+     * Default constructor initializing the repository.
+     */
     public FigureCategoryController() {
         figureCategoryRepository = new FigureCategoryRepository();
     }
 
+    /**
+     * Adds a new figure category if the designation is unique.
+     *
+     * @param description the designation of the category
+     * @return true if added successfully, false otherwise
+     */
     public boolean addFigureCategory(String description) {
         if (!isDesignationUnique(description)) {
             NotificationService.warning("Category designation must be unique");
@@ -35,10 +47,21 @@ public class FigureCategoryController {
         }
     }
 
+    /**
+     * Gets all figure categories as DTOs.
+     *
+     * @return list of CategoryDTO
+     */
     public List<CategoryDTO> getFigureCategories() {
         return CategoryMapper.toDTOList(figureCategoryRepository.findAll());
     }
 
+    /**
+     * Deactivates a figure category by its ID.
+     *
+     * @param id the category ID
+     * @return true if deactivated, false otherwise
+     */
     public boolean deactivateFigureCategory(Long id) {
         Category r = figureCategoryRepository.findById(id);
         if (r != null) {
@@ -50,6 +73,12 @@ public class FigureCategoryController {
         }
     }
 
+    /**
+     * Activates a figure category by its ID.
+     *
+     * @param id the category ID
+     * @return true if activated, false otherwise
+     */
     public boolean activateFigureCategory(Long id) {
         Category r = figureCategoryRepository.findById(id);
         if (r != null) {
@@ -61,11 +90,24 @@ public class FigureCategoryController {
         }
     }
 
+    /**
+     * Checks if a category is enabled.
+     *
+     * @param id the category ID
+     * @return true if enabled, false otherwise
+     */
     public boolean isCatEnabled(Long id) {
         Category r = figureCategoryRepository.findById(id);
         return r != null && r.isActive() == Status.ACTIVE;
     }
 
+    /**
+     * Updates the designation of a category.
+     *
+     * @param internID       the category ID
+     * @param newDesignation the new designation
+     * @return true if updated, false otherwise
+     */
     public boolean updateCategoryDesignation(Long internID, String newDesignation) {
         if (newDesignation == null || newDesignation.trim().isEmpty()) {
             return false;
@@ -97,6 +139,12 @@ public class FigureCategoryController {
         return false;
     }
 
+    /**
+     * Checks if a designation is unique among all categories.
+     *
+     * @param designation the designation to check
+     * @return true if unique, false otherwise
+     */
     public boolean isDesignationUnique(String designation) {
         if (designation == null || designation.trim().isEmpty()) {
             return false;

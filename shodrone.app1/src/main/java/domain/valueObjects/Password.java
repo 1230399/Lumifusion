@@ -6,6 +6,9 @@ import org.mindrot.jbcrypt.BCrypt;
 
 import java.util.regex.Pattern;
 
+/**
+ * Value object representing a hashed password.
+ */
 @Embeddable
 public class Password {
 
@@ -18,7 +21,11 @@ public class Password {
     @Column(name = "password", nullable = false)
     private String hashedValue;
 
-
+    /**
+     * Constructs a Password from a plain password string.
+     *
+     * @param plainPassword the plain password
+     */
     public Password(String plainPassword) {
         if (!isValid(plainPassword)) {
             throw new IllegalArgumentException("Invalid password format");
@@ -27,25 +34,33 @@ public class Password {
         this.hashedValue = hashPassword(plainPassword);
     }
 
+    /**
+     * Default constructor for JPA.
+     */
     public Password() {
     }
 
-
+    /**
+     * Checks if the provided plain password matches the stored hash.
+     *
+     * @param plainPassword the plain password
+     * @return true if matches, false otherwise
+     */
     public boolean checkPassword(String plainPassword) {
         // Verifica se a senha fornecida corresponde ao hash armazenado
         return hashedValue != null && BCrypt.checkpw(plainPassword, hashedValue);
     }
 
     /**
-     * Valida a senha conforme as regras de segurança:
-     * - Pelo menos 8 caracteres
-     * - Pelo menos uma letra maiúscula
-     * - Pelo menos uma letra minúscula
-     * - Pelo menos um número
-     * - Pelo menos um character especial
+     * Validates the password according to security rules:
+     * - At least 8 characters
+     * - At least one uppercase letter
+     * - At least one lowercase letter
+     * - At least one number
+     * - At least one special character
      *
-     * @param password a senha a ser validada
-     * @return true se válida
+     * @param password the password to validate
+     * @return true if valid
      */
     public static boolean isValid(String password) {
         if (password == null || password.length() < MIN_LENGTH) {
@@ -61,10 +76,10 @@ public class Password {
     }
 
     /**
-     * Aplica hash na senha usando BCrypt
+     * Hashes the password using BCrypt.
      *
-     * @param plainPassword senha em texto plano
-     * @return hash da senha
+     * @param plainPassword the plain password
+     * @return the hashed password
      */
     private String hashPassword(String plainPassword) {
         // Usando BCrypt para gerar hash seguro

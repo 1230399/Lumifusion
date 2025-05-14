@@ -8,20 +8,39 @@ import utils.NotificationService;
 
 import java.util.List;
 
+/**
+ * Repository for Customer entities, providing CRUD operations and queries by VAT and representative.
+ */
 public class CustomerRepository implements Repository<Customer, Long>, repository.interfaces.CustomerRepository {
     private final EntityManager entityManager = JPAUtil.getEntityManager();
 
+    /**
+     * Finds a Customer by its ID.
+     *
+     * @param id the customer ID
+     * @return the Customer or null if not found
+     */
     @Override
     public Customer findById(Long id) {
         return entityManager.find(Customer.class, id);
     }
 
+    /**
+     * Finds all Customer entities.
+     *
+     * @return list of all customers
+     */
     @Override
     public List<Customer> findAll() {
         return entityManager.createQuery("SELECT c FROM Customer c", Customer.class)
                 .getResultList();
     }
 
+    /**
+     * Saves or updates a Customer entity.
+     *
+     * @param entity the Customer to save
+     */
     @Override
     public void save(Customer entity) {
         try {
@@ -33,16 +52,21 @@ public class CustomerRepository implements Repository<Customer, Long>, repositor
             }
             entityManager.getTransaction().commit();
             entityManager.clear(); // Clear the persistence context
-            //System.out.println("Successfully saved/updated customer with IID: " + entity.getInternID());
         } catch (Exception e) {
             if (entityManager.getTransaction().isActive()) {
                 entityManager.getTransaction().rollback();
             }
-            //System.err.println("Error persisting customer: " + e.getMessage());
             NotificationService.error(e.getMessage());
         }
     }
 
+    /**
+     * Gets a representative by customer and representative ID.
+     *
+     * @param cId customer ID
+     * @param rId representative ID
+     * @return the Representative or null if not found
+     */
     @Override
     public Representative getRepresentativeById(Long cId, Long rId) {
         List<Representative> representatives = findById(cId).getRepresentatives();
@@ -54,6 +78,12 @@ public class CustomerRepository implements Repository<Customer, Long>, repositor
         return null;
     }
 
+    /**
+     * Finds a Customer by VAT number.
+     *
+     * @param vatNumber the VAT number
+     * @return the Customer or null if not found
+     */
     @Override
     public Customer findByVatNumber(String vatNumber) {
         try {
@@ -65,6 +95,11 @@ public class CustomerRepository implements Repository<Customer, Long>, repositor
         return null;
     }
 
+    /**
+     * Updates a Customer entity.
+     *
+     * @param c the Customer to update
+     */
     public void update(Customer c) {
         try {
             entityManager.getTransaction().begin();

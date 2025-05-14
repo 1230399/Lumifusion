@@ -7,10 +7,18 @@ import java.io.BufferedReader;
 import java.io.FileOutputStream;
 import java.io.FileReader;
 
+/**
+ * Utility class for generating PDF reports from simulation logs.
+ */
 public abstract class ReportToPDF {
     private static final String LOGO = ReportToPDF.class.getResource("/simple-main-logo.png").toString();
     private static final String LOG_FILE = "shodrone.simulator/simulator-service/collision_log.log";
 
+    /**
+     * Generates a PDF report from the simulation log file.
+     *
+     * @param pdfOutputPath the output path for the PDF file
+     */
     public static void generateReport(String pdfOutputPath) {
         Document document = new Document(PageSize.A4);
         try {
@@ -44,10 +52,4 @@ public abstract class ReportToPDF {
             document.close();
         }
     }
-/**
- public static void main(String[] args) {
- String outputPDF = "report.pdf";
- generateReport(outputPDF);
- }
- **/
 }

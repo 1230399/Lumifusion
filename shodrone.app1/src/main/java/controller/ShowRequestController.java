@@ -15,11 +15,17 @@ import java.time.LocalTime;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * Controller for managing show requests.
+ */
 public class ShowRequestController {
 
     private final CustomerRepository customerRepository;
     private final ShowRequestRepository showRequestRepository;
 
+    /**
+     * Constructs a ShowRequestController and initializes repositories.
+     */
     public ShowRequestController() {
         this.customerRepository = new CustomerRepository();
         this.showRequestRepository = new ShowRequestRepository();
@@ -27,6 +33,8 @@ public class ShowRequestController {
 
     /**
      * Registers a show request based on the provided DTO.
+     *
+     * @param dto the ShowRequestDTO containing request data
      */
     public void registerShowRequest(ShowRequestDTO dto) {
         try {
@@ -63,6 +71,8 @@ public class ShowRequestController {
 
     /**
      * Lists all show requests.
+     *
+     * @return list of ShowRequestDTO
      */
     public List<ShowRequestDTO> listAllShowRequests() {
         List<ShowRequest> requests = showRequestRepository.findAll();
@@ -71,6 +81,9 @@ public class ShowRequestController {
 
     /**
      * Lists all show requests for a given customer's VAT.
+     *
+     * @param vatNumber the VAT number of the customer
+     * @return list of ShowRequestDTO for the customer
      */
     public List<ShowRequestDTO> listShowRequestsByCustomer(String vatNumber) {
         if (vatNumber == null || vatNumber.isBlank()) {
@@ -87,6 +100,8 @@ public class ShowRequestController {
 
     /**
      * Edits an existing show request based on a DTO.
+     *
+     * @param dto the ShowRequestDTO with updated data
      */
     public void editShowRequest(ShowRequestDTO dto) {
         ShowRequest existingRequest = showRequestRepository.findById(dto.getId());
@@ -109,6 +124,19 @@ public class ShowRequestController {
 
     /**
      * Overloaded edit: edits using primitive parameters.
+     *
+     * @param showRequestId        the show request ID
+     * @param numberOfDrones       number of drones
+     * @param durationMinutes      duration in minutes
+     * @param descriptionText      description
+     * @param latitude             latitude
+     * @param longitude            longitude
+     * @param date                 scheduled date
+     * @param time                 scheduled time
+     * @param hasNewFigure         whether it has a new figure
+     * @param figureExclusive      whether the figure is exclusive
+     * @param exclusivityMonths    exclusivity duration in months
+     * @param newFigureDescription description of the new figure
      */
     public void editShowRequest(
             long showRequestId,
@@ -150,6 +178,8 @@ public class ShowRequestController {
 
     /**
      * Generates a unique identifier for a show request.
+     *
+     * @return a unique show request identifier string
      */
     private String generateShowRequestId() {
         return "SR-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();

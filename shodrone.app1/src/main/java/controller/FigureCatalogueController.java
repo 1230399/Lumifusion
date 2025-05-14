@@ -21,17 +21,37 @@ import java.util.stream.Collectors;
 public class FigureCatalogueController {
     private final FigureRepository figureRepository;
 
+    /**
+     * Default constructor initializing the repository.
+     */
     public FigureCatalogueController() {
         this.figureRepository = new FigureRepository();
     }
 
-
-    // Construtor para testes ou injeção de dependência
+    /**
+     * Constructor for dependency injection or testing.
+     *
+     * @param repository the FigureRepository to use
+     */
     public FigureCatalogueController(FigureRepository repository) {
         this.figureRepository = repository;
     }
 
-    // US233 - Add Figure to the catalogue
+    /**
+     * Adds a new figure to the catalogue.
+     *
+     * @param strCatalogCode the catalogue code
+     * @param strVersion     the version
+     * @param figureStyle    the style of the figure
+     * @param figureType     the type of the figure
+     * @param strDescription the description
+     * @param IntDuration    the duration in seconds
+     * @param strDslCode     the DSL code
+     * @param strDslVersion  the DSL version
+     * @param listCategory   the list of categories
+     * @param customer       the customer (can be null for public figures)
+     * @return true if created successfully, false otherwise
+     */
     public boolean createFigure(String strCatalogCode, String strVersion, FigureStyle figureStyle, FigureType figureType, String strDescription, int IntDuration, String strDslCode, String strDslVersion, List<Category> listCategory, Customer customer) {
         try {
             Figure figure = DomainFactory.createFigure(strCatalogCode, strVersion, figureStyle, figureType, strDescription, IntDuration, strDslCode, strDslVersion, listCategory, customer);
@@ -44,10 +64,21 @@ public class FigureCatalogueController {
         }
     }
 
+    /**
+     * Gets all figures in the catalogue as DTOs.
+     *
+     * @return list of FigureDTO
+     */
     public List<FigureDTO> getFigureCatalogue() {
         return FigureMapper.toDTOList(figureRepository.findAll());
     }
 
+    /**
+     * Decommissions (deactivates) a figure by its ID.
+     *
+     * @param figID the figure ID
+     * @return true if decommissioned, false otherwise
+     */
     public boolean decommissionFigure(Long figID) {
         Figure figure = figureRepository.findById(figID);
         if (figure != null) {
@@ -59,7 +90,13 @@ public class FigureCatalogueController {
         }
     }
 
-
+    /**
+     * Searches for figures by category and/or keyword.
+     *
+     * @param category the category to filter (nullable)
+     * @param keyword  the keyword to search (nullable)
+     * @return list of matching FigureDTO
+     */
     public List<FigureDTO> searchFigure(Category category, String keyword) {
         List<Figure> figures = figureRepository.findAll();
 
@@ -93,13 +130,15 @@ public class FigureCatalogueController {
                 .collect(Collectors.toList());
     }
 
-
-    // Helper: remove accents and convert to lowercase
+    /**
+     * Helper method to normalize a string (remove accents and convert to lowercase).
+     *
+     * @param input the input string
+     * @return the normalized string
+     */
     private String normalize(String input) {
         return Normalizer.normalize(input, Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "")  // Remove diacritics
                 .toLowerCase();            // Case insensitive
     }
-
-
 }

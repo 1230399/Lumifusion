@@ -7,22 +7,38 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Value object representing wind tolerance settings for a drone model.
+ */
 @Embeddable
 public class WindTolerance {
 
     @ElementCollection
     private List<WindToleranceLevel> levels = new ArrayList<>();
 
+    /**
+     * Default constructor for JPA.
+     */
     public WindTolerance() {
     }
 
+    /**
+     * Constructs a WindTolerance with a list of levels.
+     *
+     * @param levels the wind tolerance levels
+     */
     public WindTolerance(List<WindToleranceLevel> levels) {
         // Ordenar os níveis por limite de vento crescente
         levels.sort(Comparator.comparingDouble(WindToleranceLevel::getMaxWindSpeed));
         this.levels = levels;
     }
 
-
+    /**
+     * Calculates the tolerance for a given wind speed.
+     *
+     * @param windSpeedMps wind speed in meters per second
+     * @return the tolerance, or -1 if not safe to fly
+     */
     public double calculateTolerance(double windSpeedMps) {
         for (WindToleranceLevel level : levels) {
             if (windSpeedMps <= level.getMaxWindSpeed()) {
@@ -32,15 +48,30 @@ public class WindTolerance {
         return -1; // Não é seguro voar
     }
 
+    /**
+     * Gets the maximum safe wind speed.
+     *
+     * @return the maximum safe wind speed
+     */
     public double getMaxSafeWindSpeed() {
         if (levels.isEmpty()) return 0;
         return levels.get(levels.size() - 1).getMaxWindSpeed();
     }
 
+    /**
+     * Gets the wind tolerance levels.
+     *
+     * @return the list of levels
+     */
     public List<WindToleranceLevel> getLevels() {
         return levels;
     }
 
+    /**
+     * Sets the wind tolerance levels.
+     *
+     * @param levels the list of levels
+     */
     public void setLevels(List<WindToleranceLevel> levels) {
         levels.sort(Comparator.comparingDouble(WindToleranceLevel::getMaxWindSpeed));
         this.levels = levels;

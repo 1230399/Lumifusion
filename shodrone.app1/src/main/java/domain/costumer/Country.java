@@ -6,14 +6,25 @@ import jakarta.persistence.Embeddable;
 import java.util.Arrays;
 import java.util.Optional;
 
+/**
+ * Value object representing a country.
+ */
 @Embeddable
 public class Country {
     @Column
     private CountryEnum country;
 
+    /**
+     * Protected constructor for JPA.
+     */
     protected Country() {
     }
 
+    /**
+     * Constructs a Country from an enum.
+     *
+     * @param country the country enum
+     */
     public Country(CountryEnum country) {
         if (country == null) {
             throw new IllegalArgumentException("Country cannot be null");
@@ -21,11 +32,21 @@ public class Country {
         this.country = country;
     }
 
+    /**
+     * Constructs a Country from a country name.
+     *
+     * @param countryName the country name
+     */
     public Country(String countryName) {
         this.country = CountryEnum.fromName(countryName)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid country name: " + countryName));
     }
 
+    /**
+     * Gets the country enum.
+     *
+     * @return the country enum
+     */
     public CountryEnum getCountry() {
         return country;
     }
@@ -48,6 +69,9 @@ public class Country {
         return country != null ? country.getName() : "";
     }
 
+    /**
+     * Enum representing supported countries.
+     */
     public enum CountryEnum {
         ALBANIA("Albania"),
         ANDORRA("Andorra"),

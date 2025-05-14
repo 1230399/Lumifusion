@@ -23,8 +23,21 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Factory class for creating domain entities and value objects.
+ */
 public abstract class DomainFactory {
 
+    /**
+     * Creates a User entity.
+     *
+     * @param password    the password
+     * @param email       the email
+     * @param name        the first name
+     * @param surname     the last name
+     * @param phoneNumber the phone number
+     * @return the User or null if error
+     */
     public static User createUser(String password, String email, String name, String surname, String phoneNumber) {
         try {
             Email emailObj = new Email(email);
@@ -38,6 +51,21 @@ public abstract class DomainFactory {
         }
     }
 
+    /**
+     * Creates a Customer entity.
+     *
+     * @param type        the customer type
+     * @param status      the customer status
+     * @param vatNumber   the VAT number
+     * @param street      the street
+     * @param city        the city
+     * @param country     the country
+     * @param zipCode     the zip code
+     * @param phoneNumber the phone number
+     * @param fname       the first name
+     * @param lname       the last name
+     * @return the Customer or null if error
+     */
     public static Customer createCostumer(TypeCostumer type, StatusCostumer status, String vatNumber, String street, String city, String country, String zipCode, String phoneNumber, String fname, String lname) {
         try {
             VatNumber vat = new VatNumber(vatNumber);
@@ -52,6 +80,16 @@ public abstract class DomainFactory {
         }
     }
 
+    /**
+     * Creates a Representative entity.
+     *
+     * @param firstName   the first name
+     * @param lastName    the last name
+     * @param position    the position
+     * @param email       the email
+     * @param phoneNumber the phone number
+     * @return the Representative or null if error
+     */
     public static Representative createRepresentative(String firstName, String lastName, String position, String email, String phoneNumber) {
         try {
             Name c = new Name(firstName, lastName);
@@ -65,6 +103,15 @@ public abstract class DomainFactory {
         }
     }
 
+    /**
+     * Creates an Address value object.
+     *
+     * @param street  the street
+     * @param city    the city
+     * @param country the country
+     * @param zipCode the zip code
+     * @return the Address or null if error
+     */
     public static Address createAddress(String street, String city, String country, String zipCode) {
         try {
             Street streetObj = new Street(street);
@@ -79,6 +126,12 @@ public abstract class DomainFactory {
         }
     }
 
+    /**
+     * Creates a Category entity.
+     *
+     * @param name the designation name
+     * @return the Category or null if error
+     */
     public static Category createCategory(String name) {
         try {
             Designation n = new Designation(name);
@@ -90,6 +143,12 @@ public abstract class DomainFactory {
         }
     }
 
+    /**
+     * Creates a WindTolerance value object from a map of wind speeds to tolerances.
+     *
+     * @param windTolerances the map of wind speed to tolerance
+     * @return the WindTolerance or null if error
+     */
     public static WindTolerance createWindTolerance(Map<Double, Double> windTolerances) {
         try {
             if (windTolerances == null || windTolerances.isEmpty()) {
@@ -131,7 +190,16 @@ public abstract class DomainFactory {
         }
     }
 
-
+    /**
+     * Creates a DroneModel entity.
+     *
+     * @param modelName     the model name
+     * @param description   the description
+     * @param windTolerance the wind tolerance
+     * @param droneType     the drone type
+     * @param language      the drone language
+     * @return the DroneModel or null if error
+     */
     public static DroneModel createDroneModel(String modelName, String description, WindTolerance windTolerance, DroneType droneType, DroneLanguage language) {
         try {
 
@@ -164,7 +232,13 @@ public abstract class DomainFactory {
         }
     }
 
-
+    /**
+     * Creates a Drone entity.
+     *
+     * @param droneModel   the drone model
+     * @param serialNumber the serial number
+     * @return the Drone or null if error
+     */
     public static Drone createDrone(DroneModel droneModel, String serialNumber) {
         try {
             if (droneModel == null) {
@@ -187,6 +261,13 @@ public abstract class DomainFactory {
         }
     }
 
+    /**
+     * Creates a DroneLanguage entity.
+     *
+     * @param language the language name
+     * @param version  the version
+     * @return the DroneLanguage or null if error
+     */
     public static DroneLanguage createDroneLanguage(String language, String version) {
         try {
             if (language == null || language.trim().isEmpty()) {
@@ -206,7 +287,13 @@ public abstract class DomainFactory {
         }
     }
 
-
+    /**
+     * Creates a DroneType entity.
+     *
+     * @param name        the type name
+     * @param description the description
+     * @return the DroneType or null if error
+     */
     public static DroneType createDroneType(String name, String description) {
         try {
             if (name == null || name.trim().isEmpty()) {
@@ -224,6 +311,21 @@ public abstract class DomainFactory {
         }
     }
 
+    /**
+     * Creates a Figure entity.
+     *
+     * @param strCatalogCode the catalog code
+     * @param strVersion     the version
+     * @param figureStyle    the style
+     * @param figureType     the type
+     * @param strDescription the description
+     * @param IntDuration    the duration in seconds
+     * @param strDslCode     the DSL code
+     * @param strDslVersion  the DSL version
+     * @param listCategory   the list of categories
+     * @param customer       the customer (can be null for public figures)
+     * @return the Figure or null if error
+     */
     public static Figure createFigure(String strCatalogCode, String strVersion, FigureStyle figureStyle, FigureType figureType, String strDescription, int IntDuration, String strDslCode, String strDslVersion, List<Category> listCategory, Customer customer) {
         try {
             CatalogCode catalogCode = new CatalogCode(strCatalogCode);
@@ -239,7 +341,12 @@ public abstract class DomainFactory {
         }
     }
 
-
+    /**
+     * Creates a RemovalReason value object.
+     *
+     * @param reason the reason string
+     * @return the RemovalReason or null if error
+     */
     public static RemovalReason createReason(String reason) {
         try {
             return new RemovalReason(reason);

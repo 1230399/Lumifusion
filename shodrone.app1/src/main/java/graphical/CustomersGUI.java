@@ -259,7 +259,7 @@ public class CustomersGUI {
         removeCostumer.setDisable(true);
         addRep.setDisable(true);
         editCostumer.setDisable(true);
-        repsTable.setDisable(true);
+        removeCostumer.setDisable(true);
         editPhoneRepButton.setDisable(true);
         editMailRepButton.setDisable(true);
         disableRepButton.setDisable(true);

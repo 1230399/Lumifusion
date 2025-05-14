@@ -11,9 +11,17 @@ import utils.NotificationService;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Repository for Figure entities, providing CRUD operations and queries by catalog code, type, style, and customer.
+ */
 public class FigureRepository implements Repository<Figure, Long>, repository.interfaces.FigureRepository {
     private final EntityManager entityManager = JPAUtil.getEntityManager();
 
+    /**
+     * Saves or updates a Figure entity.
+     *
+     * @param figure the Figure to save
+     */
     @Override
     public void save(Figure figure) {
         try {
@@ -35,6 +43,12 @@ public class FigureRepository implements Repository<Figure, Long>, repository.in
         }
     }
 
+    /**
+     * Finds a Figure by its catalog code.
+     *
+     * @param catalogCode the catalog code
+     * @return an Optional containing the Figure if found, or empty
+     */
     @Override
     public Optional<Figure> findByCatalogCode(String catalogCode) {
         TypedQuery<Figure> query = entityManager.createQuery(
@@ -43,21 +57,43 @@ public class FigureRepository implements Repository<Figure, Long>, repository.in
         return query.getResultStream().findFirst();
     }
 
+    /**
+     * Finds a Figure by its ID.
+     *
+     * @param aLong the Figure ID
+     * @return the Figure or null if not found
+     */
     @Override
     public Figure findById(Long aLong) {
         return entityManager.find(Figure.class, aLong);
     }
 
+    /**
+     * Finds all Figure entities.
+     *
+     * @return list of all figures
+     */
     @Override
     public List<Figure> findAll() {
         return entityManager.createQuery("SELECT f FROM Figure f", Figure.class).getResultList();
     }
 
+    /**
+     * Deletes a Figure by its catalog code.
+     *
+     * @param catalogCode the catalog code
+     */
     @Override
     public void deleteByCatalogCode(String catalogCode) {
         findByCatalogCode(catalogCode).ifPresent(entityManager::remove);
     }
 
+    /**
+     * Checks if a Figure exists by catalog code.
+     *
+     * @param catalogCode the catalog code
+     * @return true if exists, false otherwise
+     */
     @Override
     public boolean existsByCatalogCode(String catalogCode) {
         TypedQuery<Long> query = entityManager.createQuery(
@@ -66,6 +102,12 @@ public class FigureRepository implements Repository<Figure, Long>, repository.in
         return query.getSingleResult() > 0;
     }
 
+    /**
+     * Finds figures by type.
+     *
+     * @param type the figure type
+     * @return list of figures of the given type
+     */
     @Override
     public List<Figure> findByType(FigureType type) {
         TypedQuery<Figure> query = entityManager.createQuery(
@@ -74,6 +116,12 @@ public class FigureRepository implements Repository<Figure, Long>, repository.in
         return query.getResultList();
     }
 
+    /**
+     * Finds figures by style.
+     *
+     * @param style the figure style
+     * @return list of figures of the given style
+     */
     @Override
     public List<Figure> findByStyle(FigureStyle style) {
         TypedQuery<Figure> query = entityManager.createQuery(
@@ -82,6 +130,12 @@ public class FigureRepository implements Repository<Figure, Long>, repository.in
         return query.getResultList();
     }
 
+    /**
+     * Finds figures by customer ID.
+     *
+     * @param customerId the customer ID
+     * @return list of figures for the customer
+     */
     @Override
     public List<Figure> findByCustomerId(Long customerId) {
         TypedQuery<Figure> query = entityManager.createQuery(
@@ -90,6 +144,11 @@ public class FigureRepository implements Repository<Figure, Long>, repository.in
         return query.getResultList();
     }
 
+    /**
+     * Finds all public figures.
+     *
+     * @return list of public figures
+     */
     @Override
     public List<Figure> findPublicFigures() {
         return entityManager.createQuery(

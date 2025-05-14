@@ -4,13 +4,24 @@ import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
 
+/**
+ * Value object representing a textual description.
+ */
 @Embeddable
 public class Description {
     private String text;
 
+    /**
+     * Protected constructor for JPA.
+     */
     protected Description() {
     } // Construtor protegido para JPA
 
+    /**
+     * Constructs a Description with validation.
+     *
+     * @param text the description text
+     */
     public Description(String text) {
         if (text == null || text.trim().isEmpty()) {
             throw new IllegalArgumentException("Description cannot be null or empty");
@@ -21,6 +32,11 @@ public class Description {
         this.text = text.trim();
     }
 
+    /**
+     * Gets the description text.
+     *
+     * @return the text
+     */
     public String getText() {
         return text;
     }

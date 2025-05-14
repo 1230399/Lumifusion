@@ -9,6 +9,9 @@ import jakarta.persistence.*;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Entity representing a user in the system.
+ */
 @Entity
 @Table(name = "users")
 public class User {
@@ -37,6 +40,14 @@ public class User {
     @Column(nullable = false)
     private boolean enabled = true;
 
+    /**
+     * Constructs a User with all required fields.
+     *
+     * @param email       the email
+     * @param password    the password
+     * @param name        the name
+     * @param phoneNumber the phone number
+     */
     public User(Email email, Password password, Name name, PhoneNumber phoneNumber) {
         this.email = email;
         this.password = password;
@@ -44,12 +55,15 @@ public class User {
         this.phoneNumber = phoneNumber;
     }
 
+    /**
+     * Default constructor for JPA.
+     */
     public User() {
 
     }
 
     /**
-     * Add a role to the user
+     * Add a role to the user.
      *
      * @param role the role to add
      */
@@ -58,7 +72,7 @@ public class User {
     }
 
     /**
-     * Remove a role from the user
+     * Remove a role from the user.
      *
      * @param role the role to remove
      */
@@ -67,7 +81,7 @@ public class User {
     }
 
     /**
-     * Check if the user has a specific role
+     * Check if the user has a specific role.
      *
      * @param role the role to check
      * @return true if the user has the role
@@ -77,21 +91,21 @@ public class User {
     }
 
     /**
-     * Enable the user account
+     * Enable the user account.
      */
     public void enable() {
         this.enabled = true;
     }
 
     /**
-     * Disable the user account
+     * Disable the user account.
      */
     public void disable() {
         this.enabled = false;
     }
 
     /**
-     * Check if the user is active
+     * Check if the user is active.
      *
      * @return true if the user is enabled
      */
@@ -154,7 +168,6 @@ public class User {
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
     }
-
 
     @Override
     public boolean equals(Object o) {

@@ -5,19 +5,35 @@ import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
 
+/**
+ * Value object representing a ZIP code.
+ */
 @Embeddable
 public class ZipCode {
     @Column
     private String zip;
 
+    /**
+     * Protected constructor for JPA.
+     */
     protected ZipCode() {
     }
 
+    /**
+     * Constructs a ZipCode with validation.
+     *
+     * @param zip the zip code string
+     */
     public ZipCode(String zip) {
         validateZipCode(zip);
         this.zip = zip;
     }
 
+    /**
+     * Gets the zip code string.
+     *
+     * @return the zip code
+     */
     public String getZip() {
         return zip;
     }

@@ -8,6 +8,9 @@ import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Entity representing a customer.
+ */
 @Entity
 public class Customer {
     @Id
@@ -22,7 +25,7 @@ public class Customer {
     private StatusCostumer status;
     @Column(nullable = false)
     private VatNumber vatNumber;
-    @ManyToOne(cascade = CascadeType.ALL) // Ensure address is persisted
+    @ManyToOne(cascade = CascadeType.ALL)
     private Address address;
     @Column(nullable = false)
     private PhoneNumber phoneNumber;
@@ -32,9 +35,23 @@ public class Customer {
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Representative> representatives = new ArrayList<>();
 
+    /**
+     * Default constructor for JPA.
+     */
     public Customer() {
     }
 
+    /**
+     * Constructs a Customer with all fields.
+     *
+     * @param type            the customer type
+     * @param status          the customer status
+     * @param vat             the VAT number
+     * @param address         the address
+     * @param phone           the phone number
+     * @param name            the name
+     * @param representatives the list of representatives
+     */
     public Customer(TypeCostumer type, StatusCostumer status, VatNumber vat, Address address, PhoneNumber phone, Name name, List<Representative> representatives) {
         this.vatNumber = vat;
         this.address = address;
@@ -45,38 +62,84 @@ public class Customer {
         this.name = name;
     }
 
+    /**
+     * Adds a representative to the customer.
+     *
+     * @param a the representative
+     * @return true if added
+     */
     public boolean addRepresentative(Representative a) {
         return representatives.add(a);
     }
 
+    /**
+     * Gets the internal ID.
+     *
+     * @return the internal ID
+     */
     public Long getInternID() {
         return internID;
     }
 
+    /**
+     * Gets the list of representatives.
+     *
+     * @return the representatives
+     */
     public List<Representative> getRepresentatives() {
         return representatives;
     }
 
+    /**
+     * Gets the name.
+     *
+     * @return the name
+     */
     public Name getName() {
         return name;
     }
 
+    /**
+     * Gets the phone number.
+     *
+     * @return the phone number
+     */
     public PhoneNumber getPhoneNumber() {
         return phoneNumber;
     }
 
+    /**
+     * Gets the address.
+     *
+     * @return the address
+     */
     public Address getAddress() {
         return address;
     }
 
+    /**
+     * Gets the VAT number.
+     *
+     * @return the VAT number
+     */
     public VatNumber getVatNumber() {
         return vatNumber;
     }
 
+    /**
+     * Gets the customer status.
+     *
+     * @return the status
+     */
     public StatusCostumer getStatus() {
         return status;
     }
 
+    /**
+     * Gets the customer type.
+     *
+     * @return the type
+     */
     public TypeCostumer getType() {
         return type;
     }

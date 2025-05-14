@@ -5,15 +5,26 @@ import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
 
+/**
+ * Value object representing a street address.
+ */
 @Embeddable
 public class Street {
     @Column
     private final String street;
 
+    /**
+     * Protected constructor for JPA.
+     */
     protected Street() {
         this.street = null;
     }
 
+    /**
+     * Constructs a Street with validation.
+     *
+     * @param street the street name
+     */
     public Street(String street) {
         validateStreet(street);
         this.street = street;
@@ -41,6 +52,11 @@ public class Street {
         return street.matches("^[A-Za-zÀ-ÖØ-öø-ÿ0-9\\s\\-'.(),/]+$");
     }
 
+    /**
+     * Gets the street name.
+     *
+     * @return the street name
+     */
     public String getStreet() {
         return street;
     }

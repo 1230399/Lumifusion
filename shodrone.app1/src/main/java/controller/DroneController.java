@@ -27,13 +27,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-
+/**
+ * Controller for managing drones, drone models, types, and languages.
+ */
 public class DroneController {
     private final DroneRepository droneRepository;
     private final DroneModelRepository droneModelRepository;
     private final DroneTypeRepository droneTypeRepository;
     private final DroneLanguageRepository droneLanguageRepository;
 
+    /**
+     * Constructs a DroneController and initializes repositories.
+     */
     public DroneController() {
         this.droneRepository = new DroneRepository();
         this.droneModelRepository = new DroneModelRepository();
@@ -41,6 +46,13 @@ public class DroneController {
         this.droneLanguageRepository = new DroneLanguageRepository();
     }
 
+    /**
+     * Creates a new drone type and saves it to the repository.
+     *
+     * @param name        the name of the drone type
+     * @param description the description of the drone type
+     * @return true if created successfully, false otherwise
+     */
     public boolean createDroneType(String name, String description) {
         try {
             DroneType droneType = DomainFactory.createDroneType(name, description);
@@ -55,7 +67,16 @@ public class DroneController {
         }
     }
 
-
+    /**
+     * Creates a new drone model and saves it to the repository.
+     *
+     * @param modelName      the model name
+     * @param windTolerances map of wind speed to max altitude
+     * @param description    the model description
+     * @param droneTypeName  the drone type name
+     * @param languageCode   the language code
+     * @return true if created successfully, false otherwise
+     */
     public boolean createDroneModel(String modelName, Map<Double, Double> windTolerances, String description, String droneTypeName, String languageCode) {
         try {
             if (droneModelRepository.existsByName(modelName)) {
@@ -84,7 +105,6 @@ public class DroneController {
             DroneModel droneModel = DomainFactory.createDroneModel(modelName, description, windTolerance, droneType, droneLanguage);
             if (droneModel != null) {
                 droneModelRepository.save(droneModel);
-                //NotificationService.info("Drone model created successfully: " + modelName);
                 return true;
             }
             return false;
@@ -95,7 +115,13 @@ public class DroneController {
         }
     }
 
-
+    /**
+     * Adds a drone to the inventory.
+     *
+     * @param modelId      the drone model ID
+     * @param serialNumber the drone serial number
+     * @return true if added successfully, false otherwise
+     */
     public boolean addDroneToInventory(Long modelId, String serialNumber) {
         try {
             // Check if drone model exists
@@ -107,7 +133,6 @@ public class DroneController {
 
             // Check if a drone with this serial number already exists
             if (droneRepository.existsBySerialNumber(new SerialNumber(serialNumber))) {
-                //NotificationService.error("Drone with serial number " + serialNumber + " already exists!");
                 return false;
             }
 
@@ -115,7 +140,6 @@ public class DroneController {
             Drone drone = DomainFactory.createDrone(droneModel, serialNumber);
             if (drone != null) {
                 droneRepository.save(drone);
-                //NotificationService.info("Drone added to inventory successfully: " + serialNumber);
                 return true;
             }
             return false;
@@ -126,10 +150,10 @@ public class DroneController {
     }
 
     /**
-     * US242: Remove a drone from the inventory
+     * Removes a drone from the inventory.
      *
-     * @param serialNumber The serial number of the drone to remove
-     * @param reason       The reason for removal
+     * @param serialNumber the serial number of the drone to remove
+     * @param reason       the reason for removal
      * @return true if removed successfully, false otherwise
      */
     public boolean removeDroneFromInventory(String serialNumber, String reason) {
@@ -158,10 +182,10 @@ public class DroneController {
     }
 
     /**
-     * US243: List active drones of a given model in the inventory
+     * Lists active drones of a given model in the inventory.
      *
-     * @param modelId The ID of the drone model
-     * @return List of active drones for the given model
+     * @param modelId the ID of the drone model
+     * @return list of active drones for the given model
      */
     public List<DroneDTO> listActiveDronesByModel(Long modelId) {
         try {
@@ -183,9 +207,9 @@ public class DroneController {
     }
 
     /**
-     * Mark a drone as broken
+     * Marks a drone as broken.
      *
-     * @param serialNumber The serial number of the drone
+     * @param serialNumber the serial number of the drone
      * @return true if marked as broken successfully, false otherwise
      */
     public boolean markDroneAsBroken(String serialNumber) {
@@ -207,9 +231,9 @@ public class DroneController {
     }
 
     /**
-     * Send a drone to maintenance
+     * Sends a drone to maintenance.
      *
-     * @param serialNumber The serial number of the drone
+     * @param serialNumber the serial number of the drone
      * @return true if sent to maintenance successfully, false otherwise
      */
     public boolean sendDroneToMaintenance(String serialNumber) {
@@ -231,9 +255,9 @@ public class DroneController {
     }
 
     /**
-     * Restore a drone to active status from maintenance
+     * Restores a drone from maintenance to active status.
      *
-     * @param serialNumber The serial number of the drone
+     * @param serialNumber the serial number of the drone
      * @return true if restored successfully, false otherwise
      */
     public boolean restoreDroneFromMaintenance(String serialNumber) {
@@ -260,18 +284,28 @@ public class DroneController {
     }
 
     /**
-     * Get all drone models in the system
+     * Gets all drone models in the system.
      *
-     * @return List of all drone models
+     * @return list of all drone models
      */
     public List<DroneModelDTO> getAllDroneModels() {
         return DroneModelMapper.toDTOList(droneModelRepository.findAll());
     }
 
+    /**
+     * Gets all drones in the system.
+     *
+     * @return list of all drones
+     */
     public List<DroneDTO> getAllDrones() {
         return DroneMapper.toDTOList(droneRepository.findAll());
     }
 
+    /**
+     * Adds a drone language to the repository.
+     *
+     * @param droneLanguage the drone language to add
+     */
     public void addDroneLanguage(DroneLanguage droneLanguage) {
         try {
             if (droneLanguage == null) {
@@ -284,10 +318,20 @@ public class DroneController {
         }
     }
 
+    /**
+     * Gets all drone languages in the system.
+     *
+     * @return list of all drone languages
+     */
     public List<DroneLanguageDTO> getAllDroneLanguages() {
         return DroneLanguageMapper.toDTOList(droneLanguageRepository.findAll());
     }
 
+    /**
+     * Gets the names of all drone languages.
+     *
+     * @return list of drone language names
+     */
     public List<String> getDroneLanguagesNames() {
         return droneLanguageRepository.findAll().stream()
                 .map(DroneLanguage::getLanguageName)

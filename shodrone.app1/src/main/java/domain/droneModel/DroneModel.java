@@ -9,8 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * DroneModel represents a specific model of drone in the system
- * It holds information about the drone type and wind tolerance behavior
+ * DroneModel represents a specific model of drone in the system.
+ * It holds information about the drone type and wind tolerance behavior.
  */
 @Entity
 public class DroneModel {
@@ -37,17 +37,20 @@ public class DroneModel {
     @ManyToOne
     private DroneLanguage droneLanguage;
 
-    // Default constructor required by JPA
+    /**
+     * Default constructor required by JPA.
+     */
     public DroneModel() {
     }
 
     /**
-     * Create a new drone model
+     * Create a new drone model.
      *
      * @param name          The name of the drone model
      * @param description   Description of the drone model
      * @param windTolerance Wind tolerance behavior for this model
      * @param droneType     Type of drone
+     * @param droneLanguage Drone language
      */
     public DroneModel(String name, String description, WindTolerance windTolerance, DroneType droneType, DroneLanguage droneLanguage) {
         this.name = name;
@@ -58,7 +61,7 @@ public class DroneModel {
     }
 
     /**
-     * Add a drone to this model's inventory
+     * Add a drone to this model's inventory.
      *
      * @param drone The drone to add
      */
@@ -68,7 +71,7 @@ public class DroneModel {
     }
 
     /**
-     * Remove a drone from this model's inventory
+     * Remove a drone from this model's inventory.
      *
      * @param drone The drone to remove
      */
@@ -78,7 +81,7 @@ public class DroneModel {
     }
 
     /**
-     * Get the safe wind speed limit for this drone model
+     * Get the safe wind speed limit for this drone model.
      *
      * @return Maximum safe wind speed in m/s
      */
@@ -87,7 +90,7 @@ public class DroneModel {
     }
 
     /**
-     * Calculate position tolerance based on current wind speed
+     * Calculate position tolerance based on current wind speed.
      *
      * @param windSpeedMps Wind speed in meters per second
      * @return Position tolerance in meters or -1 if not safe to fly
@@ -97,7 +100,7 @@ public class DroneModel {
     }
 
     /**
-     * Get active drones of this model
+     * Get active drones of this model.
      *
      * @return List of active drones
      */
@@ -107,7 +110,6 @@ public class DroneModel {
                 .toList();
     }
 
-    // Getters and setters
     public Long getId() {
         return id;
     }
@@ -135,7 +137,6 @@ public class DroneModel {
     public WindTolerance getWindTolerance() {
         return windTolerance;
     }
-
 
     public void setWindTolerance(WindTolerance windTolerance) {
         this.windTolerance = windTolerance;
@@ -177,6 +178,4 @@ public class DroneModel {
     public int hashCode() {
         return id != null ? id.hashCode() : 0;
     }
-
-
 }

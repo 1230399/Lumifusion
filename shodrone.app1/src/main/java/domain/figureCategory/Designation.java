@@ -5,15 +5,26 @@ import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
 
+/**
+ * Value object representing a category designation.
+ */
 @Embeddable
 public class Designation {
     @Column
     private final String desi;
 
+    /**
+     * Protected constructor for JPA.
+     */
     protected Designation() {
         desi = null;
     }
 
+    /**
+     * Constructs a Designation with validation.
+     *
+     * @param designation the designation string
+     */
     public Designation(String designation) {
         validateName(designation, "Designation");
         this.desi = designation;
@@ -37,6 +48,11 @@ public class Designation {
         return name.matches("^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$");
     }
 
+    /**
+     * Gets the designation string.
+     *
+     * @return the designation
+     */
     public String getDesignation() {
         return desi;
     }

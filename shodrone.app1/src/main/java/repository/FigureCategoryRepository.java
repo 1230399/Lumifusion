@@ -7,20 +7,39 @@ import utils.NotificationService;
 
 import java.util.List;
 
+/**
+ * Repository for Category entities, providing CRUD operations.
+ */
 public class FigureCategoryRepository implements Repository<Category, Long> {
     private final EntityManager entityManager = JPAUtil.getEntityManager();
 
+    /**
+     * Finds a Category by its ID.
+     *
+     * @param id the category ID
+     * @return the Category or null if not found
+     */
     @Override
     public Category findById(Long id) {
         return entityManager.find(Category.class, id);
     }
 
+    /**
+     * Finds all Category entities.
+     *
+     * @return list of all categories
+     */
     @Override
     public List<Category> findAll() {
         return entityManager.createQuery("SELECT c FROM Category c", Category.class)
                 .getResultList();
     }
 
+    /**
+     * Saves or updates a Category entity.
+     *
+     * @param entity the Category to save
+     */
     @Override
     public void save(Category entity) {
         try {

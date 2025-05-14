@@ -3,7 +3,7 @@ package domain.droneLanguage;
 import jakarta.persistence.*;
 
 /**
- * Represents a drone language used for programming drone operations
+ * Represents a drone language used for programming drone operations.
  */
 @Entity
 public class DroneLanguage {
@@ -18,14 +18,28 @@ public class DroneLanguage {
     @Column(nullable = false)
     private String version;
 
+    /**
+     * Default constructor for JPA.
+     */
     public DroneLanguage() {
     }
 
+    /**
+     * Constructs a DroneLanguage with name and version.
+     *
+     * @param languageName the language name
+     * @param version      the version
+     */
     public DroneLanguage(String languageName, String version) {
         this.languageName = languageName;
         this.version = version;
     }
 
+    /**
+     * Gets the ID.
+     *
+     * @return the ID
+     */
     public Long getId() {
         return id;
     }
@@ -34,6 +48,11 @@ public class DroneLanguage {
         this.id = id;
     }
 
+    /**
+     * Gets the language name.
+     *
+     * @return the language name
+     */
     public String getLanguageName() {
         return languageName;
     }
@@ -42,6 +61,11 @@ public class DroneLanguage {
         this.languageName = languageName;
     }
 
+    /**
+     * Gets the version.
+     *
+     * @return the version
+     */
     public String getVersion() {
         return version;
     }
@@ -49,7 +73,6 @@ public class DroneLanguage {
     public void setVersion(String version) {
         this.version = version;
     }
-
 
     @Override
     public boolean equals(Object o) {

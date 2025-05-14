@@ -8,18 +8,32 @@ import javafx.stage.Stage;
 import java.util.Objects;
 import java.util.logging.Logger;
 
+/**
+ * Utility service for displaying notifications and logging messages.
+ */
 public class NotificationService {
     private static final Logger LOGGER = Logger.getLogger(NotificationService.class.getName());
     private static boolean testMode = false; // Flag para modo de teste
 
+    /**
+     * Enables test mode (logs instead of showing dialogs).
+     */
     public static void enableTestMode() {
         testMode = true;
     }
 
+    /**
+     * Disables test mode.
+     */
     public static void disableTestMode() {
         testMode = false;
     }
 
+    /**
+     * Shows a warning notification or logs a warning.
+     *
+     * @param message the warning message
+     */
     public static void warning(String message) {
         if (testMode) {
             LOGGER.warning("Test Mode - Warning: " + message); // Log no modo de teste
@@ -30,6 +44,11 @@ public class NotificationService {
         }
     }
 
+    /**
+     * Shows an info notification or logs info.
+     *
+     * @param message the info message
+     */
     public static void info(String message) {
         if (testMode) {
             LOGGER.info("Test Mode - Info: " + message); // Log no modo de teste
@@ -40,6 +59,11 @@ public class NotificationService {
         }
     }
 
+    /**
+     * Shows an error notification or logs an error.
+     *
+     * @param message the error message
+     */
     public static void error(String message) {
         if (testMode) {
             LOGGER.severe("Test Mode - Error: " + message); // Log no modo de teste
@@ -50,6 +74,13 @@ public class NotificationService {
         }
     }
 
+    /**
+     * Shows a JavaFX alert dialog with custom style.
+     *
+     * @param type    the alert type
+     * @param title   the dialog title
+     * @param message the dialog message
+     */
     private static void showAlert(Alert.AlertType type, String title, String message) {
         Alert alert = new Alert(type);
         alert.setTitle(title);

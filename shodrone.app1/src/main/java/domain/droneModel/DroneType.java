@@ -3,7 +3,7 @@ package domain.droneModel;
 import jakarta.persistence.*;
 
 /**
- * Entity representing a type of drone
+ * Entity representing a type of drone.
  */
 @Entity
 public class DroneType {
@@ -17,10 +17,18 @@ public class DroneType {
     @Column(nullable = false)
     private String description;
 
-    // Default constructor required by JPA
+    /**
+     * Default constructor required by JPA.
+     */
     public DroneType() {
     }
 
+    /**
+     * Constructs a DroneType with name and description.
+     *
+     * @param name        the type name
+     * @param description the description
+     */
     public DroneType(String name, String description) {
         this.name = name;
         this.description = description;

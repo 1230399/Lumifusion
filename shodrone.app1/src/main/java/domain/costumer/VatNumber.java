@@ -5,14 +5,25 @@ import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
 
+/**
+ * Value object representing a VAT number.
+ */
 @Embeddable
 public class VatNumber {
     @Column
     private String vat;
 
+    /**
+     * Protected constructor for JPA.
+     */
     protected VatNumber() {
     }
 
+    /**
+     * Constructs a VatNumber with validation.
+     *
+     * @param vat the VAT number string
+     */
     public VatNumber(String vat) {
         if (vat == null) {
             throw new IllegalArgumentException("VAT can't be null.");
@@ -24,6 +35,11 @@ public class VatNumber {
         this.vat = vat;
     }
 
+    /**
+     * Gets the VAT number string.
+     *
+     * @return the VAT number
+     */
     public String getVat() {
         return vat;
     }

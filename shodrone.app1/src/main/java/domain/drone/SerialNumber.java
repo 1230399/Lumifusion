@@ -6,7 +6,7 @@ import jakarta.persistence.Embeddable;
 import java.util.regex.Pattern;
 
 /**
- * Value object representing a serial number
+ * Value object representing a serial number.
  */
 @Embeddable
 public class SerialNumber {
@@ -15,10 +15,17 @@ public class SerialNumber {
     @Column(nullable = false, unique = true)
     private String SerialValue;
 
-    // Default constructor required by JPA
+    /**
+     * Default constructor required by JPA.
+     */
     public SerialNumber() {
     }
 
+    /**
+     * Constructs a SerialNumber with validation.
+     *
+     * @param SerialValue the serial number string
+     */
     public SerialNumber(String SerialValue) {
         if (!isValidSerialNumber(SerialValue)) {
             throw new IllegalArgumentException("Invalid serial number format. Must be 8-12 alphanumeric characters.");
@@ -26,6 +33,12 @@ public class SerialNumber {
         this.SerialValue = SerialValue.trim().toUpperCase();
     }
 
+    /**
+     * Checks if a serial number string is valid.
+     *
+     * @param serialNumber the serial number string
+     * @return true if valid, false otherwise
+     */
     public static boolean isValidSerialNumber(String serialNumber) {
         if (serialNumber == null || serialNumber.trim().isEmpty()) {
             return false;
@@ -33,6 +46,11 @@ public class SerialNumber {
         return SERIAL_NUMBER_PATTERN.matcher(serialNumber.trim()).matches();
     }
 
+    /**
+     * Gets the serial number string.
+     *
+     * @return the serial number
+     */
     public String getSerialValue() {
         return SerialValue;
     }

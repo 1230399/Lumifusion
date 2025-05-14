@@ -56,6 +56,12 @@ public class UserManagementController {
         return null;
     }
 
+    /**
+     * Enables a user by their ID.
+     *
+     * @param userId the user ID
+     * @return true if enabled, false otherwise
+     */
     public boolean enableUser(Long userId) {
         User user = getUserById(userId);
         if (user != null) {
@@ -66,6 +72,13 @@ public class UserManagementController {
         return false;
     }
 
+    /**
+     * Disables a user by their ID.
+     * Throws if trying to disable the last active admin.
+     *
+     * @param userId the user ID
+     * @return true if disabled, false otherwise
+     */
     public boolean disableUser(Long userId) {
         User user = getUserById(userId);
         if (user != null) {
@@ -80,6 +93,14 @@ public class UserManagementController {
         return false;
     }
 
+    /**
+     * Changes the email of a user.
+     * Throws if trying to change the last admin's email.
+     *
+     * @param userId   the user ID
+     * @param newEmail the new email
+     * @return true if changed, false otherwise
+     */
     public boolean changeEmail(Long userId, String newEmail) {
         User user = getUserById(userId);
         if (user != null) {
@@ -94,6 +115,14 @@ public class UserManagementController {
         return false;
     }
 
+    /**
+     * Changes the phone number of a user.
+     * Throws if trying to change the last admin's phone.
+     *
+     * @param userId   the user ID
+     * @param newPhone the new phone number
+     * @return true if changed, false otherwise
+     */
     public boolean changePhone(Long userId, String newPhone) {
         User user = getUserById(userId);
         if (user != null) {

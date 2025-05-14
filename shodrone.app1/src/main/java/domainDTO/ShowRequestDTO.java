@@ -5,6 +5,9 @@ import domain.showRequest.Status;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+/**
+ * Data Transfer Object for ShowRequest entity.
+ */
 public class ShowRequestDTO {
     public Long id;
     public String showRequestIdentifier;
@@ -24,9 +27,29 @@ public class ShowRequestDTO {
     private int exclusivityDurationMonths;
     private String newFigureDescription;
 
+    /**
+     * Default constructor.
+     */
     public ShowRequestDTO() {
     }
 
+    /**
+     * Constructs a ShowRequestDTO.
+     *
+     * @param id                    the show request ID
+     * @param showRequestIdentifier the identifier
+     * @param customerId            the customer ID
+     * @param customerName          the customer name
+     * @param numberOfDrones        number of drones
+     * @param durationSeconds       duration in seconds
+     * @param scheduleDate          scheduled date
+     * @param scheduleTime          scheduled time
+     * @param latitude              latitude
+     * @param longitude             longitude
+     * @param description           description
+     * @param status                status
+     * @param hasProposal           whether it has a proposal
+     */
     public ShowRequestDTO(Long id, String showRequestIdentifier, Long customerId, String customerName,
                           int numberOfDrones, int durationSeconds, LocalDate scheduleDate, LocalTime scheduleTime,
                           double latitude, double longitude, String description,

@@ -10,20 +10,38 @@ import repository.interfaces.Repository;
 import java.util.ArrayList;
 import java.util.List;
 
-
+/**
+ * Repository for Drone entities, providing CRUD operations and queries by serial number and model.
+ */
 public class DroneRepository implements Repository<Drone, Long> {
     private final EntityManager entityManager = JPAUtil.getEntityManager();
 
+    /**
+     * Finds a Drone by its ID.
+     *
+     * @param id the drone ID
+     * @return the Drone or null if not found
+     */
     @Override
     public Drone findById(Long id) {
         return entityManager.find(Drone.class, id);
     }
 
+    /**
+     * Finds all Drone entities.
+     *
+     * @return list of all drones
+     */
     @Override
     public List<Drone> findAll() {
         return entityManager.createQuery("SELECT d FROM Drone d", Drone.class).getResultList();
     }
 
+    /**
+     * Saves or updates a Drone entity.
+     *
+     * @param entity the Drone to save
+     */
     @Override
     public void save(Drone entity) {
         try {
@@ -36,12 +54,23 @@ public class DroneRepository implements Repository<Drone, Long> {
         }
     }
 
+    /**
+     * Finds a Drone by its serial number.
+     *
+     * @param serialNumber the serial number
+     * @return the Drone or null if not found
+     */
     public Drone findBySerialNumber(SerialNumber serialNumber) {
         return entityManager.createQuery("SELECT d FROM Drone d WHERE d.serialNumber = :serialNumber", Drone.class)
                 .setParameter("serialNumber", serialNumber)
                 .getSingleResult();
     }
 
+    /**
+     * Updates a Drone entity.
+     *
+     * @param drone the Drone to update
+     */
     public void update(Drone drone) {
         try {
             entityManager.getTransaction().begin();
@@ -53,6 +82,12 @@ public class DroneRepository implements Repository<Drone, Long> {
         }
     }
 
+    /**
+     * Finds all active drones for a given model.
+     *
+     * @param model the drone model
+     * @return list of active drones for the model
+     */
     public List<Drone> findActiveByModel(DroneModel model) {
         List<Drone> drones = new ArrayList<>();
 
@@ -64,6 +99,12 @@ public class DroneRepository implements Repository<Drone, Long> {
         return drones;
     }
 
+    /**
+     * Checks if a Drone exists by serial number.
+     *
+     * @param serialNumber the serial number value object
+     * @return true if exists, false otherwise
+     */
     public boolean existsBySerialNumber(SerialNumber serialNumber) {
         try {
             findBySerialNumber(serialNumber);

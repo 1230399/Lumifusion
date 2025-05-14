@@ -2,6 +2,9 @@ package domain.costumer;
 
 import jakarta.persistence.*;
 
+/**
+ * Entity representing a postal address.
+ */
 @Entity
 public class Address {
     @Id
@@ -17,9 +20,20 @@ public class Address {
     @Column
     private ZipCode zipCode;
 
+    /**
+     * Default constructor for JPA.
+     */
     public Address() {
     }
 
+    /**
+     * Constructs an Address with all fields.
+     *
+     * @param street  the street
+     * @param city    the city
+     * @param country the country
+     * @param zipCode the zip code
+     */
     public Address(Street street, City city, Country country, ZipCode zipCode) {
         this.street = street;
         this.city = city;
@@ -27,22 +41,47 @@ public class Address {
         this.zipCode = zipCode;
     }
 
+    /**
+     * Gets the address ID.
+     *
+     * @return the ID
+     */
     public Long getId() {
         return id;
     }
 
+    /**
+     * Gets the zip code.
+     *
+     * @return the zip code
+     */
     public ZipCode getZipCode() {
         return zipCode;
     }
 
+    /**
+     * Gets the country.
+     *
+     * @return the country
+     */
     public Country getCountry() {
         return country;
     }
 
+    /**
+     * Gets the street.
+     *
+     * @return the street
+     */
     public Street getStreet() {
         return street;
     }
 
+    /**
+     * Gets the city.
+     *
+     * @return the city
+     */
     public City getCity() {
         return city;
     }

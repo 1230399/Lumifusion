@@ -5,6 +5,9 @@ import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
 
+/**
+ * Value object representing a person's name.
+ */
 @Embeddable
 public class Name {
     @Column
@@ -12,11 +15,20 @@ public class Name {
     @Column
     private final String lastName;
 
+    /**
+     * Protected constructor for JPA.
+     */
     protected Name() {
         firstName = null;
         lastName = null;
     }
 
+    /**
+     * Constructs a Name with validation.
+     *
+     * @param firstName the first name
+     * @param lastName  the last name
+     */
     public Name(String firstName, String lastName) {
         validateName(firstName, "First name");
         validateName(lastName, "Last name");
@@ -47,10 +59,20 @@ public class Name {
         return name.matches("^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$");
     }
 
+    /**
+     * Gets the first name.
+     *
+     * @return the first name
+     */
     public String getFirstName() {
         return firstName;
     }
 
+    /**
+     * Gets the last name.
+     *
+     * @return the last name
+     */
     public String getLastName() {
         return lastName;
     }
@@ -74,6 +96,11 @@ public class Name {
         return firstName + " " + lastName;
     }
 
+    /**
+     * Gets the full name (first and last).
+     *
+     * @return the full name
+     */
     public String getFullName() {
         return firstName + " " + lastName;
     }

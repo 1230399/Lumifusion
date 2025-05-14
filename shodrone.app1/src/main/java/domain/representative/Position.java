@@ -5,15 +5,26 @@ import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
 
+/**
+ * Value object representing the position of a representative.
+ */
 @Embeddable
 public class Position {
     @Column
     private final String position;
 
+    /**
+     * Protected constructor for JPA.
+     */
     protected Position() {
         this.position = null;
     }
 
+    /**
+     * Constructs a Position with validation.
+     *
+     * @param position the position string
+     */
     public Position(String position) {
         validatePosition(position);
         this.position = position;
@@ -41,6 +52,11 @@ public class Position {
         return position.matches("^[A-Za-zÀ-ÖØ-öø-ÿ\\s\\-&./()]+$");
     }
 
+    /**
+     * Gets the position string.
+     *
+     * @return the position
+     */
     public String getPosition() {
         return position;
     }
