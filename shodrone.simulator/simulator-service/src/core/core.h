@@ -15,6 +15,7 @@ typedef struct {
 
 typedef enum {
     SAFE,
+    UNVERIFIED,
     WARNING
 } DroneStatus;
 

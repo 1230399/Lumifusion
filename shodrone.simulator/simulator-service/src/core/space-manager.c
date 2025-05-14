@@ -54,7 +54,7 @@ void allocateDrones(int droneNumber) {
     }
 
     for (int i = 0; i < droneNumber; i++) {
-    drones[i].status = SAFE;
+    drones[i].status = UNVERIFIED;
     drones[i].history_capacity = 100;
 	drones[i].history_size = 0;
 	drones[i].history = malloc(drones[i].history_capacity * sizeof(Position));

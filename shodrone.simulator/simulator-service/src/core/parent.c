@@ -7,6 +7,8 @@
 #include "core.h"
 #include <sys/wait.h>
 #include "../utils/utils.h"
+#include <bits/types/sigset_t.h>
+#include <asm-generic/signal-defs.h>
 
 int collisionCount = 0;
 int droneNumber;
@@ -85,7 +87,7 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold) {
             long timestamp;
             sscanf(buffer, "%d %d %d %ld", &x, &y, &z, &timestamp);
 
-            if (checkCollision(x, y, z, i + 1, timestamp) == 0) {
+            if (checkCollision(x, y, z, i + 1, timestamp) == 0) { // indexação do drone começa em 1
                 drones[i].position.x = x;
                 drones[i].position.y = y;
                 drones[i].position.z = z;
@@ -153,6 +155,13 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold) {
         waitpid(drones[i].pid, &status, 0);
     }
 
+    // Verifica se algum drone terminou com estado UNVERIFIED e atualiza para SAFE
+    for (int i = 0; i < droneNumber; i++) {
+        if (drones[i].status == UNVERIFIED) {
+            drones[i].status = SAFE;
+        }
+    }
+
     logFinalStatus(); // Loga o status final dos drones
 
     // Libera os recursos alocados
@@ -170,8 +179,8 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold) {
 void executeMovementScript(int droneI) {
     srand(time(NULL) + droneI);
     for (long t = 0; t <5; t++) { // para testes, 5 iterações -- ver com o prof
-        int x = (int)t, y = (int)t, z = (int)t;
-
+        //int x = (int)t, y = (int)t, z = (int)t;
+        int x = droneI, y = droneI, z = 8;
 
         char position[256];
         snprintf(position, sizeof(position), "%d %d %d %ld", x, y, z, t);
@@ -229,8 +238,14 @@ void logFinalStatus(){
     char statusMsg[128];
     writeInLog("INFO: Final status of drones:");
     for (int i = 0; i < droneNumber; i++) {
-        snprintf(statusMsg, sizeof(statusMsg), "- Drone %d is %s.", i + 1,
-                 drones[i].status == SAFE ? "SAFE" : "WARNING");
+        const char *statusStr;
+        if (drones[i].status == SAFE)
+            statusStr = "SAFE";
+        else if (drones[i].status == WARNING)
+            statusStr = "WARNING";
+        else
+            statusStr = "UNVERIFIED";
+        snprintf(statusMsg, sizeof(statusMsg), "- Drone %d is %s.", i + 1, statusStr);
         writeInLog(statusMsg);
     }
 }
