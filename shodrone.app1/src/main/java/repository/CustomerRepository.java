@@ -3,6 +3,7 @@ package repository;
 import domain.costumer.Customer;
 import domain.representative.Representative;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 import repository.interfaces.Repository;
 import utils.NotificationService;
 
@@ -88,11 +89,22 @@ public class CustomerRepository implements Repository<Customer, Long>, repositor
     public Customer findByVatNumber(String vatNumber) {
         try {
             entityManager.getTransaction().begin();
-            return entityManager.find(Customer.class, Long.parseLong(vatNumber));
+            Customer c = entityManager.createQuery(
+                            "SELECT c FROM Customer c WHERE c.vatNumber.vat = :vat",
+                            Customer.class)
+                    .setParameter("vat", vatNumber)
+                    .getSingleResult();
+            entityManager.getTransaction().commit();
+            return c;
+        } catch (NoResultException e) {
+            NotificationService.error("Customer with VAT " + vatNumber + " not found");
+            return null;
         } catch (Exception e) {
+            if (entityManager.getTransaction().isActive())
+                entityManager.getTransaction().rollback();
             NotificationService.error(e.getMessage());
+            return null;
         }
-        return null;
     }
 
     /**

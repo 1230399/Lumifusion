@@ -83,18 +83,30 @@ public class ShowsGUI implements Initializable {
     private final CustomerController customerController = new CustomerController();
 
     private void loadShowRequests() {
-        List<ShowRequestDTO> showRequests = showRequestController.listAllShowRequests();
-        ObservableList<ShowRequestDTO> observableList = FXCollections.observableArrayList(showRequests);
-        tableShows.setItems(observableList);
-        showFiguresListView.setItems(observableList); // mesmo conteúdo na ListView
+        List<ShowRequestDTO> shows = showRequestController.getAllShowRequests();
+        ObservableList<ShowRequestDTO> observableShows = FXCollections.observableArrayList(shows);
+
+        idShowColumn.setCellValueFactory(cellData -> new SimpleStringProperty());
+        customerShowColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().customerVatNumber));
+        statusShowColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().status));
+
+        tableShows.setItems(observableShows);
     }
 
+
     private void fillDetailLabels(ShowRequestDTO show) {
-        durationLabel.setText(show.getDurationSeconds() / 60 + " min");
-        scheduleLabel.setText(show.getScheduleDate() + " " + show.getScheduleTime());
-        numberOfDronesLabel.setText(String.valueOf(show.getNumberOfDrones()));
-        locationLabel.setText(show.getLatitude() + ", " + show.getLongitude());
+        durationLabel.setText(show.duration + " min");
+        scheduleLabel.setText(show.schedule);
+        numberOfDronesLabel.setText(String.valueOf(show.numberOfDrones));
+        locationLabel.setText(show.location);
+
+        // Se quiseres mostrar as figuras associadas (supondo que há essa info)
+        ObservableList<ShowRequestDTO> items = FXCollections.observableArrayList();
+        items.add(show); // neste exemplo, só usamos o próprio show; adapta se houver lista de figuras
+        showFiguresListView.setItems(items);
     }
+
+
 
     @FXML
     void createNewRequestAction(ActionEvent event) throws IOException {
@@ -241,15 +253,13 @@ public class ShowsGUI implements Initializable {
             throw new RuntimeException(e);
         }
 
-        idShowColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getShowRequestIdentifier()));
-        customerShowColumn.setCellValueFactory(data -> new SimpleStringProperty(customerController.findCustomerByID(data.getValue().getCustomerId()).name));
-        statusShowColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus().name()));
+
 
         showFiguresListView.setCellFactory(listView -> new ListCell<>() {
             @Override
             protected void updateItem(ShowRequestDTO item, boolean empty) {
                 super.updateItem(item, empty);
-                setText(empty || item == null ? null : item.getShowRequestIdentifier());
+
             }
         });
 
@@ -258,6 +268,13 @@ public class ShowsGUI implements Initializable {
                 fillDetailLabels(newVal);
             }
         });
+
+        tableShows.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+            if (newSelection != null) {
+                fillDetailLabels(newSelection);
+            }
+        });
+
 
         loadShowRequests();
     }

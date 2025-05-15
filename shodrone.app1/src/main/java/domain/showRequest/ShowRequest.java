@@ -1,8 +1,11 @@
 package domain.showRequest;
 
 import domain.costumer.Customer;
+import domain.costumer.StatusCostumer;
+import domain.costumer.VatNumber;
 import domain.valueObjects.*;
 import jakarta.persistence.*;
+import repository.CustomerRepository;
 
 import java.util.Objects;
 
@@ -57,8 +60,6 @@ public class ShowRequest {
     })
     private Description newFigureDescription;
 
-    @Column(nullable = false)
-    private boolean hasProposal = false;
 
     /**
      * Default constructor for JPA.
@@ -66,60 +67,92 @@ public class ShowRequest {
     protected ShowRequest() {
     }
 
-    /**
-     * Constructs a ShowRequest with required fields.
-     *
-     * @param customer       the customer
-     * @param numberOfDrones number of drones
-     * @param duration       duration
-     * @param schedule       schedule
-     * @param location       geolocation
-     * @param description    description
-     */
-    public ShowRequest(Customer customer,
-                       NumberOfDrones numberOfDrones,
-                       Duration duration,
-                       Schedule schedule,
-                       Geolocation location,
-                       Description description) {
-        if (customer == null || numberOfDrones == null || duration == null ||
-                schedule == null || location == null || description == null) {
-            throw new IllegalArgumentException("ShowRequest requires all fields");
-        }
 
+    private ShowRequest(String showRequestIdentifier,
+                        Customer customer,
+                        NumberOfDrones numberOfDrones,
+                        Duration duration,
+                        Schedule schedule,
+                        Geolocation location,
+                        Description description,
+                        boolean hasNewFigure,
+                        Boolean figureExclusive,
+                        ExclusivityDuration exclusivityDuration,
+                        Description newFigureDescription) {
+        this.showRequestIdentifier = showRequestIdentifier;
         this.customer = customer;
         this.numberOfDrones = numberOfDrones;
         this.duration = duration;
         this.schedule = schedule;
         this.location = location;
         this.description = description;
+        this.hasNewFigure = hasNewFigure;
+        this.figureExclusive = figureExclusive;
+        this.exclusivityDuration = exclusivityDuration;
+        this.newFigureDescription = newFigureDescription;
         this.status = Status.NOT_SIMULATED;
-        this.hasProposal = false;
     }
 
     /**
-     * Gets the identity (ID) of the show request.
+     * Factory method to create a ShowRequest from a VAT number.
      *
-     * @return the ID
+     * @param vatNumber The VAT number of the customer
+     * @param customerRepository Repository to fetch the customer
+     * @param showRequestIdentifier Unique identifier for the request
+     * @param numberOfDrones Number of drones
+     * @param duration Duration of the show
+     * @param schedule Schedule of the show
+     * @param location Location of the show
+     * @param description Description of the show
+     * @param hasNewFigure Whether there's a new figure
+     * @param figureExclusive If the figure is exclusive
+     * @param exclusivityDuration Duration of exclusivity
+     * @param newFigureDescription Description of the new figure
+     * @return A valid ShowRequest instance
      */
-    public Long identity() {
+    public static ShowRequest createShowRequest(
+            VatNumber vatNumber,
+            CustomerRepository customerRepository,
+            String showRequestIdentifier,
+            NumberOfDrones numberOfDrones,
+            Duration duration,
+            Schedule schedule,
+            Geolocation location,
+            Description description,
+            boolean hasNewFigure,
+            Boolean figureExclusive,
+            ExclusivityDuration exclusivityDuration,
+            Description newFigureDescription) {
+
+        Customer customer = customerRepository.findByVatNumber(vatNumber.toString());
+        if (customer == null)
+            throw new IllegalArgumentException("Customer with VAT " + vatNumber + " not found");
+
+        if (customer.getStatus() != StatusCostumer.CREATED) {
+            throw new IllegalStateException("Customer is not in CREATED status");
+        }
+
+        return new ShowRequest(
+                showRequestIdentifier,
+                customer,
+                numberOfDrones,
+                duration,
+                schedule,
+                location,
+                description,
+                hasNewFigure,
+                figureExclusive,
+                exclusivityDuration,
+                newFigureDescription
+        );
+    }
+
+    public Long getId() {
         return id;
     }
 
-    /**
-     * Checks if the show request is editable (no proposal yet).
-     *
-     * @return true if editable
-     */
-    public boolean isEditable() {
-        return !hasProposal;
-    }
-
-    /**
-     * Marks that a proposal has been created for this show request.
-     */
-    public void markProposalCreated() {
-        this.hasProposal = true;
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getShowRequestIdentifier() {
@@ -132,6 +165,10 @@ public class ShowRequest {
 
     public Customer getCustomer() {
         return customer;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
     }
 
     public NumberOfDrones getNumberOfDrones() {
@@ -213,11 +250,6 @@ public class ShowRequest {
     public void setNewFigureDescription(Description newFigureDescription) {
         this.newFigureDescription = newFigureDescription;
     }
-
-    public boolean hasProposal() {
-        return hasProposal;
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

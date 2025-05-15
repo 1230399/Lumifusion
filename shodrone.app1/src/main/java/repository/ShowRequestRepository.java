@@ -2,6 +2,8 @@ package repository;
 
 import domain.showRequest.ShowRequest;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.TypedQuery;
 import repository.interfaces.Repository;
 import utils.NotificationService;
 
@@ -14,25 +16,26 @@ public class ShowRequestRepository implements Repository<ShowRequest, Long> {
 
     private final EntityManager entityManager = JPAUtil.getEntityManager();
 
-    /**
-     * Finds a ShowRequest by its ID.
-     *
-     * @param id the ShowRequest ID
-     * @return the ShowRequest or null if not found
-     */
     @Override
     public ShowRequest findById(Long id) {
-        return entityManager.find(ShowRequest.class, id);
+        try {
+            return entityManager.find(ShowRequest.class, id);
+        } catch (Exception e) {
+            NotificationService.error("Error finding ShowRequest by id: " + e.getMessage());
+            return null;
+        }
     }
 
-    /**
-     * Finds all ShowRequest entities.
-     *
-     * @return list of all ShowRequests
-     */
     @Override
     public List<ShowRequest> findAll() {
-        return entityManager.createQuery("SELECT s FROM ShowRequest s", ShowRequest.class).getResultList();
+        try {
+            TypedQuery<ShowRequest> query = entityManager.createQuery(
+                    "SELECT s FROM ShowRequest s", ShowRequest.class);
+            return query.getResultList();
+        } catch (Exception e) {
+            NotificationService.error("Error finding all ShowRequests: " + e.getMessage());
+            return List.of();
+        }
     }
 
     /**
@@ -42,33 +45,34 @@ public class ShowRequestRepository implements Repository<ShowRequest, Long> {
      * @return list of ShowRequests for the customer
      */
     public List<ShowRequest> findByCustomerId(Long customerId) {
-        return entityManager.createQuery(
-                        "SELECT sr FROM ShowRequest sr WHERE sr.customer.id = :customerId", ShowRequest.class)
-                .setParameter("customerId", customerId)
-                .getResultList();
+        try {
+            TypedQuery<ShowRequest> query = entityManager.createQuery(
+                    "SELECT sr FROM ShowRequest sr WHERE sr.customer.id = :customerId", ShowRequest.class);
+            query.setParameter("customerId", customerId);
+            return query.getResultList();
+        } catch (Exception e) {
+            NotificationService.error("Error finding ShowRequests by customerId: " + e.getMessage());
+            return List.of();
+        }
     }
 
-    /**
-     * Saves or updates a ShowRequest entity.
-     *
-     * @param entity the ShowRequest to save
-     */
     @Override
     public void save(ShowRequest entity) {
         try {
             entityManager.getTransaction().begin();
-            if (entity.identity() != null && entityManager.contains(entity)) {
-                entityManager.merge(entity);
-            } else {
+            if (entity.getId() == null) {
                 entityManager.persist(entity);
+            } else {
+                entityManager.merge(entity);
             }
             entityManager.getTransaction().commit();
-            entityManager.clear();
         } catch (Exception e) {
             if (entityManager.getTransaction().isActive()) {
                 entityManager.getTransaction().rollback();
             }
             NotificationService.error("Error saving ShowRequest: " + e.getMessage());
+        } finally {
+            entityManager.clear();
         }
     }
 }
