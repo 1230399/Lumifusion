@@ -208,9 +208,9 @@ public abstract class BootstrapData {
                 null
         );
 
-        showRequestController.registerShowRequest(show1);
-        showRequestController.registerShowRequest(show2);
-        showRequestController.registerShowRequest(show3);
+        //showRequestController.registerShowRequest(show1);
+        //showRequestController.registerShowRequest(show2);
+        //showRequestController.registerShowRequest(show3);
     }
 
 

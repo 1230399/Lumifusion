@@ -96,9 +96,9 @@ public class ShowsGUI implements Initializable {
 
     private void fillDetailLabels(ShowRequestDTO show) {
         durationLabel.setText(show.duration + " min");
-        scheduleLabel.setText(show.schedule);
+        scheduleLabel.setText(show.schedule.toString());
         numberOfDronesLabel.setText(String.valueOf(show.numberOfDrones));
-        locationLabel.setText(show.location);
+        locationLabel.setText(show.location.toString());
 
         // Se quiseres mostrar as figuras associadas (supondo que há essa info)
         ObservableList<ShowRequestDTO> items = FXCollections.observableArrayList();

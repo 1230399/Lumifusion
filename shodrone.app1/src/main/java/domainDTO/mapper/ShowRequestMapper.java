@@ -19,7 +19,7 @@ public abstract class ShowRequestMapper {
 
         Integer drones = Integer.valueOf(sr.getNumberOfDrones().toString());
 
-        Integer dur = sr.getDuration().getSeconds() / 3600;
+        double dur = sr.getDuration().getMinutes();
 
         String sched = sr.getSchedule().toString();
         String loc = sr.getLocation().toString();
@@ -42,8 +42,8 @@ public abstract class ShowRequestMapper {
                 vatStr,
                 drones,
                 dur,
-                sched,
-                loc,
+                sched.toString(),
+                loc.toString(),
                 desc,
                 sr.getStatus().toString(),
                 sr.isHasNewFigure(),

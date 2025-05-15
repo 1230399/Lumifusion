@@ -1,5 +1,6 @@
 package domain.valueObjects;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
 /**
@@ -7,6 +8,7 @@ import jakarta.persistence.Embeddable;
  */
 @Embeddable
 public class ExclusivityDuration {
+    @Column
     private Integer months;
 
     /**

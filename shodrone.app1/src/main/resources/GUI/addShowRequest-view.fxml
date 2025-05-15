@@ -33,10 +33,10 @@
                 <TextField fx:id="longitudeLabel" promptText="Longitude" styleClass="text-field-custom"
                            GridPane.columnIndex="1" GridPane.rowIndex="3"/>
 
-                <!-- VAT -->
-                <Label text="Client VAT Number:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
-                <TextField fx:id="vatLabel" promptText="Client VAT Number" styleClass="text-field-custom"
-                           GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                <!-- Cliente -->
+                <Label text="Client:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <ComboBox fx:id="comboCustomer" promptText="Select a client"
+                          styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
                 <Label fx:id="vatInfoIcon" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="4"/>
 
                 <!-- Data e hora -->

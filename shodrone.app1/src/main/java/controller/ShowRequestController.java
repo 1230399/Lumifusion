@@ -1,19 +1,21 @@
 package controller;
 
+import domain.costumer.Customer;
 import domain.costumer.VatNumber;
+import domain.representative.Representative;
 import domain.showRequest.Schedule;
-import domain.valueObjects.Duration;
-import domain.valueObjects.ExclusivityDuration;
-import domain.valueObjects.Geolocation;
-import domain.valueObjects.NumberOfDrones;
+import domain.users.Role;
+import domain.valueObjects.*;
 import domainDTO.ShowRequestDTO;
 import domainDTO.mapper.ShowRequestMapper;
+import factory.DomainFactory;
 import repository.CustomerRepository;
 import repository.ShowRequestRepository;
 import domain.showRequest.ShowRequest;
 import utils.NotificationService;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -34,46 +36,29 @@ public class ShowRequestController {
     /**
      * Registers a show request based on the provided DTO.
      */
-    public void registerShowRequest(ShowRequestDTO dto) {
+    public boolean registerShowRequest(Long cId, Integer numberOfDrones,
+                                       Integer duration,
+                                       LocalDate schedule,
+                                       LocalTime time,
+                                       double latitude,
+                                       double longitude,
+                                       String description,
+                                       boolean hasNewFigure,
+                                       boolean figureExclusive,
+                                       Integer exclusivityDuration,
+                                       String newFigureDescription) {
+
         try {
-            // Parse schedule
-            LocalDate date = LocalDate.parse(dto.schedule.substring(0,10));
-            LocalTime time = LocalTime.parse(dto.schedule.substring(11));
-            Schedule sched = new Schedule(date, time);
+            Customer c = customerRepo.findById(cId);
+            int order = showReqRepo.getNextOrderNumberForYear(schedule.getYear());
 
-            // Build VO objects
-            VatNumber vat = new VatNumber(dto.customerVatNumber);
-            NumberOfDrones nod = new NumberOfDrones(dto.numberOfDrones);
-            Duration dur = Duration.fromMinutes(dto.duration);
-            Geolocation loc = new Geolocation(
-                    Double.parseDouble(dto.location.split(",")[0]),
-                    Double.parseDouble(dto.location.split(",")[1])
-            );
-            ExclusivityDuration excl = dto.exclusivityDuration != null
-                    ? new ExclusivityDuration(dto.exclusivityDuration)
-                    : null;
+            ShowRequest sR = DomainFactory.createShowRequest(c, numberOfDrones, duration, schedule, time, latitude, longitude, description, hasNewFigure, figureExclusive, exclusivityDuration, newFigureDescription, order);
+            showReqRepo.save(sR);
 
-            ShowRequest sr = ShowRequest.createShowRequest(
-                    vat,
-                    customerRepo,
-                    showReqRepo,
-                    nod,
-                    dur,
-                    sched,
-                    loc,
-                    new domain.valueObjects.Description(dto.description),
-                    dto.hasNewFigure,
-                    dto.figureExclusive,
-                    excl,
-                    dto.newFigureDescription != null
-                            ? new domain.valueObjects.Description(dto.newFigureDescription)
-                            : null
-            );
-
-            showReqRepo.save(sr);
-            NotificationService.info("ShowRequest created successfully");
+            return true;
         } catch (Exception e) {
-            NotificationService.error("Failed to create ShowRequest: " + e.getMessage());
+            NotificationService.error(e.getMessage());
+            return false;
         }
     }
 

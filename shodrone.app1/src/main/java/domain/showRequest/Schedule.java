@@ -68,4 +68,9 @@ public class Schedule {
     public int hashCode() {
         return Objects.hash(date, time);
     }
+
+    @Override
+    public String toString() {
+        return date + " " + time;
+    }
 }

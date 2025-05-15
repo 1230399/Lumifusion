@@ -14,10 +14,15 @@ import domain.figureCategory.Category;
 import domain.figureCategory.Designation;
 import domain.representative.Position;
 import domain.representative.Representative;
+import domain.showRequest.Schedule;
+import domain.showRequest.ShowRequest;
 import domain.users.User;
 import domain.valueObjects.*;
 import utils.NotificationService;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -355,4 +360,74 @@ public abstract class DomainFactory {
             return null;
         }
     }
+
+    /**
+     * Cria uma nova instância de {@link ShowRequest} com os parâmetros fornecidos.
+     *
+     * @param customer           o cliente associado ao pedido de espetáculo
+     * @param numberOfDrones     o número de drones a serem usados no espetáculo
+     * @param duration           a duração do espetáculo (em minutos)
+     * @param schedule           a data do espetáculo
+     * @param hours              a hora do espetáculo
+     * @param latitude           a latitude do local do espetáculo
+     * @param longitude          a longitude do local do espetáculo
+     * @param description        a descrição geral do espetáculo
+     * @param hasNewFigure       indica se há uma nova figura no espetáculo
+     * @param figureExclusive    indica se a nova figura tem exclusividade
+     * @param exclusivityDuration a duração da exclusividade da figura (em minutos), pode ser {@code null}
+     * @param newFigureDescription a descrição da nova figura, pode ser {@code null}
+     * @param order              o número do pedido para gerar um identificador customizado
+     * @return uma nova instância de {@link ShowRequest} ou {@code null} se ocorrer algum erro durante a criação
+     */
+    public static ShowRequest createShowRequest(Customer customer, Integer numberOfDrones,
+                                                Integer duration,
+                                                LocalDate schedule,
+                                                LocalTime hours,
+                                                double latitude,
+                                                double longitude,
+                                                String description,
+                                                boolean hasNewFigure,
+                                                boolean figureExclusive,
+                                                Integer exclusivityDuration,
+                                                String newFigureDescription,
+                                                int order) {
+
+        try {
+            NumberOfDrones numberOfDrone = new NumberOfDrones(numberOfDrones);
+            Duration durationObj = new Duration(duration);
+            Schedule scheduleObj = new Schedule(schedule, hours);
+            Geolocation geolocationObj = new Geolocation(latitude, longitude);
+            Description descriptionObj = new Description(description);
+            ShowRequestIdentifier i = ShowRequestIdentifier.generateCustomIdentifier(order, schedule.getYear());
+
+            // Inicializar como null
+            ExclusivityDuration exclusDurationObj = null;
+            Description newDescriptionObj = null;
+
+            if (!hasNewFigure) {
+                figureExclusive = false;
+            } else {
+                if (newFigureDescription == null || newFigureDescription.trim().isEmpty()) {
+                    throw new IllegalArgumentException("New figure is selected, but description is missing.");
+                }
+                newDescriptionObj = new Description(newFigureDescription);
+
+                if (figureExclusive) {
+                    if (exclusivityDuration == null) {
+                        throw new IllegalArgumentException("Figure is exclusive but exclusivity duration is missing.");
+                    }
+                    exclusDurationObj = new ExclusivityDuration(exclusivityDuration);
+                }
+            }
+
+            return new ShowRequest(i, customer, numberOfDrone, durationObj, scheduleObj,
+                    geolocationObj, descriptionObj, hasNewFigure, figureExclusive,
+                    exclusDurationObj, newDescriptionObj);
+
+        } catch (Exception e) {
+            NotificationService.error("Error creating show request: " + e.getMessage());
+            return null;
+        }
+    }
+
 }

@@ -67,4 +67,9 @@ public class Geolocation {
     public int hashCode() {
         return Objects.hash(latitude, longitude);
     }
+
+    @Override
+    public String toString() {
+        return latitude + "," + longitude;
+    }
 }

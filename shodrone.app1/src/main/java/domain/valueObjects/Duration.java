@@ -1,5 +1,6 @@
 package domain.valueObjects;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
@@ -9,6 +10,7 @@ import java.util.Objects;
  */
 @Embeddable
 public class Duration {
+    @Column
     private int seconds;
 
     /**
@@ -56,8 +58,8 @@ public class Duration {
      *
      * @return the duration in minutes
      */
-    public int getMinutes() {
-        return seconds / 60;
+    public double getMinutes() {
+        return seconds;
     }
 
     @Override

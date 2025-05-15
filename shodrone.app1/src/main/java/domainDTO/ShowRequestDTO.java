@@ -13,7 +13,7 @@ public class ShowRequestDTO {
     public String showRequestIdentifier;
     public String customerVatNumber;
     public Integer numberOfDrones;
-    public Integer duration;               // ex: duração em horas
+    public double duration;               // ex: duração em horas
     public String schedule;                // ex: "2025-06-01T20:00"
     public String location;                // ex: "lat:..., lon:..."
     public String description;
@@ -29,7 +29,7 @@ public class ShowRequestDTO {
                           String showRequestIdentifier,
                           String customerVatNumber,
                           Integer numberOfDrones,
-                          Integer duration,
+                          double duration,
                           String schedule,
                           String location,
                           String description,

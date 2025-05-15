@@ -20,25 +20,25 @@ public class ShowRequest {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Embedded
+    @Column(nullable = false)
     private ShowRequestIdentifier showRequestIdentifier;
 
     @ManyToOne(optional = false)
     private Customer customer;
 
-    @Embedded
+    @Column(nullable = false)
     private NumberOfDrones numberOfDrones;
 
-    @Embedded
+    @Column(nullable = false)
     private Duration duration;
 
-    @Embedded
+    @Column(nullable = false)
     private Schedule schedule;
 
-    @Embedded
+    @Column(nullable = false)
     private Geolocation location;
 
-    @Embedded
+    @Column(nullable = false)
     private Description description;
 
     @Column
@@ -52,10 +52,10 @@ public class ShowRequest {
     @Column
     private Boolean figureExclusive;
 
-    @Embedded
+    @Column
     private ExclusivityDuration exclusivityDuration;
 
-    @Embedded
+    @Column
     @AttributeOverrides({
             @AttributeOverride(name = "text", column = @Column(name = "new_figure_description"))
     })
@@ -65,21 +65,21 @@ public class ShowRequest {
     /**
      * Default constructor for JPA.
      */
-    protected ShowRequest() {
+    public ShowRequest() {
     }
 
 
-    private ShowRequest(ShowRequestIdentifier showRequestIdentifier,
-                        Customer customer,
-                        NumberOfDrones numberOfDrones,
-                        Duration duration,
-                        Schedule schedule,
-                        Geolocation location,
-                        Description description,
-                        boolean hasNewFigure,
-                        Boolean figureExclusive,
-                        ExclusivityDuration exclusivityDuration,
-                        Description newFigureDescription) {
+    public ShowRequest(ShowRequestIdentifier showRequestIdentifier,
+                       Customer customer,
+                       NumberOfDrones numberOfDrones,
+                       Duration duration,
+                       Schedule schedule,
+                       Geolocation location,
+                       Description description,
+                       boolean hasNewFigure,
+                       Boolean figureExclusive,
+                       ExclusivityDuration exclusivityDuration,
+                       Description newFigureDescription) {
         this.showRequestIdentifier = showRequestIdentifier;
         this.customer = customer;
         this.numberOfDrones = numberOfDrones;
