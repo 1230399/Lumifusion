@@ -86,7 +86,7 @@ public class ShowsGUI implements Initializable {
         List<ShowRequestDTO> shows = showRequestController.getAllShowRequests();
         ObservableList<ShowRequestDTO> observableShows = FXCollections.observableArrayList(shows);
 
-        idShowColumn.setCellValueFactory(cellData -> new SimpleStringProperty());
+        idShowColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().showRequestIdentifier));
         customerShowColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().customerVatNumber));
         statusShowColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().status));
 

@@ -38,7 +38,7 @@ public abstract class ShowRequestMapper {
 
         return new ShowRequestDTO(
                 sr.getId(),
-                sr.getShowRequestIdentifier(),
+                sr.getShowRequestIdentifier() != null ? sr.getShowRequestIdentifier().toString() : null,
                 vatStr,
                 drones,
                 dur,

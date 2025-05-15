@@ -33,6 +33,30 @@ public class CreateShowRequestGUI {
 
     public void initialize() {
         showRequestController = new ShowRequestController();
+        updateNewFigureFields();
+        updateExclusivityField();
+
+        // Listener para hasNewFigureCheckBox
+        hasNewFigureCheckBox.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> {
+            updateNewFigureFields();
+        });
+
+        // Listener para figureExclusiveCheckBox
+        figureExclusiveCheckBox.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> {
+            updateExclusivityField();
+        });
+    }
+
+    private void updateNewFigureFields() {
+        boolean enabled = hasNewFigureCheckBox.isSelected();
+        figureExclusiveCheckBox.setDisable(!enabled);
+        exclusivityDurationField.setDisable(!enabled || !figureExclusiveCheckBox.isSelected());
+        newFigureDescriptionField.setDisable(!enabled);
+    }
+
+    private void updateExclusivityField() {
+        boolean exclusiveChecked = figureExclusiveCheckBox.isSelected();
+        exclusivityDurationField.setDisable(!exclusiveChecked || !hasNewFigureCheckBox.isSelected());
     }
 
     @FXML

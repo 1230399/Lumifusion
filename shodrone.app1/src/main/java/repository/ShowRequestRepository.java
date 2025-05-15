@@ -56,6 +56,20 @@ public class ShowRequestRepository implements Repository<ShowRequest, Long> {
         }
     }
 
+    public int getNextOrderNumberForYear(int year) {
+        try {
+            TypedQuery<Long> query = entityManager.createQuery(
+                    "SELECT COUNT(sr) FROM ShowRequest sr WHERE FUNCTION('YEAR', sr.schedule.date) = :year", Long.class);
+            query.setParameter("year", year);
+            Long count = query.getSingleResult();
+            return count.intValue() + 1;
+        } catch (Exception e) {
+            NotificationService.error("Erro ao contar ShowRequests do ano: " + e.getMessage());
+            return 1;  // fallback a 1
+        }
+    }
+
+
     @Override
     public void save(ShowRequest entity) {
         try {

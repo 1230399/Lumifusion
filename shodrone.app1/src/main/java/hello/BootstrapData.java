@@ -11,6 +11,7 @@ import domain.figureCategory.Category;
 import domain.figureCategory.Designation;
 import domain.users.Role;
 import domainDTO.CustomerDTO;
+import domainDTO.ShowRequestDTO;
 import factory.DomainFactory;
 import repository.CustomerRepository;
 
@@ -35,6 +36,7 @@ public abstract class BootstrapData {
         addDrones();
         addCategories();
         addFigures();
+        addShowRequests();
     }
 
 
@@ -157,11 +159,60 @@ public abstract class BootstrapData {
                 });
     }
 
-    // protected static void addShowRequests() {
-    //   boolean success1= showRequestController.registerShowRequest();
+    protected static void addShowRequests() {
+        ShowRequestDTO show1 = new ShowRequestDTO(
+                null,
+                null,
+                "PT123456789",
+                5,
+                60,
+                "2025-06-01T20:00",
+                "38.736946,-9.142685",
+                "Show de aniversário com drones coloridos",
+                null,
+                false,
+                null,
+                null,
+                null
+        );
 
+        ShowRequestDTO show2 = new ShowRequestDTO(
+                null,
+                null,
+                "ES987654321",
+                10,
+                90,
+                "2025-07-15T21:30",
+                "40.416775,-3.703790",
+                "Show corporativo com coreografia de drones",
+                null,
+                true,
+                true,
+                7,                  // exclusivityDuration em dias
+                "Figura exclusiva com tema de logotipo da empresa"
+        );
 
-    // }
+        ShowRequestDTO show3 = new ShowRequestDTO(
+                null,
+                null,
+                "PT123456789",
+                3,
+                45,
+                "2025-08-20T19:00",
+                "41.157944,-8.629105",
+                "Show de formatura com drones e música",
+                null,
+                false,
+                null,
+                null,
+                null
+        );
+
+        showRequestController.registerShowRequest(show1);
+        showRequestController.registerShowRequest(show2);
+        showRequestController.registerShowRequest(show3);
+    }
+
 
     // 2. Modify the BootstrapData.java to check for successful customer creation
     protected static void addCostumsAdnReps() {
@@ -187,6 +238,17 @@ public abstract class BootstrapData {
                 "Empresa",
                 "Beta");
 
+        boolean success3 = customerController.createCostumer(TypeCostumer.REGULAR,
+                StatusCostumer.CREATED,
+                "FR112233445",
+                "10 Rue de Paris",
+                "Paris",
+                "France",
+                "75001",
+                "933344455",
+                "Empresa",
+                "Gamma");
+
         //System.out.println("Customer 1 creation success: " + success1);
         //System.out.println("Customer 2 creation success: " + success2);
 
@@ -201,6 +263,12 @@ public abstract class BootstrapData {
                 customerController.addCostumerRepresentative(customers.get(1).internID,
                         "Ana", "Meireles", "Cordenadora", "ana@gmail.com", "902836478", "AnaM233!!");
             }
+
+            if (customers.size() > 2) {
+                customerController.addCostumerRepresentative(customers.get(2).internID,
+                        "Louis", "Dupont", "Manager", "louis.dupont@gmail.com", "933344455", "LouisD2025!");
+            }
+
         } else {
             System.out.println("No customers were created, cannot add representatives.");
         }

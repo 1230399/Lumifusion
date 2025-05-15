@@ -56,7 +56,7 @@ public class ShowRequestController {
             ShowRequest sr = ShowRequest.createShowRequest(
                     vat,
                     customerRepo,
-                    UUID.randomUUID().toString(),
+                    showReqRepo,
                     nod,
                     dur,
                     sched,

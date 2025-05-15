@@ -6,6 +6,7 @@ import domain.costumer.VatNumber;
 import domain.valueObjects.*;
 import jakarta.persistence.*;
 import repository.CustomerRepository;
+import repository.ShowRequestRepository;
 
 import java.util.Objects;
 
@@ -19,8 +20,8 @@ public class ShowRequest {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true, nullable = false)
-    private String showRequestIdentifier;
+    @Embedded
+    private ShowRequestIdentifier showRequestIdentifier;
 
     @ManyToOne(optional = false)
     private Customer customer;
@@ -68,7 +69,7 @@ public class ShowRequest {
     }
 
 
-    private ShowRequest(String showRequestIdentifier,
+    private ShowRequest(ShowRequestIdentifier showRequestIdentifier,
                         Customer customer,
                         NumberOfDrones numberOfDrones,
                         Duration duration,
@@ -98,7 +99,6 @@ public class ShowRequest {
      *
      * @param vatNumber The VAT number of the customer
      * @param customerRepository Repository to fetch the customer
-     * @param showRequestIdentifier Unique identifier for the request
      * @param numberOfDrones Number of drones
      * @param duration Duration of the show
      * @param schedule Schedule of the show
@@ -113,7 +113,7 @@ public class ShowRequest {
     public static ShowRequest createShowRequest(
             VatNumber vatNumber,
             CustomerRepository customerRepository,
-            String showRequestIdentifier,
+            ShowRequestRepository showRequestRepository,
             NumberOfDrones numberOfDrones,
             Duration duration,
             Schedule schedule,
@@ -132,8 +132,13 @@ public class ShowRequest {
             throw new IllegalStateException("Customer is not in CREATED status");
         }
 
+        int currentYear = java.time.Year.now().getValue();
+        int orderNumber = showRequestRepository.getNextOrderNumberForYear(currentYear);
+
+        ShowRequestIdentifier id = ShowRequestIdentifier.generateCustomIdentifier(orderNumber, currentYear);
+
         return new ShowRequest(
-                showRequestIdentifier,
+                id,
                 customer,
                 numberOfDrones,
                 duration,
@@ -155,11 +160,11 @@ public class ShowRequest {
         this.id = id;
     }
 
-    public String getShowRequestIdentifier() {
+    public ShowRequestIdentifier getShowRequestIdentifier() {
         return showRequestIdentifier;
     }
 
-    public void setShowRequestIdentifier(String showRequestIdentifier) {
+    public void setShowRequestIdentifier(ShowRequestIdentifier showRequestIdentifier) {
         this.showRequestIdentifier = showRequestIdentifier;
     }
 
@@ -250,11 +255,14 @@ public class ShowRequest {
     public void setNewFigureDescription(Description newFigureDescription) {
         this.newFigureDescription = newFigureDescription;
     }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
+
         ShowRequest that = (ShowRequest) o;
+
         return Objects.equals(id, that.id) ||
                 Objects.equals(showRequestIdentifier, that.showRequestIdentifier);
     }
