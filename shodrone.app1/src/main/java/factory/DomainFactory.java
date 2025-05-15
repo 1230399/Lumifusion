@@ -398,31 +398,16 @@ public abstract class DomainFactory {
             Schedule scheduleObj = new Schedule(schedule, hours);
             Geolocation geolocationObj = new Geolocation(latitude, longitude);
             Description descriptionObj = new Description(description);
+
+            ExclusivityDuration exclusDurationObj = exclusivityDuration != null ? new ExclusivityDuration(exclusivityDuration) : null;
+            Description newDescriptionObj = newFigureDescription != null && !newFigureDescription.isBlank() ? new Description(newFigureDescription) : null;
+
             ShowRequestIdentifier i = ShowRequestIdentifier.generateCustomIdentifier(order, schedule.getYear());
 
-            // Inicializar como null
-            ExclusivityDuration exclusDurationObj = null;
-            Description newDescriptionObj = null;
-
-            if (!hasNewFigure) {
-                figureExclusive = false;
-            } else {
-                if (newFigureDescription == null || newFigureDescription.trim().isEmpty()) {
-                    throw new IllegalArgumentException("New figure is selected, but description is missing.");
-                }
-                newDescriptionObj = new Description(newFigureDescription);
-
-                if (figureExclusive) {
-                    if (exclusivityDuration == null) {
-                        throw new IllegalArgumentException("Figure is exclusive but exclusivity duration is missing.");
-                    }
-                    exclusDurationObj = new ExclusivityDuration(exclusivityDuration);
-                }
-            }
-
-            return new ShowRequest(i, customer, numberOfDrone, durationObj, scheduleObj,
-                    geolocationObj, descriptionObj, hasNewFigure, figureExclusive,
-                    exclusDurationObj, newDescriptionObj);
+            return new ShowRequest(
+                    i, customer, numberOfDrone, durationObj, scheduleObj, geolocationObj,
+                    descriptionObj, hasNewFigure, figureExclusive, exclusDurationObj, newDescriptionObj
+            );
 
         } catch (Exception e) {
             NotificationService.error("Error creating show request: " + e.getMessage());

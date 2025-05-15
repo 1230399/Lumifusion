@@ -80,6 +80,24 @@ public class ShowRequest {
                        Boolean figureExclusive,
                        ExclusivityDuration exclusivityDuration,
                        Description newFigureDescription) {
+
+        if (!hasNewFigure) {
+            if (figureExclusive != null && figureExclusive) {
+                throw new IllegalArgumentException("Figure exclusivity cannot be set when no new figure exists.");
+            }
+            if (exclusivityDuration != null || newFigureDescription != null) {
+                throw new IllegalArgumentException("Exclusivity duration and new figure description must be null when hasNewFigure is false.");
+            }
+        } else {
+            if (newFigureDescription == null || newFigureDescription.toString().trim().isEmpty()) {
+                throw new IllegalArgumentException("New figure is selected, but description is missing.");
+            }
+            if (figureExclusive != null && figureExclusive && exclusivityDuration == null) {
+                throw new IllegalArgumentException("Figure is exclusive but exclusivity duration is missing.");
+            }
+        }
+
+
         this.showRequestIdentifier = showRequestIdentifier;
         this.customer = customer;
         this.numberOfDrones = numberOfDrones;
