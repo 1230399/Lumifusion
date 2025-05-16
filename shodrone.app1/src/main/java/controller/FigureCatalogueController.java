@@ -1,12 +1,11 @@
 package controller;
 
-import domain.catalogue.Figure;
-import domain.catalogue.FigureStyle;
-import domain.catalogue.FigureType;
-import domain.catalogue.Status;
+import domain.catalogue.*;
 import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.figureCategory.Category;
+import domain.valueObjects.Description;
+import domain.valueObjects.Duration;
 import domainDTO.CategoryDTO;
 import domainDTO.FigureDTO;
 import domainDTO.mapper.FigureMapper;
@@ -166,38 +165,73 @@ public class FigureCatalogueController {
                 .toLowerCase();            // Case insensitive
     }
     /**
-     * Updates an existing figure in the catalogue.
+     * Updates an existing figure in the catalogue by its ID.
      *
-     * @param updatedFigure the figure with updated information
+     * @param idString       the ID of the figure to update
+     * @param strVersion     the updated version
+     * @param strStyle       the updated style as a string
+     * @param strType        the updated type as a string
+     * @param strDescription the updated description
+     * @param strDuration    the updated duration as a string
+     * @param strDslCode     the updated DSL code
+     * @param strDslVersion  the updated DSL version
+     * @param listCategoryIDs the updated list of category IDs as strings
      * @return true if the update was successful, false otherwise
      */
-    public boolean updateFigure(Figure updatedFigure) {
+    public boolean updateFigure(String idString, String strVersion, String strStyle, String strType, String strDescription, String strDuration, String strDslCode, String strDslVersion, List<String> listCategoryIDs) {
         try {
-            // Retrieve the existing figure by its ID
-            Figure existingFigure = figureRepository.findById(updatedFigure.getInternID());
+            // Parse the ID and find the existing figure
+            Long figureId = Long.parseLong(idString);
+            Figure existingFigure = figureRepository.findById(figureId);
+
             if (existingFigure == null) {
-                // Figure not found
+                NotificationService.error("Figure with ID " + idString + " not found.");
                 return false;
             }
 
+            // Convert style and type from strings to enums
+            FigureStyle figureStyle = FigureStyle.valueOf(strStyle.toUpperCase());
+            FigureType figureType = FigureType.valueOf(strType.toUpperCase());
+
+            // Convert duration from string to integer
+            double intDuration = Double.parseDouble(strDuration);
+
+            // Convert category IDs from strings to Category objects
+            List<Category> categories = new ArrayList<>();
+            for (String categoryID : listCategoryIDs) {
+                Long categoryId = Long.parseLong(categoryID);
+                Category category = figureCategoryRepository.findById(categoryId);
+                if (category != null) {
+                    categories.add(category);
+                } else {
+                    NotificationService.warning("Category with ID " + categoryID + " not found.");
+                }
+            }
 
             // Update the fields of the existing figure
-            existingFigure.setCatalogCode(updatedFigure.getCatalogCode());
-            existingFigure.setVersion(updatedFigure.getVersion());
-            existingFigure.setStyle(updatedFigure.getStyle());
-            existingFigure.setType(updatedFigure.getType());
-            existingFigure.setDescription(updatedFigure.getDescription());
-            existingFigure.setDuration(updatedFigure.getDuration());
-            existingFigure.setDslCode(updatedFigure.getDslCode());
-            existingFigure.setDslVersion(updatedFigure.getDslVersion());
-            existingFigure.setCategory(updatedFigure.getCategory());
+            existingFigure.setVersion(new Version(strVersion));
+            existingFigure.setStyle(figureStyle);
+            existingFigure.setType(figureType);
+            existingFigure.setDescription(new Description(strDescription));
+            existingFigure.setDuration(new Duration((int )intDuration));
+            existingFigure.setDslCode(new DSLCode(strDslCode));
+            existingFigure.setDslVersion(new DSLVersion(strDslVersion));
+            existingFigure.setCategory(categories);
 
             // Save the updated figure back to the repository
             figureRepository.save(existingFigure);
             return true;
+        } catch (NumberFormatException e) {
+            NotificationService.error("Invalid format in one of the numeric fields: " + e.getMessage());
+            return false;
+        } catch (IllegalArgumentException e) {
+            NotificationService.error("Invalid value for style or type: " + e.getMessage());
+            return false;
         } catch (Exception e) {
             NotificationService.error(e.getMessage());
             return false;
         }
     }
+
+
 }

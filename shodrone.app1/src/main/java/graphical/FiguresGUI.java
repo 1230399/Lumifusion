@@ -22,6 +22,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
@@ -127,59 +128,20 @@ public class FiguresGUI implements Initializable {
     void addNewFigureAction(ActionEvent event) throws IOException {
         GlobalGUIController.openNewScene(FileLocs.ADD_FIGURE, "Create New Figure");
         refreshFigureTable();
-        /*
-        FigureDTO selectedFigure = figuresTable.getSelectionModel().getSelectedItem();
-
-        try {
-            // Recolher dados dos campos de entrada
-            String catalogCode = selectedFigure.catalogCode;
-            String version = selectedFigure.version;
-            String style = selectedFigure.style;
-            String type = selectedFigure.type;
-            String description = selectedFigure.description;
-            int duration =  (int) selectedFigure.duration;
-            String dslCode = selectedFigure.dslCode;
-            String dslVersion = selectedFigure.dslVersion;
-            List<CategoryDTO> categories = selectedFigure.category;
-
-
-            // Validar campos obrigatórios
-            if (catalogCode.isEmpty() || version.isEmpty() || style == null || type == null || description.isEmpty() || dslCode.isEmpty() || dslVersion.isEmpty()) {
-                NotificationService.error("Por favor, preencha todos os campos obrigatórios.");
-                return;
-            }
-
-            // Criar a figura
-            boolean success = catalogueController.createFigure(
-                    catalogCode,
-                    version,
-                     style,
-                    type,
-                    description,
-                    duration,
-                    dslCode,
-                    dslVersion,
-                    categories,
-                    null
-            );
-
-            if (success) {
-                NotificationService.info("Figura adicionada com sucesso.");
-                // Opcional: limpar campos ou atualizar a interface
-            } else {
-                NotificationService.error("Falha ao adicionar a figura.");
-            }
-        } catch (NumberFormatException e) {
-            NotificationService.error("A duração deve ser um número válido.");
-        } catch (Exception e) {
-            NotificationService.error("Ocorreu um erro: " + e.getMessage());
-        }*/
     }
 
 
     @FXML
-    void editFigureAction(ActionEvent event) {
+    void editFigureAction(ActionEvent event) throws IOException {
+        FigureDTO selectedFigure = figuresTable.getSelectionModel().getSelectedItem();
+        if (selectedFigure == null) {
+            NotificationService.warning("Please select a figure to edit.");
+            return;
+        }
 
+        EditFigureGUI.setFigureToEdit(selectedFigure);
+        GlobalGUIController.openNewScene(FileLocs.EDIT_FIGURE, "Edit Figure");
+        refreshFigureTable();
     }
 
     @FXML
