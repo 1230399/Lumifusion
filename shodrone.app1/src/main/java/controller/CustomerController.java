@@ -229,4 +229,22 @@ public class CustomerController {
     public boolean verifyEmail(String text) {
         return userRepository.findAll().stream().anyMatch(user -> user.getEmail().getEmail().equals(text));
     }
+
+    public void deleteCustomer(Long internID) {
+        Customer c = customerRepository.findById(internID);
+        if (c == null) {
+            NotificationService.error("Customer not found");
+            return;
+        }
+
+        try {
+            c.removeCustomer(StatusCostumer.DELETED);
+            customerRepository.update(c);
+
+
+        } catch (Exception e) {
+            NotificationService.error(e.getMessage());
+        }
+    }
+
 }

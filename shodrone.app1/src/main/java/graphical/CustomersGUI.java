@@ -182,6 +182,11 @@ public class CustomersGUI {
 
     @FXML
     void removeCostumerAction(ActionEvent event) throws IOException {
+        CustomerDTO selected = customersTable.getSelectionModel().getSelectedItem();
+        if (selected == null) return;
+        controller.deleteCustomer(selected.internID);
+        loadCustomers();
+
     }
 
     @FXML

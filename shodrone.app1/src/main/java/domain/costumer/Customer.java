@@ -143,4 +143,8 @@ public class Customer {
     public TypeCostumer getType() {
         return type;
     }
+
+    public void removeCustomer(StatusCostumer statusCostumer) {
+        this.status = statusCostumer;
+    }
 }
