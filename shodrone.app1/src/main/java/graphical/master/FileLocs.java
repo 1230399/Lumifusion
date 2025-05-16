@@ -16,9 +16,8 @@ public enum FileLocs {
     ADD_SHOW_REQUEST("/GUI/addShowRequest-view.fxml", 537, 572),
     EDIT_SHOW_REQUEST("/GUI/editShowRequest-view.fxml", 600, 600),
     FIGURE("/GUI/main-figure-view.fxml", 1202, 727),
-    ADD_CATEGORY("/GUI/addCategory-view.fxml", 430, 189);
-
-
+    ADD_CATEGORY("/GUI/addCategory-view.fxml", 430, 189),
+    ADD_FIGURE("/GUI/addFigure-view.fxml", 417, 628);
 
     private final String path;
     private final int i1;

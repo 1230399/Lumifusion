@@ -71,3 +71,16 @@
 .text-area:focused {
     -fx-border-color: rgba(29, 67, 132, 255);
 }
+
+/* ChoiceBoxes */
+.choice-box {
+    -fx-border-color: rgba(0, 114, 186, 255);
+    -fx-background-color: white;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 3px 8px;
+}
+
+.choice-box:focused {
+    -fx-border-color: rgba(29, 67, 132, 255);
+}

@@ -124,7 +124,10 @@ public class FiguresGUI implements Initializable {
 
 
     @FXML
-    void addNewFigureAction(ActionEvent event) {/*
+    void addNewFigureAction(ActionEvent event) throws IOException {
+        GlobalGUIController.openNewScene(FileLocs.ADD_FIGURE, "Create New Figure");
+        refreshFigureTable();
+        /*
         FigureDTO selectedFigure = figuresTable.getSelectionModel().getSelectedItem();
 
         try {
