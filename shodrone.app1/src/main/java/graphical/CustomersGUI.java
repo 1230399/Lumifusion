@@ -295,6 +295,7 @@ public class CustomersGUI {
 
             if (selected) {
                 loadRepresentativesForCustomer(newVal);
+                if(controller.verifyIdValidity(newVal.internID)) addRep.setDisable(true);
             } else {
                 repsTable.getItems().clear();
             }

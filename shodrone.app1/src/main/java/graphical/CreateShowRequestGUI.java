@@ -58,10 +58,7 @@ public class CreateShowRequestGUI {
     public void initialize() {
         showRequestController = new ShowRequestController();
         customerController = new CustomerController();
-        List<CustomerDTO> list = customerController.getAllCostumers()
-                .stream()
-                .filter(c -> "CREATED".equalsIgnoreCase(c.status))
-                .toList();
+        List<CustomerDTO> list = customerController.getAllValidCostumers();
         ObservableList<CustomerDTO> customersObservable = FXCollections.observableArrayList(list);
         comboCustomer.setItems(customersObservable);
 

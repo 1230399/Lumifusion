@@ -16,6 +16,7 @@ import repository.CustomerRepository;
 import repository.UserRepository;
 import utils.NotificationService;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -98,6 +99,31 @@ public class CustomerController {
      */
     public List<CustomerDTO> getAllCostumers() {
         return CustomerMapper.toDTOList(customerRepository.findAll());
+    }
+
+    /**
+     * Gets all valid customers as DTOs.
+     *
+     * @return list of CustomerDTO
+     */
+    public List<CustomerDTO> getAllValidCostumers() {
+        List<Customer> active = new ArrayList<>();
+        for (Customer customer : customerRepository.findAll()) {
+            if (customer.getStatus() == StatusCostumer.CREATED) {
+                active.add(customer);
+            }
+        }
+        return CustomerMapper.toDTOList(active);
+    }
+
+    /**
+     * Verifies if the customer is enabled.
+     *
+     * @return boolean of status Customer
+     */
+    public boolean verifyIdValidity(Long id) {
+        Customer customer = customerRepository.findById(id);
+        return customer.getStatus() == StatusCostumer.DELETED || customer.getStatus() == StatusCostumer.INFRINGEMENT;
     }
 
     /**
