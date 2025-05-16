@@ -43,7 +43,8 @@ public class EditShowRequestGUI {
     @FXML
     private TextArea newFigureDescriptionField;
 
-    private ShowRequestDTO currentShowRequest;
+    private static ShowRequestDTO currentShowRequest = null;
+
 
     @FXML
     private void initialize() {
@@ -63,6 +64,7 @@ public class EditShowRequestGUI {
         figureExclusiveCheckBox.selectedProperty().addListener((obs, o, n) -> updateExclusivityFieldsVisibility());
         lifetimeExclusivityCheckBox.selectedProperty().addListener((obs, o, n) -> updateExclusivityFieldsVisibility());
         updateExclusivityFieldsVisibility();
+        loadShowRequest();
     }
 
     @FXML
@@ -70,6 +72,9 @@ public class EditShowRequestGUI {
         ((Stage) numberOfDronesField.getScene().getWindow()).close();
     }
 
+    public static void setShowRequestDTO(ShowRequestDTO showRequestDTO) {
+        EditShowRequestGUI.currentShowRequest = showRequestDTO;
+    }
 
     @FXML
     private void handleSaveAction(ActionEvent event) {
@@ -111,17 +116,16 @@ public class EditShowRequestGUI {
         currentShowRequest.newFigureDescription = newFigureDescriptionField.getText();
     }
 
-    public void loadShowRequest(ShowRequestDTO dto) {
-        if (dto == null) return;
-        currentShowRequest = dto;
+    public void loadShowRequest() {
+        if (currentShowRequest == null) return;
 
         // Preenche número de drones e duração (primitivos)
-        numberOfDronesField.setText(String.valueOf(dto.numberOfDrones));
-        durationField.setText(String.valueOf(dto.duration));
+        numberOfDronesField.setText(String.valueOf(currentShowRequest.numberOfDrones));
+        durationField.setText(String.valueOf(currentShowRequest.duration));
 
         // Localização
-        if (dto.location != null && !dto.location.isBlank()) {
-            String loc = dto.location.trim();
+        if (currentShowRequest.location != null && !currentShowRequest.location.isBlank()) {
+            String loc = currentShowRequest.location.trim();
             String latitude = "";
             String longitude = "";
 
@@ -155,16 +159,16 @@ public class EditShowRequestGUI {
 
 
         // Status
-        if (dto.status != null) {
+        if (currentShowRequest.status != null) {
             try {
-                statusComboBox.setValue(Status.valueOf(dto.status));
+                statusComboBox.setValue(Status.valueOf(currentShowRequest.status));
             } catch (IllegalArgumentException ignored) {
             }
         }
 
         // Data e hora do agendamento
-        if (dto.schedule != null && !dto.schedule.isBlank()) {
-            String sched = dto.schedule.trim();
+        if (currentShowRequest.schedule != null && !currentShowRequest.schedule.isBlank()) {
+            String sched = currentShowRequest.schedule.trim();
             // Tenta ISO completo
             try {
                 LocalDateTime dt = LocalDateTime.parse(sched, DateTimeFormatter.ISO_LOCAL_DATE_TIME);
@@ -185,12 +189,12 @@ public class EditShowRequestGUI {
         }
 
         // Demais campos
-        descriptionText.setText(dto.description != null ? dto.description : "");
-        hasNewFigureCheckBox.setSelected(dto.hasNewFigure);
-        figureExclusiveCheckBox.setSelected(dto.figureExclusive);
-        lifetimeExclusivityCheckBox.setSelected(dto.lifetimeExclusivity);
-        exclusivityEndDateField.setValue(dto.exclusivityEndDate);
-        newFigureDescriptionField.setText(dto.newFigureDescription != null ? dto.newFigureDescription : "");
+        descriptionText.setText(currentShowRequest.description != null ? currentShowRequest.description : "");
+        hasNewFigureCheckBox.setSelected(currentShowRequest.hasNewFigure);
+        figureExclusiveCheckBox.setSelected(currentShowRequest.figureExclusive);
+        lifetimeExclusivityCheckBox.setSelected(currentShowRequest.lifetimeExclusivity);
+        exclusivityEndDateField.setValue(currentShowRequest.exclusivityEndDate);
+        newFigureDescriptionField.setText(currentShowRequest.newFigureDescription != null ? currentShowRequest.newFigureDescription : "");
 
         updateExclusivityFieldsVisibility();
     }

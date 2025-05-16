@@ -165,7 +165,7 @@ public class ShowsGUI implements Initializable {
     }
 
     @FXML
-    void editAction(ActionEvent event) {
+    void editAction(ActionEvent event) throws IOException {
         ShowRequestDTO selectedShow = tableShows.getSelectionModel().getSelectedItem();
 
         if (selectedShow == null) {
@@ -176,45 +176,11 @@ public class ShowsGUI implements Initializable {
             alert.showAndWait();
             return;
         }
+        EditShowRequestGUI.setShowRequestDTO(selectedShow);
+        GlobalGUIController.openNewScene(FileLocs.EDIT_SHOW_REQUEST, "Edit Show Request "+selectedShow.showRequestIdentifier);
 
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(FileLocs.EDIT_SHOW_REQUEST.getPath()));
-            Parent root = loader.load();
-
-            EditShowRequestGUI editController = loader.getController();
-            editController.loadShowRequest(selectedShow);
-
-            Stage editStage = new Stage();
-            editStage.setTitle("Edit Show Request");
-            editStage.setResizable(false);
-            editStage.initOwner(tableShows.getScene().getWindow());
-            editStage.initModality(Modality.WINDOW_MODAL);
-
-            editStage.getIcons().add(
-                    new javafx.scene.image.Image(
-                            GlobalGUIController.class.getResourceAsStream("/GUI/icons/Prancheta 8.png")
-                    )
-            );
-
-            Scene scene = new Scene(root,
-                    FileLocs.EDIT_SHOW_REQUEST.getI1(),
-                    FileLocs.EDIT_SHOW_REQUEST.getI2()
-            );
-            editStage.setScene(scene);
-            editStage.showAndWait();
-
-            loadShowRequests();
-
-        } catch (IOException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText("Could not open the edit window.");
-            alert.setContentText(e.getMessage());
-            alert.showAndWait();
-        }
+        loadShowRequests();
     }
-
-
 
 
     @FXML
