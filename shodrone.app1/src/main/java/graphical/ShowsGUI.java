@@ -130,8 +130,32 @@ public class ShowsGUI implements Initializable {
 
     @FXML
     void searchBarAction(ActionEvent event) {
+        String query = searchBar.getText().trim().toLowerCase();
+        if (query.isEmpty()) {
+            loadShowRequests();
+            return;
+        }
 
+        List<ShowRequestDTO> allShows = showRequestController.getAllShowRequests();
+
+        List<ShowRequestDTO> filteredShows = allShows.stream()
+                .filter(show -> {
+                    String vat = show.customerVatNumber;
+                    Long customerId = customerController.findCustomerByVat(vat);
+                    if (customerId != null) {
+                        CustomerDTO customer = customerController.findCustomerByID(customerId);
+                        if (customer != null && customer.name.toLowerCase().contains(query)) {
+                            return true;
+                        }
+                    }
+                    return false;
+                })
+                .toList();
+
+        ObservableList<ShowRequestDTO> observableShows = FXCollections.observableArrayList(filteredShows);
+        tableShows.setItems(observableShows);
     }
+
 
     @FXML
     void editAction(ActionEvent event) {

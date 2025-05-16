@@ -39,7 +39,7 @@ public abstract class BootstrapData {
         addDrones();
         addCategories();
         addFigures();
-        //addShowRequests();
+        addShowRequests();
     }
 
 
@@ -162,14 +162,14 @@ public abstract class BootstrapData {
                 });
     }
 
-    /*protected static void addShowRequests() {
+    protected static void addShowRequests() {
         List<CustomerDTO> customers = customerController.getAllCostumers();
         if (customers.isEmpty()) {
             System.out.println("Não há clientes disponíveis para criar pedidos de shows.");
             return;
         }
 
-        // Show 1 - Aniversário
+        // Show 1 - Aniversário (hasNewFigure=true, figureExclusive=false)
         LocalDate showDate1 = LocalDate.of(2025, 7, 25);
         LocalTime showTime1 = LocalTime.of(19, 0);
         boolean show1 = showRequestController.registerShowRequest(
@@ -181,17 +181,18 @@ public abstract class BootstrapData {
                 38.7223,
                 -9.1393,
                 "Show de aniversário com drones coloridos",
-                true,
-                false,
-                null,
+                true,               // hasNewFigure
+                false,              // figureExclusive
+                false,              // lifetimeExclusivity (não usado, mas precisa informar)
+                null,               // exclusivityEndDate
                 "Formação em formato de bolo de aniversário com velas"
         );
 
-        // Show 2 - Formatura
+        // Show 2 - Formatura (sem nova figura)
         LocalDate showDate2 = LocalDate.of(2025, 8, 15);
         LocalTime showTime2 = LocalTime.of(20, 30);
         boolean show2 = showRequestController.registerShowRequest(
-                customers.get(0).internID,
+                customers.get(2).internID,
                 20,
                 45,
                 showDate2,
@@ -199,17 +200,18 @@ public abstract class BootstrapData {
                 38.7139,
                 -9.1394,
                 "Show de formatura para Universidade de Lisboa",
-                false,
-                false,
-                null,
-                null
+                false,              // hasNewFigure
+                false,               // figureExclusive
+                false,              // lifetimeExclusivity
+                null,               // exclusivityEndDate
+                null                // newFigureDescription
         );
 
-        // Show 3 - Evento Corporativo
+        // Show 3 - Evento Corporativo (hasNewFigure=true, figureExclusive=true, lifetimeExclusivity=false, com exclusivityEndDate)
         LocalDate showDate3 = LocalDate.of(2025, 9, 10);
         LocalTime showTime3 = LocalTime.of(21, 0);
         boolean show3 = showRequestController.registerShowRequest(
-                customers.get(1).internID,
+                customers.get(0).internID,
                 30,
                 60,
                 showDate3,
@@ -217,13 +219,14 @@ public abstract class BootstrapData {
                 38.7369,
                 -9.1425,
                 "Lançamento de produto com drones luminosos",
-                true,
-                true,
-                180,
+                true,               // hasNewFigure
+                true,               // figureExclusive
+                false,              // lifetimeExclusivity
+                LocalDate.of(2026, 3, 10), // exclusivityEndDate (exemplo de data)
                 "Logo da empresa Alpha em 3D com efeitos de transição"
         );
 
-        // Show 4 - Casamento
+        // Show 4 - Casamento (hasNewFigure=true, figureExclusive=false)
         LocalDate showDate4 = LocalDate.of(2025, 10, 5);
         LocalTime showTime4 = LocalTime.of(20, 0);
         boolean show4 = showRequestController.registerShowRequest(
@@ -237,15 +240,16 @@ public abstract class BootstrapData {
                 "Show para celebração de casamento na praia",
                 true,
                 false,
+                false,
                 null,
                 "Corações entrelaçados com efeito cascata de estrelas"
         );
 
-        // Show 5 - Festival de Música
+        // Show 5 - Festival de Música (hasNewFigure=true, figureExclusive=true, lifetimeExclusivity=true, sem exclusivityEndDate)
         LocalDate showDate5 = LocalDate.of(2025, 7, 15);
         LocalTime showTime5 = LocalTime.of(22, 30);
         boolean show5 = showRequestController.registerShowRequest(
-                customers.get(1).internID,
+                customers.get(0).internID,
                 40,
                 90,
                 showDate5,
@@ -255,11 +259,12 @@ public abstract class BootstrapData {
                 "Show para encerramento de festival de verão",
                 true,
                 true,
-                120,
+                true,   // lifetimeExclusivity = true
+                null,   // exclusivityEndDate deve ser null
                 "Notas musicais animadas que se transformam em ondas sonoras"
         );
 
-        // Show 6 - Inauguração de Edifício
+        // Show 6 - Inauguração de Edifício (sem nova figura)
         LocalDate showDate6 = LocalDate.of(2025, 11, 20);
         LocalTime showTime6 = LocalTime.of(18, 45);
         boolean show6 = showRequestController.registerShowRequest(
@@ -270,13 +275,15 @@ public abstract class BootstrapData {
                 showTime6,
                 38.7382,
                 -9.1545,
-                "Inauguração do novo edifício da empresa Beta",
+                "Inauguração do novo edifício da empresa",
+                false,
                 false,
                 false,
                 null,
                 null
         );
-    }*/
+    }
+
 
 
     // 2. Modify the BootstrapData.java to check for successful customer creation
