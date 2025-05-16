@@ -39,10 +39,9 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
 import java.net.URL;
+import java.text.Normalizer;
+import java.util.*;
 import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.ResourceBundle;
 import java.util.stream.Collectors;
 
 public class FiguresGUI implements Initializable {
@@ -158,33 +157,41 @@ public class FiguresGUI implements Initializable {
             return;
         }
 
-        boolean success = catalogueController.decommissionFigure(selectedFigure.internID);
-        if (success) {
-            NotificationService.info("Figure removed successfully.");
-            refreshFigureTable();
-        } else {
-            NotificationService.error("Failed to remove figure.");
+        // Confirmação para remoção (opcional, mas recomendado)
+        Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmationAlert.setTitle("Confirm Removal");
+        confirmationAlert.setHeaderText(null);
+        confirmationAlert.setContentText("Are you sure you want to remove the selected figure?");
+        Optional<ButtonType> result = confirmationAlert.showAndWait();
+
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            boolean success = catalogueController.decommissionFigure(selectedFigure.internID);
+            if (success) {
+                // Remove da tabela visual imediatamente
+                figuresTable.getItems().remove(selectedFigure);
+                NotificationService.info("Figure removed successfully.");
+                // Opcional: atualizar labels ou limpar seleção
+                clearDurationLabel();
+            } else {
+                NotificationService.error("Failed to remove figure.");
+            }
         }
     }
+
 
     private void refreshFigureTable() {
         FigureCatalogueController controller = new FigureCatalogueController();
         List<FigureDTO> reps = controller.getFigureCatalogue();
+
         figuresTable.getItems().clear();
         figuresTable.getItems().setAll(reps);
+        figureList = FXCollections.observableArrayList(reps);
     }
+
 
     @FXML
     void searchBarAction(ActionEvent event) {
-        String keyword = searchBar.getText();
-        List<FigureDTO> results = catalogueController.searchFigure(null, keyword);
-
-        if (results.isEmpty()) {
-            NotificationService.info("No figures found matching the keyword.");
-        } else {
-            figureList = FXCollections.observableArrayList(results);
-            figuresTable.setItems((ObservableList<FigureDTO>) figureList);
-        }
+        searchFigure();
     }
 
     @FXML
@@ -481,7 +488,6 @@ public class FiguresGUI implements Initializable {
     }
 
 
-    private JPanel detailsPanel; // Painel onde estarão as labels
 
     private void updateDurationLabel(FigureDTO figure) {
         if (figure != null) {
@@ -503,13 +509,69 @@ public class FiguresGUI implements Initializable {
         }
     }
 
-
-
-
-
-
     private void clearDurationLabel() {
         durationLabel.setText("No figure selected");
+    }
+
+
+
+    private String normalize(String text) {
+        String temp = Normalizer.normalize(text, Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "")   // remove os diacríticos (acentos)
+                .replace("ç", "c")
+                .replace("Ç", "C");
+
+        // Passo 2: deixar só letras, números e vírgulas
+        // Remove tudo que não for a-z, A-Z, 0-9 ou vírgula
+        return temp.replaceAll("[^a-zA-Z0-9,]", "").toLowerCase();
+    }
+
+    private void searchFigure() {
+        String keyword = searchBar.getText().toLowerCase().trim();
+
+        if (keyword.isEmpty()) {
+            ObservableList<FigureDTO> allFigures = FXCollections.observableArrayList(figureList);
+            figuresTable.setItems(allFigures);
+            return;
+        }
+
+        // Divide em palavras pela vírgula (que é mantida na normalize)
+        List<String> keywords = Arrays.stream(keyword.split(","))
+                .map(String::trim)
+                .map(this::normalize)
+                .filter(s -> !s.isEmpty())
+                .collect(Collectors.toList());
+
+        List<CategoryDTO> matchingCategories = categoryList.stream()
+                .filter(category -> {
+                    String normalizedDesignation = normalize(category.designation);
+                    return keywords.stream().anyMatch(normalizedDesignation::contains);
+                })
+                .collect(Collectors.toList());
+
+        if (matchingCategories.isEmpty()) {
+            NotificationService.info("No categories found matching the keyword.");
+            return;
+        }
+
+        List<FigureDTO> matchingFigures = figureList.stream()
+                .filter(figure -> figure.category.stream()
+                        .anyMatch(category -> matchingCategories.stream()
+                                .anyMatch(matchingCategory -> matchingCategory.internID.equals(category.internID))))
+                .collect(Collectors.toList());
+
+        if (matchingFigures.isEmpty()) {
+            NotificationService.info("No figures found for the given category.");
+            return;
+        }
+
+        ObservableList<FigureDTO> observableResults = FXCollections.observableArrayList(matchingFigures);
+        figuresTable.setItems(observableResults);
+
+        if (!observableResults.isEmpty()) {
+            figuresTable.getSelectionModel().select(0);
+            figuresTable.scrollTo(0);
+        }
     }
 
 
