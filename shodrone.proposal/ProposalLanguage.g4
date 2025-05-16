@@ -1,121 +1,42 @@
 grammar ProposalLanguage;
 
-// Parser Rules
-document
-    : content EOF
-    ;
+proposal: (header | contentBlock | TEXT | NEWLINE)* EOF;
+header: salutation recipientInfo referenceLine titleLine;
 
-content
-    : (placeholder | pageBreak | ANY_TEXT | NEWLINE | ELLIPSIS)+
-    ;
+salutation: TEXT NEWLINE+;
+recipientInfo: (companyInfo | personInfo);
+companyInfo: placeholderLine placeholderLine placeholderLine;
+personInfo: placeholderLine placeholderLine? placeholderLine placeholderLine;
+placeholderLine: PLACEHOLDER NEWLINE;
+referenceLine: ('Referência' | 'Reference') WS* PLACEHOLDER WS* '/' WS* PLACEHOLDER NEWLINE+;
+titleLine: TITLE NEWLINE+;
 
-placeholder
-    : name
-    | address
-    | vatNumber
-    | proposalNumber
-    | date
-    | link
-    | moneyValue
-    | crmManagerName
-    | gpsCoordinates
-    | time
-    | duration
-    | droneModel
-    | quantity
-    | positionNumber
-    | figureName
-    ;
 
-pageBreak
-    : '[page break]'
-    ;
+contentBlock:
+    paragraph |
+    signature |
+    pageBreak |
+    sectionHeader |
+    infoLine |
+    listHeader |
+    listItem;
 
-name
-    : '[' NAME_CONTENT ']'
-    ;
+paragraph: (TEXT | PLACEHOLDER | WS | NEWLINE)+;
+signature: PLACEHOLDER NEWLINE role NEWLINE+;
+role: 'CRM Manager' | 'Sales Manager';
+pageBreak: '[page break]' NEWLINE+;
+sectionHeader: ('Anexo – Detalhes do Show' | 'Attachment – Show Details') WS* PLACEHOLDER NEWLINE+;
+infoLine: (location | date | time | duration) NEWLINE+;
+location: ('Local de realização –' | 'Location –') WS* PLACEHOLDER;
+date: ('Data –' | 'Date –') WS* PLACEHOLDER;
+time: ('Hora –' | 'Time –') WS* PLACEHOLDER;
+duration: ('Duração –' | 'Duration –') WS* PLACEHOLDER WS* ('minutos' | 'minutes')?;
+listHeader: ('#Lista de drones utilizados' | '#List of used drones' |
+             '#Lista de figuras' | '#List of figures') NEWLINE+;
+listItem: PLACEHOLDER WS* ('–'|'-') WS* PLACEHOLDER WS* ('unidades.' | 'units.')? NEWLINE+;
 
-address
-    : '[' ADDRESS_CONTENT ']'
-    ;
-
-vatNumber
-    : '[' VAT_NUMBER_CONTENT ']'
-    ;
-
-proposalNumber
-    : '[' PROPOSAL_NUMBER_CONTENT ']'
-    ;
-
-date
-    : '[' DATE_CONTENT ']'
-    ;
-
-link
-    : '[' LINK_CONTENT ']'
-    ;
-
-moneyValue
-    : '[' MONEY_CONTENT ']'
-    ;
-
-crmManagerName
-    : '[' CRM_MANAGER_CONTENT ']'
-    ;
-
-gpsCoordinates
-    : '[' GPS_CONTENT ']'
-    ;
-
-time
-    : '[' TIME_CONTENT ']'
-    ;
-
-duration
-    : '[' DURATION_CONTENT ']'
-    ;
-
-droneModel
-    : '[' DRONE_MODEL_CONTENT ']'
-    ;
-
-quantity
-    : '[' QUANTITY_CONTENT ']'
-    ;
-
-positionNumber
-    : '[' POSITION_NUMBER_CONTENT ']'
-    ;
-
-figureName
-    : '[' FIGURE_NAME_CONTENT ']'
-    ;
-
-// Lexer Rules
-NAME_CONTENT : LETTER (LETTER | DIGIT | SPACE | '-')* ;
-ADDRESS_CONTENT : (LETTER | DIGIT | SPACE | '-' | '.')+ ;
-VAT_NUMBER_CONTENT : ('PT')? DIGIT+ ;
-PROPOSAL_NUMBER_CONTENT : 'SR-' [A-Z0-9]{8} ;
-DATE_CONTENT : DIGIT{2} '/' DIGIT{2} '/' DIGIT{4} ;
-LINK_CONTENT : ('www.' | 'http://' | 'https://') (LETTER | DIGIT | '.' | '/' | '-' | '_')+ ;
-MONEY_CONTENT : DIGIT+ ('.' DIGIT+)? ;
-CRM_MANAGER_CONTENT : (LETTER | DIGIT | SPACE | '-' | '.')+ ('CRM Manager')? ;
-GPS_CONTENT : ('-')? DIGIT+ ('.' DIGIT+)? ',' ('-')? DIGIT+ ('.' DIGIT+)? ;
-TIME_CONTENT : DIGIT{2} ':' DIGIT{2} ;
-DURATION_CONTENT : DIGIT+ ;
-DRONE_MODEL_CONTENT : (LETTER | DIGIT | SPACE | '-' | '.')+ ;
-QUANTITY_CONTENT : DIGIT+ ;
-POSITION_NUMBER_CONTENT : DIGIT+ ;
-FIGURE_NAME_CONTENT : 'FG-' [A-Z0-9]{8} ;
-
-ELLIPSIS : '...' ;
-NEWLINE : '\r'? '\n' | '\r' ;
-WS : [ \t]+ -> skip ;
-
-ANY_TEXT : (LETTER | DIGIT | SYMBOL | ACCENTED | SPACE)+ ;
-
-fragment SYMBOL : [.,;:!?"'()\-–—«»@%&$/=+©] ;
-fragment ACCENTED : [áéíóúâêîôûàèìòùãõçÁÉÍÓÚÂÊÎÔÛÀÈÌÒÙÃÕÇ] ;
-fragment LETTER : [a-zA-Z] ;
-fragment DIGIT : [0-9] ;
-fragment SPACE : ' ' ;
+TITLE: 'Proposta de Show' | 'Show Proposal';
+PLACEHOLDER: '[' (~[\]] | '\\]')+ ']';
+TEXT: ~[\r\n[\]]+;
+NEWLINE: '\r'? '\n';
+WS: [ \t]+ -> skip;
