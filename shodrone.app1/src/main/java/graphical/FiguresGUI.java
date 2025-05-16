@@ -27,10 +27,16 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 
+import javax.swing.*;
+import java.awt.*;
 import java.io.IOException;
 import java.net.URL;
 import java.util.List;
@@ -444,25 +450,67 @@ public class FiguresGUI implements Initializable {
         try {
             disableByRole();
             setupCategoryTable();
-            // Correctly bind the table columns to FigureDTO properties
+
+            // Configurar colunas da tabela
             codeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().catalogCode.toString()));
             descriptionColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().description));
             categoryColumn.setCellValueFactory(data -> {
-                List<CategoryDTO> categories = data.getValue().category; // Supondo que category seja uma lista de CategoryDTO
+                List<CategoryDTO> categories = data.getValue().category;
                 String joinedCategories = categories.stream()
-                        .map(category -> category.designation) // Acessa o campo designation diretamente
-                        .collect(Collectors.joining(", ")); // Junta os nomes das categorias com ", "
-                return new SimpleStringProperty(joinedCategories); // Retorna um SimpleStringProperty para a TableColumn
+                        .map(category -> category.designation)
+                        .collect(Collectors.joining(", "));
+                return new SimpleStringProperty(joinedCategories);
             });
             styleColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().style));
             typeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().type));
 
-
-
-            // Refresh the table to populate it with data
             refreshFigureTable();
+
+            // Adicionar o listener para atualizar o label de duração
+            figuresTable.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+                if (newSelection != null) {
+                    updateDurationLabel(newSelection);
+                } else {
+                    clearDurationLabel();
+                }
+            });
+
         } catch (UnauthorizedException e) {
             throw new RuntimeException(e);
         }
     }
+
+
+    private JPanel detailsPanel; // Painel onde estarão as labels
+
+    private void updateDurationLabel(FigureDTO figure) {
+        if (figure != null) {
+            String catalogueCode = figure.catalogCode != null ? figure.catalogCode : "No information found";
+            String duration = (Double)figure.duration != null ? String.format("%.2f", figure.duration) : "No information found";
+            String version = figure.version != null ? figure.version : "No information found";
+            String dslVersion = figure.dslVersion != null ? figure.dslVersion : "No information found";
+
+            catalogueCodeLabel.setText(catalogueCode);
+            durationLabel.setText(duration);
+            versionLabel.setText(version);
+            dslversionLabel.setText(dslVersion);
+        } else {
+            // Limpar ou mostrar mensagem padrão
+            catalogueCodeLabel.setText("");
+            durationLabel.setText("");
+            versionLabel.setText("");
+            dslversionLabel.setText("");
+        }
+    }
+
+
+
+
+
+
+    private void clearDurationLabel() {
+        durationLabel.setText("No figure selected");
+    }
+
+
 }
