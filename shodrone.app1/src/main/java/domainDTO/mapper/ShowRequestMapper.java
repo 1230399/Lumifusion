@@ -4,6 +4,7 @@ import domain.showRequest.ShowRequest;
 import domain.costumer.VatNumber;
 import domainDTO.ShowRequestDTO;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -29,8 +30,8 @@ public abstract class ShowRequestMapper {
                 ? sr.getNewFigureDescription().getText()
                 : null;
 
-        Integer exclDur = sr.getExclusivityDuration() != null
-                ? sr.getExclusivityDuration().getMonths()
+        LocalDate exclEndDate = sr.getExclusivityEndDate() != null
+                ? sr.getExclusivityEndDate().getEndDate()
                 : null;
 
         VatNumber vat = sr.getCustomer().getVatNumber();
@@ -48,7 +49,8 @@ public abstract class ShowRequestMapper {
                 sr.getStatus().toString(),
                 sr.isHasNewFigure(),
                 sr.getFigureExclusive(),
-                exclDur,
+                sr.getLifetimeExclusivity(),
+                exclEndDate,
                 newFigDesc
         );
     }

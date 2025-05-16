@@ -15,7 +15,10 @@ import domainDTO.ShowRequestDTO;
 import factory.DomainFactory;
 import repository.CustomerRepository;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 
@@ -36,7 +39,7 @@ public abstract class BootstrapData {
         addDrones();
         addCategories();
         addFigures();
-        addShowRequests();
+        //addShowRequests();
     }
 
 
@@ -159,59 +162,121 @@ public abstract class BootstrapData {
                 });
     }
 
-    protected static void addShowRequests() {
-        ShowRequestDTO show1 = new ShowRequestDTO(
-                null,
-                null,
-                "PT123456789",
-                5,
-                60,
-                "2025-06-01T20:00",
-                "38.736946,-9.142685",
+    /*protected static void addShowRequests() {
+        List<CustomerDTO> customers = customerController.getAllCostumers();
+        if (customers.isEmpty()) {
+            System.out.println("Não há clientes disponíveis para criar pedidos de shows.");
+            return;
+        }
+
+        // Show 1 - Aniversário
+        LocalDate showDate1 = LocalDate.of(2025, 7, 25);
+        LocalTime showTime1 = LocalTime.of(19, 0);
+        boolean show1 = showRequestController.registerShowRequest(
+                customers.get(0).internID,
+                12,
+                30,
+                showDate1,
+                showTime1,
+                38.7223,
+                -9.1393,
                 "Show de aniversário com drones coloridos",
-                null,
+                true,
                 false,
                 null,
-                null,
-                null
+                "Formação em formato de bolo de aniversário com velas"
         );
 
-        ShowRequestDTO show2 = new ShowRequestDTO(
-                null,
-                null,
-                "ES987654321",
-                10,
-                90,
-                "2025-07-15T21:30",
-                "40.416775,-3.703790",
-                "Show corporativo com coreografia de drones",
-                null,
-                true,
-                true,
-                7,                  // exclusivityDuration em dias
-                "Figura exclusiva com tema de logotipo da empresa"
-        );
-
-        ShowRequestDTO show3 = new ShowRequestDTO(
-                null,
-                null,
-                "PT123456789",
-                3,
+        // Show 2 - Formatura
+        LocalDate showDate2 = LocalDate.of(2025, 8, 15);
+        LocalTime showTime2 = LocalTime.of(20, 30);
+        boolean show2 = showRequestController.registerShowRequest(
+                customers.get(0).internID,
+                20,
                 45,
-                "2025-08-20T19:00",
-                "41.157944,-8.629105",
-                "Show de formatura com drones e música",
-                null,
+                showDate2,
+                showTime2,
+                38.7139,
+                -9.1394,
+                "Show de formatura para Universidade de Lisboa",
                 false,
-                null,
+                false,
                 null,
                 null
         );
 
-        //showRequestController.registerShowRequest(show1);
-        //showRequestController.registerShowRequest(show2);
-        //showRequestController.registerShowRequest(show3);
-    }
+        // Show 3 - Evento Corporativo
+        LocalDate showDate3 = LocalDate.of(2025, 9, 10);
+        LocalTime showTime3 = LocalTime.of(21, 0);
+        boolean show3 = showRequestController.registerShowRequest(
+                customers.get(1).internID,
+                30,
+                60,
+                showDate3,
+                showTime3,
+                38.7369,
+                -9.1425,
+                "Lançamento de produto com drones luminosos",
+                true,
+                true,
+                180,
+                "Logo da empresa Alpha em 3D com efeitos de transição"
+        );
+
+        // Show 4 - Casamento
+        LocalDate showDate4 = LocalDate.of(2025, 10, 5);
+        LocalTime showTime4 = LocalTime.of(20, 0);
+        boolean show4 = showRequestController.registerShowRequest(
+                customers.get(2).internID,
+                18,
+                40,
+                showDate4,
+                showTime4,
+                38.6967,
+                -9.2153,
+                "Show para celebração de casamento na praia",
+                true,
+                false,
+                null,
+                "Corações entrelaçados com efeito cascata de estrelas"
+        );
+
+        // Show 5 - Festival de Música
+        LocalDate showDate5 = LocalDate.of(2025, 7, 15);
+        LocalTime showTime5 = LocalTime.of(22, 30);
+        boolean show5 = showRequestController.registerShowRequest(
+                customers.get(1).internID,
+                40,
+                90,
+                showDate5,
+                showTime5,
+                39.1007,
+                -9.2553,
+                "Show para encerramento de festival de verão",
+                true,
+                true,
+                120,
+                "Notas musicais animadas que se transformam em ondas sonoras"
+        );
+
+        // Show 6 - Inauguração de Edifício
+        LocalDate showDate6 = LocalDate.of(2025, 11, 20);
+        LocalTime showTime6 = LocalTime.of(18, 45);
+        boolean show6 = showRequestController.registerShowRequest(
+                customers.get(0).internID,
+                25,
+                50,
+                showDate6,
+                showTime6,
+                38.7382,
+                -9.1545,
+                "Inauguração do novo edifício da empresa Beta",
+                false,
+                false,
+                null,
+                null
+        );
+    }*/
 
 
     // 2. Modify the BootstrapData.java to check for successful customer creation

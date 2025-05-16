@@ -45,14 +45,15 @@ public class ShowRequestController {
                                        String description,
                                        boolean hasNewFigure,
                                        boolean figureExclusive,
-                                       Integer exclusivityDuration,
+                                       boolean lifeTimeExclusive,
+                                       LocalDate exclusivityEndDate,
                                        String newFigureDescription) {
 
         try {
             Customer c = customerRepo.findById(cId);
             int order = showReqRepo.getNextOrderNumberForYear(schedule.getYear());
 
-            ShowRequest sR = DomainFactory.createShowRequest(c, numberOfDrones, duration, schedule, time, latitude, longitude, description, hasNewFigure, figureExclusive, exclusivityDuration, newFigureDescription, order);
+            ShowRequest sR = DomainFactory.createShowRequest(c, numberOfDrones, duration, schedule, time, latitude, longitude, description, hasNewFigure, figureExclusive, lifeTimeExclusive, exclusivityEndDate, newFigureDescription, order);
             showReqRepo.save(sR);
 
             return true;

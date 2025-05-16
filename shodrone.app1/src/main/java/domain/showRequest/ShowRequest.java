@@ -53,7 +53,10 @@ public class ShowRequest {
     private Boolean figureExclusive;
 
     @Column
-    private ExclusivityDuration exclusivityDuration;
+    private Boolean lifetimeExclusivity = false;
+
+    @Column (nullable = false)
+    private ExclusivityEndDate exclusivityEndDate;
 
     @Column
     @AttributeOverrides({
@@ -78,22 +81,28 @@ public class ShowRequest {
                        Description description,
                        boolean hasNewFigure,
                        Boolean figureExclusive,
-                       ExclusivityDuration exclusivityDuration,
+                       Boolean lifetimeExclusivity,
+                       ExclusivityEndDate exclusivityEndDate,
                        Description newFigureDescription) {
 
         if (!hasNewFigure) {
             if (figureExclusive != null && figureExclusive) {
                 throw new IllegalArgumentException("Figure exclusivity cannot be set when no new figure exists.");
             }
-            if (exclusivityDuration != null || newFigureDescription != null) {
-                throw new IllegalArgumentException("Exclusivity duration and new figure description must be null when hasNewFigure is false.");
+            if (exclusivityEndDate != null || newFigureDescription != null || (lifetimeExclusivity != null && lifetimeExclusivity)) {
+                throw new IllegalArgumentException("Exclusivity options and new figure description must be null when hasNewFigure is false.");
             }
         } else {
             if (newFigureDescription == null || newFigureDescription.toString().trim().isEmpty()) {
                 throw new IllegalArgumentException("New figure is selected, but description is missing.");
             }
-            if (figureExclusive != null && figureExclusive && exclusivityDuration == null) {
-                throw new IllegalArgumentException("Figure is exclusive but exclusivity duration is missing.");
+            if (figureExclusive != null && figureExclusive) {
+                if (lifetimeExclusivity == null) {
+                    throw new IllegalArgumentException("Lifetime exclusivity option must be specified.");
+                }
+                if (lifetimeExclusivity && exclusivityEndDate != null) {
+                    throw new IllegalArgumentException("Lifetime exclusivity cannot have a specific duration.");
+                }
             }
         }
 
@@ -107,7 +116,8 @@ public class ShowRequest {
         this.description = description;
         this.hasNewFigure = hasNewFigure;
         this.figureExclusive = figureExclusive;
-        this.exclusivityDuration = exclusivityDuration;
+        this.lifetimeExclusivity = lifetimeExclusivity;
+        this.exclusivityEndDate = exclusivityEndDate;
         this.newFigureDescription = newFigureDescription;
         this.status = Status.NOT_SIMULATED;
     }
@@ -124,7 +134,7 @@ public class ShowRequest {
      * @param description Description of the show
      * @param hasNewFigure Whether there's a new figure
      * @param figureExclusive If the figure is exclusive
-     * @param exclusivityDuration Duration of exclusivity
+     * @param exclusivityEndDate Duration of exclusivity
      * @param newFigureDescription Description of the new figure
      * @return A valid ShowRequest instance
      */
@@ -139,7 +149,8 @@ public class ShowRequest {
             Description description,
             boolean hasNewFigure,
             Boolean figureExclusive,
-            ExclusivityDuration exclusivityDuration,
+            Boolean lifetimeExclusivity,
+            ExclusivityEndDate exclusivityEndDate,
             Description newFigureDescription) {
 
         Customer customer = customerRepository.findByVatNumber(vatNumber.toString());
@@ -165,7 +176,8 @@ public class ShowRequest {
                 description,
                 hasNewFigure,
                 figureExclusive,
-                exclusivityDuration,
+                lifetimeExclusivity,
+                exclusivityEndDate,
                 newFigureDescription
         );
     }
@@ -234,8 +246,16 @@ public class ShowRequest {
         this.description = description;
     }
 
+    public Boolean getLifetimeExclusivity() {
+        return lifetimeExclusivity;
+    }
+
     public Status getStatus() {
         return status;
+    }
+
+    public void setLifetimeExclusivity(Boolean lifetimeExclusivity) {
+        this.lifetimeExclusivity = lifetimeExclusivity;
     }
 
     public void setStatus(Status status) {
@@ -258,12 +278,12 @@ public class ShowRequest {
         this.figureExclusive = figureExclusive;
     }
 
-    public ExclusivityDuration getExclusivityDuration() {
-        return exclusivityDuration;
+    public ExclusivityEndDate getExclusivityEndDate() {
+        return exclusivityEndDate;
     }
 
-    public void setExclusivityDuration(ExclusivityDuration exclusivityDuration) {
-        this.exclusivityDuration = exclusivityDuration;
+    public void setExclusivityEndDate(ExclusivityEndDate exclusivityEndDate) {
+        this.exclusivityEndDate = exclusivityEndDate;
     }
 
     public Description getNewFigureDescription() {

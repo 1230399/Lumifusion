@@ -20,7 +20,8 @@ public class ShowRequestDTO {
     public String status;
     public boolean hasNewFigure;
     public Boolean figureExclusive;
-    public Integer exclusivityDuration;    // ex: dias de exclusividade
+    public Boolean lifetimeExclusivity;
+    public LocalDate exclusivityEndDate;    // ex: dias de exclusividade
     public String newFigureDescription;
 
     public ShowRequestDTO() {}
@@ -36,7 +37,8 @@ public class ShowRequestDTO {
                           String status,
                           boolean hasNewFigure,
                           Boolean figureExclusive,
-                          Integer exclusivityDuration,
+                          Boolean lifetimeExclusivity,
+                          LocalDate exclusivityEndDate,
                           String newFigureDescription) {
         this.id = id;
         this.showRequestIdentifier = showRequestIdentifier;
@@ -49,7 +51,8 @@ public class ShowRequestDTO {
         this.status = status;
         this.hasNewFigure = hasNewFigure;
         this.figureExclusive = figureExclusive;
-        this.exclusivityDuration = exclusivityDuration;
+        this.lifetimeExclusivity = lifetimeExclusivity;
+        this.exclusivityEndDate = exclusivityEndDate;
         this.newFigureDescription = newFigureDescription;
     }
 }

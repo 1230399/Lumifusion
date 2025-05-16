@@ -21,7 +21,6 @@ import domain.valueObjects.*;
 import utils.NotificationService;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -364,19 +363,18 @@ public abstract class DomainFactory {
     /**
      * Cria uma nova instância de {@link ShowRequest} com os parâmetros fornecidos.
      *
-     * @param customer           o cliente associado ao pedido de espetáculo
-     * @param numberOfDrones     o número de drones a serem usados no espetáculo
-     * @param duration           a duração do espetáculo (em minutos)
-     * @param schedule           a data do espetáculo
-     * @param hours              a hora do espetáculo
-     * @param latitude           a latitude do local do espetáculo
-     * @param longitude          a longitude do local do espetáculo
-     * @param description        a descrição geral do espetáculo
-     * @param hasNewFigure       indica se há uma nova figura no espetáculo
-     * @param figureExclusive    indica se a nova figura tem exclusividade
-     * @param exclusivityDuration a duração da exclusividade da figura (em minutos), pode ser {@code null}
+     * @param customer             o cliente associado ao pedido de espetáculo
+     * @param numberOfDrones       o número de drones a serem usados no espetáculo
+     * @param duration             a duração do espetáculo (em minutos)
+     * @param schedule             a data do espetáculo
+     * @param hours                a hora do espetáculo
+     * @param latitude             a latitude do local do espetáculo
+     * @param longitude            a longitude do local do espetáculo
+     * @param description          a descrição geral do espetáculo
+     * @param hasNewFigure         indica se há uma nova figura no espetáculo
+     * @param figureExclusive      indica se a nova figura tem exclusividade
      * @param newFigureDescription a descrição da nova figura, pode ser {@code null}
-     * @param order              o número do pedido para gerar um identificador customizado
+     * @param order                o número do pedido para gerar um identificador customizado
      * @return uma nova instância de {@link ShowRequest} ou {@code null} se ocorrer algum erro durante a criação
      */
     public static ShowRequest createShowRequest(Customer customer, Integer numberOfDrones,
@@ -388,7 +386,8 @@ public abstract class DomainFactory {
                                                 String description,
                                                 boolean hasNewFigure,
                                                 boolean figureExclusive,
-                                                Integer exclusivityDuration,
+                                                boolean lifeTimeExclusivity,
+                                                LocalDate exclusivityEndDate,
                                                 String newFigureDescription,
                                                 int order) {
 
@@ -399,14 +398,15 @@ public abstract class DomainFactory {
             Geolocation geolocationObj = new Geolocation(latitude, longitude);
             Description descriptionObj = new Description(description);
 
-            ExclusivityDuration exclusDurationObj = exclusivityDuration != null ? new ExclusivityDuration(exclusivityDuration) : null;
+            ExclusivityEndDate exclusEndDateObj = exclusivityEndDate != null ?
+                    new ExclusivityEndDate(exclusivityEndDate) : null;
             Description newDescriptionObj = newFigureDescription != null && !newFigureDescription.isBlank() ? new Description(newFigureDescription) : null;
 
             ShowRequestIdentifier i = ShowRequestIdentifier.generateCustomIdentifier(order, schedule.getYear());
 
             return new ShowRequest(
                     i, customer, numberOfDrone, durationObj, scheduleObj, geolocationObj,
-                    descriptionObj, hasNewFigure, figureExclusive, exclusDurationObj, newDescriptionObj
+                    descriptionObj, hasNewFigure, figureExclusive, lifeTimeExclusivity, exclusEndDateObj, newDescriptionObj
             );
 
         } catch (Exception e) {

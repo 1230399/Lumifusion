@@ -4,6 +4,7 @@ import controller.CustomerController;
 import controller.ReportToPDF;
 import controller.ShowRequestController;
 import domain.users.Role;
+import domainDTO.CustomerDTO;
 import domainDTO.ShowRequestDTO;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
@@ -87,7 +88,20 @@ public class ShowsGUI implements Initializable {
         ObservableList<ShowRequestDTO> observableShows = FXCollections.observableArrayList(shows);
 
         idShowColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().showRequestIdentifier));
-        customerShowColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().customerVatNumber));
+
+        // Get customer name from VAT and display it instead of VAT number
+        customerShowColumn.setCellValueFactory(cellData -> {
+            String vatNumber = cellData.getValue().customerVatNumber;
+            Long customerId = customerController.findCustomerByVat(vatNumber);
+            if (customerId != null) {
+                CustomerDTO customer = customerController.findCustomerByID(customerId);
+                if (customer != null) {
+                    return new SimpleStringProperty(customer.name);
+                }
+            }
+            return new SimpleStringProperty(vatNumber); // Fallback to VAT if name can't be found
+        });
+
         statusShowColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().status));
 
         tableShows.setItems(observableShows);
@@ -253,8 +267,6 @@ public class ShowsGUI implements Initializable {
             throw new RuntimeException(e);
         }
 
-
-
         showFiguresListView.setCellFactory(listView -> new ListCell<>() {
             @Override
             protected void updateItem(ShowRequestDTO item, boolean empty) {
@@ -274,7 +286,6 @@ public class ShowsGUI implements Initializable {
                 fillDetailLabels(newSelection);
             }
         });
-
 
         loadShowRequests();
     }
