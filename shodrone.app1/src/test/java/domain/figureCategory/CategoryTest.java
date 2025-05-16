@@ -67,4 +67,62 @@ class CategoryTest {
         assertThrows(IllegalArgumentException.class, () -> new Category(new Designation(null)));
     }
 
+    @Test
+    void testConstructorInitializesStatusCorrectly() {
+        Category category = new Category(new Designation("Digital"));
+        assertEquals(Status.ACTIVE, category.isActive(), "New categories should be ACTIVE by default");
+    }
+
+    @Test
+    void testEnableCategoryIsIdempotent() {
+        Category category = new Category(new Designation("Statue"));
+        category.enableCategory(); // Already active
+        assertEquals(Status.ACTIVE, category.isActive());
+    }
+
+    @Test
+    void testDisableCategoryIsIdempotent() {
+        Category category = new Category(new Designation("Action"));
+        category.disableCategory();
+        category.disableCategory(); // Already inactive
+        assertEquals(Status.INACTIVE, category.isActive());
+    }
+
+    @Test
+    void testChangingDesignationDoesNotAffectStatus() {
+        Category category = new Category(new Designation("Original"));
+        category.disableCategory();
+        category.setDesignation(new Designation("Updated"));
+        assertEquals(Status.INACTIVE, category.isActive(), "Status should remain unchanged");
+        assertEquals("Updated", category.getDesignation().getDesignation());
+    }
+
+    @Test
+    void testToStringReflectsUpdatedDesignationAndStatus() {
+        Category category = new Category(new Designation("Miniature"));
+        category.setDesignation(new Designation("Collectible"));
+        category.disableCategory();
+        String toString = category.toString();
+        assertTrue(toString.contains("Collectible"));
+        assertTrue(toString.contains("INACTIVE"));
+    }
+
+    @Test
+    void testDesignationCannotBeNullInSetter() {
+        Category category = new Category(new Designation("Test"));
+        assertThrows(IllegalArgumentException.class, () -> category.setDesignation(new Designation(null)));
+    }
+
+    @Test
+    void testDesignationCannotBeEmptyString() {
+        assertThrows(IllegalArgumentException.class, () -> new Category(new Designation("")));
+    }
+
+    @Test
+    void testSetDesignationWithSameValueStillWorks() {
+        Designation d = new Designation("Same");
+        Category category = new Category(d);
+        category.setDesignation(new Designation("Same"));
+        assertEquals("Same", category.getDesignation().getDesignation());
+    }
 }

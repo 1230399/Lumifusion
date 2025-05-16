@@ -75,8 +75,9 @@ package _Agenda_ <<Rectangle>> {
 }
 
 ' Agrupamento Customer
-package _Costumer_ <<Rectangle>> {
-
+package _Costumer_ <<Rectangle>>{
+    entity VatNumber <<Value object>> {
+    }
     entity Costumer <<Entity>> <<Root>> {
         +addRepresentant(Employee e): void
         +answerProposal(ShowProposal sp, String ans): void
@@ -88,13 +89,9 @@ package _Costumer_ <<Rectangle>> {
         +getStatus(): StatusCostumer
         +getRepresentant(): Representative
     }
-
+    entity StatusCostumer <<Value object>> {
+    }
     entity TypeCostumer <<Value object>> {
-    }
-
-    entity VatNumber <<Value object>> {
-    }
-    entity StatusCostumer <<Entity>> {
     }
     entity VIP {
     }
@@ -104,13 +101,9 @@ package _Costumer_ <<Rectangle>> {
     }
     entity Deleted {
     }
-    entity Infringement {
+    entity Infrigment {
     }
-    entity Address <<Value object>> {
-        +getStreet(): Street
-        +getCountry(): Country
-        +getCity(): City
-        +getZipCode(): ZipCode
+    entity Address <<Entity>> {
     }
     entity Street <<Value object>> {
     }
@@ -122,14 +115,16 @@ package _Costumer_ <<Rectangle>> {
     }
 }
 
-' Agrupamento Representative
-package _Representative_ <<Rectangle>> {
-    entity Representative <<Entity>> <<Root>> {
-        +getName(): Name
-        +getEmail(): Email
-        +getPosition(): Position
+package _Representative_ <<Rectangle>>{
+    entity Employee <<Entity>> <<Root>> {
     }
     entity Position <<Value object>> {
+    }
+    entity StatusEmp <<Value object>> {
+    }
+    entity ActiveEmp {
+    }
+    entity Dismissed {
     }
 }
 
@@ -201,19 +196,7 @@ package _ShowProposal_ <<Rectangle>> {
 ' Agrupamento Catalogue
 package _Catalogue_ <<Rectangle>> {
     entity Figure <<Entity>> <<Root>> {
-        +getCatalogCode(): CatalogCode
-        +getVersion(): Version
-        +getStyle(): FigureStyle
-        +getType(): FigureType
-        +getDescription(): Description
-        +getDuration(): Duration
-        +getDSLCode(): DSL_Code
-        +getDSLVersion(): DSL_Version
-        +isPublic(): boolean
-        +isExclusive(): boolean
-        +getCostumer(): Costumer
     }
-
     entity FigureStyle <<Entity>> {
     }
     entity Dynamic {
@@ -275,6 +258,24 @@ package _Drone_ <<Rectangle>> {
     }
 }
 
+package FigureCategory <<Rectangle>> {
+    entity Category <<Entity>> <<Root>> {
+    }
+
+    entity Designation <<Value Object>> {
+    }
+
+    entity StatusCat <<Value Object>> {
+    }
+
+    entity ActiveCat {
+    }
+
+    entity InactiveCat {
+    }
+
+}
+
 ' Agrupamento DroneModel
 package _DroneModel_ <<Rectangle>> {
     entity DroneModel <<Entity>> <<Root>> {
@@ -326,21 +327,25 @@ Address --> ZipCode
 Costumer --> Address
 Costumer --> VatNumber
 Costumer --> StatusCostumer
-Costumer ---> "1..*" Representative : {cascade=All}
-Costumer ---> "1" PhoneNumber
-Costumer ---> "1" Name
 Costumer --> TypeCostumer
+Costumer --> "1..*" Employee : {cascade=All}
+Costumer --> "1" PhoneNumber
+Costumer --> "1" Name
 
 TypeCostumer <-- VIP
 TypeCostumer <-- Regular
 StatusCostumer <-- Created
 StatusCostumer <-- Deleted
-StatusCostumer <-- Infringement
+StatusCostumer <-- Infrigment
 
-Representative --> Position
-Representative ---> "1" Email
-Representative ---> "1" Name
-Representative ---> "1" PhoneNumber
+Employee --> Position
+Employee --> "1" Email
+Employee --> "1" PhoneNumber
+Employee --> "1" Name
+Employee --> StatusEmp
+
+StatusEmp --> ActiveEmp
+StatusEmp --> Dismissed
 
 Costumer "1" <--- ShowRequest : {StatusCostumer!=(Deleted&&Infringment)}
 ShowRequest --> RequestDescription
@@ -420,13 +425,19 @@ Figure --> Description
 Figure --> CatalogCode
 Figure --> Version
 Figure --> FigureType
+Figure --> "1..*" Category
 
 ' Outras relações de Figure
 DSL_Code <-- DSL_Validator
 DSL_Version --> ID
-FigureStyle --> Dynamic
-FigureStyle --> Static
-FigureType --> Exclusive
-FigureType --> Public
+FigureStyle <-- Dynamic
+FigureStyle <-- Static
+FigureType <-- Exclusive
+FigureType <-- Public
+
+Category --> Designation
+Category --> StatusCat
+ActiveCat --> StatusCat
+InactiveCat --> StatusCat
 
 @enduml
