@@ -10,8 +10,10 @@ import domain.droneLanguage.DroneLanguage;
 import domain.figureCategory.Category;
 import domain.figureCategory.Designation;
 import domain.users.Role;
+import domainDTO.CategoryDTO;
 import domainDTO.CustomerDTO;
 import domainDTO.ShowRequestDTO;
+import domainDTO.mapper.CategoryMapper;
 import factory.DomainFactory;
 import repository.CustomerRepository;
 import repository.FigureCategoryRepository;
@@ -368,20 +370,19 @@ public abstract class BootstrapData {
         Customer customer1 = customerRepository.findById(customers.get(0).internID);
 
         // Criação de categorias
-        List<Category> categories1 = new ArrayList<>();
-        List<Category> categories2 = new ArrayList<>();
-        List<Category> categories3 = new ArrayList<>();
+        List<CategoryDTO> categories1 = new ArrayList<>();
+        List<CategoryDTO> categories2 = new ArrayList<>();
+        List<CategoryDTO> categories3 = new ArrayList<>();
 
 
-        categories1.add(figureCategoryRepository.findById(figureCategoryController.getFigureCategories().get(0).internID));
-        categories1.add(figureCategoryRepository.findById(figureCategoryController.getFigureCategories().get(1).internID));
-        categories2.add(figureCategoryRepository.findById(figureCategoryController.getFigureCategories().get(2).internID));
-        categories3.add(figureCategoryRepository.findById(figureCategoryController.getFigureCategories().get(3).internID));
+        categories1.add(CategoryMapper.toDTO(figureCategoryRepository.findById(figureCategoryController.getFigureCategories().get(0).internID)));
+        categories1.add(CategoryMapper.toDTO(figureCategoryRepository.findById(figureCategoryController.getFigureCategories().get(1).internID)));
+        categories2.add(CategoryMapper.toDTO(figureCategoryRepository.findById(figureCategoryController.getFigureCategories().get(2).internID)));
+        categories3.add(CategoryMapper.toDTO(figureCategoryRepository.findById(figureCategoryController.getFigureCategories().get(3).internID)));
 
 
         // Figura EXCLUSIVE (com cliente)
         catalogueController.createFigure(
-                "FG-01010101",
                 "1",
                 FigureStyle.CLASSIC,
                 FigureType.EXCLUSIVE,
@@ -389,13 +390,10 @@ public abstract class BootstrapData {
                 45,
                 "DSL001",
                 "1",
-                categories1,
-                customer1
-        );
+                categories1);
 
         // Figura PUBLIC (sem cliente)
         catalogueController.createFigure(
-                "FG-02020202",
                 "1",
                 FigureStyle.DYNAMIC,
                 FigureType.PUBLIC,
@@ -403,16 +401,13 @@ public abstract class BootstrapData {
                 30,
                 "DSL002",
                 "1",
-                categories2,
-                null
-        );
+                categories2);
 
         // Outra figura EXCLUSIVE (com segundo cliente, se existir)
         if (customers.size() > 1) {
             Customer customer2 = customerRepository.findById(customers.get(1).internID);
 
             catalogueController.createFigure(
-                    "FG-03030303",
                     "2",
                     FigureStyle.STATIC,
                     FigureType.EXCLUSIVE,
@@ -420,9 +415,7 @@ public abstract class BootstrapData {
                     60,
                     "DSL003",
                     "2",
-                    categories3,
-                    customer2
-            );
+                    categories3);
         }
     }
 }

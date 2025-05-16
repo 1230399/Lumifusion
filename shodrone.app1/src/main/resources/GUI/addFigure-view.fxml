@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
 <?import javafx.geometry.*?>
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="628.0" prefWidth="417.0" styleClass="root" stylesheets="@stylesheets/create-styles.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.AddFigureGUI">
+<BorderPane prefHeight="628.0" prefWidth="417.0" styleClass="root" stylesheets="@stylesheets/create-styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.AddFigureGUI">
 
 
     <center>
@@ -52,9 +50,9 @@
                 <Label fx:id="versionLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2" />
             <ComboBox fx:id="typeComboBox" promptText="Select Type" GridPane.columnIndex="1" GridPane.rowIndex="2" />
             <TextArea fx:id="descriptionLabel" promptText="Description" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-            <ChoiceBox fx:id="categoriesChoiceBox" GridPane.columnIndex="1" GridPane.rowIndex="4" />
             <Label fx:id="vatLabel1" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="1" />
             <Label fx:id="vatLabel11" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+            <ListView fx:id="categoriesListView" GridPane.columnIndex="1" GridPane.rowIndex="4" />
             </children>
 
 

@@ -327,10 +327,9 @@ public abstract class DomainFactory {
      * @param strDslCode     the DSL code
      * @param strDslVersion  the DSL version
      * @param listCategory   the list of categories
-     * @param customer       the customer (can be null for public figures)
      * @return the Figure or null if error
      */
-    public static Figure createFigure(String strCatalogCode, String strVersion, FigureStyle figureStyle, FigureType figureType, String strDescription, int IntDuration, String strDslCode, String strDslVersion, List<Category> listCategory, Customer customer) {
+    public static Figure createFigure(String strCatalogCode, String strVersion, FigureStyle figureStyle, FigureType figureType, String strDescription, int IntDuration, String strDslCode, String strDslVersion, List<Category> listCategory) {
         try {
             CatalogCode catalogCode = new CatalogCode(strCatalogCode);
             Version version = new Version(strVersion);

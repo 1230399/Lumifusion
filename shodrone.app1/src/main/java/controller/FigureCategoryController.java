@@ -9,6 +9,7 @@ import factory.DomainFactory;
 import repository.FigureCategoryRepository;
 import utils.NotificationService;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -54,6 +55,21 @@ public class FigureCategoryController {
      */
     public List<CategoryDTO> getFigureCategories() {
         return CategoryMapper.toDTOList(figureCategoryRepository.findAll());
+    }
+
+    /**
+     * Gets all figure categories as DTOs.
+     *
+     * @return list of CategoryDTO
+     */
+    public List<CategoryDTO> getActiveFigureCategories() {
+        List<Category> activeCateg=new ArrayList<>();
+        for(Category category : figureCategoryRepository.findAll()) {
+            if (category.isActive()==Status.ACTIVE) {
+                activeCateg.add(category);
+            }
+        }
+        return CategoryMapper.toDTOList(activeCateg);
     }
 
     /**

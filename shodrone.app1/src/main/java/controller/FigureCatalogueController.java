@@ -5,13 +5,16 @@ import domain.catalogue.FigureStyle;
 import domain.catalogue.FigureType;
 import domain.costumer.Customer;
 import domain.figureCategory.Category;
+import domainDTO.CategoryDTO;
 import domainDTO.FigureDTO;
 import domainDTO.mapper.FigureMapper;
 import factory.DomainFactory;
+import repository.FigureCategoryRepository;
 import repository.FigureRepository;
 import utils.NotificationService;
 
 import java.text.Normalizer;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -20,21 +23,14 @@ import java.util.stream.Collectors;
  */
 public class FigureCatalogueController {
     private final FigureRepository figureRepository;
+    private final FigureCategoryRepository figureCategoryRepository;
 
     /**
      * Default constructor initializing the repository.
      */
     public FigureCatalogueController() {
         this.figureRepository = new FigureRepository();
-    }
-
-    /**
-     * Constructor for dependency injection or testing.
-     *
-     * @param repository the FigureRepository to use
-     */
-    public FigureCatalogueController(FigureRepository repository) {
-        this.figureRepository = repository;
+        this.figureCategoryRepository = new FigureCategoryRepository();
     }
 
     /**
@@ -49,12 +45,19 @@ public class FigureCatalogueController {
      * @param strDslCode     the DSL code
      * @param strDslVersion  the DSL version
      * @param listCategory   the list of categories
-     * @param customer       the customer (can be null for public figures)
      * @return true if created successfully, false otherwise
      */
-    public boolean createFigure(String strCatalogCode, String strVersion, FigureStyle figureStyle, FigureType figureType, String strDescription, int IntDuration, String strDslCode, String strDslVersion, List<Category> listCategory, Customer customer) {
+    public boolean createFigure(String strVersion, FigureStyle figureStyle, FigureType figureType, String strDescription, int IntDuration, String strDslCode, String strDslVersion, List<CategoryDTO> listCategory) {
         try {
-            Figure figure = DomainFactory.createFigure(strCatalogCode, strVersion, figureStyle, figureType, strDescription, IntDuration, strDslCode, strDslVersion, listCategory, customer);
+            List<Category> listCategory1 = new ArrayList<>();
+            for (CategoryDTO categoryDTO : listCategory) {
+                listCategory1.add(figureCategoryRepository.findById(categoryDTO.internID));
+            }
+
+            long figureCount = figureRepository.findAll().size();
+            String strCatalogCode = String.format("FG-%08d", figureCount + 1);
+
+            Figure figure = DomainFactory.createFigure(strCatalogCode, strVersion, figureStyle, figureType, strDescription, IntDuration, strDslCode, strDslVersion, listCategory1);
             if (figure == null) return false;
             figureRepository.save(figure);
             return true;
