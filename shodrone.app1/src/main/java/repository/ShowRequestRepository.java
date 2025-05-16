@@ -9,12 +9,15 @@ import utils.NotificationService;
 
 import java.util.List;
 
+
 /**
- * Repository for ShowRequest entities, providing CRUD operations and queries by customer.
+ * Repository for managing ShowRequest persistence using JPA.
+ * Provides CRUD operations and custom queries.
  */
 public class ShowRequestRepository implements Repository<ShowRequest, Long> {
 
     private final EntityManager entityManager = JPAUtil.getEntityManager();
+
 
     @Override
     public ShowRequest findById(Long id) {
@@ -39,9 +42,9 @@ public class ShowRequestRepository implements Repository<ShowRequest, Long> {
     }
 
     /**
-     * Finds all ShowRequests for a given customer ID.
+     * Finds all ShowRequests belonging to a specific customer.
      *
-     * @param customerId the customer ID
+     * @param customerId the ID of the customer
      * @return list of ShowRequests for the customer
      */
     public List<ShowRequest> findByCustomerId(Long customerId) {
@@ -56,6 +59,13 @@ public class ShowRequestRepository implements Repository<ShowRequest, Long> {
         }
     }
 
+
+    /**
+     * Gets the next order number for a show request in the given year.
+     *
+     * @param year the year
+     * @return the next order number (count + 1)
+     */
     public int getNextOrderNumberForYear(int year) {
         try {
             TypedQuery<Long> query = entityManager.createQuery(
@@ -65,7 +75,7 @@ public class ShowRequestRepository implements Repository<ShowRequest, Long> {
             return count.intValue() + 1;
         } catch (Exception e) {
             NotificationService.error("Erro ao contar ShowRequests do ano: " + e.getMessage());
-            return 1;  // fallback a 1
+            return 1;
         }
     }
 

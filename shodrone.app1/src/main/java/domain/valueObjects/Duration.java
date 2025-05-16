@@ -6,7 +6,7 @@ import jakarta.persistence.Embeddable;
 import java.util.Objects;
 
 /**
- * Value object representing a duration in seconds.
+ * Value object representing a duration.
  */
 @Embeddable
 public class Duration {
@@ -28,7 +28,7 @@ public class Duration {
         if (seconds <= 0) {
             throw new IllegalArgumentException("Duration must be positive");
         }
-        if (seconds > 86400) { // 24 hours
+        if (seconds > 86400) {
             throw new IllegalArgumentException("Duration cannot exceed 24 hours");
         }
         this.seconds = seconds;

@@ -15,11 +15,13 @@ public class Geolocation {
     @Column
     private final double longitude;
 
+
     /**
-     * Constructs a Geolocation with validation.
+     * Constructs a {@code Geolocation} with validation.
      *
-     * @param latitude  the latitude
-     * @param longitude the longitude
+     * @param latitude  the latitude value; must be between -90 and 90
+     * @param longitude the longitude value; must be between -180 and 180
+     * @throws IllegalArgumentException if latitude or longitude are out of valid range
      */
     public Geolocation(double latitude, double longitude) {
         if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180)
@@ -34,24 +36,6 @@ public class Geolocation {
     public Geolocation() {
         this.latitude = 0;
         this.longitude = 0;
-    }
-
-    /**
-     * Gets the latitude.
-     *
-     * @return the latitude
-     */
-    public double getLatitude() {
-        return latitude;
-    }
-
-    /**
-     * Gets the longitude.
-     *
-     * @return the longitude
-     */
-    public double getLongitude() {
-        return longitude;
     }
 
     @Override

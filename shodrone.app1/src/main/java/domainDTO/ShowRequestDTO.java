@@ -13,19 +13,37 @@ public class ShowRequestDTO {
     public String showRequestIdentifier;
     public String customerVatNumber;
     public Integer numberOfDrones;
-    public double duration;               // ex: duração em horas
-    public String schedule;                // ex: "2025-06-01T20:00"
-    public String location;                // ex: "lat:..., lon:..."
+    public double duration;
+    public String schedule;
+    public String location;
     public String description;
     public String status;
     public boolean hasNewFigure;
     public Boolean figureExclusive;
     public Boolean lifetimeExclusivity;
-    public LocalDate exclusivityEndDate;    // ex: dias de exclusividade
+    public LocalDate exclusivityEndDate;
     public String newFigureDescription;
 
     public ShowRequestDTO() {}
 
+    /**
+     * Full constructor for creating a ShowRequestDTO.
+     *
+     * @param id                   the internal ID
+     * @param showRequestIdentifier the show request identifier
+     * @param customerVatNumber    the customer's VAT number
+     * @param numberOfDrones       number of drones requested
+     * @param duration             duration in hours
+     * @param schedule             schedule as a date-time string
+     * @param location             location as "lat:..., lon:..."
+     * @param description          description of the show
+     * @param status               current status
+     * @param hasNewFigure         if a new figure is included
+     * @param figureExclusive      if the new figure is exclusive
+     * @param lifetimeExclusivity  if the exclusivity is lifetime
+     * @param exclusivityEndDate   exclusivity expiration date
+     * @param newFigureDescription description of the new figure
+     */
     public ShowRequestDTO(Long id,
                           String showRequestIdentifier,
                           String customerVatNumber,

@@ -1,12 +1,8 @@
 package domain.showRequest;
 
 import domain.costumer.Customer;
-import domain.costumer.StatusCostumer;
-import domain.costumer.VatNumber;
 import domain.valueObjects.*;
 import jakarta.persistence.*;
-import repository.CustomerRepository;
-import repository.ShowRequestRepository;
 
 import java.util.Objects;
 
@@ -45,7 +41,6 @@ public class ShowRequest {
     @Enumerated(EnumType.STRING)
     private Status status;
 
-    // New figure fields
     @Column(nullable = false)
     private boolean hasNewFigure = false;
 
@@ -72,6 +67,22 @@ public class ShowRequest {
     }
 
 
+    /**
+     * Constructs a new ShowRequest with all attributes.
+     *
+     * @param showRequestIdentifier Unique identifier for the show request
+     * @param customer The customer making the request
+     * @param numberOfDrones Number of drones required
+     * @param duration Duration of the show
+     * @param schedule Scheduled date and time
+     * @param location Location where the show will occur
+     * @param description General description of the show
+     * @param hasNewFigure Whether a new drone figure is requested
+     * @param figureExclusive Whether the new figure is exclusive to the customer
+     * @param lifetimeExclusivity If exclusivity lasts indefinitely
+     * @param exclusivityEndDate The date until which exclusivity is valid (if not lifetime)
+     * @param newFigureDescription Description of the new figure
+     */
     public ShowRequest(ShowRequestIdentifier showRequestIdentifier,
                        Customer customer,
                        NumberOfDrones numberOfDrones,
@@ -122,95 +133,24 @@ public class ShowRequest {
         this.status = Status.NOT_SIMULATED;
     }
 
-    /**
-     * Factory method to create a ShowRequest from a VAT number.
-     *
-     * @param vatNumber The VAT number of the customer
-     * @param customerRepository Repository to fetch the customer
-     * @param numberOfDrones Number of drones
-     * @param duration Duration of the show
-     * @param schedule Schedule of the show
-     * @param location Location of the show
-     * @param description Description of the show
-     * @param hasNewFigure Whether there's a new figure
-     * @param figureExclusive If the figure is exclusive
-     * @param exclusivityEndDate Duration of exclusivity
-     * @param newFigureDescription Description of the new figure
-     * @return A valid ShowRequest instance
-     */
-    public static ShowRequest createShowRequest(
-            VatNumber vatNumber,
-            CustomerRepository customerRepository,
-            ShowRequestRepository showRequestRepository,
-            NumberOfDrones numberOfDrones,
-            Duration duration,
-            Schedule schedule,
-            Geolocation location,
-            Description description,
-            boolean hasNewFigure,
-            Boolean figureExclusive,
-            Boolean lifetimeExclusivity,
-            ExclusivityEndDate exclusivityEndDate,
-            Description newFigureDescription) {
-
-        Customer customer = customerRepository.findByVatNumber(vatNumber.toString());
-        if (customer == null)
-            throw new IllegalArgumentException("Customer with VAT " + vatNumber + " not found");
-
-        if (customer.getStatus() != StatusCostumer.CREATED) {
-            throw new IllegalStateException("Customer is not in CREATED status");
-        }
-
-        int currentYear = java.time.Year.now().getValue();
-        int orderNumber = showRequestRepository.getNextOrderNumberForYear(currentYear);
-
-        ShowRequestIdentifier id = ShowRequestIdentifier.generateCustomIdentifier(orderNumber, currentYear);
-
-        return new ShowRequest(
-                id,
-                customer,
-                numberOfDrones,
-                duration,
-                schedule,
-                location,
-                description,
-                hasNewFigure,
-                figureExclusive,
-                lifetimeExclusivity,
-                exclusivityEndDate,
-                newFigureDescription
-        );
-    }
 
     public Long getId() {
         return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public ShowRequestIdentifier getShowRequestIdentifier() {
         return showRequestIdentifier;
     }
 
-    public void setShowRequestIdentifier(ShowRequestIdentifier showRequestIdentifier) {
-        this.showRequestIdentifier = showRequestIdentifier;
-    }
-
     public Customer getCustomer() {
         return customer;
-    }
-
-    public void setCustomer(Customer customer) {
-        this.customer = customer;
     }
 
     public NumberOfDrones getNumberOfDrones() {
         return numberOfDrones;
     }
 
-    public void setNumberOfDrones(NumberOfDrones numberOfDrones) {
+    public void editNumberOfDrones(NumberOfDrones numberOfDrones) {
         this.numberOfDrones = numberOfDrones;
     }
 
@@ -218,7 +158,7 @@ public class ShowRequest {
         return duration;
     }
 
-    public void setDuration(Duration duration) {
+    public void editDuration(Duration duration) {
         this.duration = duration;
     }
 
@@ -226,7 +166,7 @@ public class ShowRequest {
         return schedule;
     }
 
-    public void setSchedule(Schedule schedule) {
+    public void editSchedule(Schedule schedule) {
         this.schedule = schedule;
     }
 
@@ -234,7 +174,7 @@ public class ShowRequest {
         return location;
     }
 
-    public void setLocation(Geolocation location) {
+    public void editLocation(Geolocation location) {
         this.location = location;
     }
 
@@ -242,7 +182,7 @@ public class ShowRequest {
         return description;
     }
 
-    public void setDescription(Description description) {
+    public void editDescription(Description description) {
         this.description = description;
     }
 
@@ -258,7 +198,7 @@ public class ShowRequest {
         this.lifetimeExclusivity = lifetimeExclusivity;
     }
 
-    public void setStatus(Status status) {
+    public void editStatus(Status status) {
         this.status = status;
     }
 
@@ -274,7 +214,7 @@ public class ShowRequest {
         return figureExclusive;
     }
 
-    public void setFigureExclusive(Boolean figureExclusive) {
+    public void changeExclusivity(Boolean figureExclusive) {
         this.figureExclusive = figureExclusive;
     }
 
@@ -282,7 +222,7 @@ public class ShowRequest {
         return exclusivityEndDate;
     }
 
-    public void setExclusivityEndDate(ExclusivityEndDate exclusivityEndDate) {
+    public void changeExclusivityEndDate(ExclusivityEndDate exclusivityEndDate) {
         this.exclusivityEndDate = exclusivityEndDate;
     }
 
@@ -290,7 +230,7 @@ public class ShowRequest {
         return newFigureDescription;
     }
 
-    public void setNewFigureDescription(Description newFigureDescription) {
+    public void editNewFigureDescription(Description newFigureDescription) {
         this.newFigureDescription = newFigureDescription;
     }
 

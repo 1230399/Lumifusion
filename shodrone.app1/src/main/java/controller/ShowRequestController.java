@@ -1,11 +1,8 @@
 package controller;
 
 import domain.costumer.Customer;
-import domain.costumer.VatNumber;
-import domain.representative.Representative;
 import domain.showRequest.Schedule;
 import domain.showRequest.Status;
-import domain.users.Role;
 import domain.valueObjects.*;
 import domainDTO.ShowRequestDTO;
 import domainDTO.mapper.ShowRequestMapper;
@@ -20,7 +17,6 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.UUID;
 
 /**
  * Controller for managing show requests.
@@ -35,7 +31,22 @@ public class ShowRequestController {
     }
 
     /**
-     * Registers a show request based on the provided DTO.
+     * Registers a new show request based on the provided input parameters.
+     *
+     * @param cId                  ID of the customer requesting the show.
+     * @param numberOfDrones       Number of drones to be used in the show.
+     * @param duration             Duration of the show in minutes.
+     * @param schedule             Date when the show is scheduled.
+     * @param time                 Time when the show is scheduled.
+     * @param latitude             Latitude of the show location.
+     * @param longitude            Longitude of the show location.
+     * @param description          Description of the show.
+     * @param hasNewFigure         Whether the show includes a new figure.
+     * @param figureExclusive      Whether the figure is exclusive to the customer.
+     * @param lifeTimeExclusive    Whether the exclusivity lasts for a lifetime.
+     * @param exclusivityEndDate   Date when the exclusivity ends (if applicable).
+     * @param newFigureDescription Description of the new figure (if applicable).
+     * @return true if the show request was successfully registered; false otherwise.
      */
     public boolean registerShowRequest(Long cId, Integer numberOfDrones,
                                        Integer duration,
@@ -64,12 +75,24 @@ public class ShowRequestController {
         }
     }
 
+    /**
+     * Retrieves all registered show requests.
+     *
+     * @return A list of {@link ShowRequestDTO} representing all show requests.
+     */
     public List<ShowRequestDTO> getAllShowRequests() {
         return showReqRepo.findAll().stream()
                 .map(ShowRequestMapper::toDTO)
                 .toList();
     }
 
+
+    /**
+     * Updates an existing show request based on the data provided in the DTO.
+     *
+     * @param dto A {@link ShowRequestDTO} containing the updated show request data.
+     * @return true if the update was successful; false otherwise.
+     */
     public boolean updateShowRequest(ShowRequestDTO dto) {
         try {
             ShowRequest existing = showReqRepo.findById(dto.id);
@@ -78,9 +101,9 @@ public class ShowRequestController {
                 return false;
             }
 
-            existing.setNumberOfDrones(new NumberOfDrones(dto.numberOfDrones));
+            existing.editNumberOfDrones(new NumberOfDrones(dto.numberOfDrones));
 
-            existing.setDuration(Duration.fromMinutes((int) dto.duration));
+            existing.editDuration(Duration.fromMinutes((int) dto.duration));
 
             String[] parts = dto.location
                     .replace("lat:", "")
@@ -88,29 +111,29 @@ public class ShowRequestController {
                     .split(",");
             double lat = Double.parseDouble(parts[0].trim());
             double lon = Double.parseDouble(parts[1].trim());
-            existing.setLocation(new Geolocation(lat, lon));
+            existing.editLocation(new Geolocation(lat, lon));
 
-            existing.setDescription(new Description(dto.description));
+            existing.editDescription(new Description(dto.description));
 
-            existing.setStatus(Status.valueOf(dto.status));
+            existing.editStatus(Status.valueOf(dto.status));
 
             LocalDateTime dateTime = LocalDateTime.parse(dto.schedule, DateTimeFormatter.ISO_LOCAL_DATE_TIME);
-            existing.setSchedule(new Schedule(dateTime.toLocalDate(), dateTime.toLocalTime()));
+            existing.editSchedule(new Schedule(dateTime.toLocalDate(), dateTime.toLocalTime()));
 
             existing.setHasNewFigure(dto.hasNewFigure);
-            existing.setFigureExclusive(dto.figureExclusive != null && dto.figureExclusive);
+            existing.changeExclusivity(dto.figureExclusive != null && dto.figureExclusive);
             existing.setLifetimeExclusivity(dto.lifetimeExclusivity != null && dto.lifetimeExclusivity);
 
             if (dto.exclusivityEndDate != null) {
-                existing.setExclusivityEndDate(new ExclusivityEndDate(dto.exclusivityEndDate));
+                existing.changeExclusivityEndDate(new ExclusivityEndDate(dto.exclusivityEndDate));
             } else {
-                existing.setExclusivityEndDate(new ExclusivityEndDate());
+                existing.changeExclusivityEndDate(new ExclusivityEndDate());
             }
 
             if (dto.newFigureDescription != null && !dto.newFigureDescription.isBlank()) {
-                existing.setNewFigureDescription(new Description(dto.newFigureDescription));
+                existing.editNewFigureDescription(new Description(dto.newFigureDescription));
             } else {
-                existing.setNewFigureDescription(null);
+                existing.editNewFigureDescription(null);
             }
 
             showReqRepo.save(existing);

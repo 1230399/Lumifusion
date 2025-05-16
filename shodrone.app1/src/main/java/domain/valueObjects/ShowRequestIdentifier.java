@@ -4,35 +4,52 @@ import java.util.Objects;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
+
+
+/**
+ * Value object representing a unique identifier for a show request.
+ * The format is typically "SR: XXX/YYYY".
+ */
 @Embeddable
 public class ShowRequestIdentifier {
 
     @Column(name = "showRequestIdentifier", unique = true, nullable = false)
     private String id;
 
+
+    /**
+     * Protected constructor for JPA.
+     */
     protected ShowRequestIdentifier() {
-        // Para JPA
     }
 
+    /**
+     * Private constructor used internally.
+     *
+     * @param id the identifier string
+     */
     private ShowRequestIdentifier(String id) {
         this.id = id;
     }
 
-    // Removido generateNew UUID
 
-    // Novo factory method para o formato SR: 001/2025
+    /**
+     * Factory method to generate a custom-formatted identifier.
+     *
+     * @param orderNumber the sequential order number
+     * @param year        the year of the request
+     * @return a new {@code ShowRequestIdentifier} in the format "SR: 001/2025"
+     */
     public static ShowRequestIdentifier generateCustomIdentifier(int orderNumber, int year) {
         String formatted = String.format("SR: %03d/%d", orderNumber, year);
         return new ShowRequestIdentifier(formatted);
     }
 
-    public static ShowRequestIdentifier fromString(String id) {
-        if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("ID não pode ser vazio");
-        }
-        return new ShowRequestIdentifier(id);
-    }
-
+    /**
+     * Returns the identifier string.
+     *
+     * @return the show request identifier
+     */
     public String getId() {
         return id;
     }

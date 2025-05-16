@@ -14,10 +14,12 @@ public class ExclusivityEndDate {
     @Column
     private final LocalDate endDate;
 
+
     /**
-     * Constructs an ExclusivityEndDate with a specific date.
+     * Constructs an {@code ExclusivityEndDate} with the specified date.
      *
-     * @param endDate the end date of exclusivity
+     * @param endDate the end date of exclusivity; must not be null
+     * @throws IllegalArgumentException if {@code endDate} is null
      */
     public ExclusivityEndDate(LocalDate endDate) {
         if (endDate == null)
@@ -33,7 +35,7 @@ public class ExclusivityEndDate {
     }
 
     /**
-     * Gets the end date.
+     * Returns the exclusivity end date.
      *
      * @return the end date
      */
@@ -42,9 +44,9 @@ public class ExclusivityEndDate {
     }
 
     /**
-     * Checks if the exclusivity is still active.
+     * Checks whether the exclusivity is still active.
      *
-     * @return true if the current date is before or equal to the end date
+     * @return {@code true} if the current date is before or equal to the end date
      */
     public boolean isActive() {
         return LocalDate.now().compareTo(endDate) <= 0;

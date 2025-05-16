@@ -5,23 +5,23 @@ package domain.showRequest;
  */
 public enum Status {
     /**
-     * Show request is not approved.
+     * The show request has not been approved.
      */
     NOT_APPROVED,
     /**
-     * Simulation was approved.
+     * The simulation for the show request has been approved.
      */
     SIMULATION_APPROVED,
     /**
-     * Simulation failed.
+     * The simulation for the show request has failed.
      */
     SIMULATION_FAILED,
     /**
-     * Not yet simulated.
+     * The show request has not yet been simulated.
      */
     NOT_SIMULATED,
     /**
-     * Show request is approved.
+     * The show request has been approved.
      */
     APPROVED,
 }

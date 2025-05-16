@@ -15,12 +15,13 @@ public class Description {
      * Protected constructor for JPA.
      */
     protected Description() {
-    } // Construtor protegido para JPA
+    }
 
     /**
-     * Constructs a Description with validation.
+     * Constructs a {@code Description} with the specified text.
      *
-     * @param text the description text
+     * @param text the description text; must be non-null, non-blank, and no longer than 1000 characters
+     * @throws IllegalArgumentException if the text is null, blank, or exceeds 1000 characters
      */
     public Description(String text) {
         if (text == null || text.trim().isEmpty()) {
@@ -33,9 +34,9 @@ public class Description {
     }
 
     /**
-     * Gets the description text.
+     * Returns the description text.
      *
-     * @return the text
+     * @return the trimmed description text
      */
     public String getText() {
         return text;

@@ -20,9 +20,10 @@ public class NumberOfDrones {
     }
 
     /**
-     * Constructs a NumberOfDrones with validation.
+     * Constructs a {@code NumberOfDrones} with validation.
      *
-     * @param nod the number of drones
+     * @param nod the number of drones; must be greater than zero
+     * @throws IllegalArgumentException if {@code nod} is zero or negative
      */
     public NumberOfDrones(int nod) {
         if (nod <= 0) {
@@ -31,15 +32,6 @@ public class NumberOfDrones {
         this.nod = nod;
     }
 
-    /**
-     * Checks if this value is the same as another NumberOfDrones.
-     *
-     * @param other the other NumberOfDrones
-     * @return true if same value
-     */
-    public boolean sameValueAs(NumberOfDrones other) {
-        return other != null && this.nod == other.nod;
-    }
 
     @Override
     public String toString() {

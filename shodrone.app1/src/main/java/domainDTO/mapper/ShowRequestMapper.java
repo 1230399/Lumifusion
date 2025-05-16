@@ -8,10 +8,18 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
+
+/**
+ * Mapper class responsible for converting between ShowRequest domain entities
+ * and ShowRequestDTOs.
+ */
 public abstract class ShowRequestMapper {
 
     /**
-     * Converte uma ShowRequest em ShowRequestDTO.
+     * Converts a ShowRequest entity into a ShowRequestDTO.
+     *
+     * @param sr the ShowRequest domain entity
+     * @return a corresponding ShowRequestDTO
      */
     public static ShowRequestDTO toDTO(ShowRequest sr) {
         if (sr == null) {
@@ -56,7 +64,10 @@ public abstract class ShowRequestMapper {
     }
 
     /**
-     * Converte uma lista de ShowRequest em lista de DTOs.
+     * Converts a list of ShowRequest entities into a list of ShowRequestDTOs.
+     *
+     * @param list the list of ShowRequest entities
+     * @return list of ShowRequestDTOs
      */
     public static List<ShowRequestDTO> toDTOList(List<ShowRequest> list) {
         return list.stream()
