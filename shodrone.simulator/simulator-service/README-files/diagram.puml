@@ -1,28 +1,139 @@
 @startuml
+' Configurações básicas para melhorar legibilidade
+skinparam handwritten false
+skinparam shadowing false
+skinparam monochrome false
 skinparam linetype ortho
-skinparam padding 19
+skinparam padding 5
+skinparam nodesep 50
 skinparam ranksep 50
-skinparam nodesep 400
 
-package "Simulator Service" {
-  [Simulator]
-  [Logger]
-  [DroneManager]
-  [CollisionDetector]
+' Definição de cores e estilos - mantendo as mesmas do original mas melhorando contraste
+skinparam component {
+  BackgroundColor #E8F5E9
+  BorderColor #2E7D32
+  BorderThickness 2
 }
 
-artifact "drone-movements.csv"
-artifact "collision_log.log"
+skinparam package {
+  BackgroundColor #E1F5FE
+  BorderColor #01579B
+  BorderThickness 2
+}
 
-[Simulator] <--> [Logger] : pipes (c2p, p2c)
-[Simulator] <--> [DroneManager] : pipes (c2p, p2c)
-[Simulator] <--> [CollisionDetector] : pipes (c2p, p2c)
+skinparam note {
+  BackgroundColor #FFF9C4
+  BorderColor #FBC02D
+  BorderThickness 1
+}
 
-[Simulator] --> "drone-movements.csv" : lê
-[Logger] --> "collision_log.log" : escreve
+skinparam rectangle {
+  BackgroundColor #FFEBEE
+  BorderColor #B71C1C
+  BorderThickness 5
+}
 
-[CollisionDetector] ..> [DroneManager] : SIGUSR1 (colisão)
-[Simulator] ..> [DroneManager] : SIGUSR2 (sincronização)
-[DroneManager] ..> [Simulator] : ACK
+skinparam arrow {
+  Color #424242
+  Thickness 1.5
+}
 
+skinparam artifact {
+  BackgroundColor #F1F8E9
+  BorderColor #33691E
+  BorderThickness 1
+}
+
+' === PACOTES E COMPONENTES PRINCIPAIS ===
+
+' Processo Principal na parte superior
+package "Processo Principal" {
+  component [Simulador] as simulator {
+    component "initializeSimulation()" as init
+    component "cleanGrid()" as clean
+    component "checkCollision()" as check
+    component "logFinalStatus()" as log
+
+    init --> clean : "executa a cada timestep"
+    clean --> check : "após limpar grid"
+    check ---> log : "ao final da simulação"
+  }
+
+}
+
+' Espaço 3D à direita
+package "Espaço 3D (Grid)" as gridPackage {
+  component "alocateSpace()" as allocSpace
+  component "space[x][y][z]" as grid
+  component "freeSpace()" as freeSpace
+
+  allocSpace --> grid : "aloca memória"
+  grid --> freeSpace : "libera ao final"
+}
+
+' Processos Drone na parte inferior
+package "Processos Drone" as dronePackage {
+  ' Separando os drones horizontalmente para melhor visualização
+  component "Drone Process 1" as drone1 #D1F2EB {
+    component "executeMovementScript()" as exec1
+    component "handleCollisionSignal()" as collisionHandler1
+    component "handleSyncSignal()" as syncHandler1
+
+    exec1 --> collisionHandler1 : "SIGUSR1"
+    exec1 --> syncHandler1 : "SIGUSR2"
+  }
+}
+
+'note bottom of dronePackage : "Cada drone executa em um processo filho separado (fork)"
+
+' === ARTEFATOS - ARQUIVOS ===
+artifact "drone-movements.csv" as movements
+artifact "collision_log.log" as logfile
+
+' === INTERFACES - MECANISMOS DE COMUNICAÇÃO ===
+rectangle "SIGUSR1" as sig1 #FFEBEE
+rectangle "SIGUSR2" as sig2 #FFEBEE
+rectangle "ACK Signal" as ack #FFEBEE
+
+' Pipes para comunicação
+rectangle "Child to Parent Pipe" as c2p
+rectangle "Parent to Child Pipe" as p2c
+
+' === RELAÇÕES ENTRE COMPONENTES ===
+
+' Inicialização
+simulator --> allocSpace
+
+' Criação de processos
+simulator --> drone1 : "cria (fork)"
+
+' Arquivos de movimentos
+movements ----> drone1 : "lê posições"
+
+' Comunicação de posições
+drone1 ---> c2p : "envia posição\n(x,y,z,t)"
+c2p --> simulator : "lê posições\ndos drones"
+
+' Verificação e atualização de grid
+check --> grid : "verifica e\natualiza"
+
+' Sinais de colisão
+simulator ---> sig1 : "envia sinal\nde colisão"
+sig1 ---> collisionHandler1 : "notifica"
+
+' Sinais de sincronização
+simulator ---> sig2 : "envia sinal de\nsincronização"
+sig2 --> syncHandler1 : "avança para\npróximo timestep"
+
+
+' Confirmação de sincronização
+drone1 ---> ack : "confirma\nsincronização
+ack ---> simulator : "todos drones\nsincronizados"
+
+' Controle de sincronização via pipe
+simulator --> p2c : "controle de\nsincronização"
+p2c ---> drone1 : "recebe\ncontrole"
+
+' Log de eventos
+log ---> logfile : "registra eventos\ne colisões"
 @enduml

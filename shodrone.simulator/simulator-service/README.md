@@ -40,18 +40,18 @@ d627;(12,18,7);(13,19,8);(14,20,9);(15,21,10);(16,22,11)
 ![Diagram](README-files/diagram.svg)
 
 ## Realization of User Stories
-### US261
-blalalala
-### US262
-blalalala
-### US263
-blalalala
-### US264
-blalalala
-### US265
-blalalala
+### US261 - Initiate simulation
+For this specification, we chose to develop a modular program (divided into multiple files), ensuring a clear separation of responsibilities. Implemented in C and leveraging processes (forks), pipes, and signals, we successfully initialized the simulation and established communication between the parent and child processes using inter-process mechanisms. Each drone (spawned via fork) executes its own movement routine, defined in a CSV file. We utilized a 3D matrix—referred to as SPACE—to index and track the positions of drones at each timestep.
+### US262 - Capture drone movements
+Using a unidirectional pipe from child to parent (with reading blocked on the child side and writing blocked on the parent side), each drone process sends its position updates to the parent process. The parent process is then responsible for detecting potential collisions and indexing the drone's position in the matrix.
+### US263 - Detect collisions
+In the parent process, upon receiving a position update, it immediately checks for collisions by verifying whether another drone already occupies the same position in the SPACE matrix. If a collision is detected, the parent promptly sends a SIGUSR1 signal to the offending drone and displays an error message on screen, as well as logging it in the report. The collision counter is incremented, and before proceeding to the next timestep, the parent verifies whether the number of collisions exceeds a predefined threshold. If it does, the program terminates with an error, indicating that the simulation has failed. To properly end the simulation—whether normally or due to an error—auxiliary methods are used to free allocated memory and terminate all drone processes via SIGTERM.
+### US264 - Synchronization
+This process relies on two synchronization mechanisms. Initially, when a drone process is ready to proceed to the next timestep, it resets a synchronization flag and waits for a SIGUSR2 signal from the parent process. Upon receiving this signal (the flag is setted to 1), the drone sends back an acknowledgment (ACK), allowing the parent process to count the responses. The parent will only advance to the next timestep once all drones have sent their ACKs.
+### US265 - Report
+The simulation report is written sequentially and includes essential information such as the date and time of execution, technical details (number of drones, grid size, and memory allocations), and the final outcome of the simulation. Collision events are logged with their corresponding timestamps and positions. The simulation result—whether successful or failed—is also clearly stated at the end of the report.
 
-# Group Evaluation
+## Group Evaluation
 With limited human resources, we were forced to optimize time and prioritize essential functionalities, which made it difficult to explore more complex or refined approaches.
 
 | Name                       | Percentage |
