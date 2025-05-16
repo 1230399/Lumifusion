@@ -14,7 +14,7 @@ public abstract class FigureMapper {
         }
 
         return new FigureDTO(
-                figure.getInternID(), figure.getCatalogCode(), figure.getVersion(), figure.getStyle(), figure.getType(), figure.getDescription(), figure.getDuration(), figure.getDslCode(), figure.getDslVersion(), figure.getCategory(), figure.getCustomer(), figure.getStatus()
+                figure.getInternID(), figure.getCatalogCode().getCcode(), figure.getVersion().getValueVersion(), figure.getStyle().toString(), figure.getType().toString(), figure.getDescription().toString(), figure.getDuration().getMinutes(), figure.getDslCode().getCode(), figure.getDslVersion().getVersion(), CategoryMapper.toDTOList(figure.getCategory()), figure.getStatus().toString()
         );
     }
 

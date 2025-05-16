@@ -14,6 +14,7 @@ import domainDTO.CustomerDTO;
 import domainDTO.ShowRequestDTO;
 import factory.DomainFactory;
 import repository.CustomerRepository;
+import repository.FigureCategoryRepository;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -28,6 +29,7 @@ public abstract class BootstrapData {
     private static DroneController droneController = new DroneController();
     private static FigureCategoryController figureCategoryController = new FigureCategoryController();
     private static ShowRequestController showRequestController = new ShowRequestController();
+    private static FigureCatalogueController catalogueController = new FigureCatalogueController();
 
 
     public static void initialize() {
@@ -361,24 +363,24 @@ public abstract class BootstrapData {
 
         // Acessar diretamente o repositório para obter os Customer reais
         CustomerRepository customerRepository = new CustomerRepository();
+        FigureCategoryRepository figureCategoryRepository = new FigureCategoryRepository();
 
         Customer customer1 = customerRepository.findById(customers.get(0).internID);
 
         // Criação de categorias
         List<Category> categories1 = new ArrayList<>();
-        categories1.add(new Category(new Designation("Graduation")));
-        categories1.add(new Category(new Designation("Family")));
-
         List<Category> categories2 = new ArrayList<>();
-        categories2.add(new Category(new Designation("Nature")));
-
         List<Category> categories3 = new ArrayList<>();
-        categories3.add(new Category(new Designation("Birthday")));
 
-        FigureCatalogueController figureCatalogueController = new FigureCatalogueController();
+
+        categories1.add(figureCategoryRepository.findById(figureCategoryController.getFigureCategories().get(0).internID));
+        categories1.add(figureCategoryRepository.findById(figureCategoryController.getFigureCategories().get(1).internID));
+        categories2.add(figureCategoryRepository.findById(figureCategoryController.getFigureCategories().get(2).internID));
+        categories3.add(figureCategoryRepository.findById(figureCategoryController.getFigureCategories().get(3).internID));
+
 
         // Figura EXCLUSIVE (com cliente)
-        figureCatalogueController.createFigure(
+        catalogueController.createFigure(
                 "FG-01010101",
                 "1",
                 FigureStyle.CLASSIC,
@@ -392,7 +394,7 @@ public abstract class BootstrapData {
         );
 
         // Figura PUBLIC (sem cliente)
-        figureCatalogueController.createFigure(
+        catalogueController.createFigure(
                 "FG-02020202",
                 "1",
                 FigureStyle.DYNAMIC,
@@ -409,7 +411,7 @@ public abstract class BootstrapData {
         if (customers.size() > 1) {
             Customer customer2 = customerRepository.findById(customers.get(1).internID);
 
-            figureCatalogueController.createFigure(
+            catalogueController.createFigure(
                     "FG-03030303",
                     "2",
                     FigureStyle.STATIC,

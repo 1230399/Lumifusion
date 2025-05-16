@@ -38,8 +38,6 @@ public class Figure {
     @Column(nullable = false)
     @ManyToMany
     private List<Category> category;
-    @ManyToOne
-    private Customer customer;
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private Status status;
@@ -56,11 +54,10 @@ public class Figure {
      * @param dslCode     the DSL code
      * @param dslVersion  the DSL version
      * @param category    the list of categories
-     * @param customer    the customer (required for EXCLUSIVE, must be null for PUBLIC)
      * @throws IllegalArgumentException if type/customer combination is invalid
      */
-    public Figure(CatalogCode catalogCode, Version version, FigureStyle style, FigureType type, Description description, Duration duration, DSLCode dslCode, DSLVersion dslVersion, List<Category> category, Customer customer) {
-        if (type == FigureType.EXCLUSIVE && customer != null) {
+    public Figure(CatalogCode catalogCode, Version version, FigureStyle style, FigureType type, Description description, Duration duration, DSLCode dslCode, DSLVersion dslVersion, List<Category> category) {
+        if (type == FigureType.EXCLUSIVE) {
             this.catalogCode = catalogCode;
             this.version = version;
             this.style = style;
@@ -70,10 +67,9 @@ public class Figure {
             this.dslCode = dslCode;
             this.dslVersion = dslVersion;
             this.category = category;
-            this.customer = customer;
             status = Status.ACTIVATED;
 
-        } else if (type == FigureType.PUBLIC && customer == null) {
+        } else if (type == FigureType.PUBLIC) {
             this.catalogCode = catalogCode;
             this.version = version;
             this.style = style;
@@ -83,7 +79,6 @@ public class Figure {
             this.dslCode = dslCode;
             this.dslVersion = dslVersion;
             this.category = category;
-            this.customer = null;
             status = Status.ACTIVATED;
         } else {
             throw new IllegalArgumentException("Figure requires customer or type EXCLUSIVE");
@@ -110,15 +105,6 @@ public class Figure {
      */
     public Status getStatus() {
         return status;
-    }
-
-    /**
-     * Gets the customer associated with the figure.
-     *
-     * @return the customer
-     */
-    public Customer getCustomer() {
-        return customer;
     }
 
     /**
@@ -210,4 +196,49 @@ public class Figure {
     public Long getInternID() {
         return internID;
     }
+
+    public void setInternID(Long internID) {
+        this.internID = internID;
+    }
+
+    public void setCatalogCode(CatalogCode catalogCode) {
+        this.catalogCode = catalogCode;
+    }
+
+    public void setVersion(Version version) {
+        this.version = version;
+    }
+
+    public void setStyle(FigureStyle style) {
+        this.style = style;
+    }
+
+    public void setType(FigureType type) {
+        this.type = type;
+    }
+
+    public void setDescription(Description description) {
+        this.description = description;
+    }
+
+    public void setDuration(Duration duration) {
+        this.duration = duration;
+    }
+
+    public void setDslCode(DSLCode dslCode) {
+        this.dslCode = dslCode;
+    }
+
+    public void setDslVersion(DSLVersion dslVersion) {
+        this.dslVersion = dslVersion;
+    }
+
+    public void setCategory(List<Category> category) {
+        this.category = category;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
 }
+

@@ -33,12 +33,12 @@ public class FigureRepository implements Repository<Figure, Long>, repository.in
             }
             entityManager.getTransaction().commit();
             entityManager.clear(); // Clear the persistence context
-            //System.out.println("Successfully saved/updated customer with IID: " + entity.getInternID());
+            //System.out.println("Successfully saved/updated customer with IID: " + figure.getInternID());
         } catch (Exception e) {
             if (entityManager.getTransaction().isActive()) {
                 entityManager.getTransaction().rollback();
             }
-            //System.err.println("Error persisting customer: " + e.getMessage());
+            //e.printStackTrace();
             NotificationService.error(e.getMessage());
         }
     }

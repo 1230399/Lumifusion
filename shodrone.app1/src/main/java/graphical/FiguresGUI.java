@@ -1,9 +1,19 @@
 package graphical;
 
+import controller.CustomerController;
+import controller.FigureCatalogueController;
 import controller.FigureCategoryController;
 import controller.ReportToPDF;
+import domain.catalogue.Figure;
+import domain.catalogue.FigureStyle;
+import domain.catalogue.FigureType;
+import domain.costumer.Customer;
+import domain.figureCategory.Category;
 import domain.users.Role;
 import domainDTO.CategoryDTO;
+import domainDTO.FigureDTO;
+import domainDTO.RepresentativeDTO;
+import domainDTO.mapper.FigureMapper;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
 import javafx.application.Platform;
@@ -22,19 +32,23 @@ import utils.UnauthorizedException;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.ResourceBundle;
+import java.util.stream.Collectors;
 
 public class FiguresGUI implements Initializable {
     private ObservableList<CategoryDTO> categoryList;
     private FigureCategoryController categoryController = new FigureCategoryController();
+    private FigureCatalogueController catalogueController = new FigureCatalogueController();
+    private List<FigureDTO> figureList = FXCollections.observableArrayList();
 
     @FXML
     private Button editFigure;
 
     @FXML
-    private TableColumn<?, ?> codeColumn;
+    private TableColumn<FigureDTO, String> codeColumn;
 
     @FXML
     private Button droneBtn;
@@ -52,10 +66,10 @@ public class FiguresGUI implements Initializable {
     private Button userBtn;
 
     @FXML
-    private TableColumn<?, ?> typeColumn;
+    private TableColumn<FigureDTO, String> typeColumn;
 
     @FXML
-    private TableColumn<CategoryDTO, String> categoryColumn;
+    private TableColumn<FigureDTO, String> categoryColumn;
 
     @FXML
     private Button costumBtn;
@@ -70,13 +84,13 @@ public class FiguresGUI implements Initializable {
     private TableColumn<CategoryDTO, String> categoryDesignationColumn;
 
     @FXML
-    private TableView<?> figuresTable;
+    private TableView<FigureDTO> figuresTable;
 
     @FXML
     private Button search;
 
     @FXML
-    private TableColumn<?, ?> styleColumn;
+    private TableColumn<FigureDTO, String> styleColumn;
 
     @FXML
     private Label catalogueCodeLabel;
@@ -100,7 +114,7 @@ public class FiguresGUI implements Initializable {
     private TableView<CategoryDTO> categoryTable;
 
     @FXML
-    private TableColumn<CategoryDTO, String> descriptionColumn;
+    private TableColumn<FigureDTO, String> descriptionColumn;
 
     @FXML
     private Button editCategory;
@@ -108,10 +122,57 @@ public class FiguresGUI implements Initializable {
     @FXML
     private Button disableCategory;
 
-    @FXML
-    void addNewFigureAction(ActionEvent event) {
 
+    @FXML
+    void addNewFigureAction(ActionEvent event) {/*
+        FigureDTO selectedFigure = figuresTable.getSelectionModel().getSelectedItem();
+
+        try {
+            // Recolher dados dos campos de entrada
+            String catalogCode = selectedFigure.catalogCode;
+            String version = selectedFigure.version;
+            String style = selectedFigure.style;
+            String type = selectedFigure.type;
+            String description = selectedFigure.description;
+            int duration =  (int) selectedFigure.duration;
+            String dslCode = selectedFigure.dslCode;
+            String dslVersion = selectedFigure.dslVersion;
+            List<CategoryDTO> categories = selectedFigure.category;
+
+
+            // Validar campos obrigatórios
+            if (catalogCode.isEmpty() || version.isEmpty() || style == null || type == null || description.isEmpty() || dslCode.isEmpty() || dslVersion.isEmpty()) {
+                NotificationService.error("Por favor, preencha todos os campos obrigatórios.");
+                return;
+            }
+
+            // Criar a figura
+            boolean success = catalogueController.createFigure(
+                    catalogCode,
+                    version,
+                     style,
+                    type,
+                    description,
+                    duration,
+                    dslCode,
+                    dslVersion,
+                    categories,
+                    null
+            );
+
+            if (success) {
+                NotificationService.info("Figura adicionada com sucesso.");
+                // Opcional: limpar campos ou atualizar a interface
+            } else {
+                NotificationService.error("Falha ao adicionar a figura.");
+            }
+        } catch (NumberFormatException e) {
+            NotificationService.error("A duração deve ser um número válido.");
+        } catch (Exception e) {
+            NotificationService.error("Ocorreu um erro: " + e.getMessage());
+        }*/
     }
+
 
     @FXML
     void editFigureAction(ActionEvent event) {
@@ -120,12 +181,39 @@ public class FiguresGUI implements Initializable {
 
     @FXML
     void removeFigureAction(ActionEvent event) {
+        FigureDTO selectedFigure = figuresTable.getSelectionModel().getSelectedItem();
+        if (selectedFigure == null) {
+            NotificationService.warning("Please select a figure to remove.");
+            return;
+        }
 
+        boolean success = catalogueController.decommissionFigure(selectedFigure.internID);
+        if (success) {
+            NotificationService.info("Figure removed successfully.");
+            refreshFigureTable();
+        } else {
+            NotificationService.error("Failed to remove figure.");
+        }
+    }
+
+    private void refreshFigureTable() {
+        FigureCatalogueController controller = new FigureCatalogueController();
+        List<FigureDTO> reps = controller.getFigureCatalogue();
+        figuresTable.getItems().clear();
+        figuresTable.getItems().setAll(reps);
     }
 
     @FXML
     void searchBarAction(ActionEvent event) {
+        String keyword = searchBar.getText();
+        List<FigureDTO> results = catalogueController.searchFigure(null, keyword);
 
+        if (results.isEmpty()) {
+            NotificationService.info("No figures found matching the keyword.");
+        } else {
+            figureList = FXCollections.observableArrayList(results);
+            figuresTable.setItems((ObservableList<FigureDTO>) figureList);
+        }
     }
 
     @FXML
@@ -391,6 +479,23 @@ public class FiguresGUI implements Initializable {
         try {
             disableByRole();
             setupCategoryTable();
+            // Correctly bind the table columns to FigureDTO properties
+            codeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().catalogCode.toString()));
+            descriptionColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().description));
+            categoryColumn.setCellValueFactory(data -> {
+                List<CategoryDTO> categories = data.getValue().category; // Supondo que category seja uma lista de CategoryDTO
+                String joinedCategories = categories.stream()
+                        .map(category -> category.designation) // Acessa o campo designation diretamente
+                        .collect(Collectors.joining(", ")); // Junta os nomes das categorias com ", "
+                return new SimpleStringProperty(joinedCategories); // Retorna um SimpleStringProperty para a TableColumn
+            });
+            styleColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().style));
+            typeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().type));
+
+
+
+            // Refresh the table to populate it with data
+            refreshFigureTable();
         } catch (UnauthorizedException e) {
             throw new RuntimeException(e);
         }

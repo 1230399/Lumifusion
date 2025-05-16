@@ -13,17 +13,16 @@ import java.util.List;
  */
 public class FigureDTO {
     public Long internID;
-    public CatalogCode catalogCode;
-    public Version version;
-    public FigureStyle style;
-    public FigureType type;
-    public Description description;
-    public Duration duration;
-    public DSLCode dslCode;
-    public DSLVersion dslVersion;
-    public List<Category> category;
-    public Customer customer;
-    public Status status;
+    public String catalogCode;
+    public String version;
+    public String style;
+    public String type;
+    public String description;
+    public double duration;
+    public String dslCode;
+    public String dslVersion;
+    public List<CategoryDTO> category;
+    public String status;
 
     /**
      * Constructs a FigureDTO.
@@ -38,10 +37,9 @@ public class FigureDTO {
      * @param dslCode     the DSL code
      * @param dslVersion  the DSL version
      * @param category    the list of categories
-     * @param customer    the customer
      * @param status      the status
      */
-    public FigureDTO(Long internID, CatalogCode catalogCode, Version version, FigureStyle style, FigureType type, Description description, Duration duration, DSLCode dslCode, DSLVersion dslVersion, List<Category> category, Customer customer, Status status) {
+    public FigureDTO(Long internID, String catalogCode, String version, String style, String type, String description, double duration, String dslCode, String dslVersion, List<CategoryDTO> category, String status) {
         this.internID = internID;
         this.catalogCode = catalogCode;
         this.version = version;
@@ -52,7 +50,6 @@ public class FigureDTO {
         this.dslCode = dslCode;
         this.dslVersion = dslVersion;
         this.category = category;
-        this.customer = customer;
         this.status = status;
     }
 }

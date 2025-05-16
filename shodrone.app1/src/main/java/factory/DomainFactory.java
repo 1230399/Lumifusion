@@ -338,7 +338,7 @@ public abstract class DomainFactory {
             Duration duration = new Duration(IntDuration);
             DSLCode dslCode = new DSLCode(strDslCode);
             DSLVersion dslVersion = new DSLVersion(strDslVersion);
-            return new Figure(catalogCode, version, figureStyle, figureType, description, duration, dslCode, dslVersion, listCategory, customer);
+            return new Figure(catalogCode, version, figureStyle, figureType, description, duration, dslCode, dslVersion, listCategory);
         } catch (Exception e) {
             NotificationService.error("Error creating figure: " + e.getMessage());
             return null;

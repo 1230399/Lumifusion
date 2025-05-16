@@ -70,7 +70,12 @@ public class FigureCatalogueController {
      * @return list of FigureDTO
      */
     public List<FigureDTO> getFigureCatalogue() {
-        return FigureMapper.toDTOList(figureRepository.findAll());
+        try{
+            return FigureMapper.toDTOList(figureRepository.findAll());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 
     /**
@@ -140,5 +145,40 @@ public class FigureCatalogueController {
         return Normalizer.normalize(input, Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "")  // Remove diacritics
                 .toLowerCase();            // Case insensitive
+    }
+    /**
+     * Updates an existing figure in the catalogue.
+     *
+     * @param updatedFigure the figure with updated information
+     * @return true if the update was successful, false otherwise
+     */
+    public boolean updateFigure(Figure updatedFigure) {
+        try {
+            // Retrieve the existing figure by its ID
+            Figure existingFigure = figureRepository.findById(updatedFigure.getInternID());
+            if (existingFigure == null) {
+                // Figure not found
+                return false;
+            }
+
+
+            // Update the fields of the existing figure
+            existingFigure.setCatalogCode(updatedFigure.getCatalogCode());
+            existingFigure.setVersion(updatedFigure.getVersion());
+            existingFigure.setStyle(updatedFigure.getStyle());
+            existingFigure.setType(updatedFigure.getType());
+            existingFigure.setDescription(updatedFigure.getDescription());
+            existingFigure.setDuration(updatedFigure.getDuration());
+            existingFigure.setDslCode(updatedFigure.getDslCode());
+            existingFigure.setDslVersion(updatedFigure.getDslVersion());
+            existingFigure.setCategory(updatedFigure.getCategory());
+
+            // Save the updated figure back to the repository
+            figureRepository.save(existingFigure);
+            return true;
+        } catch (Exception e) {
+            NotificationService.error(e.getMessage());
+            return false;
+        }
     }
 }
