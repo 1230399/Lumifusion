@@ -382,6 +382,7 @@ public abstract class DomainFactory {
                                                 LocalTime hours,
                                                 double latitude,
                                                 double longitude,
+                                                List<Figure> figures,
                                                 String description,
                                                 boolean hasNewFigure,
                                                 boolean figureExclusive,
@@ -404,7 +405,7 @@ public abstract class DomainFactory {
             ShowRequestIdentifier i = ShowRequestIdentifier.generateCustomIdentifier(order, schedule.getYear());
 
             return new ShowRequest(
-                    i, customer, numberOfDrone, durationObj, scheduleObj, geolocationObj,
+                    i, customer, numberOfDrone, durationObj, scheduleObj, geolocationObj, figures,
                     descriptionObj, hasNewFigure, figureExclusive, lifeTimeExclusivity, exclusEndDateObj, newDescriptionObj
             );
 

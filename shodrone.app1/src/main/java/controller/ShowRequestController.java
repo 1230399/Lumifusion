@@ -1,5 +1,6 @@
 package controller;
 
+import domain.catalogue.Figure;
 import domain.costumer.Customer;
 import domain.showRequest.Schedule;
 import domain.showRequest.Status;
@@ -54,6 +55,7 @@ public class ShowRequestController {
                                        LocalTime time,
                                        double latitude,
                                        double longitude,
+                                       List<Figure> figures,
                                        String description,
                                        boolean hasNewFigure,
                                        boolean figureExclusive,
@@ -65,7 +67,7 @@ public class ShowRequestController {
             Customer c = customerRepo.findById(cId);
             int order = showReqRepo.getNextOrderNumberForYear(schedule.getYear());
 
-            ShowRequest sR = DomainFactory.createShowRequest(c, numberOfDrones, duration, schedule, time, latitude, longitude, description, hasNewFigure, figureExclusive, lifeTimeExclusive, exclusivityEndDate, newFigureDescription, order);
+            ShowRequest sR = DomainFactory.createShowRequest(c, numberOfDrones, duration, schedule, time, latitude, longitude, figures, description, hasNewFigure, figureExclusive, lifeTimeExclusive, exclusivityEndDate, newFigureDescription, order);
             showReqRepo.save(sR);
 
             return true;

@@ -4,6 +4,7 @@ import domain.showRequest.Status;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 
 /**
  * Data Transfer Object for ShowRequest entity.
@@ -16,6 +17,7 @@ public class ShowRequestDTO {
     public double duration;
     public String schedule;
     public String location;
+    public List<String> figures;
     public String description;
     public String status;
     public boolean hasNewFigure;
@@ -51,6 +53,7 @@ public class ShowRequestDTO {
                           double duration,
                           String schedule,
                           String location,
+                          List<String> figures,
                           String description,
                           String status,
                           boolean hasNewFigure,
@@ -65,6 +68,7 @@ public class ShowRequestDTO {
         this.duration = duration;
         this.schedule = schedule;
         this.location = location;
+        this.figures = figures;
         this.description = description;
         this.status = status;
         this.hasNewFigure = hasNewFigure;

@@ -1,10 +1,14 @@
 package graphical;
 
 import controller.CustomerController;
+import controller.FigureCatalogueController;
 import controller.ShowRequestController;
 import domain.showRequest.Status;
 import domainDTO.CustomerDTO;
+import domainDTO.FigureDTO;
 import domainDTO.ShowRequestDTO;
+import domainDTO.mapper.FigureMapper;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -13,6 +17,7 @@ import javafx.scene.control.*;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import repository.CustomerRepository;
+import repository.FigureRepository;
 import repository.ShowRequestRepository;
 import utils.NotificationService;
 
@@ -20,6 +25,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class CreateShowRequestGUI {
@@ -51,13 +57,38 @@ public class CreateShowRequestGUI {
     @FXML
     private ComboBox<CustomerDTO> comboCustomer;
 
+    @FXML
+    private TableView<FigureDTO> availableFiguresTable;
+    @FXML
+    private TableColumn<FigureDTO, String> codeAvailableColumn;
+    @FXML
+    private TableColumn<FigureDTO, String> descAvailableColumn;
+
+    @FXML
+    private TableView<FigureDTO> selectedFiguresTable;
+    @FXML
+    private TableColumn<FigureDTO, String> codeSelectedColumn;
+    @FXML
+    private TableColumn<FigureDTO, String> descSelectedColumn;
+
+    @FXML
+    private Button addFigureButton;
+    @FXML
+    private Button removeFigureButton;
+
+    private ObservableList<FigureDTO> availableFigures = FXCollections.observableArrayList();
+    private ObservableList<FigureDTO> selectedFigures = FXCollections.observableArrayList();
+
+
     private ShowRequestController showRequestController;
 
     private CustomerController customerController;
+    private FigureCatalogueController figureCatalogueController;
 
     public void initialize() {
         showRequestController = new ShowRequestController();
         customerController = new CustomerController();
+        figureCatalogueController = new FigureCatalogueController();
         List<CustomerDTO> list = customerController.getAllValidCostumers();
         ObservableList<CustomerDTO> customersObservable = FXCollections.observableArrayList(list);
         comboCustomer.setItems(customersObservable);
@@ -78,6 +109,28 @@ public class CreateShowRequestGUI {
         figureExclusiveCheckBox.setDisable(true);
         lifetimeExclusivityCheckBox.setDisable(true);
         exclusivityEndDateField.setDisable(true);
+
+        codeAvailableColumn.setCellValueFactory(cd ->
+                new ReadOnlyStringWrapper(cd.getValue().catalogCode));
+        descAvailableColumn.setCellValueFactory(cd ->
+                new ReadOnlyStringWrapper(cd.getValue().description));
+
+        codeSelectedColumn.setCellValueFactory(cd ->
+                new ReadOnlyStringWrapper(cd.getValue().catalogCode));
+        descSelectedColumn.setCellValueFactory(cd ->
+                new ReadOnlyStringWrapper(cd.getValue().description));
+
+        availableFiguresTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+        selectedFiguresTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+
+        loadAvailableFigures();
+
+        availableFiguresTable.setItems(availableFigures);
+        selectedFiguresTable.setItems(selectedFigures);
+
+        // botões
+        addFigureButton.setOnAction(e -> addSelectedFigures());
+        removeFigureButton.setOnAction(e -> removeSelectedFigures());
         newFigureDescriptionField.setDisable(true);
 
         // Listeners para checkboxes
@@ -92,6 +145,31 @@ public class CreateShowRequestGUI {
         lifetimeExclusivityCheckBox.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> {
             updateExclusivityFields();
         });
+    }
+
+    private void loadAvailableFigures() {
+        List<FigureDTO> list = figureCatalogueController.activePublicFigures();
+        availableFigures.setAll(list);
+    }
+
+    private void addSelectedFigures() {
+        var sel = availableFiguresTable.getSelectionModel().getSelectedItems();
+        for (FigureDTO f : sel) {
+            if (!selectedFigures.contains(f)) {
+                selectedFigures.add(f);
+            }
+        }
+        availableFigures.removeAll(sel);
+    }
+
+    private void removeSelectedFigures() {
+        var sel = selectedFiguresTable.getSelectionModel().getSelectedItems();
+        for (FigureDTO f : sel) {
+            if (!availableFigures.contains(f)) {
+                availableFigures.add(f);
+            }
+        }
+        selectedFigures.removeAll(sel);
     }
 
     private void updateNewFigureFields() {
@@ -127,8 +205,8 @@ public class CreateShowRequestGUI {
 
     @FXML
     void continueAction(ActionEvent event) {
-        // Validação completa de todos os inputs
         if (!validateAllInputs()) return;
+
 
         CustomerDTO selectedCustomer = comboCustomer.getSelectionModel().getSelectedItem();
         LocalDate date = dateField.getValue();
@@ -139,6 +217,10 @@ public class CreateShowRequestGUI {
         Integer duration = Integer.parseInt(durationLabel.getText());
         double latitude = Double.parseDouble(latitudeLabel.getText());
         double longitude = Double.parseDouble(longitudeLabel.getText());
+        FigureRepository figRepo = new FigureRepository();
+        List<domain.catalogue.Figure> figures = selectedFigures.stream()
+                .map(dto -> figRepo.findById(dto.internID))
+                .toList();
         String description = descriptionText.getText();
 
         boolean hasNewFigure = hasNewFigureCheckBox.isSelected();
@@ -162,6 +244,7 @@ public class CreateShowRequestGUI {
                 time,
                 latitude,
                 longitude,
+                figures,
                 description,
                 hasNewFigure,
                 figureExclusive,
@@ -198,7 +281,6 @@ public class CreateShowRequestGUI {
             return false;
         }
 
-        // 3. Validar data
         if (dateField.getValue() == null) {
             NotificationService.error("Please select a date.");
             return false;
@@ -208,7 +290,6 @@ public class CreateShowRequestGUI {
             return false;
         }
 
-        // 4. Validar hora
         if (timeField.getText().isEmpty()) {
             NotificationService.error("Please define the time field.");
             return false;
@@ -220,7 +301,6 @@ public class CreateShowRequestGUI {
             return false;
         }
 
-        // 5. Validar duração
         if (durationLabel.getText().isEmpty()) {
             NotificationService.error("Please define the duration field.");
             return false;
@@ -236,7 +316,6 @@ public class CreateShowRequestGUI {
             return false;
         }
 
-        // 6. Validar latitude e longitude
         if (latitudeLabel.getText().isEmpty() || longitudeLabel.getText().isEmpty()) {
             NotificationService.error("Please define the latitude and longitude field.");
             return false;
@@ -262,13 +341,11 @@ public class CreateShowRequestGUI {
             return false;
         }
 
-        // 7. Validar descrição
         if (descriptionText.getText().trim().isEmpty()) {
             NotificationService.error("Please define the description field.");
             return false;
         }
 
-        // 8. Validar campos condicionais de nova figura
         if (hasNewFigureCheckBox.isSelected()) {
             if (newFigureDescriptionField.getText().trim().isEmpty()) {
                 NotificationService.error("Please provide a description for the new figure.");
@@ -278,7 +355,6 @@ public class CreateShowRequestGUI {
                 boolean isLifetimeExclusive = lifetimeExclusivityCheckBox.isSelected();
 
                 if (!isLifetimeExclusive) {
-                    // Exclusividade vitalícia NÃO está marcada -> data de fim de exclusividade é obrigatória
                     if (exclusivityEndDateField.getValue() == null) {
                         NotificationService.error("Please select an end date for exclusivity.");
                         return false;
@@ -288,7 +364,6 @@ public class CreateShowRequestGUI {
                         return false;
                     }
                 } else {
-                    // Exclusividade vitalícia está marcada -> garantir que a data não está selecionada
                     if (exclusivityEndDateField.getValue() != null) {
                         NotificationService.error("Exclusivity end date must be empty if lifetime exclusivity is selected.");
                         return false;

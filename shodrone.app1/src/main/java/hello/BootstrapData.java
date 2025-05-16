@@ -1,6 +1,7 @@
 package hello;
 
 import controller.*;
+import domain.catalogue.Figure;
 import domain.catalogue.FigureStyle;
 import domain.catalogue.FigureType;
 import domain.costumer.Customer;
@@ -17,6 +18,7 @@ import domainDTO.mapper.CategoryMapper;
 import factory.DomainFactory;
 import repository.CustomerRepository;
 import repository.FigureCategoryRepository;
+import repository.FigureRepository;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -24,6 +26,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public abstract class BootstrapData {
     private static CustomerController customerController = new CustomerController();
@@ -179,6 +182,51 @@ public abstract class BootstrapData {
             return;
         }
 
+        // We need to access the repository directly since we don't have an getAllFigures method
+        FigureRepository figureRepo = new FigureRepository();
+        List<Figure> catalogFigures = figureRepo.findAll();
+        if (catalogFigures.isEmpty()) {
+            System.out.println("Não há figuras disponíveis para criar pedidos de shows.");
+            return;
+        }
+
+        // Create lists of figures for different shows
+        List<Figure> birthdayFigures = new ArrayList<>();
+        List<Figure> graduationFigures = new ArrayList<>();
+        List<Figure> regularFigures = new ArrayList<>();
+        List<Figure> festivalFigures = new ArrayList<>();
+
+        // Populate the lists based on descriptions
+        for (Figure figure : catalogFigures) {
+            String desc = figure.getDescription().toString().toLowerCase();
+            if (desc.contains("birthday")) {
+                birthdayFigures.add(figure);
+            } else if (desc.contains("graduation")) {
+                graduationFigures.add(figure);
+            } else {
+                // Add remaining figures to regular or festival lists
+                if (regularFigures.size() < 2) {
+                    regularFigures.add(figure);
+                } else if (festivalFigures.size() < 2) {
+                    festivalFigures.add(figure);
+                }
+            }
+        }
+
+        // If any list is empty, populate it with some figures
+        if (birthdayFigures.isEmpty() && !catalogFigures.isEmpty()) {
+            birthdayFigures.add(catalogFigures.get(0));
+        }
+        if (graduationFigures.isEmpty() && !catalogFigures.isEmpty()) {
+            graduationFigures.add(catalogFigures.get(0));
+        }
+        if (regularFigures.isEmpty() && !catalogFigures.isEmpty()) {
+            regularFigures.add(catalogFigures.get(0));
+        }
+        if (festivalFigures.isEmpty() && !catalogFigures.isEmpty()) {
+            festivalFigures.add(catalogFigures.get(0));
+        }
+
         // Show 1 - Aniversário (hasNewFigure=true, figureExclusive=false)
         LocalDate showDate1 = LocalDate.of(2025, 7, 25);
         LocalTime showTime1 = LocalTime.of(19, 0);
@@ -190,10 +238,11 @@ public abstract class BootstrapData {
                 showTime1,
                 38.7223,
                 -9.1393,
+                birthdayFigures,
                 "Show de aniversário com drones coloridos",
                 true,               // hasNewFigure
                 false,              // figureExclusive
-                false,              // lifetimeExclusivity (não usado, mas precisa informar)
+                false,              // lifetimeExclusivity
                 null,               // exclusivityEndDate
                 "Formação em formato de bolo de aniversário com velas"
         );
@@ -209,9 +258,10 @@ public abstract class BootstrapData {
                 showTime2,
                 38.7139,
                 -9.1394,
+                graduationFigures,
                 "Show de formatura para Universidade de Lisboa",
                 false,              // hasNewFigure
-                false,               // figureExclusive
+                false,              // figureExclusive
                 false,              // lifetimeExclusivity
                 null,               // exclusivityEndDate
                 null                // newFigureDescription
@@ -228,11 +278,12 @@ public abstract class BootstrapData {
                 showTime3,
                 38.7369,
                 -9.1425,
+                regularFigures,
                 "Lançamento de produto com drones luminosos",
                 true,               // hasNewFigure
                 true,               // figureExclusive
                 false,              // lifetimeExclusivity
-                LocalDate.of(2026, 3, 10), // exclusivityEndDate (exemplo de data)
+                LocalDate.of(2026, 3, 10), // exclusivityEndDate
                 "Logo da empresa Alpha em 3D com efeitos de transição"
         );
 
@@ -247,6 +298,7 @@ public abstract class BootstrapData {
                 showTime4,
                 38.6967,
                 -9.2153,
+                regularFigures,
                 "Show para celebração de casamento na praia",
                 true,
                 false,
@@ -266,6 +318,7 @@ public abstract class BootstrapData {
                 showTime5,
                 39.1007,
                 -9.2553,
+                festivalFigures,
                 "Show para encerramento de festival de verão",
                 true,
                 true,
@@ -285,6 +338,7 @@ public abstract class BootstrapData {
                 showTime6,
                 38.7382,
                 -9.1545,
+                festivalFigures,
                 "Inauguração do novo edifício da empresa",
                 false,
                 false,
@@ -293,7 +347,6 @@ public abstract class BootstrapData {
                 null
         );
     }
-
 
 
     // 2. Modify the BootstrapData.java to check for successful customer creation
@@ -363,13 +416,11 @@ public abstract class BootstrapData {
             return;
         }
 
-        // Acessar diretamente o repositório para obter os Customer reais
         CustomerRepository customerRepository = new CustomerRepository();
         FigureCategoryRepository figureCategoryRepository = new FigureCategoryRepository();
 
         Customer customer1 = customerRepository.findById(customers.get(0).internID);
 
-        // Criação de categorias
         List<CategoryDTO> categories1 = new ArrayList<>();
         List<CategoryDTO> categories2 = new ArrayList<>();
         List<CategoryDTO> categories3 = new ArrayList<>();
@@ -403,7 +454,46 @@ public abstract class BootstrapData {
                 "1",
                 categories2);
 
-        // Outra figura EXCLUSIVE (com segundo cliente, se existir)
+        catalogueController.createFigure(
+                "1", // id do cliente que cria a figura, ou "1" se for default
+                FigureStyle.DYNAMIC,
+                FigureType.PUBLIC,
+                "Colorful fireworks display during a birthday celebration.",
+                25,
+                "DSL010",
+                "1",
+                categories3);
+
+        catalogueController.createFigure(
+                "1",
+                FigureStyle.CLASSIC,
+                FigureType.PUBLIC,
+                "Aerial shot of a famous landmark from the travel series.",
+                35,
+                "DSL011",
+                "1",
+                categories1);
+
+        catalogueController.createFigure(
+                "1",
+                FigureStyle.STATIC,
+                FigureType.PUBLIC,
+                "Sunset over a serene lake with reflections of trees.",
+                40,
+                "DSL012",
+                "1",
+                categories2);
+
+        catalogueController.createFigure(
+                "1",
+                FigureStyle.DYNAMIC,
+                FigureType.PUBLIC,
+                "Exciting drone formation replicating a soccer ball in motion.",
+                50,
+                "DSL013",
+                "1",
+                categories3);
+
         if (customers.size() > 1) {
             Customer customer2 = customerRepository.findById(customers.get(1).internID);
 

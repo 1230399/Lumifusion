@@ -1,9 +1,11 @@
 package domain.showRequest;
 
+import domain.catalogue.Figure;
 import domain.costumer.Customer;
 import domain.valueObjects.*;
 import jakarta.persistence.*;
 
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -33,6 +35,9 @@ public class ShowRequest {
 
     @Column(nullable = false)
     private Geolocation location;
+
+    @OneToMany
+    private List<Figure> figures;
 
     @Column(nullable = false)
     private Description description;
@@ -66,7 +71,6 @@ public class ShowRequest {
     public ShowRequest() {
     }
 
-
     /**
      * Constructs a new ShowRequest with all attributes.
      *
@@ -89,6 +93,7 @@ public class ShowRequest {
                        Duration duration,
                        Schedule schedule,
                        Geolocation location,
+                       List<Figure> figures,
                        Description description,
                        boolean hasNewFigure,
                        Boolean figureExclusive,
@@ -124,6 +129,7 @@ public class ShowRequest {
         this.duration = duration;
         this.schedule = schedule;
         this.location = location;
+        this.figures = figures;
         this.description = description;
         this.hasNewFigure = hasNewFigure;
         this.figureExclusive = figureExclusive;
@@ -178,6 +184,13 @@ public class ShowRequest {
         this.location = location;
     }
 
+    public List<Figure> getFigures() {
+        return figures;
+    }
+
+    public void setFigures(List<Figure> figures) {
+        this.figures = figures;
+    }
     public Description getDescription() {
         return description;
     }

@@ -32,6 +32,11 @@ public abstract class ShowRequestMapper {
 
         String sched = sr.getSchedule().toString();
         String loc = sr.getLocation().toString();
+        List<String> figDes = sr.getFigures() != null
+                ? sr.getFigures().stream()
+                .map(f -> f.getCatalogCode().toString()) // ou `.getDescription().getText()`
+                .collect(Collectors.toList())
+                : null;
 
         String desc = sr.getDescription().getText();
         String newFigDesc = sr.getNewFigureDescription() != null
@@ -53,6 +58,7 @@ public abstract class ShowRequestMapper {
                 dur,
                 sched.toString(),
                 loc.toString(),
+                figDes,
                 desc,
                 sr.getStatus().toString(),
                 sr.isHasNewFigure(),

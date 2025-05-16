@@ -3,7 +3,9 @@ package controller;
 import domain.catalogue.Figure;
 import domain.catalogue.FigureStyle;
 import domain.catalogue.FigureType;
+import domain.catalogue.Status;
 import domain.costumer.Customer;
+import domain.costumer.StatusCostumer;
 import domain.figureCategory.Category;
 import domainDTO.CategoryDTO;
 import domainDTO.FigureDTO;
@@ -36,7 +38,6 @@ public class FigureCatalogueController {
     /**
      * Adds a new figure to the catalogue.
      *
-     * @param strCatalogCode the catalogue code
      * @param strVersion     the version
      * @param figureStyle    the style of the figure
      * @param figureType     the type of the figure
@@ -96,6 +97,21 @@ public class FigureCatalogueController {
         } else {
             return false;
         }
+    }
+
+    /**
+     * Verifies if the customer is enabled.
+     *
+     * @return boolean of status Customer
+     */
+    public List<FigureDTO> activePublicFigures() {
+        List<Figure> figureList = new ArrayList<>();
+        for (Figure figure : figureRepository.findAll()) {
+            if (figure.getStatus() == Status.ACTIVATED && figure.getType() == FigureType.PUBLIC) {
+                figureList.add(figure);
+            }
+        }
+        return FigureMapper.toDTOList(figureList);
     }
 
     /**

@@ -66,8 +66,7 @@ public class ShowsGUI implements Initializable {
     private TableColumn<ShowRequestDTO, String> statusShowColumn;
 
     @FXML
-    private ListView<ShowRequestDTO> showFiguresListView;
-
+    private ListView<String> showFiguresListView;
 
     @FXML
     private Label durationLabel;
@@ -125,10 +124,9 @@ public class ShowsGUI implements Initializable {
         numberOfDronesLabel.setText(String.valueOf(show.numberOfDrones));
         locationLabel.setText(show.location.toString());
 
-        // Se quiseres mostrar as figuras associadas (supondo que há essa info)
-        ObservableList<ShowRequestDTO> items = FXCollections.observableArrayList();
-        items.add(show); // neste exemplo, só usamos o próprio show; adapta se houver lista de figuras
-        showFiguresListView.setItems(items);
+
+        List<String> figCodes = show.figures != null ? show.figures : List.of();
+        showFiguresListView.setItems(FXCollections.observableArrayList(figCodes));
     }
 
 
@@ -349,28 +347,21 @@ public class ShowsGUI implements Initializable {
         }
         edit.setDisable(true);
 
-
-        showFiguresListView.setCellFactory(listView -> new ListCell<>() {
+        showFiguresListView.setCellFactory(lv -> new ListCell<>() {
             @Override
-            protected void updateItem(ShowRequestDTO item, boolean empty) {
-                super.updateItem(item, empty);
-
+            protected void updateItem(String code, boolean empty) {
+                super.updateItem(code, empty);
+                if (empty || code == null) {
+                    setText(null);
+                } else {
+                    setText(code);
+                }
             }
         });
 
-        showFiguresListView.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal != null) {
-                fillDetailLabels(newVal);
-            }
-        });
-
-        tableShows.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
-            // Ativa o botão edit apenas quando algo está selecionado
-            edit.setDisable(newSelection == null);
-
-            if (newSelection != null) {
-                fillDetailLabels(newSelection);
-            }
+        tableShows.getSelectionModel().selectedItemProperty().addListener((obs, old, sel) -> {
+            edit.setDisable(sel == null);
+            if (sel != null) fillDetailLabels(sel);
         });
 
         loadShowRequests();
