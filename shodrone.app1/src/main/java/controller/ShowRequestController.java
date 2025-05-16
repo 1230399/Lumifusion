@@ -4,6 +4,7 @@ import domain.costumer.Customer;
 import domain.costumer.VatNumber;
 import domain.representative.Representative;
 import domain.showRequest.Schedule;
+import domain.showRequest.Status;
 import domain.users.Role;
 import domain.valueObjects.*;
 import domainDTO.ShowRequestDTO;
@@ -68,5 +69,59 @@ public class ShowRequestController {
                 .map(ShowRequestMapper::toDTO)
                 .toList();
     }
+
+    public boolean updateShowRequest(ShowRequestDTO dto) {
+        try {
+            ShowRequest existing = showReqRepo.findById(dto.id);
+            if (existing == null) {
+                NotificationService.error("Show Request not found by id=" + dto.id);
+                return false;
+            }
+
+            existing.setNumberOfDrones(new NumberOfDrones(dto.numberOfDrones));
+
+            existing.setDuration(Duration.fromMinutes((int) dto.duration));
+
+            String[] parts = dto.location
+                    .replace("lat:", "")
+                    .replace("lon:", "")
+                    .split(",");
+            double lat = Double.parseDouble(parts[0].trim());
+            double lon = Double.parseDouble(parts[1].trim());
+            existing.setLocation(new Geolocation(lat, lon));
+
+            existing.setDescription(new Description(dto.description));
+
+            existing.setStatus(Status.valueOf(dto.status));
+
+            LocalDateTime dateTime = LocalDateTime.parse(dto.schedule, DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+            existing.setSchedule(new Schedule(dateTime.toLocalDate(), dateTime.toLocalTime()));
+
+            existing.setHasNewFigure(dto.hasNewFigure);
+            existing.setFigureExclusive(dto.figureExclusive != null && dto.figureExclusive);
+            existing.setLifetimeExclusivity(dto.lifetimeExclusivity != null && dto.lifetimeExclusivity);
+
+            if (dto.exclusivityEndDate != null) {
+                existing.setExclusivityEndDate(new ExclusivityEndDate(dto.exclusivityEndDate));
+            } else {
+                existing.setExclusivityEndDate(new ExclusivityEndDate());
+            }
+
+            if (dto.newFigureDescription != null && !dto.newFigureDescription.isBlank()) {
+                existing.setNewFigureDescription(new Description(dto.newFigureDescription));
+            } else {
+                existing.setNewFigureDescription(null);
+            }
+
+            showReqRepo.save(existing);
+            return true;
+
+        } catch (Exception e) {
+            NotificationService.error("Error editing Show Request: " + e.getMessage());
+            return false;
+        }
+    }
+
+
 
 }

@@ -41,16 +41,7 @@ public class Duration {
      * @return a Duration object
      */
     public static Duration fromMinutes(int minutes) {
-        return new Duration(minutes * 60);
-    }
-
-    /**
-     * Gets the duration in seconds.
-     *
-     * @return the duration in seconds
-     */
-    public int getSeconds() {
-        return seconds;
+        return new Duration(minutes);
     }
 
     /**

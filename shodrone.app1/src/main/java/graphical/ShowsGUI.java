@@ -13,14 +13,24 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 
+import java.awt.*;
 import java.io.IOException;
 import java.net.URL;
 import java.util.List;
+import java.util.Objects;
 import java.util.ResourceBundle;
 
 public class ShowsGUI implements Initializable {
@@ -84,7 +94,8 @@ public class ShowsGUI implements Initializable {
     private final CustomerController customerController = new CustomerController();
 
     private void loadShowRequests() {
-        List<ShowRequestDTO> shows = showRequestController.getAllShowRequests();
+        ShowRequestController showRequestController1 = new ShowRequestController();
+        List<ShowRequestDTO> shows = showRequestController1.getAllShowRequests();
         ObservableList<ShowRequestDTO> observableShows = FXCollections.observableArrayList(shows);
 
         idShowColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().showRequestIdentifier));
@@ -121,7 +132,6 @@ public class ShowsGUI implements Initializable {
     }
 
 
-
     @FXML
     void createNewRequestAction(ActionEvent event) throws IOException {
         GlobalGUIController.openNewScene(FileLocs.ADD_SHOW_REQUEST, "Create New Show Request");
@@ -156,11 +166,58 @@ public class ShowsGUI implements Initializable {
         tableShows.setItems(observableShows);
     }
 
-
     @FXML
     void editAction(ActionEvent event) {
+        ShowRequestDTO selectedShow = tableShows.getSelectionModel().getSelectedItem();
 
+        if (selectedShow == null) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("No Selection");
+            alert.setHeaderText(null);
+            alert.setContentText("Please select a show request to edit.");
+            alert.showAndWait();
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(FileLocs.EDIT_SHOW_REQUEST.getPath()));
+            Parent root = loader.load();
+
+            EditShowRequestGUI editController = loader.getController();
+            editController.loadShowRequest(selectedShow);
+
+            Stage editStage = new Stage();
+            editStage.setTitle("Edit Show Request");
+            editStage.setResizable(false);
+            editStage.initOwner(tableShows.getScene().getWindow());
+            editStage.initModality(Modality.WINDOW_MODAL);
+
+            editStage.getIcons().add(
+                    new javafx.scene.image.Image(
+                            GlobalGUIController.class.getResourceAsStream("/GUI/icons/Prancheta 8.png")
+                    )
+            );
+
+            Scene scene = new Scene(root,
+                    FileLocs.EDIT_SHOW_REQUEST.getI1(),
+                    FileLocs.EDIT_SHOW_REQUEST.getI2()
+            );
+            editStage.setScene(scene);
+            editStage.showAndWait();
+
+            loadShowRequests();
+
+        } catch (IOException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Could not open the edit window.");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
+        }
     }
+
+
+
 
     @FXML
     void simulateAction(ActionEvent event) {
@@ -290,6 +347,8 @@ public class ShowsGUI implements Initializable {
         } catch (UnauthorizedException e) {
             throw new RuntimeException(e);
         }
+        edit.setDisable(true);
+
 
         showFiguresListView.setCellFactory(listView -> new ListCell<>() {
             @Override
@@ -306,6 +365,9 @@ public class ShowsGUI implements Initializable {
         });
 
         tableShows.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+            // Ativa o botão edit apenas quando algo está selecionado
+            edit.setDisable(newSelection == null);
+
             if (newSelection != null) {
                 fillDetailLabels(newSelection);
             }

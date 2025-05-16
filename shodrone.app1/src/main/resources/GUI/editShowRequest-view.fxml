@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="918.0" prefWidth="711.0" styleClass="root" stylesheets="@stylesheets/create-styles.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.EditShowRequestGUI">
+    <center>
+        <GridPane alignment="CENTER" hgap="10" prefHeight="805.0" prefWidth="570.0" vgap="10" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+            <children>
+
+                <!-- Número de Drones -->
+                <Label text="Number of drones:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="numberOfDronesField" promptText="Number of drones" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <!-- Duração -->
+                <Label text="Duration (min):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="durationField" promptText="Duration" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <!-- Localização -->
+                <Label text="Latitude:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="latitudeField" promptText="Latitude" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Label text="Longitude:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="longitudeField" promptText="Longitude" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <!-- Status do Show Request (novo campo) -->
+                <Label text="Status:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                <ComboBox fx:id="statusComboBox" promptText="Select status" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                <!-- Data e hora -->
+                <Label text="Show date:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                <DatePicker fx:id="dateField" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+                <Label text="Show time:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                <TextField fx:id="timeField" promptText="HH:mm" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+                <!-- Descrição -->
+                <Label text="Description / Figure Sequence:" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                <TextArea fx:id="descriptionText" prefRowCount="3" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+
+                <!-- Nova Figura -->
+                <Label text="New Figure?" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+                <CheckBox fx:id="hasNewFigureCheckBox" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+
+                <Label text="Exclusive?" GridPane.columnIndex="0" GridPane.rowIndex="10" />
+                <CheckBox fx:id="figureExclusiveCheckBox" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+
+                <!-- Exclusividade Vitalícia -->
+                <Label text="Lifetime Exclusivity?" GridPane.columnIndex="0" GridPane.rowIndex="11" />
+                <CheckBox fx:id="lifetimeExclusivityCheckBox" GridPane.columnIndex="1" GridPane.rowIndex="11" />
+
+                <!-- Data fim de exclusividade -->
+                <Label text="Exclusivity End Date:" GridPane.columnIndex="0" GridPane.rowIndex="12" />
+                <DatePicker fx:id="exclusivityEndDateField" GridPane.columnIndex="1" GridPane.rowIndex="12" />
+
+                <Label text="Description Of New Figure:" GridPane.columnIndex="0" GridPane.rowIndex="13" />
+                <TextArea fx:id="newFigureDescriptionField" prefRowCount="3" promptText="Describe the figure" GridPane.columnIndex="1" GridPane.rowIndex="13" />
+
+                <!-- Botões -->
+                <HBox alignment="CENTER_RIGHT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="14">
+                    <children>
+                        <Button onAction="#handleCancelAction" styleClass="button-custom" text="Cancel" />
+                        <Button onAction="#handleSaveAction" styleClass="button-custom" text="Save" />
+                    </children>
+                </HBox>
+
+            </children>
+
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" maxWidth="279.0" minWidth="100.0" prefWidth="215.0" />
+                <ColumnConstraints hgrow="ALWAYS" maxWidth="Infinity" minWidth="110.0" prefWidth="436.0" />
+                <ColumnConstraints />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+            </rowConstraints>
+        </GridPane>
+    </center>
+</BorderPane>

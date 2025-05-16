@@ -160,6 +160,12 @@ public abstract class BootstrapData {
                         add(Role.CUSTOMER);
                     }
                 });
+        boolean success99 = userManagementController.createUser(
+                "EuSou123!", "crm@shodrone.com", "Pedro", "Costa", "999876543", new ArrayList<>() {
+                    {
+                        add(Role.CRM_COLLABORATOR);
+                    }
+                });
     }
 
     protected static void addShowRequests() {
