@@ -1,9 +1,6 @@
 package domainDTO;
 
-import domain.showRequest.Status;
-
 import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.List;
 
 /**
@@ -26,25 +23,26 @@ public class ShowRequestDTO {
     public LocalDate exclusivityEndDate;
     public String newFigureDescription;
 
-    public ShowRequestDTO() {}
+    public ShowRequestDTO() {
+    }
 
     /**
      * Full constructor for creating a ShowRequestDTO.
      *
-     * @param id                   the internal ID
+     * @param id                    the internal ID
      * @param showRequestIdentifier the show request identifier
-     * @param customerVatNumber    the customer's VAT number
-     * @param numberOfDrones       number of drones requested
-     * @param duration             duration in hours
-     * @param schedule             schedule as a date-time string
-     * @param location             location as "lat:..., lon:..."
-     * @param description          description of the show
-     * @param status               current status
-     * @param hasNewFigure         if a new figure is included
-     * @param figureExclusive      if the new figure is exclusive
-     * @param lifetimeExclusivity  if the exclusivity is lifetime
-     * @param exclusivityEndDate   exclusivity expiration date
-     * @param newFigureDescription description of the new figure
+     * @param customerVatNumber     the customer's VAT number
+     * @param numberOfDrones        number of drones requested
+     * @param duration              duration in hours
+     * @param schedule              schedule as a date-time string
+     * @param location              location as "lat:..., lon:..."
+     * @param description           description of the show
+     * @param status                current status
+     * @param hasNewFigure          if a new figure is included
+     * @param figureExclusive       if the new figure is exclusive
+     * @param lifetimeExclusivity   if the exclusivity is lifetime
+     * @param exclusivityEndDate    exclusivity expiration date
+     * @param newFigureDescription  description of the new figure
      */
     public ShowRequestDTO(Long id,
                           String showRequestIdentifier,

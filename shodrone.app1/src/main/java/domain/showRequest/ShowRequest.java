@@ -55,7 +55,7 @@ public class ShowRequest {
     @Column
     private Boolean lifetimeExclusivity = false;
 
-    @Column (nullable = false)
+    @Column(nullable = false)
     private ExclusivityEndDate exclusivityEndDate;
 
     @Column
@@ -75,17 +75,17 @@ public class ShowRequest {
      * Constructs a new ShowRequest with all attributes.
      *
      * @param showRequestIdentifier Unique identifier for the show request
-     * @param customer The customer making the request
-     * @param numberOfDrones Number of drones required
-     * @param duration Duration of the show
-     * @param schedule Scheduled date and time
-     * @param location Location where the show will occur
-     * @param description General description of the show
-     * @param hasNewFigure Whether a new drone figure is requested
-     * @param figureExclusive Whether the new figure is exclusive to the customer
-     * @param lifetimeExclusivity If exclusivity lasts indefinitely
-     * @param exclusivityEndDate The date until which exclusivity is valid (if not lifetime)
-     * @param newFigureDescription Description of the new figure
+     * @param customer              The customer making the request
+     * @param numberOfDrones        Number of drones required
+     * @param duration              Duration of the show
+     * @param schedule              Scheduled date and time
+     * @param location              Location where the show will occur
+     * @param description           General description of the show
+     * @param hasNewFigure          Whether a new drone figure is requested
+     * @param figureExclusive       Whether the new figure is exclusive to the customer
+     * @param lifetimeExclusivity   If exclusivity lasts indefinitely
+     * @param exclusivityEndDate    The date until which exclusivity is valid (if not lifetime)
+     * @param newFigureDescription  Description of the new figure
      */
     public ShowRequest(ShowRequestIdentifier showRequestIdentifier,
                        Customer customer,
@@ -191,6 +191,7 @@ public class ShowRequest {
     public void setFigures(List<Figure> figures) {
         this.figures = figures;
     }
+
     public Description getDescription() {
         return description;
     }

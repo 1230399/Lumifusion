@@ -26,6 +26,8 @@ package controller {
         + changeEmail(cID, repID, newMail): boolean
         + findCustomerByVat(vatNumber): Long
         + verifyEmail(text): boolean
+        + verifyIdValidity(id): boolean
+        + getAllValidCostumers(): List<RepresentativeDTO>
     }
 }
 
@@ -118,7 +120,7 @@ package domain.representative {
         - position: Position
         - email: Email
         - phoneNumber: PhoneNumber
-        - active: Status
+        - active: boolean
         + disableEmployee(): void
         + changeEmail(email: String): boolean
         + changePhoneNumber(phoneNumber: String): boolean
@@ -127,16 +129,11 @@ package domain.representative {
         + getName(): Name
         + getPosition(): Position
         + getPhoneNumber(): PhoneNumber
-        + isActive(): Status
+        + isActive(): boolean
     }
     class Position {
         - position: String
         + getPosition(): String
-    }
-
-    enum Status {
-        ACTIVE;
-        DISMISSED
     }
 }
 
@@ -183,6 +180,5 @@ Representative ..> Position
 Representative ..> Name
 Representative ..> PhoneNumber
 Representative ..> Customer
-Representative ..> Status
 
 @enduml

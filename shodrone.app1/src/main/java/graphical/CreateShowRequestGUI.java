@@ -3,11 +3,8 @@ package graphical;
 import controller.CustomerController;
 import controller.FigureCatalogueController;
 import controller.ShowRequestController;
-import domain.showRequest.Status;
 import domainDTO.CustomerDTO;
 import domainDTO.FigureDTO;
-import domainDTO.ShowRequestDTO;
-import domainDTO.mapper.FigureMapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -16,16 +13,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
-import repository.CustomerRepository;
 import repository.FigureRepository;
-import repository.ShowRequestRepository;
 import utils.NotificationService;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
 import java.util.List;
 
 public class CreateShowRequestGUI {

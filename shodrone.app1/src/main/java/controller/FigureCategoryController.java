@@ -63,9 +63,9 @@ public class FigureCategoryController {
      * @return list of CategoryDTO
      */
     public List<CategoryDTO> getActiveFigureCategories() {
-        List<Category> activeCateg=new ArrayList<>();
-        for(Category category : figureCategoryRepository.findAll()) {
-            if (category.isActive()==Status.ACTIVE) {
+        List<Category> activeCateg = new ArrayList<>();
+        for (Category category : figureCategoryRepository.findAll()) {
+            if (category.isActive() == Status.ACTIVE) {
                 activeCateg.add(category);
             }
         }

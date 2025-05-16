@@ -1,19 +1,11 @@
 package graphical;
 
-import controller.CustomerController;
 import controller.FigureCatalogueController;
 import controller.FigureCategoryController;
 import controller.ReportToPDF;
-import domain.catalogue.Figure;
-import domain.catalogue.FigureStyle;
-import domain.catalogue.FigureType;
-import domain.costumer.Customer;
-import domain.figureCategory.Category;
 import domain.users.Role;
 import domainDTO.CategoryDTO;
 import domainDTO.FigureDTO;
-import domainDTO.RepresentativeDTO;
-import domainDTO.mapper.FigureMapper;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
 import javafx.application.Platform;
@@ -22,26 +14,18 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.control.*;
-import javafx.scene.control.Button;
-import javafx.scene.control.Dialog;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 
-import javax.swing.*;
-import java.awt.*;
 import java.io.IOException;
 import java.net.URL;
 import java.text.Normalizer;
 import java.util.*;
-import java.util.List;
 import java.util.stream.Collectors;
 
 public class FiguresGUI implements Initializable {
@@ -456,6 +440,8 @@ public class FiguresGUI implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         try {
             disableByRole();
+            editFigure.setDisable(true);
+            removeFigure.setDisable(true);
             setupCategoryTable();
 
             // Configurar colunas da tabela
@@ -488,18 +474,21 @@ public class FiguresGUI implements Initializable {
     }
 
 
-
     private void updateDurationLabel(FigureDTO figure) {
         if (figure != null) {
+            editFigure.setDisable(false);
+            removeFigure.setDisable(false);
             String catalogueCode = figure.catalogCode != null ? figure.catalogCode : "No information found";
-            String duration = (Double)figure.duration != null ? String.format("%.2f", figure.duration) : "No information found";
+            String duration = (Double) figure.duration != null ? String.format("%.2f", figure.duration) : "No information found";
             String version = figure.version != null ? figure.version : "No information found";
             String dslVersion = figure.dslVersion != null ? figure.dslVersion : "No information found";
+            String active = figure.status != null ? figure.status : "No information found";
 
             catalogueCodeLabel.setText(catalogueCode);
             durationLabel.setText(duration);
             versionLabel.setText(version);
             dslversionLabel.setText(dslVersion);
+            creatorEmailLabel.setText(active);
         } else {
             // Limpar ou mostrar mensagem padrão
             catalogueCodeLabel.setText("");
@@ -512,7 +501,6 @@ public class FiguresGUI implements Initializable {
     private void clearDurationLabel() {
         durationLabel.setText("No figure selected");
     }
-
 
 
     private String normalize(String text) {

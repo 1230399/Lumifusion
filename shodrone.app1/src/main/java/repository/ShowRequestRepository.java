@@ -2,7 +2,6 @@ package repository;
 
 import domain.showRequest.ShowRequest;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.NoResultException;
 import jakarta.persistence.TypedQuery;
 import repository.interfaces.Repository;
 import utils.NotificationService;

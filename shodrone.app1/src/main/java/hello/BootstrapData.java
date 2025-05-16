@@ -8,12 +8,9 @@ import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
 import domain.droneLanguage.DroneLanguage;
-import domain.figureCategory.Category;
-import domain.figureCategory.Designation;
 import domain.users.Role;
 import domainDTO.CategoryDTO;
 import domainDTO.CustomerDTO;
-import domainDTO.ShowRequestDTO;
 import domainDTO.mapper.CategoryMapper;
 import factory.DomainFactory;
 import repository.CustomerRepository;
@@ -23,10 +20,8 @@ import repository.FigureRepository;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public abstract class BootstrapData {
     private static CustomerController customerController = new CustomerController();

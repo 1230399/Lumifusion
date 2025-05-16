@@ -147,7 +147,7 @@
                                                GridPane.rowIndex="2"/>
                                         <Label fx:id="dslversionLabel" text="nod" wrapText="true"
                                                GridPane.columnIndex="1" GridPane.rowIndex="3"/>
-                                        <Label text="Creator:" GridPane.rowIndex="4"/>
+                                        <Label text="Status:" GridPane.rowIndex="4"/>
                                         <Label fx:id="creatorEmailLabel" text="nod" wrapText="true"
                                                GridPane.columnIndex="1" GridPane.rowIndex="4"/>
                                     </children>

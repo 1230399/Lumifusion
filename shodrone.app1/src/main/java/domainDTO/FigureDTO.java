@@ -1,11 +1,5 @@
 package domainDTO;
 
-import domain.catalogue.*;
-import domain.costumer.Customer;
-import domain.figureCategory.Category;
-import domain.valueObjects.Description;
-import domain.valueObjects.Duration;
-
 import java.util.List;
 
 /**

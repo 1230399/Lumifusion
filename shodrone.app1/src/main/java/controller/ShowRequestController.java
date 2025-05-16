@@ -3,6 +3,7 @@ package controller;
 import domain.catalogue.Figure;
 import domain.costumer.Customer;
 import domain.showRequest.Schedule;
+import domain.showRequest.ShowRequest;
 import domain.showRequest.Status;
 import domain.valueObjects.*;
 import domainDTO.ShowRequestDTO;
@@ -10,7 +11,6 @@ import domainDTO.mapper.ShowRequestMapper;
 import factory.DomainFactory;
 import repository.CustomerRepository;
 import repository.ShowRequestRepository;
-import domain.showRequest.ShowRequest;
 import utils.NotificationService;
 
 import java.time.LocalDate;
@@ -146,7 +146,6 @@ public class ShowRequestController {
             return false;
         }
     }
-
 
 
 }

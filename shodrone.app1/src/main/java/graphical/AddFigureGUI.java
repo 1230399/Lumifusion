@@ -13,7 +13,6 @@ import javafx.scene.control.*;
 import javafx.stage.Stage;
 import utils.NotificationService;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class AddFigureGUI {
@@ -103,7 +102,7 @@ public class AddFigureGUI {
             // Chama o controlador para salvar a figura
             FigureCatalogueController controller = new FigureCatalogueController();
             boolean success = controller.createFigure(
-            strVersion,figureStyle,figureType,strDescription,duration,strDslCode, strVersion, selectedCategories);
+                    strVersion, figureStyle, figureType, strDescription, duration, strDslCode, strVersion, selectedCategories);
 
             if (success) {
                 NotificationService.info("Figure created successfully.");

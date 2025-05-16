@@ -1,8 +1,6 @@
 package controller;
 
 import domain.catalogue.*;
-import domain.costumer.Customer;
-import domain.costumer.StatusCostumer;
 import domain.figureCategory.Category;
 import domain.valueObjects.Description;
 import domain.valueObjects.Duration;
@@ -73,7 +71,7 @@ public class FigureCatalogueController {
      * @return list of FigureDTO
      */
     public List<FigureDTO> getFigureCatalogue() {
-        try{
+        try {
             return FigureMapper.toDTOList(figureRepository.findAll());
         } catch (Exception e) {
             e.printStackTrace();
@@ -164,25 +162,25 @@ public class FigureCatalogueController {
                 .replaceAll("\\p{M}", "")  // Remove diacritics
                 .toLowerCase();            // Case insensitive
     }
+
     /**
      * Updates an existing figure in the catalogue by its ID.
      *
-     * @param idString       the ID of the figure to update
-     * @param strVersion     the updated version
-     * @param strStyle       the updated style as a string
-     * @param strType        the updated type as a string
-     * @param strDescription the updated description
-     * @param strDuration    the updated duration as a string
-     * @param strDslCode     the updated DSL code
-     * @param strDslVersion  the updated DSL version
+     * @param idString        the ID of the figure to update
+     * @param strVersion      the updated version
+     * @param strStyle        the updated style as a string
+     * @param strType         the updated type as a string
+     * @param strDescription  the updated description
+     * @param strDuration     the updated duration as a string
+     * @param strDslCode      the updated DSL code
+     * @param strDslVersion   the updated DSL version
      * @param listCategoryIDs the updated list of category IDs as strings
      * @return true if the update was successful, false otherwise
      */
-    public boolean updateFigure(String idString, String strVersion, String strStyle, String strType, String strDescription, String strDuration, String strDslCode, String strDslVersion, List<String> listCategoryIDs) {
+    public boolean updateFigure(Long idString, String strVersion, String strStyle, String strType, String strDescription, String strDuration, String strDslCode, String strDslVersion, List<String> listCategoryIDs) {
         try {
             // Parse the ID and find the existing figure
-            Long figureId = Long.parseLong(idString);
-            Figure existingFigure = figureRepository.findById(figureId);
+            Figure existingFigure = figureRepository.findById(idString);
 
             if (existingFigure == null) {
                 NotificationService.error("Figure with ID " + idString + " not found.");
@@ -213,7 +211,7 @@ public class FigureCatalogueController {
             existingFigure.setStyle(figureStyle);
             existingFigure.setType(figureType);
             existingFigure.setDescription(new Description(strDescription));
-            existingFigure.setDuration(new Duration((int )intDuration));
+            existingFigure.setDuration(new Duration((int) intDuration));
             existingFigure.setDslCode(new DSLCode(strDslCode));
             existingFigure.setDslVersion(new DSLVersion(strDslVersion));
             existingFigure.setCategory(categories);

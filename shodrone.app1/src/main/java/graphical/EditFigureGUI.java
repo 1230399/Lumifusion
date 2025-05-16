@@ -2,9 +2,8 @@ package graphical;
 
 import controller.FigureCatalogueController;
 import controller.FigureCategoryController;
-import domain.catalogue.*;
-import domain.valueObjects.Description;
-import domain.valueObjects.Duration;
+import domain.catalogue.FigureStyle;
+import domain.catalogue.FigureType;
 import domainDTO.CategoryDTO;
 import domainDTO.FigureDTO;
 import javafx.collections.FXCollections;
@@ -111,7 +110,7 @@ public class EditFigureGUI {
 
         try {
             // Coletar os valores dos campos
-            String idString = figure.internID.toString();
+            Long idString = figure.internID;
             String strVersion = versionField.getText();
             String strStyle = styleComboBox.getValue().name();
             String strType = typeComboBox.getValue().name();
@@ -149,7 +148,6 @@ public class EditFigureGUI {
             NotificationService.error("An error occurred: " + e.getMessage());
         }
     }
-
 
 
 }

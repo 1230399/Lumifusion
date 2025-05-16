@@ -1,11 +1,11 @@
 package graphical;
 
 import controller.ShowRequestController;
-import domainDTO.ShowRequestDTO;
 import domain.showRequest.Status;
+import domainDTO.ShowRequestDTO;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.event.ActionEvent;
 import javafx.stage.Stage;
 
 import java.time.LocalDate;

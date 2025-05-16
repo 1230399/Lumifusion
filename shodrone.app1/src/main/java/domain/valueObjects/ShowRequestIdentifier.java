@@ -1,9 +1,9 @@
 package domain.valueObjects;
 
-import java.util.Objects;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
+import java.util.Objects;
 
 
 /**

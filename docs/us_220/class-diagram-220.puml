@@ -26,6 +26,8 @@ package controller {
         + changeEmail(cID, repID, newMail): boolean
         + findCustomerByVat(vatNumber): Long
         + verifyEmail(text): boolean
+        + verifyIdValidity(id): boolean
+        + getAllValidCostumers(): List<RepresentativeDTO>
     }
 }
 
