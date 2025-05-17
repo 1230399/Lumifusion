@@ -58,6 +58,31 @@ public class FigureRepository implements Repository<Figure, Long>, repository.in
     }
 
     /**
+     * Finds a figure by its catalog code.
+     *
+     * @param code the catalog code string
+     * @return the Figure or null if not found
+     */
+    public Figure findByCode(String code) {
+        try {
+            // Query all figures and filter manually instead of using direct path
+            TypedQuery<Figure> query = entityManager.createQuery(
+                    "SELECT f FROM Figure f", Figure.class);
+            List<Figure> allFigures = query.getResultList();
+
+            // Filter manually based on code
+            return allFigures.stream()
+                    .filter(f -> f.getCatalogCode() != null &&
+                            f.getCatalogCode().toString().equals(code))
+                    .findFirst()
+                    .orElse(null);
+        } catch (Exception e) {
+            NotificationService.error("Error finding Figure by code: " + e.getMessage());
+            return null;
+        }
+    }
+
+    /**
      * Finds a Figure by its ID.
      *
      * @param aLong the Figure ID

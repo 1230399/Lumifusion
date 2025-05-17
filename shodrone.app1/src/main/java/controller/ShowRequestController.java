@@ -10,6 +10,7 @@ import domainDTO.ShowRequestDTO;
 import domainDTO.mapper.ShowRequestMapper;
 import factory.DomainFactory;
 import repository.CustomerRepository;
+import repository.FigureRepository;
 import repository.ShowRequestRepository;
 import utils.NotificationService;
 
@@ -17,6 +18,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -25,10 +27,12 @@ import java.util.List;
 public class ShowRequestController {
     private final CustomerRepository customerRepo;
     private final ShowRequestRepository showReqRepo;
+    private final FigureRepository figureRepo;
 
     public ShowRequestController() {
         this.customerRepo = new CustomerRepository();
         this.showReqRepo = new ShowRequestRepository();
+        this.figureRepo = new FigureRepository();
     }
 
     /**
@@ -138,14 +142,23 @@ public class ShowRequestController {
                 existing.editNewFigureDescription(null);
             }
 
+            // Update the figures with the new selection using FigureCatalogueController
+            if (dto.figures != null) {
+                // Use FigureCatalogueController to get figures by codes
+                FigureCatalogueController figureCatalogueController = new FigureCatalogueController();
+                List<Figure> updatedFigures = figureCatalogueController.getFiguresByCode(dto.figures);
+                existing.setFigures(updatedFigures);
+            } else {
+                existing.setFigures(new ArrayList<>());
+            }
+
             showReqRepo.save(existing);
             return true;
 
         } catch (Exception e) {
             NotificationService.error("Error editing Show Request: " + e.getMessage());
+            e.printStackTrace(); // For debugging
             return false;
         }
     }
-
-
 }

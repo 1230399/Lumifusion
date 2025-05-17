@@ -80,6 +80,27 @@ public class FigureCatalogueController {
     }
 
     /**
+     * Gets a list of Figure domain objects from a list of catalog codes.
+     *
+     * @param figureCodes List of figure catalog codes
+     * @return List of corresponding Figure domain objects
+     */
+    public List<Figure> getFiguresByCode(List<String> figureCodes) {
+        if (figureCodes == null || figureCodes.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        List<Figure> result = new ArrayList<>();
+        for (String code : figureCodes) {
+            Figure figure = figureRepository.findByCode(code);
+            if (figure != null) {
+                result.add(figure);
+            }
+        }
+
+        return result;
+    }
+    /**
      * Decommissions (deactivates) a figure by its ID.
      *
      * @param figID the figure ID

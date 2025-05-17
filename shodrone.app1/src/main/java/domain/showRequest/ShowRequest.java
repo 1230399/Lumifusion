@@ -248,6 +248,7 @@ public class ShowRequest {
         this.newFigureDescription = newFigureDescription;
     }
 
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
