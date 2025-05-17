@@ -138,6 +138,7 @@ public class ShowsGUI implements Initializable {
 
         List<ShowRequestDTO> filteredShows = allShows.stream()
                 .filter(show -> {
+                    // Search by Customer Name
                     String vat = show.customerVatNumber;
                     Long customerId = customerController.findCustomerByVat(vat);
                     if (customerId != null) {
@@ -146,6 +147,17 @@ public class ShowsGUI implements Initializable {
                             return true;
                         }
                     }
+
+                    // Search by Show Request ID
+                    if (show.showRequestIdentifier.toLowerCase().contains(query)) {
+                        return true;
+                    }
+
+                    // Search by Status
+                    if (show.status.toLowerCase().contains(query)) {
+                        return true;
+                    }
+
                     return false;
                 })
                 .toList();
