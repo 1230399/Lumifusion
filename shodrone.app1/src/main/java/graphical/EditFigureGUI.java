@@ -50,40 +50,27 @@ public class EditFigureGUI {
 
     @FXML
     private void initialize() {
+        // Populate ComboBoxes with enums
         styleComboBox.setItems(FXCollections.observableArrayList(FigureStyle.values()));
         typeComboBox.setItems(FXCollections.observableArrayList(FigureType.values()));
 
+        // Populate ListView with category data
         categoriesListView.setItems(FXCollections.observableArrayList(getCategoryDTOs()));
         categoriesListView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 
+        // Configure ListView to show category names
         categoriesListView.setCellFactory(listView -> new ListCell<>() {
             @Override
             protected void updateItem(CategoryDTO item, boolean empty) {
-                // Preenche os campos com os dados da figura selecionada, se existir
-                if (figure != null) {
-                    dslVersionLabel.setText(figure.dslVersion);
-                    dslCodeLabel.setText(figure.dslCode);
-                    versionField.setText(figure.version);
-                    descriptionLabel.setText(figure.description);
-                    styleComboBox.setValue(FigureStyle.valueOf(figure.style));
-                    typeComboBox.setValue(FigureType.valueOf(figure.type));
-                    durationLabel.setText(String.valueOf(figure.duration));
-
-                    // Preenche as categorias selecionadas
-                    List<CategoryDTO> selectedCategories = figure.category;
-                    if (selectedCategories != null) {
-                        categoriesListView.getSelectionModel().clearSelection();
-                        for (CategoryDTO category : selectedCategories) {
-                            categoriesListView.getSelectionModel().select(category);
-                        }
-                    }
-                }
                 super.updateItem(item, empty);
-                setText(empty || item == null ? null : item.designation);
+                setText(empty || item == null ? null : item.designation); // Show friendly name
             }
         });
 
-
+        // Populate fields with figure data, if available
+        if (figure != null) {
+            populateFields();
+        }
     }
 
     private ObservableList<CategoryDTO> getCategoryDTOs() {
@@ -91,6 +78,24 @@ public class EditFigureGUI {
         return FXCollections.observableArrayList(categories);
     }
 
+    private void populateFields() {
+        dslVersionLabel.setText(figure.dslVersion);
+        dslCodeLabel.setText(figure.dslCode);
+        versionField.setText(figure.version);
+        descriptionLabel.setText(figure.description);
+        styleComboBox.setValue(FigureStyle.valueOf(figure.style));
+        typeComboBox.setValue(FigureType.valueOf(figure.type));
+        durationLabel.setText(String.valueOf(figure.duration));
+
+        // Set selected categories
+        List<CategoryDTO> selectedCategories = figure.category;
+        if (selectedCategories != null) {
+            categoriesListView.getSelectionModel().clearSelection();
+            for (CategoryDTO category : selectedCategories) {
+                categoriesListView.getSelectionModel().select(category);
+            }
+        }
+    }
 
     public static void setFigureToEdit(FigureDTO figureToEdit) {
         figure = figureToEdit;
@@ -106,10 +111,9 @@ public class EditFigureGUI {
     }
 
     @FXML
-    void handleSaveAction(ActionEvent event) {
-
+    private void handleSaveAction(ActionEvent event) {
         try {
-            // Coletar os valores dos campos
+            // Collect values from fields
             Long idString = figure.internID;
             String strVersion = versionField.getText();
             String strStyle = styleComboBox.getValue().name();
@@ -119,13 +123,13 @@ public class EditFigureGUI {
             String strDslCode = dslCodeLabel.getText();
             String strDslVersion = dslVersionLabel.getText();
 
-            // Coletar as categorias selecionadas
+            // Collect selected categories
             List<String> listCategoryIDs = categoriesListView.getSelectionModel().getSelectedItems()
                     .stream()
                     .map(category -> String.valueOf(category.internID))
                     .collect(Collectors.toList());
 
-            // Chamar o controlador para salvar a figura atualizada
+            // Call controller to save updated figure
             boolean success = catalogueController.updateFigure(
                     idString,
                     strVersion,
@@ -148,6 +152,4 @@ public class EditFigureGUI {
             NotificationService.error("An error occurred: " + e.getMessage());
         }
     }
-
-
 }
