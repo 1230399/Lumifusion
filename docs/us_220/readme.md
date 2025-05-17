@@ -1,40 +1,45 @@
-# US221 - Add customer representative
+# US220 - Register Customer and Initial Representative
 
 ## 1. Context
 
-*CRM Collaborators can add new representatives for a customer.*
+CRM Collaborators are responsible for registering new customers into the system. Each customer must be created with an initial representative automatically associated. This process can also be executed during system bootstrap.
 
-### 1.1 List of issues
+### 1.1 List of Issues
 
-**Github codes**: #16
+**GitHub Codes**: #14
 
 ## 2. Requirements
 
-**US 221**
-As a CRM Collaborator, I want to register a new representative of a customer.
-The customer representative will also be a user of the system (Costumer App). There is no need to verify that customer representative’s email in the customer’s domain. Actually this could be extremely difficult or even impossible, and many users have emails outside the company’s domain.
+**US220**  
+As a CRM Collaborator, I want to register a customer, and that the system automatically creates a customer representative for that customer.  
+This must also be achieved by a bootstrap process. The customer representative will also be a user of the system (Customer App).
 
 ### Acceptance Criteria:
-- **US221.1:** Representative linked to a specific customer.
-- **US221.2:** Email domain is not validated.
-- **US221.3:** Each representative will be a distinct system user.
+
+- **US220.1:** A customer and his representative can be created manually by a CRM Collaborator.
+- **US220.4:** The customer and his representative registration process must also be available via bootstrap.
+- **US220.3:** The representative becomes a distinct system user with access to the Customer App.
+- **US220.4:** The customer’s initial status must be CREATED.
 
 ### Dependencies/References:
 
-- The costumer profile.
-- H2 database configured.
+- Representative must be created with valid data.
+- H2 database and bootstrap configuration.
+- Integration with user authentication and role system (US210).
 
 ## 3. Analysis
 
-![Excerpt from the domain model](use-01.svg "Excerpt from the domain model")
+Each new customer entity includes enterprise-level data (VAT, address, etc.) and must have at least one representative. The representative is registered as a system user but restricted to the Customer App functionalities.
+
+![Excerpt from the domain model](use-220.svg "Customer and Representative")
 
 ## 4. Design
 
 ### 4.1. Realization
 
-![Class Diagram](class-diagram-01.svg "Class Diagram")
+![Class Diagram](class-diagram-220.svg)
 
-![Sequence Diagram](sequence-diagram-01.svg "Sequence Diagram")
+![Sequence Diagram](sequence-diagram-220.svg)
 
 ### 4.2. Applied Patterns
 - **Aggregate Pattern:** Organizes related entities to maintain consistency.
@@ -46,41 +51,7 @@ The customer representative will also be a user of the system (Costumer App). Th
 
 ### 4.3. Acceptance Tests
 
-**Test 1:** *Verifies that it is possible to create the Representative (linked to a customer)* -- Acceptance Criteria: US221.1
-
-``` java
-    @Test
-    void addCostumerRepresentative() {
-        CustomerController controller = new CustomerController();
-        controller.createCostumer(
-                TypeCostumer.REGULAR,
-                StatusCostumer.CREATED,
-                "ES123456789",
-                "123 Main St",
-                "City",
-                "Ukraine",
-                "1234-000",
-                "123456789",
-                "John",
-                "Doe"
-        );
-        long customerId = controller.findCustomerByVat("ES123456789");
-        boolean result = controller.addCostumerRepresentative(
-                customerId,
-                "Jane",
-                "Smith",
-                "Manager",
-                "jane.smith@example.com",
-                "987654321",
-                "password12A!"
-        );
-        assertTrue(result, "Representative should be added successfully");
-    }
-````
-
-**Test 2:** *Verify via GUI and H2 database that an error occurs if the system attempts to validate the representative's email domain (e.g., shodrone.com). Email domain validation should not be enforced.* — Acceptance Criteria: US221.2
-
-**Test 3:** *Verify via GUI and H2 database that a new system user is created for each representative added.* — Acceptance Criteria: US221.3
+- **Note**: There is no domain test to test this US.
 
 
 ## 5. Implementation
@@ -91,15 +62,15 @@ The customer representative will also be a user of the system (Costumer App). Th
     - **Entities and Values:**  
         - **Customer**
         - **Representative**
-    - **Supporting Value Objects:** `Name`, `Position`, `Email`, `PhoneNumber`, `VatNumber`, `Address`.
+    - **Supporting Value Objects:** `Customer Name`,`TypeCostumer`,`StatusCostumer`,`VatNumber`,`Address`,`PhoneNumber`,`Name`, `Password`, `Email`, `PhoneNumber`.
 
 ## 6. Integration/Demonstration
 
 - **Java Testing:**  
-    The functionality is verified through automated unit and integration tests, ensuring that representatives can be added and linked to customers as specified.
+    The functionality is verified through automated unit and integration tests, ensuring that costumers and his representative can be created.
 
 - **Practical Testing in the GUI:**  
-    The feature is also tested in the application's graphical user interface, confirming that CRM collaborators can register new customer representatives through the provided screens and workflows.
+    The feature is also tested in the application's graphical user interface, confirming that CRM collaborators can register new customer and his representative through a specific menu.
 
 ## 7. Observations
 

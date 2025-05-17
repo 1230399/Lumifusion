@@ -7,6 +7,7 @@ import domain.valueObjects.Name;
 import domain.valueObjects.Password;
 import domain.valueObjects.PhoneNumber;
 import domainDTO.UserDTO;
+import hello.BootstrapData;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import repository.UserRepository;
@@ -313,5 +314,13 @@ class UserManagementControllerTest {
         public boolean wasUpdateCalled() {
             return updateCalled;
         }
+    }
+
+
+    @Test
+    void testBootstrapUserCreation() {
+        BootstrapData.initialize(); // Assumes user data is  the script/config
+        User user = new UserRepository().findByEmail(new Email("admin@shodrone.com")).orElseThrow();
+        assertTrue(user.hasRole(Role.ADMIN));
     }
 }

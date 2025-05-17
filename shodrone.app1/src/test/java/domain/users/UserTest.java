@@ -148,6 +148,7 @@ class UserTest {
         assertTrue(user.isActive());
     }
 
+
     @Test
     void testEquals() {
         // Same email should be equal

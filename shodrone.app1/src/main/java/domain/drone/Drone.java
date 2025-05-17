@@ -58,6 +58,7 @@ public class Drone {
         this.droneStatus = DroneStatus.ACTIVE;
         this.serialNumber = serialNumber;
         this.droneModel = droneModel;
+        this.acquisitionDate = LocalDateTime.now();
     }
 
     /**

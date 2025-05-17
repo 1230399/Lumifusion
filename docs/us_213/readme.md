@@ -1,84 +1,71 @@
-# US210 - Authentication and Authorization
+# US213 - List Users
 
 ## 1. Context
 
-*The system must support authentication and authorization mechanisms for all users and functionalities.*
+Administrators need visibility over the list of users registered in the system to monitor access and control permissions effectively.
 
-### 1.1 List of issues
+### 1.1 List of Issues
 
-**Github codes**: #10
+**GitHub Codes**: #13
 
 ## 2. Requirements
 
-**US210**
-As a Project Manager, I want the system to support and apply authentication and authorization for all its users and
-functionalities.
+**US213**  
+As Administrator, I want to be able to list the users of the backoffice, including their status.
 
 ### Acceptance Criteria:
 
-- **US210.1:** The system must authenticate users before granting access.
-- **US210.2:** Different system functionalities must be accessible based on user roles.
-- **US210.3:** The system must maintain security across all interfaces.
+- **US213.1:** Admin can retrieve a list of all users in the system.
+- **US213.2:** Each listed user must include their email, full name, assigned roles, and status (enabled/disabled).
+- **US213.3:** Only administrators can perform this action.
 
 ### Dependencies/References:
 
-- User management system
-- H2 database configuration
-- Role-based access control
+- US211 (User Registration)
+- US212 (Disable/Enable Users)
+- User entity and repository
 
 ## 3. Analysis
 
-*This feature establishes the foundation for securing the system by ensuring that only authenticated users with
-appropriate permissions can access specific functionalities.*
+This feature ensures transparency and allows administrators to audit the current system access. It complements the user management suite, enabling easier control and decision-making for user role or status updates.
 
-![Use Case Diagram](use-210.svg "Use Case Diagram")
-
-The authentication and authorization system encompasses:
-
-- User authentication (login/logout)
-- Role-based access control
-- Permission verification for system functions
+![Use Case Diagram](use-213.svg "List Users")
 
 ## 4. Design
 
-### 4.1. Realization
+### 4.1 Realization
 
-![Class Diagram](class-diagram-210.svg "Class Diagram")
+![Class Diagram](class-diagram-213.svg)
 
-![Sequence Diagram](sequence-diagram-210.svg "Sequence Diagram")
+![Sequence Diagram](sequence-diagram-213.svg)
 
-### 4.2. Applied Patterns
+### 4.2 Applied Patterns
 
-- **Repository Pattern:** Abstracts data access operations for user information.
-- **Facade Pattern:** Simplifies the authentication and authorization interface.
-- **Singleton Pattern:** Ensures a single instance of authentication service.
-- **Factory Pattern:** Creates appropriate authorization validators based on context.
-- **Decorator Pattern:** Adds authorization checks to controller methods.
+- **Repository Pattern:** To retrieve the user data from persistence.
+- **DTO (Data Transfer Object):** To present concise, readable user information to the interface.
 
-### 4.3. Acceptance Tests
+### 4.3 Acceptance Tests
 
-**Test 1:** *Verifies that unauthenticated users cannot access protected resources*
+- **Note**: There is no domain test to test the "list users" feature, as it is a straightforward retrieval of data.
 
-```java
 
-@Test(expected = ForbiddenException.class)
-public void ensureUserWithoutRoleCannotAccessUnauthorizedFunction() {
-    // Test code
-}
-```
+### 5. Implementation
 
-## 5. Implementation
+- **Artifacts used/created:**
+    - **H2 Database:** For persistent storage of User data.
+    - **Java:** Implementation language for domain and persistence logic.
+    - **Entities and Values:**
+        - **User**
+        - **Role**
+    - **Supporting Value Objects:** `Name`, `Password`, `Email`, `PhoneNumber`.
 
-- **Artifacts used/created:** Spring Security, JWT for token-based authentication, H2 database, User entity, Role entity,
-- **Permission entity**
-- **Commit codes:** #abc123
+### 6. Integration/Demonstration
+- **Java Testing:**  
+  The functionality is verified through automated unit and integration tests, ensuring that all users are retrieved correctly.
 
-## 6. Integration/Demonstration
-
-- Implemented Spring Security framework for authentication and authorization
-- Created secured endpoints that verify user roles before processing requests
-- Demonstrated access control by attempting to access restricted endpoints with different user roles
+- **Practical Testing in the GUI:**  
+  The feature is also tested in the application's graphical user interface, in user menu have a table with .
 
 ## 7. Observations
-- The authentication mechanism is token-based, which provides stateless authentication suitable for scalable applications. 
-- JWT tokens are used for carrying user identity and role information.
+
+*none*

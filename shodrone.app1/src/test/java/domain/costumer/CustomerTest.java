@@ -175,4 +175,22 @@ class CustomerTest {
         );
         assertEquals(TypeCostumer.REGULAR, customer.getType());
     }
+    @Test
+    void removeCustomerWithInfringementStatus() {
+        Customer customer = DomainFactory.createCostumer(
+                TypeCostumer.REGULAR,
+                StatusCostumer.CREATED,
+                "PT123456789",
+                "123 Street",
+                "City",
+                "Portugal",
+                "8884-000",
+                "123456789",
+                "John",
+                "Doe"
+        );
+        customer.removeCustomer(StatusCostumer.INFRINGEMENT);
+        assertEquals(StatusCostumer.INFRINGEMENT, customer.getStatus());
+    }
+
 }
