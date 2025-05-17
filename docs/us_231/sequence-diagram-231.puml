@@ -1,17 +1,60 @@
 @startuml
-actor CRM_Collaborator
-participant ListFiguresUI
-participant FigureCatalogController
-participant FigureCatalogService
-participant FigureRepository
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
 
-CRM_Collaborator -> ListFiguresUI : requestPublicFigures()
-ListFiguresUI -> FigureCatalogController : listPublicFigures()
-FigureCatalogController -> FigureCatalogService : findAllPublicFigures()
-FigureCatalogService -> FigureRepository : findByClientIsNullAndType(Public)
-FigureRepository --> FigureCatalogService : List<Figure>
-FigureCatalogService -> FigureCatalogService : convertToDTO()
-FigureCatalogService --> FigureCatalogController : List<FigureDTO>
-FigureCatalogController --> ListFiguresUI : List<FigureDTO>
-ListFiguresUI --> CRM_Collaborator : displayFigures()
+actor "CRM Collaborator" as USER
+participant ":UI" as UI
+participant ":Controller" as CTRL
+participant "repoManager\n:RepositoryManager" as REPOS
+participant "showRequestRepo:\nShowRequestRepository" as REQUEST_REPO
+participant "customerRepo:\nCustomerRepository" as CUSTOMER_REPO
+participant "showRequest\n:ShowRequest" as REQUEST
+
+activate USER
+    USER -> UI : approve/reject show request
+    activate UI
+        UI -> CTRL : updateShowRequestStatus(requestId, status)
+        activate CTRL
+
+            CTRL -> REPOS : getShowRequestRepository()
+            activate REPOS
+            REPOS --> CTRL : requestRepo
+            deactivate REPOS
+
+            CTRL -> REQUEST_REPO : findById(requestId)
+            activate REQUEST_REPO
+            REQUEST_REPO --> CTRL : showRequest
+            deactivate REQUEST_REPO
+
+            alt showRequest.status != PENDING
+                CTRL --> UI : error("Request not pending")
+            else
+                CTRL -> REPOS : getCustomerRepository()
+                activate REPOS
+                REPOS --> CTRL : customerRepo
+                deactivate REPOS
+
+                CTRL -> CUSTOMER_REPO : findById(showRequest.customerId)
+                activate CUSTOMER_REPO
+                CUSTOMER_REPO --> CTRL : customer
+                deactivate CUSTOMER_REPO
+
+                alt customer.status in [DELETED, INFRINGEMENT]
+                    CTRL --> UI : error("Invalid customer status")
+                else
+                    REQUEST -> CTRL : updateStatus(status)
+                    activate REQUEST
+                    REQUEST --> CTRL : success
+                    deactivate REQUEST
+
+                    CTRL -> REQUEST_REPO : save(showRequest)
+                    REQUEST_REPO --> CTRL : success
+
+                    CTRL --> UI : success
+                end
+            end
+        UI --> USER : show result
+    deactivate UI
+    deactivate USER
 @enduml

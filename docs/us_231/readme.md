@@ -1,113 +1,124 @@
-
-# US231: List Public Figures in Catalog
+# US231 - Approve or Reject Show Request
 
 ## 1. Context
 
-This user story enables CRM Collaborators to view all public figures available in the Shodrone catalog. This functionality is critical during the show request proposal process, as it allows collaborators to select appropriate figures from the catalog to include in customer shows.
+*CRM Collaborators must be able to approve or reject show requests.*
 
-According to the domain model, a figure has attributes including a code, description, version, and optionally a client (for exclusive figures). Public figures are those that are not marked as exclusive to a specific client and are currently active (not decommissioned).
+*This includes verifying the customer's status, ensuring the show request details are valid, and updating the request status to either Approved or Rejected.*
 
-### 1.1 Issues and Clarifications
+### 1.1 List of issues
 
-**Analysis Issues:**
-- Determination of what constitutes a "public" figure (resolved: figures not exclusive to a specific client)
-- Handling of figure versions (resolved: show all active versions)
-- Need for pagination in the listing (resolved: implement for future scalability)
-- Figure statuses to consider (resolved: exclude decommissioned figures)
+**Github codes**: #20
 
-**Design Issues:**
-- Data structure for figure representation (resolved: create FigureDTO with essential attributes)
-- Repository query design for efficient filtering (resolved: query by public status and active status)
-- Integration with authorization system (resolved: ensure only CRM Collaborators can access)
+---
 
 ## 2. Requirements
 
-### Primary Requirement
-As a CRM Collaborator, I want to list all public figures in the catalogue so that I can select them during a show request proposal.
+**US231**
+As a CRM Collaborator, I want to approve or reject a show request.
 
-### Acceptance Criteria
-- **US231.1**: Only figures that are not exclusive to specific clients (public) should be listed.
-- **US231.2**: Decommissioned figures must not be included in the listing.
-- **US231.3**: The listing should display essential information for each figure: code, description, version, category.
-- **US231.4**: The listing should be accessible from the show request creation screen.
+### Acceptance Criteria:
 
-### Dependencies
-- Related to US233 (Add Figure to catalog) which provides the figures to be listed
-- Related to US234 (Decommission Figure) which affects which figures appear in the list
-- Required for US230 (Register Show Request) and US312 (Add figures to a proposal) in future implementation
+* **US231.1:** The request must have the status "Pending" to be approved or rejected.
+* **US231.2:** The system validates the customer’s status. The customer must not be "Deleted" or "Infringement".
+* **US231.3:** The system updates the show request status:
+
+   * "Approved": If all criteria are met.
+   * "Rejected": If the criteria are not met (e.g., invalid customer or request).
+
+### Dependencies/References:
+
+* Valid show requests (created via US230).
+* Customer profile and status.
+* H2 database configured.
+
+---
 
 ## 3. Analysis
 
-A figure in the Shodrone system is considered "public" when it is not created exclusively for a specific client. According to the project requirements, figures have the following key attributes:
+### 3.1 Supporting Diagrams
 
-- Code (unique identifier)
-- Description
-- Version
-- Client (null for public figures, specific client for exclusive figures)
-- Designer (who created the figure)
-- DSL code and version
-- Categories and keywords for classification
+#### Excerpt from the Domain Model
 
-For this user story, we need to:
-1. Query the figure repository for all figures where:
-    - Client attribute is null (indicating it's not exclusive)
-    - Status is not decommissioned
-2. Return a list of these figures with their key attributes
-3. Present the information in a usable format for the CRM Collaborator
+![class-diagram-231.svg](class-diagram-231.svg)
+#### Use Case Diagram
+
+![use-231.svg](use-231.svg)
+---
 
 ## 4. Design
 
-### 4.1 Class Diagram
+### 4.1. Realization
 
-   
-![class-diagram-231.svg](class-diagram-231.svg)
+#### Class Diagram
 
-### 4.2 Sequence Diagram
+![Class Diagram](class-diagram-us231.svg "Class Diagram")
 
+#### Sequence Diagram
 ![sequence-diagram-231.svg](sequence-diagram-231.svg)
 
+---
 
+### 4.2. Applied Patterns
 
-### 4.3 Repository Query
+* **Aggregate Pattern:** Ensures consistency between related entities and value objects.
+* **Ubiquitous Language:** Maintains consistent terminology across the design and implementation.
+* **Entity:** Represents domain concepts with distinct identities and lifecycles (e.g., ShowRequest, Customer).
+* **Value Object:** Encapsulates descriptive concepts without identity (e.g., RequestStatus).
+* **Service:** Coordinates domain logic that doesn’t naturally belong to an entity or value object.
 
-```
-```
+---
 
-### 4.4 Acceptance Tests
+### 4.3. Acceptance Tests
+
+**Test 1:** Verifies that only "Pending" requests can be approved or rejected.
 
 ```java
-@Test
-void shouldListOnlyPublicFigures() {
-    
-}
-
-@Test
-void shouldExcludeDecommissionedFigures() {
-    
+@Test(expected = IllegalArgumentException.class)
+public void ensureOnlyPendingRequestsCanBeUpdated() {
+    ShowRequest request = new ShowRequest();
+    request.updateStatus(RequestStatus.APPROVED); // Throws exception if not pending
 }
 ```
+
+**Test 2:** Verifies that a request with a "Deleted" customer cannot be approved.
+
+```java
+@Test(expected = IllegalArgumentException.class)
+public void ensureRequestWithDeletedCustomerCannotBeApproved() {
+    Customer customer = new Customer(StatusCustomer.DELETED);
+    ShowRequest request = customer.createShowRequest(...);
+    request.updateStatus(RequestStatus.APPROVED); // Throws exception
+}
+```
+
+---
 
 ## 5. Implementation
 
-The implementation follows the design outlined above. The service layer handles the business logic of retrieving public figures:
+* **Artifacts used/created:** H2, Java
+* **Classes Created/Modified:**
 
-```java
+   * ShowRequest
+   * RequestStatus
+   * Customer
+   * ShowRequestRepository
+   * ShowRequestController
+   * ShowRequestService
+   * ShowRequestDTO
+* **Commit codes:** abc123
 
-```
-
-The controller exposes this functionality via a REST endpoint:
-
-```
-```
+---
 
 ## 6. Integration/Demonstration
 
-This user story was implemented as a backend REST API endpoint and integrated with the frontend show request creation screen. When a CRM Collaborator initiates the creation of a show request, they can view the list of available public figures to select from.
+* **Frontend:** The UI allows CRM Collaborators to select a show request and approve/reject it.
+* **Backend:** The system validates the request and customer, then updates the status.
+* **Testing:** Comprehensive unit tests ensure only valid requests are updated.
 
-The figures are displayed in a scrollable list with key information (code, description, category) visible. The user can select figures from this list to add to the show request.
+---
 
 ## 7. Observations
 
-- For future improvements, pagination should be implemented to handle large numbers of figures efficiently.
-- The listing could be enhanced with thumbnail previews of figures.
-- Performance optimization may be needed if the catalog grows very large.
+* Ensure proper error messages are displayed for invalid actions.
+* Add audit logging for status updates to track changes made by CRM Collaborators.

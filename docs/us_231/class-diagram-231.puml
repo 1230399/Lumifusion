@@ -13,22 +13,10 @@ skinparam package {
     BorderColor #ADD8E6
 }
 
-' Agrupamento Catalogue
+' Pacote Catalogue
 package _Catalogue_ <<Rectangle>> {
     entity Figure <<Entity>> <<Root>> {
-        +getCatalogCode(): CatalogCode
-        +getVersion(): Version
-        +getStyle(): FigureStyle
-        +getType(): FigureType
-        +getDescription(): Description
-        +getDuration(): Duration
-        +getDSLCode(): DSL_Code
-        +getDSLVersion(): DSL_Version
-        +isPublic(): boolean
-        +isExclusive(): boolean
-        +getCostumer(): Costumer
     }
-
     entity FigureStyle <<Entity>> {
     }
     entity Dynamic {
@@ -48,21 +36,33 @@ package _Catalogue_ <<Rectangle>> {
     entity DSL_Version <<Value object>> {
         +getId(): ID
     }
-
     entity DSL_Code <<Value object>> {
     }
-
     entity DSL_Validator <<Service>> {
         +validateCode(DSL_Code dsl): boolean
         +validateVersion(DSL_Version v): boolean
     }
-
     entity ID <<Value object>> {
     }
     entity Description <<Value object>> {
     }
 }
-'createFigure()
+
+package FigureCategory <<Rectangle>> {
+    entity Category <<Entity>> <<Root>> {
+    }
+    entity Designation <<Value Object>> {
+    }
+    entity StatusCat <<Value Object>> {
+    }
+    entity ActiveCat {
+    }
+    entity InactiveCat {
+    }
+}
+
+' Relacionamentos do Catalogue
+Figure --> "1..*" Category
 
 Figure --> DSL_Version
 Figure --> DSL_Code
@@ -72,12 +72,18 @@ Figure --> Description
 Figure --> CatalogCode
 Figure --> Version
 Figure --> FigureType
+Figure --> "1..*" Category
 
-' Outras relações de Figure
 DSL_Code <-- DSL_Validator
 DSL_Version --> ID
-FigureStyle --> Dynamic
-FigureStyle --> Static
-FigureType --> Exclusive
-FigureType --> Public
+FigureStyle <-- Dynamic
+FigureStyle <-- Static
+FigureType <-- Exclusive
+FigureType <-- Public
+
+Category --> Designation
+Category --> StatusCat
+ActiveCat --> StatusCat
+InactiveCat --> StatusCat
+
 @enduml
