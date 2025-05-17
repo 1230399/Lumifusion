@@ -68,6 +68,7 @@ class ModelNameTest {
     void testConstructorRejectsBlankString() {
         assertThrows(IllegalArgumentException.class, () -> new ModelName("   "));
     }
+
     @Test
     void testConstructorTrimsWhitespace() {
         ModelName modelName = new ModelName("  Falcon  ");

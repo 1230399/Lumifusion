@@ -3,8 +3,6 @@ package domain.droneModel;
 import domain.drone.Drone;
 import domain.drone.DroneStatus;
 import domain.droneLanguage.DroneLanguage;
-import domain.valueObjects.Name;
-import jakarta.enterprise.inject.Model;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -55,7 +53,7 @@ public class DroneModel {
      * @param droneLanguage Drone language
      */
     public DroneModel(ModelName name, String description, WindTolerance windTolerance, DroneType droneType, DroneLanguage droneLanguage) {
-        if (name == null ) {
+        if (name == null) {
             throw new IllegalArgumentException("Name cannot be null or empty.");
         }
         if (description == null || description.isEmpty()) {

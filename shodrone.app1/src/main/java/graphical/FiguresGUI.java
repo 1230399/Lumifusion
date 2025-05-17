@@ -389,6 +389,8 @@ public class FiguresGUI implements Initializable {
         try {
             disableByRole();
             setupCategoryTable();
+            editFigure.setDisable(true);
+            removeFigure.setDisable(true);
 
             // Configurar colunas da tabela
             codeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().catalogCode.toString()));
@@ -409,8 +411,12 @@ public class FiguresGUI implements Initializable {
             figuresTable.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
                 if (newSelection != null) {
                     updateDurationLabel(newSelection);
+                    editFigure.setDisable(false);
+                    removeFigure.setDisable(false);
                 } else {
                     clearDurationLabel();
+                    editFigure.setDisable(true);
+                    removeFigure.setDisable(true);
                 }
             });
 
