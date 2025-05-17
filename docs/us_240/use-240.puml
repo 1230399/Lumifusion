@@ -49,6 +49,10 @@ package _DroneModel_ <<Rectangle>> {
         +assignLanguage(DroneLanguage dl): void
     }
 
+    entity ModelName <<Entity>> {
+    }
+    entity description <<value object>> {
+    }
     entity DroneType <<Entity>> {
     }
     entity WindTolerance <<Entity>> {
@@ -67,7 +71,8 @@ package _DroneLanguage_ <<Rectangle>> {
     }
 
 }
-
+DroneModel --> ModelName
+DroneModel --> description
 DroneModel --* DroneType
 DroneModel "1" <-- Drone
 DroneModel -> WindTolerance

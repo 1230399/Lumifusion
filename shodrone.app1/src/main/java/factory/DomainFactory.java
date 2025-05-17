@@ -6,10 +6,7 @@ import domain.drone.Drone;
 import domain.drone.RemovalReason;
 import domain.drone.SerialNumber;
 import domain.droneLanguage.DroneLanguage;
-import domain.droneModel.DroneModel;
-import domain.droneModel.DroneType;
-import domain.droneModel.WindTolerance;
-import domain.droneModel.WindToleranceLevel;
+import domain.droneModel.*;
 import domain.figureCategory.Category;
 import domain.figureCategory.Designation;
 import domain.representative.Position;
@@ -204,7 +201,7 @@ public abstract class DomainFactory {
      * @param language      the drone language
      * @return the DroneModel or null if error
      */
-    public static DroneModel createDroneModel(String modelName, String description, WindTolerance windTolerance, DroneType droneType, DroneLanguage language) {
+    public static DroneModel createDroneModel(ModelName modelName, String description, WindTolerance windTolerance, DroneType droneType, DroneLanguage language) {
         try {
 
             if (windTolerance == null) {

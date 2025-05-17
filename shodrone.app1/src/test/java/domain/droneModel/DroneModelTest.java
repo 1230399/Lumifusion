@@ -34,7 +34,7 @@ public class DroneModelTest {
         DroneLanguage droneLanguage = new DroneLanguage("Python", "3.9");
 
         // Criar DroneModel
-        droneModel = new DroneModel("Model X", "High performance drone", windTolerance, droneType, droneLanguage);
+        droneModel = new DroneModel(new ModelName("Model X"), "High performance drone", windTolerance, droneType, droneLanguage);
         droneModel.setId(1L);
     }
 
@@ -70,7 +70,7 @@ public class DroneModelTest {
 
     @Test
     void testConstructorWithParameters() {
-        assertEquals("Model X", droneModel.getName());
+        assertEquals("Model X", droneModel.getName().getName());
         assertEquals("High performance drone", droneModel.getDescription());
         assertEquals(windTolerance, droneModel.getWindTolerance());
         assertEquals(droneType, droneModel.getDroneType());
@@ -157,8 +157,8 @@ public class DroneModelTest {
 
         // Testar Name
         String name = "New Model";
-        droneModel.setName(name);
-        assertEquals(name, droneModel.getName());
+        droneModel.setName(new ModelName(name));
+        assertEquals(name, droneModel.getName().getName());
 
         // Testar Description
         String description = "Updated description";

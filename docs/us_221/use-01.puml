@@ -52,7 +52,7 @@ package _Costumer_ <<Rectangle>>{
 }
 
 package _Representative_ <<Rectangle>>{
-    entity Employee <<Entity>> <<Root>> {
+    entity Representative <<Entity>> <<Root>> {
     }
     entity Position <<Value object>> {
     }
@@ -73,7 +73,7 @@ package _Representative_ <<Rectangle>>{
     Costumer --> VatNumber
     Costumer --> StatusCostumer
     Costumer --> TypeCostumer
-    Costumer --> "1..*" Employee : {cascade=All}
+    Costumer --> "1..*" Representative : {cascade=All}
     Costumer --> "1" PhoneNumber
     Costumer --> "1" Name
 
@@ -83,11 +83,11 @@ package _Representative_ <<Rectangle>>{
     StatusCostumer <-- Deleted
     StatusCostumer <-- Infrigment
 
-    Employee --> Position
-    Employee --> "1" Email
-    Employee --> "1" PhoneNumber
-    Employee --> "1" Name
-    Employee --> Status
+    Representative --> Position
+    Representative --> "1" Email
+    Representative --> "1" PhoneNumber
+    Representative --> "1" Name
+    Representative --> Status
 
     Status --> Active
     Status --> Dismissed

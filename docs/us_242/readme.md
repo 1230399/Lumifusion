@@ -1,70 +1,81 @@
-# US221 - Add customer representative
+# US242 - Remove Drone from Inventory
 
 ## 1. Context
 
-*CRM Collaborators can add new representatives for a customer.*
+Drone Technicians must be able to remove a drone from the active inventory. When a drone is removed, the system must store the reason and the date of removal. This ensures traceability and supports inventory audits and operational integrity.
 
-### 1.1 List of issues
+### 1.1 List of Issues
 
-**Github codes**: #16
+**GitHub Codes**: #26
 
 ## 2. Requirements
 
-**US 221**
-As a CRM Collaborator, I want to register a new representative of a customer.
-The customer representative will also be a user of the system (Costumer App). There is no need to verify that customer representative’s email in the customer’s domain. Actually this could be extremely difficult or even impossible, and many users have emails outside the company’s domain.
+**US242**  
+As a Drone Tech, I want to remove a specific drone from the inventory. The reason for removal and the date must be stored.
 
 ### Acceptance Criteria:
-- **US221.1:** Representative linked to a specific customer.
-- **US221.2:** Email domain is not validated.
+
+- **US242.1:** Drone Tech can select a drone and mark it as REMOVED.
+- **US242.2:** A reason for removal must be provided and stored.
+- **US242.3:** The current timestamp must be recorded as the removal date.
+- **US242.4:** The drone is no longer considered active after removal.
 
 ### Dependencies/References:
 
-- The costumer profile.
-- H2 database configured.
+- Drone entity
+- RemovalReason (value object)
+- DroneStatus (REMOVED)
 
 ## 3. Analysis
 
-*This section should also include supporting diagrams/artifacts (such as domain model; use case diagrams, etc.),*
+Removing a drone from the inventory does not delete it from the database. Instead, it updates its status and logs the removal metadata. This ensures historical tracking of drone lifecycle and supports traceability.
 
-![Excerpt from the domain model](use-01.svg "Excerpt from the domain model")
+Examples of removal reasons include: “Damaged beyond repair”, “Lost in field”, “Decommissioned”.
+
+![Excerpt from the domain model](use-242.svg "Remove Drone")
 
 ## 4. Design
 
 ### 4.1. Realization
 
-![Class Diagram](class-diagram-01.svg "Class Diagram")
+![Class Diagram](class-diagram-242.svg)
 
-![Sequence Diagram](sequence-diagram-01.svg "Sequence Diagram")
+![Sequence Diagram](sequence-diagram-242.svg)
 
 ### 4.2. Applied Patterns
-- **Aggregate Pattern:** Organizes related entities to maintain consistency.
-- **Ubiquitous Language:** Ensures consistent terminology across the design and implementation.
-- **Entity:** Represents concepts with a distinct identity and lifecycle.
-- **Value Object:** Represents immutable, descriptive concepts without identity.
-- **Service:** Coordinates tasks that don't naturally belong to any entity or value object.
+
+- **Aggregate Root:** Drone is the core aggregate updated.
+- **Value Object:** RemovalReason encapsulates the removal message.
+- **Entity:** Drone lifecycle managed internally.
+- **Repository Pattern:** Used for fetching and updating drone state.
 
 ### 4.3. Acceptance Tests
 
-**Test 1:** *Verifies that it is not possible to ...* -- Acceptance Criteria: US101.1
-
-```
-@Test(expected = IllegalArgumentException.class)
-public void ensureXxxxYyyy() {
-	...
-}
-````
+There are no automated unit tests for this functionality since the business rules are enforced inside the Drone entity.  
+Validation and behavior are embedded in the removeDrone(reason) method. This aligns with Domain-Driven Design (DDD) by centralizing domain logic in aggregates.
 
 ## 5. Implementation
 
-- **Artifacts used/created:** H2, Java, Cosumer class, ...
-- **Commit codes:** 0b9832
-
+- **Artifacts used/created:**
+    - **H2 Database:** For persistent storage of Drone data.
+    - **Java:** Implementation language for domain and persistence logic.
+    - **Entities and Values:**
+        - **Drone**
+        - **DroneModel***
+        - **SerialNumber**
+        - **DroneStatus**
+        - **RemovalReason**
+    - **Supporting Value Objects:** `RemovalDate`, `AcquisitionDate`, `MaintenanceDate`.
+  
 ## 6. Integration/Demonstration
 
-- I put the paper under water to see if it would get wet.
-- Java testing.
+- Java/Domain Integration:  
+  The controller retrieves the drone, calls removeDrone(reason), and persists the change.
+
+- Practical Testing in the GUI:  
+  Drone Tech selects a drone from the inventory, clicks “Remove”, provides a reason, and confirms. UI shows updated status and logs removal data.
 
 ## 7. Observations
 
-*none*
+- Removal is a logical action, not a deletion.
+- A drone marked as REMOVED is excluded from active drone lists (see US243).

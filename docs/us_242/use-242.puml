@@ -26,6 +26,13 @@ package _Drone_ <<Rectangle>> {
         +getDroneModel(): DroneModel
     }
 
+    entity acquisitionDate <<Value object>> {
+    }
+    entity removalDate <<Value object>> {
+    }
+    entity maintenanceDate <<Value object>> {
+    }
+
     entity SerialNumber <<Entity>> {
     }
     entity RemovalReason <<Entity>> {
@@ -71,6 +78,7 @@ package _DroneLanguage_ <<Rectangle>> {
 DroneModel --* DroneType
 DroneModel "1" <-- Drone
 DroneModel -> WindTolerance
+
 WindTolerance -> WindToleranceLevel
 
 DroneModel "1..*" <-- DroneLanguage
@@ -79,6 +87,10 @@ DroneModel "1..*" <-- DroneLanguage
 Drone --> SerialNumber
 Drone --> DroneStatus
 Drone --> RemovalReason
+
+Drone --> "1..*"acquisitionDate
+Drone --> "*"removalDate
+Drone --> "*"maintenanceDate
 
 DroneLanguage <-- DroneLanguageValidator
 

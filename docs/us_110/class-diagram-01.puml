@@ -231,32 +231,6 @@ package _Catalogue_ <<Rectangle>> {
     }
 }
 
-' Agrupamento Inventory
-package _Drone_ <<Rectangle>> {
-
-    entity Drone <<Entity>> <<Root>> {
-        +markAsBroken(): void
-        +sendToMaintenance(): void
-        +getSerialNumber(): SerialNumber
-        +getDroneStatus(): DroneStatus
-        +getDroneModel(): DroneModel
-    }
-
-    entity SerialNumber <<Entity>> {
-    }
-    entity RemovalReason <<Entity>> {
-    }
-    entity DroneStatus <<Entity>> {
-    }
-    entity Removed {
-    }
-    entity Active {
-    }
-    entity Broken {
-    }
-    entity Maintenance {
-    }
-}
 
 package FigureCategory <<Rectangle>> {
     entity Category <<Entity>> <<Root>> {
@@ -276,11 +250,50 @@ package FigureCategory <<Rectangle>> {
 
 }
 
+
+' Agrupamento Inventory
+package _Drone_ <<Rectangle>> {
+
+    entity Drone <<Entity>> <<Root>> {
+        +markAsBroken(): void
+        +sendToMaintenance(): void
+        +getSerialNumber(): SerialNumber
+        +getDroneStatus(): DroneStatus
+        +getDroneModel(): DroneModel
+    }
+
+    entity acquisitionDate <<Value object>> {
+    }
+    entity removalDate <<Value object>> {
+    }
+    entity maintenanceDate <<Value object>> {
+    }
+
+    entity SerialNumber <<Entity>> {
+    }
+    entity RemovalReason <<Entity>> {
+    }
+    entity DroneStatus <<Entity>> {
+    }
+    entity Removed {
+    }
+    entity Active {
+    }
+    entity Broken {
+    }
+    entity Maintenance {
+    }
+}
+
 ' Agrupamento DroneModel
 package _DroneModel_ <<Rectangle>> {
     entity DroneModel <<Entity>> <<Root>> {
         +create(): void
         +assignLanguage(DroneLanguage dl): void
+    }
+    entity ModelName <<Entity>> {
+    }
+    entity description <<value object>> {
     }
 
     entity DroneType <<Entity>> {
@@ -391,6 +404,8 @@ Simulation "1..*" <--- ShowProposal
 
 Figure --> "1..*" Simulation
 
+DroneModel --> ModelName
+DroneModel --> description
 DroneModel --* DroneType
 DroneModel "1" <-- Drone
 DroneModel "1..*" <-- DroneLanguage
@@ -405,6 +420,12 @@ DroneLanguage <-- DroneLanguageValidator
 Drone --> SerialNumber
 Drone --> DroneStatus
 Drone --> RemovalReason
+
+
+Drone --> "1..*"acquisitionDate
+Drone --> "*"removalDate
+Drone --> "*"maintenanceDate
+
 
 
 DroneStatus --> Removed

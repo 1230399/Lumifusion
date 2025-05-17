@@ -8,6 +8,7 @@ import domain.drone.SerialNumber;
 import domain.droneLanguage.DroneLanguage;
 import domain.droneModel.DroneModel;
 import domain.droneModel.DroneType;
+import domain.droneModel.ModelName;
 import domain.droneModel.WindTolerance;
 import domainDTO.DroneDTO;
 import domainDTO.DroneLanguageDTO;
@@ -101,8 +102,12 @@ public class DroneController {
                 NotificationService.error("Drone language with code " + languageCode + " does not exist!");
                 return false;
             }
+            ModelName modelName1 = new ModelName(modelName);
+            if (modelName1 == null) {
+                NotificationService.error("Drone model with name " + modelName + " does not exist!");
+            }
 
-            DroneModel droneModel = DomainFactory.createDroneModel(modelName, description, windTolerance, droneType, droneLanguage);
+            DroneModel droneModel = DomainFactory.createDroneModel(modelName1, description, windTolerance, droneType, droneLanguage);
             if (droneModel != null) {
                 droneModelRepository.save(droneModel);
                 return true;

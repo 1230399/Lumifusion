@@ -1,10 +1,7 @@
 package domain.drone;
 
 import domain.droneLanguage.DroneLanguage;
-import domain.droneModel.DroneModel;
-import domain.droneModel.DroneType;
-import domain.droneModel.WindTolerance;
-import domain.droneModel.WindToleranceLevel;
+import domain.droneModel.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -39,7 +36,7 @@ public class DroneTest {
         DroneLanguage droneLanguage = new DroneLanguage("Python", "3.9");
 
         // Criar DroneModel
-        droneModel = new DroneModel("Model X", "High performance drone", windTolerance, droneType, droneLanguage);
+        droneModel = new DroneModel(new ModelName("Model X"), "High performance drone", windTolerance, droneType, droneLanguage);
         droneModel.setId(1L);
 
         // Criar Drone
@@ -120,7 +117,7 @@ public class DroneTest {
         newLevels.add(new WindToleranceLevel(7.0, 3.0));
         WindTolerance newWindTolerance = new WindTolerance(newLevels);
 
-        DroneModel newDroneModel = new DroneModel("Model Y", "New drone model", newWindTolerance, newDroneType, new DroneLanguage("Python", "3.9"));
+        DroneModel newDroneModel = new DroneModel(new ModelName("Model Y"), "New drone model", newWindTolerance, newDroneType, new DroneLanguage("Python", "3.9"));
         drone.setDroneModel(newDroneModel);
         assertEquals(newDroneModel, drone.getDroneModel());
 

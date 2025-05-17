@@ -8,7 +8,7 @@ package _DroneModel_ {
 
     class DroneModel {
     -id:Long
-    -name:String
+    -name:DroneModel
     -description:String
     -windTolerance: WindTolerance
     -droneType:DroneType

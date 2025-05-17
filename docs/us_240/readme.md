@@ -1,70 +1,99 @@
-# US221 - Add customer representative
+# US240 - Drone Model Creation
 
 ## 1. Context
 
-*CRM Collaborators can add new representatives for a customer.*
+The system must allow Drone Technicians to register new drone models, which include the model's behavior under different
+wind conditions. This is fundamental to support future simulations and drone assignment processes.
 
-### 1.1 List of issues
+### 1.1 List of Issues
 
-**Github codes**: #16
+**GitHub Codes**: #24
 
 ## 2. Requirements
 
-**US 221**
-As a CRM Collaborator, I want to register a new representative of a customer.
-The customer representative will also be a user of the system (Costumer App). There is no need to verify that customer representative’s email in the customer’s domain. Actually this could be extremely difficult or even impossible, and many users have emails outside the company’s domain.
+**US240**  
+As a Drone Tech, I want to create a drone model in the system.  
+This must also be achieved by a bootstrap process. A drone model includes its behaviour under wind as a tolerance of the
+drone’s position (x, y, z) as a function of the wind speed (x, y, z).
 
 ### Acceptance Criteria:
-- **US221.1:** Representative linked to a specific customer.
-- **US221.2:** Email domain is not validated.
+
+- **US240.1:** A new drone model can be manually created by a Drone Tech.
+- **US240.2:** Wind tolerance behavior must be specified as a mapping of wind speeds to position deviation.
+- **US240.3:** The creation must also be supported by a bootstrap mechanism.
+- **US240.4:** A drone model must include:
+    - name
+    - description
+    - wind tolerance
+    - drone type
+    - associated drone language
 
 ### Dependencies/References:
 
-- The costumer profile.
-- H2 database configured.
+- WindTolerance embedded value object
+- DroneLanguage entity
+- DroneType entity
 
 ## 3. Analysis
 
-*This section should also include supporting diagrams/artifacts (such as domain model; use case diagrams, etc.),*
+Each drone model represents a type of drone hardware used in simulations and shows. The wind tolerance characteristic is
+modeled through WindTolerance, which maps ranges of wind speed (in m/s) to positional deviations (in meters), and
+indicates whether flying is safe.
 
-![Excerpt from the domain model](use-01.svg "Excerpt from the domain model")
+Drone models are essential for:
+
+- determining flight behavior under varying environmental conditions
+- linking drones in inventory to their capabilities
+- generating drone-specific code based on model and assigned language
+
+![Excerpt from the domain model](use-240.svg "Drone Model Creation")
 
 ## 4. Design
 
 ### 4.1. Realization
 
-![Class Diagram](class-diagram-01.svg "Class Diagram")
+![Class Diagram](class-diagram-240.svg)
 
-![Sequence Diagram](sequence-diagram-01.svg "Sequence Diagram")
+![Sequence Diagram](sequence-diagram-240.svg)
 
 ### 4.2. Applied Patterns
-- **Aggregate Pattern:** Organizes related entities to maintain consistency.
-- **Ubiquitous Language:** Ensures consistent terminology across the design and implementation.
-- **Entity:** Represents concepts with a distinct identity and lifecycle.
-- **Value Object:** Represents immutable, descriptive concepts without identity.
-- **Service:** Coordinates tasks that don't naturally belong to any entity or value object.
+
+- **Aggregate Pattern:** DroneModel as root for associated drones.
+- **Entity: DroneModel:** as a perishable class with identity.
+- **Value Object:** WindTolerance is an immutable-embedded object.
+- **Repository Pattern:** Interface for storing and retrieving drone models.
+- **Factory Pattern:** Encapsulates validation and creation logic for DroneModel.
 
 ### 4.3. Acceptance Tests
 
-**Test 1:** *Verifies that it is not possible to ...* -- Acceptance Criteria: US101.1
-
-```
-@Test(expected = IllegalArgumentException.class)
-public void ensureXxxxYyyy() {
-	...
-}
-````
+There are no automated unit tests for this functionality since the domain rule is entirely encapsulated in the
+DroneModel entity.
+Validation occurs in the constructor and domain methods of the class. This approach complies with Domain-Driven Design (
+DDD) practices, where behavior is guaranteed by model invariants.
 
 ## 5. Implementation
 
-- **Artifacts used/created:** H2, Java, Cosumer class, ...
-- **Commit codes:** 0b9832
+**Artifacts used/created:**
+    - **H2 Database:** For persistent storage of Drone Model data.
+    - **Java:** Implementation language for domain and persistence logic.
+    - **Entities and Values:**
+        - **DroneModel**
+        - **ModelName**
+        - **DroneType**
+        - **WindTolerance**
+        - **DroneLanguage**
+    - **Supporting Value Objects:**  `Description`.
+
 
 ## 6. Integration/Demonstration
 
-- I put the paper under water to see if it would get wet.
-- Java testing.
+- Java/Domain Integration:  
+  DroneModel can be created via a use case/controller, which enforces creation with all required fields. WindTolerance
+  is validated as part of the creation process.
+
+- Practical Testing in the GUI:  
+  A Drone Tech can use the interface to define a new model, specify tolerance rules, and confirm creation.
 
 ## 7. Observations
 
-*none*
+- DroneModel enforces invariants such as non-null name, description, drone type, and wind tolerance.

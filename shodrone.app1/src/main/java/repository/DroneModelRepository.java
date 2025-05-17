@@ -58,7 +58,7 @@ public class DroneModelRepository implements Repository<DroneModel, Long>, repos
      */
     @Override
     public boolean existsByName(String modelName) {
-        return entityManager.createQuery("SELECT COUNT(d) FROM DroneModel d WHERE d.name = :modelName", Long.class)
+        return entityManager.createQuery("SELECT COUNT(d) FROM DroneModel d WHERE d.name.name = :modelName", Long.class)
                 .setParameter("modelName", modelName)
                 .getSingleResult() > 0;
     }

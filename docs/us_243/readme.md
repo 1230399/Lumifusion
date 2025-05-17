@@ -1,70 +1,77 @@
-# US221 - Add customer representative
+# US243 - List Active Drones of a Given Model
 
 ## 1. Context
 
-*CRM Collaborators can add new representatives for a customer.*
+Drone Technicians need to list all active drones associated with a specific drone model. This supports drone assignment, simulation configuration, and inventory management.
 
-### 1.1 List of issues
+### 1.1 List of Issues
 
-**Github codes**: #16
+**GitHub Codes**: #27
 
 ## 2. Requirements
 
-**US 221**
-As a CRM Collaborator, I want to register a new representative of a customer.
-The customer representative will also be a user of the system (Costumer App). There is no need to verify that customer representative’s email in the customer’s domain. Actually this could be extremely difficult or even impossible, and many users have emails outside the company’s domain.
+**US243**  
+As a Drone Tech, I want to list active drones of a given model in the inventory.
 
 ### Acceptance Criteria:
-- **US221.1:** Representative linked to a specific customer.
-- **US221.2:** Email domain is not validated.
+
+- **US243.1:** Drones can be listed per drone model.
+- **US243.2:** Only drones with status ACTIVE are included.
 
 ### Dependencies/References:
 
-- The costumer profile.
-- H2 database configured.
+- DroneModel entity
+- Drone entity with status filter (ACTIVE)
 
 ## 3. Analysis
 
-*This section should also include supporting diagrams/artifacts (such as domain model; use case diagrams, etc.),*
+This listing is critical for show preparation and maintenance operations. It allows Drone Techs to filter drones per model and verify availability.
 
-![Excerpt from the domain model](use-01.svg "Excerpt from the domain model")
+Each drone model aggregates its drones, and exposes only active ones using a dedicated method.
+
+![Excerpt from the domain model](use-243.svg "List Active Drones")
 
 ## 4. Design
 
 ### 4.1. Realization
 
-![Class Diagram](class-diagram-01.svg "Class Diagram")
+![Class Diagram](class-diagram-243.svg)
 
-![Sequence Diagram](sequence-diagram-01.svg "Sequence Diagram")
+![Sequence Diagram](sequence-diagram-243.svg)
 
 ### 4.2. Applied Patterns
-- **Aggregate Pattern:** Organizes related entities to maintain consistency.
-- **Ubiquitous Language:** Ensures consistent terminology across the design and implementation.
-- **Entity:** Represents concepts with a distinct identity and lifecycle.
-- **Value Object:** Represents immutable, descriptive concepts without identity.
-- **Service:** Coordinates tasks that don't naturally belong to any entity or value object.
+
+- **Aggregate Root:** DroneModel as entry point to associated drones.
+- **Repository Pattern:** Used for fetching drone list.
+- **DTO:** For transferring data between layers.
 
 ### 4.3. Acceptance Tests
 
-**Test 1:** *Verifies that it is not possible to ...* -- Acceptance Criteria: US101.1
-
-```
-@Test(expected = IllegalArgumentException.class)
-public void ensureXxxxYyyy() {
-	...
-}
-````
+No automated unit tests are provided because domain rules are encapsulated within the DroneModel aggregate.  
+The method getActiveDrones() returns only drones with DroneStatus.ACTIVE. Filtering logic is isolated inside the entity.
 
 ## 5. Implementation
 
-- **Artifacts used/created:** H2, Java, Cosumer class, ...
-- **Commit codes:** 0b9832
-
+- **Artifacts used/created:**
+    - **H2 Database:** For persistent storage of Drone data.
+    - **Java:** Implementation language for domain and persistence logic.
+    - **Entities and Values:**
+        - **Drone**
+        - **DroneModel***
+        - **SerialNumber**
+        - **DroneStatus**
+        - **RemovalReason**
+    - **Supporting Value Objects:** `RemovalDate`, `AcquisitionDate`, `MaintenanceDate`.
+  
 ## 6. Integration/Demonstration
 
-- I put the paper under water to see if it would get wet.
-- Java testing.
+- Java/Domain Integration:  
+  The use case fetches a DroneModel by ID, calls getActiveDrones(), and returns the result.
+
+- Practical Testing in the GUI:  
+  A Drone Tech selects a drone model, clicks "View Drones", and sees a list of all active drones, sorted or filtered as needed.
 
 ## 7. Observations
 
-*none*
+- Inactive drones (REMOVED, MAINTENANCE, BROKEN) are excluded.
+- The method getActiveDrones() is already available and reusable across the system.
