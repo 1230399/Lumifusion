@@ -56,8 +56,8 @@ class UserManagementControllerTest {
 
         // Verificar resultados
         assertEquals(2, result.size());
-        assertEquals("test1@example.com", result.get(0).email.getEmail());
-        assertEquals("test2@example.com", result.get(1).email.getEmail());
+        assertEquals("test1@example.com", result.get(0).email);
+        assertEquals("test2@example.com", result.get(1).email);
     }
 
     @Test
@@ -180,7 +180,7 @@ class UserManagementControllerTest {
 
         // Verificar resultados
         assertEquals(1, activeUsers.size());
-        assertEquals("active@example.com", activeUsers.get(0).email.getEmail());
+        assertEquals("active@example.com", activeUsers.get(0).email);
         assertTrue(activeUsers.get(0).isActive);
     }
 
@@ -194,7 +194,7 @@ class UserManagementControllerTest {
         List<UserDTO> inactiveUsers = controller.filterByStatus(false);
 
         assertEquals(1, inactiveUsers.size());
-        assertEquals("inactive@example.com", inactiveUsers.get(0).email.getEmail());
+        assertEquals("inactive@example.com", inactiveUsers.get(0).email);
         assertFalse(inactiveUsers.get(0).isActive);
     }
 
@@ -209,7 +209,7 @@ class UserManagementControllerTest {
 
         assertEquals(2, result.size());
         List<String> names = result.stream()
-                .map(dto -> dto.name.getFullName())
+                .map(dto -> dto.name)
                 .toList();
         assertTrue(names.contains("John Doe"));
         assertTrue(names.contains("Bob Johnson"));
@@ -226,7 +226,7 @@ class UserManagementControllerTest {
 
         assertEquals(2, result.size());
         List<String> emails = result.stream()
-                .map(dto -> dto.email.getEmail())
+                .map(dto -> dto.email)
                 .toList();
         assertTrue(emails.contains("john@example.com"));
         assertTrue(emails.contains("bob@example.com"));
@@ -244,7 +244,7 @@ class UserManagementControllerTest {
 
         assertEquals(2, admins.size());
         List<String> adminEmails = admins.stream()
-                .map(dto -> dto.email.getEmail())
+                .map(dto -> dto.email)
                 .toList();
         assertTrue(adminEmails.contains("admin@example.com"));
         assertTrue(adminEmails.contains("both@example.com"));
@@ -253,7 +253,7 @@ class UserManagementControllerTest {
 
         assertEquals(2, users.size());
         List<String> userEmails = users.stream()
-                .map(dto -> dto.email.getEmail())
+                .map(dto -> dto.email)
                 .toList();
         assertTrue(userEmails.contains("user@example.com"));
         assertTrue(userEmails.contains("both@example.com"));
