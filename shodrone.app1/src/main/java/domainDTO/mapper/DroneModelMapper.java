@@ -1,6 +1,5 @@
 package domainDTO.mapper;
 
-
 import domain.drone.DroneStatus;
 import domain.droneModel.DroneModel;
 import domainDTO.DroneModelDTO;
@@ -8,9 +7,6 @@ import domainDTO.DroneModelDTO;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/**
- * Mapper class to convert between DroneModel entity and DroneModelDTO
- */
 public abstract class DroneModelMapper {
 
     /**

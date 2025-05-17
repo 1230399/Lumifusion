@@ -8,7 +8,6 @@ import utils.NotificationService;
 
 import java.util.List;
 
-
 /**
  * Repository for managing ShowRequest persistence using JPA.
  * Provides CRUD operations and custom queries.
@@ -16,7 +15,6 @@ import java.util.List;
 public class ShowRequestRepository implements Repository<ShowRequest, Long>, repository.interfaces.ShowRequestRepository {
 
     private final EntityManager entityManager = JPAUtil.getEntityManager();
-
 
     @Override
     public ShowRequest findById(Long id) {
@@ -80,7 +78,20 @@ public class ShowRequestRepository implements Repository<ShowRequest, Long>, rep
         }
     }
 
-
+    /**
+     * Saves a {@link ShowRequest} entity to the database.
+     * <p>
+     * If the entity's ID is {@code null}, it will be persisted as a new record.
+     * Otherwise, the existing entity will be merged (updated).
+     * The operation is performed within a transaction.
+     * </p>
+     * <p>
+     * If an exception occurs during the transaction, the transaction is rolled back,
+     * and an error notification is shown via {@link NotificationService}.
+     * </p>
+     *
+     * @param entity the {@link ShowRequest} entity to save
+     */
     @Override
     public void save(ShowRequest entity) {
         try {

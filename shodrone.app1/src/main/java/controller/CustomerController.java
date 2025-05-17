@@ -262,12 +262,9 @@ public class CustomerController {
             NotificationService.error("Customer not found");
             return;
         }
-
         try {
             c.removeCustomer(StatusCostumer.DELETED);
             customerRepository.update(c);
-
-
         } catch (Exception e) {
             NotificationService.error(e.getMessage());
         }

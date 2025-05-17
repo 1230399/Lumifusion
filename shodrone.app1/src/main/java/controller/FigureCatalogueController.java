@@ -74,7 +74,8 @@ public class FigureCatalogueController {
         try {
             return FigureMapper.toDTOList(figureRepository.findAll());
         } catch (Exception e) {
-            e.printStackTrace();
+            NotificationService.error(e.getMessage());
+            //e.printStackTrace();
         }
         return null;
     }

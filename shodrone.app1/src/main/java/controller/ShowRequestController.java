@@ -162,7 +162,7 @@ public class ShowRequestController {
 
         } catch (Exception e) {
             NotificationService.error("Error editing Show Request: " + e.getMessage());
-            e.printStackTrace(); // For debugging
+            //e.printStackTrace(); // For debugging
             return false;
         }
     }

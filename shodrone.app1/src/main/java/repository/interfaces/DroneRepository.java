@@ -7,30 +7,38 @@ import domain.droneModel.DroneModel;
 import java.util.List;
 
 /**
- * Repository interface for Drone-specific queries.
+ * Repository interface for Drone-specific queries and persistence operations.
  */
 public interface DroneRepository {
+
     /**
      * Finds a drone by its serial number.
      *
      * @param serialNumber the serial number
-     * @return the Drone or null if not found
+     * @return the {@link Drone} instance, or {@code null} if not found
      */
     Drone findBySerialNumber(SerialNumber serialNumber);
 
     /**
      * Finds all active drones for a given model.
      *
-     * @param model the drone model
-     * @return list of active drones
+     * @param model the {@link DroneModel} to search by
+     * @return a list of active drones of the given model
      */
     List<Drone> findActiveByModel(DroneModel model);
 
     /**
-     * Checks if a drone exists by serial number.
+     * Checks whether a drone exists with the specified serial number.
      *
-     * @param serialNumber the serial number as string
-     * @return true if exists, false otherwise
+     * @param serialNumber the serial number to check
+     * @return {@code true} if a drone exists with the given serial number; {@code false} otherwise
      */
-    boolean existsBySerialNumber(String serialNumber);
+    boolean existsBySerialNumber(SerialNumber serialNumber);
+
+    /**
+     * Updates an existing drone in the repository.
+     *
+     * @param drone the {@link Drone} to be updated
+     */
+    void update(Drone drone);
 }

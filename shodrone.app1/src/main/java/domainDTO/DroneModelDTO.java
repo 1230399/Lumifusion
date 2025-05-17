@@ -16,12 +16,6 @@ public class DroneModelDTO {
     public DroneType type;
 
     /**
-     * Default constructor.
-     */
-    public DroneModelDTO() {
-    }
-
-    /**
      * Constructs a DroneModelDTO.
      *
      * @param id               the model ID

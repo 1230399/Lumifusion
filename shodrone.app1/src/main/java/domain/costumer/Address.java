@@ -11,13 +11,13 @@ public class Address {
     @Column
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column
+    @Column(nullable = false)
     private City city;
-    @Column
+    @Column(nullable = false)
     private Street street;
-    @Column
+    @Column(nullable = false)
     private Country country;
-    @Column
+    @Column(nullable = false)
     private ZipCode zipCode;
 
     /**

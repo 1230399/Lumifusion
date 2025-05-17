@@ -40,7 +40,6 @@ public class UserRepository implements Repository<User, Long> {
         } finally {
             entityManager.clear();
         }
-
     }
 
     /**

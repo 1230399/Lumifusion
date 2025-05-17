@@ -83,7 +83,7 @@ public class LoginGUI {
 
         try {
             if (emailInput.isEmpty() || passwordInput.isEmpty()) {
-                showError("Email and Password are required");
+                NotificationService.error("Email and Password are required");
                 return;
             }
 
@@ -92,7 +92,7 @@ public class LoginGUI {
                 email = new Email(emailInput, false);
             } catch (IllegalArgumentException e) {
                 usernameField.setBorder(ERROR_BORDER);
-                showError("Invalid email format");
+                NotificationService.error("Invalid email format");
                 return;
             }
 
@@ -104,19 +104,19 @@ public class LoginGUI {
                 // Check if email exists
                 if (GlobalGUIController.getAuthController().emailExists(email)) {
                     usernameField.setBorder(ERROR_BORDER);
-                    showError("Email not found");
+                    NotificationService.error("Email not found");
                 } else if ((!GlobalGUIController.getAuthController().isActive(email))) {
                     usernameField.setBorder(ERROR_BORDER);
                     passwordField.setBorder(ERROR_BORDER);
-                    showError("User is not active");
+                    NotificationService.error("User is not active");
                 } else {
                     passwordField.setBorder(ERROR_BORDER);
-                    showError("Incorrect password");
+                    NotificationService.error("Incorrect password");
                 }
             }
 
         } catch (Exception e) {
-            showError("Unexpected error occurred.");
+            NotificationService.error("Unexpected error occurred.");
             e.printStackTrace();
         }
     }
@@ -126,22 +126,17 @@ public class LoginGUI {
         passwordField.setBorder(DEFAULT_BORDER);
     }
 
-    private void showError(String message) {
-        NotificationService.error(message);
-    }
 
     private void redirectToRoleMenu() throws IOException, UnauthorizedException {
         var user = GlobalGUIController.getAuthController().getCurrentUser();
 
         if (user == null) {
-            showError("User not authenticated.");
+            NotificationService.error("User not authenticated.");
             return;
         }
 
         if (user.hasRole(Role.ADMIN)) {
             GlobalGUIController.changeScene(FileLocs.MAIN);
-        } else if (user.hasRole(Role.CRM_MANAGER) || user.hasRole(Role.CRM_COLLABORATOR)) {
-            GlobalGUIController.changeScene(FileLocs.CUSTOMERS);
         } else {
             GlobalGUIController.changeScene(FileLocs.MAIN);
         }

@@ -1,5 +1,6 @@
 package domain.valueObjects;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
@@ -9,6 +10,7 @@ import java.util.Objects;
  */
 @Embeddable
 public class Description {
+    @Column
     private String text;
 
     /**

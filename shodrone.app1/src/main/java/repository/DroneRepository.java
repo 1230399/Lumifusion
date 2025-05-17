@@ -13,7 +13,7 @@ import java.util.List;
 /**
  * Repository for Drone entities, providing CRUD operations and queries by serial number and model.
  */
-public class DroneRepository implements Repository<Drone, Long> {
+public class DroneRepository implements Repository<Drone, Long>, repository.interfaces.DroneRepository {
     private final EntityManager entityManager = JPAUtil.getEntityManager();
 
     /**
@@ -60,6 +60,7 @@ public class DroneRepository implements Repository<Drone, Long> {
      * @param serialNumber the serial number
      * @return the Drone or null if not found
      */
+    @Override
     public Drone findBySerialNumber(SerialNumber serialNumber) {
         return entityManager.createQuery("SELECT d FROM Drone d WHERE d.serialNumber = :serialNumber", Drone.class)
                 .setParameter("serialNumber", serialNumber)
@@ -71,6 +72,7 @@ public class DroneRepository implements Repository<Drone, Long> {
      *
      * @param drone the Drone to update
      */
+    @Override
     public void update(Drone drone) {
         try {
             entityManager.getTransaction().begin();
@@ -88,6 +90,7 @@ public class DroneRepository implements Repository<Drone, Long> {
      * @param model the drone model
      * @return list of active drones for the model
      */
+    @Override
     public List<Drone> findActiveByModel(DroneModel model) {
         List<Drone> drones = new ArrayList<>();
 
@@ -105,6 +108,7 @@ public class DroneRepository implements Repository<Drone, Long> {
      * @param serialNumber the serial number value object
      * @return true if exists, false otherwise
      */
+    @Override
     public boolean existsBySerialNumber(SerialNumber serialNumber) {
         try {
             findBySerialNumber(serialNumber);

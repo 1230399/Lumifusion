@@ -2,6 +2,7 @@ package utils;
 
 import javafx.application.Platform;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
@@ -85,9 +86,13 @@ public class NotificationService {
         Alert alert = new Alert(type);
         alert.setTitle(title);
         alert.setHeaderText(null);
-        alert.setContentText(message);
 
-        // Define ícone da janela (barra de título)
+        Label label = new Label(message);
+        label.setWrapText(true);
+        label.setMaxWidth(400);
+
+        alert.getDialogPane().setContent(label);
+
         Stage stage = (Stage) alert.getDialogPane().getScene().getWindow();
         stage.getIcons().add(new Image(Objects.requireNonNull(
                 NotificationService.class.getResourceAsStream("/GUI/icons/Prancheta 8.png"))));

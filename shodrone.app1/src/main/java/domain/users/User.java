@@ -19,16 +19,16 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Embedded
+    @Column
     private Email email;
 
-    @Embedded
+    @Column
     private Password password;
 
-    @Embedded
+    @Column
     private Name name;
 
-    @Embedded
+    @Column
     private PhoneNumber phoneNumber;
 
     @ElementCollection(fetch = FetchType.EAGER)

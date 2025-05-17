@@ -10,7 +10,7 @@ import java.util.Objects;
  */
 @Embeddable
 public class Version {
-    @Column
+    @Column(nullable = false)
     private final String valueVersion;
 
     /**

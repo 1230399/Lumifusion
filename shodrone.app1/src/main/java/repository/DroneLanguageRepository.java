@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * Repository for DroneLanguage entities, providing CRUD operations and queries by name.
  */
-public class DroneLanguageRepository implements Repository<DroneLanguage, Long> {
+public class DroneLanguageRepository implements Repository<DroneLanguage, Long>, repository.interfaces.DroneLanguageRepository {
     private final EntityManager entityManager = JPAUtil.getEntityManager();
 
     /**
@@ -56,6 +56,7 @@ public class DroneLanguageRepository implements Repository<DroneLanguage, Long> 
      * @param languageName the language name
      * @return the DroneLanguage or null if not found
      */
+    @Override
     public DroneLanguage findByName(String languageName) {
         return entityManager.createQuery("from DroneLanguage where languageName = :name", DroneLanguage.class)
                 .setParameter("name", languageName)

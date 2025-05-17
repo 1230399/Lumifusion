@@ -11,7 +11,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 
@@ -88,12 +87,28 @@ public class UsersGUI implements Initializable {
         statusFilterCombo.setItems(FXCollections.observableArrayList("All", "Active", "Inactive"));
         statusFilterCombo.getSelectionModel().selectFirst();
 
-        // Set up table columns
-        enabledColumn.setCellValueFactory(new PropertyValueFactory<>("isActive"));
-        mailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
-        nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
-        phoneColumn.setCellValueFactory(new PropertyValueFactory<>("phoneNumber"));
-        rolesColumn.setCellValueFactory(new PropertyValueFactory<>("roles"));
+        // Set up table columns using custom cell value factories instead of PropertyValueFactory
+        // This allows direct access to public fields instead of using getters
+        enabledColumn.setCellValueFactory(cellData -> {
+            // Create a SimpleBooleanProperty directly from the isActive boolean field
+            return new javafx.beans.property.SimpleBooleanProperty(cellData.getValue().isActive);
+        });
+
+        mailColumn.setCellValueFactory(cellData -> {
+            return new javafx.beans.property.SimpleStringProperty(cellData.getValue().email);
+        });
+
+        nameColumn.setCellValueFactory(cellData -> {
+            return new javafx.beans.property.SimpleStringProperty(cellData.getValue().name);
+        });
+
+        phoneColumn.setCellValueFactory(cellData -> {
+            return new javafx.beans.property.SimpleStringProperty(cellData.getValue().phoneNumber);
+        });
+
+        rolesColumn.setCellValueFactory(cellData -> {
+            return new javafx.beans.property.SimpleObjectProperty<>(cellData.getValue().roles);
+        });
 
         // Custom renderer for boolean column (enabled/disabled)
         enabledColumn.setCellFactory(column -> new TableCell<UserDTO, Boolean>() {
@@ -149,6 +164,7 @@ public class UsersGUI implements Initializable {
     }
 
     private void refreshUserTable() {
+        userController = new UserManagementController();
         List<UserDTO> users = userController.getAllUsers();
         usersData = FXCollections.observableArrayList(users);
         tableUsers.setItems(usersData);
@@ -157,6 +173,7 @@ public class UsersGUI implements Initializable {
     @FXML
     void addNewUserAction(ActionEvent event) throws IOException {
         GlobalGUIController.openNewScene(FileLocs.ADD_USER, "Add New User");
+        refreshUserTable();
     }
 
     @FXML

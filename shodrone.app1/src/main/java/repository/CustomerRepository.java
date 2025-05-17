@@ -112,6 +112,7 @@ public class CustomerRepository implements Repository<Customer, Long>, repositor
      *
      * @param c the Customer to update
      */
+    @Override
     public void update(Customer c) {
         try {
             entityManager.getTransaction().begin();

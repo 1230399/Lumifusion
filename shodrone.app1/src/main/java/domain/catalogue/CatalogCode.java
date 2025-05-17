@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 @Embeddable
 public class CatalogCode {
     private static final Pattern CODE_PATTERN = Pattern.compile("^FG-[a-zA-Z0-9]{8}$");
-    @Column
+    @Column(nullable = false)
     private final String ccode;
 
     /**

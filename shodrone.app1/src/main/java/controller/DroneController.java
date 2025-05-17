@@ -62,7 +62,7 @@ public class DroneController {
             droneTypeRepository.save(droneType);
             return true;
         } catch (Exception e) {
-            System.out.println("Error creating drone type: " + e.getMessage());
+            NotificationService.error("Error creating the type: " + e.getMessage());
             return false;
         }
     }
@@ -110,7 +110,7 @@ public class DroneController {
             return false;
         } catch (Exception e) {
             NotificationService.error("Error creating drone model: " + modelName + " " + e.getMessage());
-            System.out.println(e);
+            //System.out.println(e);
             return false;
         }
     }

@@ -8,11 +8,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
-
-/**
- * Mapper class responsible for converting between ShowRequest domain entities
- * and ShowRequestDTOs.
- */
 public abstract class ShowRequestMapper {
 
     /**

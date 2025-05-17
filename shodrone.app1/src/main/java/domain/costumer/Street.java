@@ -10,7 +10,7 @@ import java.util.Objects;
  */
 @Embeddable
 public class Street {
-    @Column
+    @Column(nullable = false)
     private final String street;
 
     /**

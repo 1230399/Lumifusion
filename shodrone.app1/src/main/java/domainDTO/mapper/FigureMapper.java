@@ -27,6 +27,4 @@ public abstract class FigureMapper {
                 .map(FigureMapper::toDTO)
                 .collect(Collectors.toList());
     }
-
-
 }

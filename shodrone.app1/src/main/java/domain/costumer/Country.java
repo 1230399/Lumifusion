@@ -11,7 +11,7 @@ import java.util.Optional;
  */
 @Embeddable
 public class Country {
-    @Column
+    @Column(nullable = false)
     private CountryEnum country;
 
     /**

@@ -195,6 +195,4 @@ public class FigureRepository implements Repository<Figure, Long>, repository.in
                 .setParameter("category", category)
                 .getResultList();
     }
-
-
 }

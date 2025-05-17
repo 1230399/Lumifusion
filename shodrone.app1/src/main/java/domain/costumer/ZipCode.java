@@ -10,7 +10,7 @@ import java.util.Objects;
  */
 @Embeddable
 public class ZipCode {
-    @Column
+    @Column(nullable = false)
     private String zip;
 
     /**

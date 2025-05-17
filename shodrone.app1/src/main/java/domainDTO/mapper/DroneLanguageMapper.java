@@ -1,15 +1,12 @@
 package domainDTO.mapper;
 
-
 import domain.droneLanguage.DroneLanguage;
 import domainDTO.DroneLanguageDTO;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
-
 public abstract class DroneLanguageMapper {
-
 
     public static DroneLanguageDTO toDTO(DroneLanguage language) {
         if (language == null) {
@@ -22,7 +19,6 @@ public abstract class DroneLanguageMapper {
         );
 
     }
-
 
     public static List<DroneLanguageDTO> toDTOList(List<DroneLanguage> languages) {
         return languages.stream()

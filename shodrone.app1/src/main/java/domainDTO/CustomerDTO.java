@@ -17,12 +17,6 @@ public class CustomerDTO {
     public List<RepresentativeDTO> representatives = new ArrayList<>();
 
     /**
-     * Default constructor.
-     */
-    public CustomerDTO() {
-    }
-
-    /**
      * Constructs a CustomerDTO.
      *
      * @param internID        the customer ID
@@ -32,7 +26,7 @@ public class CustomerDTO {
      * @param street          the street
      * @param city            the city
      * @param country         the country
-     * @param zip             code the zip code
+     * @param zipCode         code the zip code
      * @param phoneNumber     the phone number
      * @param name            the first name
      * @param subName         the last name

@@ -176,13 +176,13 @@ public class UserManagementController {
 
     public List<UserDTO> filterByName(String nameFilter) {
         return getAllUsers().stream()
-                .filter(user -> user.name.getFullName().toLowerCase().contains(nameFilter))
+                .filter(user -> user.name.toLowerCase().contains(nameFilter))
                 .toList();
     }
 
     public List<UserDTO> filterByEmail(String emailFilter) {
         return getAllUsers().stream()
-                .filter(user -> user.email.getEmail().toLowerCase().contains(emailFilter))
+                .filter(user -> user.email.toLowerCase().contains(emailFilter))
                 .toList();
     }
 

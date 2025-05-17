@@ -14,7 +14,7 @@ public class Drone {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Embedded
+    @Column(nullable = false)
     private SerialNumber serialNumber;
 
     @Enumerated(EnumType.STRING)

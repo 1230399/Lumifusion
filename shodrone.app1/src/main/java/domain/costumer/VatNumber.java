@@ -10,7 +10,7 @@ import java.util.Objects;
  */
 @Embeddable
 public class VatNumber {
-    @Column
+    @Column(nullable = false)
     private String vat;
 
     /**

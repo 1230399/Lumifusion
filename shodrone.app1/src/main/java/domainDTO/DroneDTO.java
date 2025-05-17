@@ -17,12 +17,6 @@ public class DroneDTO {
     public String removalReason;
 
     /**
-     * Default constructor.
-     */
-    public DroneDTO() {
-    }
-
-    /**
      * Constructs a DroneDTO.
      *
      * @param id              the drone ID

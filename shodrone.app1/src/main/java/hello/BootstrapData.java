@@ -31,7 +31,6 @@ public abstract class BootstrapData {
     private static ShowRequestController showRequestController = new ShowRequestController();
     private static FigureCatalogueController catalogueController = new FigureCatalogueController();
 
-
     public static void initialize() {
         addCostumsAdnReps();
         addUsers();
@@ -43,7 +42,6 @@ public abstract class BootstrapData {
         addFigures();
         addShowRequests();
     }
-
 
     private static void addCategories() {
         figureCategoryController.addFigureCategory("Birthday");
@@ -87,8 +85,6 @@ public abstract class BootstrapData {
         droneController.addDroneLanguage(droneLanguage4);
         droneController.addDroneLanguage(droneLanguage5);
         droneController.addDroneLanguage(droneLanguage6);
-
-
     }
 
     protected static void addDroneModel() {
@@ -129,7 +125,6 @@ public abstract class BootstrapData {
         boolean succes2 = droneController.addDroneToInventory(id2, "AZSXD12312");
         boolean succes3 = droneController.addDroneToInventory(id3, "AZSXD12334");
         boolean succes4 = droneController.addDroneToInventory(id4, "SZXD1230011");
-
     }
 
     protected static void addUsers() {
@@ -190,8 +185,6 @@ public abstract class BootstrapData {
                         add(Role.CUSTOMER);
                     }
                 });
-
-
     }
 
     protected static void addShowRequests() {
