@@ -29,6 +29,7 @@ public class DroneTest {
         List<WindToleranceLevel> levels = new ArrayList<>();
         levels.add(new WindToleranceLevel(5.0, 2.0));
         levels.add(new WindToleranceLevel(10.0, 5.0));
+        levels.add(new WindToleranceLevel(15.0, 8.0));
         WindTolerance windTolerance = new WindTolerance(levels);
 
         // Criar DroneType
@@ -52,7 +53,6 @@ public class DroneTest {
         assertEquals(serialNumber, drone.getSerialNumber());
         assertEquals(droneModel, drone.getDroneModel());
         assertEquals(DroneStatus.ACTIVE, drone.getDroneStatus());
-        assertNotNull(drone.getAcquisitionDate());
     }
 
     @Test

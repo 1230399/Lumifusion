@@ -69,6 +69,35 @@ public class CreateShowRequestGUI {
     @FXML
     private Button removeFigureButton;
 
+
+    //Labels
+    @FXML
+    private Label numberOfDronesLabelHelper;
+    @FXML
+    private Label durationLabelHelper;
+    @FXML
+    private Label latitudeLabelHelper;
+    @FXML
+    private Label longitudeLabelHelper;
+    @FXML
+    private Label clientLabel;
+    @FXML
+    private Label showTimeLabelHelp;
+    @FXML
+    private Label FigureSequenceLabelHelper;
+    @FXML
+    private Label descriptionLabelHelper;
+    @FXML
+    private Label newFigureLabelHelper;
+    @FXML
+    private Label ExclusivityLabelHelper;
+    @FXML
+    private Label lifetimeExclusivityLabelHelper;
+    @FXML
+    private Label newFigureDescriptionLabel;
+
+
+
     private ObservableList<FigureDTO> availableFigures = FXCollections.observableArrayList();
     private ObservableList<FigureDTO> selectedFigures = FXCollections.observableArrayList();
 
@@ -85,6 +114,7 @@ public class CreateShowRequestGUI {
         List<CustomerDTO> list = customerController.getAllValidCostumers();
         ObservableList<CustomerDTO> customersObservable = FXCollections.observableArrayList(list);
         comboCustomer.setItems(customersObservable);
+        setupTooltips();
 
         // Define como exibir os clientes (ex: nome) na ComboBox
         comboCustomer.setConverter(new StringConverter<CustomerDTO>() {
@@ -139,6 +169,35 @@ public class CreateShowRequestGUI {
             updateExclusivityFields();
         });
     }
+
+    private void setupTooltips() {
+        installTooltip(numberOfDronesLabelHelper,numberOfDronesLabel , new Tooltip("Insert the number of drones for the show\nThe number must be superior to 0"));
+        installTooltip(durationLabelHelper,durationLabel , new Tooltip("Insert a duration for the Show in minutes\nThe duration cannot be superior to 24 hours(1440 minutes)"));
+        installTooltip(latitudeLabelHelper,latitudeLabel , new Tooltip("Insert the latitude for the Show\nMust be between -90 and 90 degrees"));
+        installTooltip(longitudeLabelHelper,longitudeLabel , new Tooltip("Insert the longitude for the Show\nMust be between -180 and 180 degrees"));
+        installTooltip(clientLabel,comboCustomer , new Tooltip("Select the customer for the Show"));
+        installTooltip(showTimeLabelHelp,dateField , new Tooltip("Select the date and time for the Show\nThe date must be in the future"));
+        installTooltip(FigureSequenceLabelHelper,selectedFiguresTable , new Tooltip("Insert the sequence of the Figures for the Show\nTo select more than one Figure, hold down the CTRL key"));
+        installTooltip(descriptionLabelHelper,descriptionText , new Tooltip("Insert a description for the Show"));
+        installTooltip(newFigureLabelHelper,hasNewFigureCheckBox , new Tooltip("Do you want to request a new figure?"));
+        installTooltip(ExclusivityLabelHelper,lifetimeExclusivityCheckBox , new Tooltip("Do you want exclusive rights to this figure?\nThis means no other customer can use it"));
+        installTooltip(newFigureDescriptionLabel,newFigureDescriptionField , new Tooltip("Please provide a detailed description of the new figure you want to request\nBe as specific as possible"));
+        installTooltip(lifetimeExclusivityLabelHelper,exclusivityEndDateField , new Tooltip("Do you want a lifetime exclusivity?"));
+
+
+    }
+
+    private void installTooltip(Label label, Control fallback, Tooltip tooltip) {
+        tooltip.setStyle("-fx-font-size: 12px;");
+        tooltip.setShowDelay(javafx.util.Duration.millis(300));
+        if (label != null) {
+            Tooltip.install(label, tooltip);
+        } else {
+            Tooltip.install(fallback, tooltip);
+        }
+    }
+
+
 
     private void loadAvailableFigures() {
         List<FigureDTO> list = figureCatalogueController.activePublicFigures();

@@ -221,7 +221,7 @@ public class AddUserGUI implements Initializable {
                 return false;
             }
 
-            new Email(email);
+            new Email(email, true);
             emailField.setBorder(DEFAULT_BORDER);
             return true;
         } catch (IllegalArgumentException e) {

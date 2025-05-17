@@ -32,19 +32,19 @@ class AuthControllerTest {
     void testLoginWithValidCredentials() {
         AuthController authController = new AuthController();
 
-        assertTrue(authController.login(new Email("validUser@shodrone.com"), "validPassword123!"));
+        assertTrue(authController.login(new Email("validUser@shodrone.com",true), "validPassword123!"));
     }
 
     @Test
     void testLoginWithInvalidCredentials() {
         AuthController authController = new AuthController();
-        assertFalse(authController.login(new Email("invalidUser@shodrone.com"), "invalidPassword@"));
+        assertFalse(authController.login(new Email("invalidUser@shodrone.com", true), "invalidPassword@"));
     }
 
     @Test
     void testLoginWithEmptyCredentials() {
         AuthController authController = new AuthController();
-        assertFalse(authController.login(new Email("ssk@shodrone.com"), ""));
+        assertFalse(authController.login(new Email("ssk@shodrone.com", true), ""));
     }
 
     @Test
@@ -56,7 +56,7 @@ class AuthControllerTest {
     @Test
     void testLogoutSuccess() {
         AuthController authController = new AuthController();
-        authController.login(new Email("validUser@shodrone.com"), "validPassword123!");
+        authController.login(new Email("validUser@shodrone.com", true), "validPassword123!");
         boolean b;
         b = authController.isAuthenticated();
         assertTrue(b);
@@ -69,7 +69,7 @@ class AuthControllerTest {
     @Test
     void testLogoutWithoutLogin() {
         AuthController authController = new AuthController();
-        authController.login(new Email("validUser@shodrone.com"), "validPassword123!");
+        authController.login(new Email("validUser@shodrone.com", true), "validPassword123!");
         boolean b;
         b = authController.isAuthenticated();
         assertTrue(b);
@@ -82,7 +82,7 @@ class AuthControllerTest {
     @Test
     void testEnsurePermissionWithNoRoles() throws UnauthorizedException {
         AuthController authController = new AuthController();
-        authController.login(new Email("validUser@shodrone.com"), "validPassword123!");
+        authController.login(new Email("validUser@shodrone.com", true), "validPassword123!");
 
         authController.ensurePermission();
     }
@@ -90,7 +90,7 @@ class AuthControllerTest {
     @Test
     void testEnsurePermissionWithValidRole() throws UnauthorizedException {
         AuthController authController = new AuthController();
-        authController.login(new Email("validUser@shodrone.com"), "validPassword123!");
+        authController.login(new Email("validUser@shodrone.com", true), "validPassword123!");
 
         authController.ensurePermission(Role.ADMIN);
     }
@@ -98,7 +98,7 @@ class AuthControllerTest {
     @Test
     void testEnsurePermissionWithMultipleValidRoles() throws UnauthorizedException {
         AuthController authController = new AuthController();
-        authController.login(new Email("validUser@shodrone.com"), "validPassword123!");
+        authController.login(new Email("validUser@shodrone.com", true), "validPassword123!");
 
         authController.ensurePermission(Role.ADMIN, Role.ADMIN);
     }
@@ -117,7 +117,7 @@ class AuthControllerTest {
     @Test
     void testEnsurePermissionWithInvalidRole() {
         AuthController authController = new AuthController();
-        authController.login(new Email("validUser@shodrone.com"), "validPassword123!");
+        authController.login(new Email("validUser@shodrone.com", true), "validPassword123!");
 
         try {
             authController.ensurePermission(Role.CUSTOMER);
@@ -129,7 +129,7 @@ class AuthControllerTest {
     @Test
     void testGetCurrentUserWhenAuthenticated() throws UnauthorizedException {
         AuthController authController = new AuthController();
-        authController.login(new Email("validUser@shodrone.com"), "validPassword123!");
+        authController.login(new Email("validUser@shodrone.com", true), "validPassword123!");
 
         User currentUser = authController.getCurrentUser();
         assertEquals("validUser@shodrone.com", currentUser.getEmail().toString());
@@ -149,7 +149,7 @@ class AuthControllerTest {
     @Test
     void testHasRoleWhenAuthenticated() {
         AuthController authController = new AuthController();
-        authController.login(new Email("validUser@shodrone.com"), "validPassword123!");
+        authController.login(new Email("validUser@shodrone.com", true), "validPassword123!");
 
         assertTrue(authController.hasRole(Role.ADMIN));
         assertFalse(authController.hasRole(Role.CUSTOMER));
@@ -164,7 +164,7 @@ class AuthControllerTest {
     @Test
     void testEnsurePermissionWithMultipleInvalidRoles() {
         AuthController authController = new AuthController();
-        authController.login(new Email("validUser@shodrone.com"), "validPassword123!");
+        authController.login(new Email("validUser@shodrone.com", true), "validPassword123!");
 
         try {
             authController.ensurePermission(Role.CUSTOMER, Role.DRONE_TECH);
@@ -178,9 +178,9 @@ class AuthControllerTest {
     @Test
     void testMultipleLoginAttempts() {
         AuthController authController = new AuthController();
-        assertTrue(authController.login(new Email("validUser@shodrone.com"), "validPassword123!"));
+        assertTrue(authController.login(new Email("validUser@shodrone.com", true), "validPassword123!"));
         authController.logout();
-        assertTrue(authController.login(new Email("validUser@shodrone.com"), "validPassword123!"));
+        assertTrue(authController.login(new Email("validUser@shodrone.com", true), "validPassword123!"));
     }
 
     @Test
@@ -193,7 +193,7 @@ class AuthControllerTest {
     @Test
     void testMultipleLogoutAttempts() {
         AuthController authController = new AuthController();
-        authController.login(new Email("validUser@shodrone.com"), "validPassword123!");
+        authController.login(new Email("validUser@shodrone.com", true), "validPassword123!");
         authController.logout();
         authController.logout();
         assertFalse(authController.isAuthenticated());
@@ -202,7 +202,7 @@ class AuthControllerTest {
     @Test
     void testHasRoleWithMultipleRoleChecks() {
         AuthController authController = new AuthController();
-        authController.login(new Email("validUser@shodrone.com"), "validPassword123!");
+        authController.login(new Email("validUser@shodrone.com", true), "validPassword123!");
 
         assertTrue(authController.hasRole(Role.ADMIN));
         assertFalse(authController.hasRole(Role.CUSTOMER));
@@ -212,7 +212,7 @@ class AuthControllerTest {
     @Test
     void testEnsurePermissionAfterLogout() {
         AuthController authController = new AuthController();
-        authController.login(new Email("validUser@shodrone.com"), "validPassword123!");
+        authController.login(new Email("validUser@shodrone.com", true), "validPassword123!");
         authController.logout();
 
         try {
@@ -226,7 +226,7 @@ class AuthControllerTest {
     @Test
     void testGetCurrentUserAfterLogout() {
         AuthController authController = new AuthController();
-        authController.login(new Email("validUser@shodrone.com"), "validPassword123!");
+        authController.login(new Email("validUser@shodrone.com", true), "validPassword123!");
         authController.logout();
 
         try {

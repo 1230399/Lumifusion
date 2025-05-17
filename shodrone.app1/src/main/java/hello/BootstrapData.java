@@ -162,12 +162,43 @@ public abstract class BootstrapData {
                         add(Role.CUSTOMER);
                     }
                 });
-        boolean success99 = userManagementController.createUser(
-                "EuSou123!", "crm@shodrone.com", "Pedro", "Costa", "999876543", new ArrayList<>() {
+
+        boolean success5 = userManagementController.createUser(
+                "Tech@456", "tech@shodrone.com", "Maria", "Santos", "916789012", new ArrayList<>() {
+                    {
+                        add(Role.DRONE_TECH);
+                    }
+                });
+
+        boolean success6 = userManagementController.createUser(
+                "Show@789", "designer@shodrone.com", "Pedro", "Costa", "913456789", new ArrayList<>() {
+                    {
+                        add(Role.SHOW_DESIGNER);
+                    }
+                });
+
+        boolean success7 = userManagementController.createUser(
+                "Crm@3210", "manager@shodrone.com", "Ana", "Ferreira", "917890123", new ArrayList<>() {
+                    {
+                        add(Role.CRM_MANAGER);
+                    }
+                });
+
+        boolean success8 = userManagementController.createUser(
+                "Collab@567", "collab@shodrone.com", "Miguel", "Oliveira", "919876543", new ArrayList<>() {
                     {
                         add(Role.CRM_COLLABORATOR);
                     }
                 });
+
+        boolean success9 = userManagementController.createUser(
+                "Client@890", "customer@shodrone.com", "Sofia", "Rodrigues", "915432109", new ArrayList<>() {
+                    {
+                        add(Role.CUSTOMER);
+                    }
+                });
+
+
     }
 
     protected static void addShowRequests() {
@@ -387,16 +418,16 @@ public abstract class BootstrapData {
 
         if (!customers.isEmpty()) {
             customerController.addCostumerRepresentative(customers.get(0).internID,
-                    "Ricardo", "Meireles", "CEO", "ric@gmail.com", "917634152", "RicardM233!!");
+                    "Ricardo", "Meireles", "CEO", "ric@shodrone.com", "917634152", "RicardM233!!");
 
             if (customers.size() > 1) {
                 customerController.addCostumerRepresentative(customers.get(1).internID,
-                        "Ana", "Meireles", "Cordenadora", "ana@gmail.com", "902836478", "AnaM233!!");
+                        "Ana", "Meireles", "Cordenadora", "ana@shodrone.com", "902836478", "AnaM233!!");
             }
 
             if (customers.size() > 2) {
                 customerController.addCostumerRepresentative(customers.get(2).internID,
-                        "Louis", "Dupont", "Manager", "louis.dupont@gmail.com", "933344455", "LouisD2025!");
+                        "Louis", "Dupont", "Manager", "louis.dupont@shodrone.com", "933344455", "LouisD2025!");
             }
 
         } else {

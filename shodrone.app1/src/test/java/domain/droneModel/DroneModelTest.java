@@ -23,6 +23,7 @@ public class DroneModelTest {
         List<WindToleranceLevel> levels = new ArrayList<>();
         levels.add(new WindToleranceLevel(5.0, 2.0));
         levels.add(new WindToleranceLevel(10.0, 5.0));
+        levels.add(new WindToleranceLevel(15.0, 8.0));
         windTolerance = new WindTolerance(levels);
 
         // Criar DroneType
@@ -115,8 +116,8 @@ public class DroneModelTest {
 
     @Test
     void testGetMaxSafeWindSpeed() {
-        // O valor máximo deve ser 10.0 (do último nível)
-        assertEquals(10.0, droneModel.getMaxSafeWindSpeed());
+        // O valor máximo deve ser 15.0 (do último nível)
+        assertEquals(15.0, droneModel.getMaxSafeWindSpeed());
     }
 
     @Test
@@ -124,12 +125,11 @@ public class DroneModelTest {
         // Tolerância para diferentes velocidades de vento
         assertEquals(2.0, droneModel.calculatePositionTolerance(4.0)); // Primeiro nível
         assertEquals(5.0, droneModel.calculatePositionTolerance(7.0)); // Segundo nível
-        assertEquals(-1.0, droneModel.calculatePositionTolerance(15.0)); // Acima do máximo
+        assertEquals(8.0, droneModel.calculatePositionTolerance(15.0)); // Acima do máximo
     }
 
     @Test
     void testGetActiveDrones() {
-        // Criar drones com diferentes status
         Drone activeDrone1 = new Drone(new SerialNumber("DRN123000"), droneModel);
         Drone activeDrone2 = new Drone(new SerialNumber("DRN456000"), droneModel);
         Drone brokenDrone = new Drone(new SerialNumber("DRN789000"), droneModel);

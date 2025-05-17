@@ -48,14 +48,6 @@ public class Email {
         this.domain = extractedDomain;
     }
 
-    /**
-     * Constructs an Email with validation.
-     *
-     * @param email the email address
-     */
-    public Email(String email) {
-        this(email, false);
-    }
 
     private boolean isValidEmailFormat(String email) {
         return email.matches("^[A-Za-z0-9+_.-]+@(.+)$");
@@ -100,4 +92,5 @@ public class Email {
     public String toString() {
         return email;
     }
+
 }

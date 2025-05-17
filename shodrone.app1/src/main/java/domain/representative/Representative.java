@@ -4,6 +4,7 @@ import domain.valueObjects.Email;
 import domain.valueObjects.Name;
 import domain.valueObjects.PhoneNumber;
 import jakarta.persistence.*;
+import utils.NotificationService;
 
 /**
  * Entity representing a customer representative.
@@ -40,11 +41,18 @@ public class Representative {
      * @param phoneNumber the phone number
      */
     public Representative(Name name, Position position, Email email, PhoneNumber phoneNumber) {
-        this.name = name;
-        this.position = position;
-        this.email = email;
-        this.phoneNumber = phoneNumber;
-        this.active = Status.ACTIVE;
+        try {
+            if (name == null || position == null || email == null || phoneNumber == null) {
+                throw new IllegalArgumentException("All fields are required.");
+            }
+            this.name = name;
+            this.position = position;
+            this.email = email;
+            this.phoneNumber = phoneNumber;
+            this.active = Status.ACTIVE;
+        }catch (Exception e) {
+            NotificationService.error("Error creating representative "+ e.getMessage());
+        }
     }
 
     /**

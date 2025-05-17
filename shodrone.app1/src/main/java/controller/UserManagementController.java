@@ -26,7 +26,7 @@ public class UserManagementController {
 
     public boolean createUser(String password, String email, String name, String surname, String phoneNumber, List<Role> roles) {
         try {
-            if (userRepository.exists(new Email(email))) {
+            if (userRepository.exists(new Email(email, true))) {
                 NotificationService.error("Email already exists! " + email);
                 return false;
             }
@@ -108,7 +108,7 @@ public class UserManagementController {
                 throw new IllegalArgumentException("Cannot disable the last active administrator");
             }
 
-            user.setEmail(new Email(newEmail));
+            user.setEmail(new Email(newEmail,true));
             userRepository.update(user);
             return true;
         }
@@ -178,6 +178,6 @@ public class UserManagementController {
     }
 
     public void deleteUser(String email) {
-        userRepository.findByEmail(new Email(email)).ifPresent(userRepository::delete);
+        userRepository.findByEmail(new Email(email,true)).ifPresent(userRepository::delete);
     }
 }

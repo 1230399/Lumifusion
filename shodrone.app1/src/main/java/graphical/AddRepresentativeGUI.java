@@ -134,7 +134,7 @@ public class AddRepresentativeGUI implements Initializable {
         try {
             String email = repEmailField.getText().trim();
             if (email.isEmpty()) throw new IllegalArgumentException();
-            new Email(email);
+            new Email(email,false);
             repEmailField.setBorder(DEFAULT_BORDER);
             return true;
         } catch (Exception e) {

@@ -41,12 +41,33 @@ public class AddFigureGUI {
     @FXML
     private TextArea descriptionLabel;
 
+    //Labels
+    @FXML
+    private Label versionLabel;
+    @FXML
+    private Label styleLabel;
+    @FXML
+    private Label typeLabel;
+    @FXML
+    private Label categoryLabel;
+    @FXML
+    private Label descriptionLabelHelp;
+    @FXML
+    private Label dslVersionLabelHelper;
+    @FXML
+    private Label dslCodeLabelHelper;
+    @FXML
+    private Label durationLabelHelper;
+
+
     private final FigureCategoryController categoryController = new FigureCategoryController();
 
     @FXML
     private void initialize() {
         styleComboBox.setItems(FXCollections.observableArrayList(FigureStyle.values()));
         typeComboBox.setItems(FXCollections.observableArrayList(FigureType.values()));
+        setupTooltips();
+
 
         categoriesListView.setItems(FXCollections.observableArrayList(getCategoryDTOs()));
         categoriesListView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
@@ -67,6 +88,27 @@ public class AddFigureGUI {
     private ObservableList<CategoryDTO> getCategoryDTOs() {
         List<CategoryDTO> categories = categoryController.getActiveFigureCategories();
         return FXCollections.observableArrayList(categories);
+    }
+
+    private void setupTooltips() {
+        installTooltip(versionLabel, versionField, new Tooltip("Insert the version of the figure"));
+        installTooltip(styleLabel, styleComboBox, new Tooltip("Select the figure style from the available options"));
+        installTooltip(typeLabel, typeComboBox, new Tooltip("Select the figure type from the available options"));
+        installTooltip(descriptionLabelHelp, descriptionLabel, new Tooltip("Insert the description of the figure"));
+        installTooltip(categoryLabel, categoriesListView, new Tooltip("Select the category of the figure\nYou can select multiple categories by pressing Ctrl + clicking"));
+        installTooltip(dslVersionLabelHelper, dslVersionLabel, new Tooltip("Insert the DSL version of the figure"));
+        installTooltip(dslCodeLabelHelper, dslCodeLabel, new Tooltip("Insert the DSL code of the figure"));
+        installTooltip(durationLabelHelper, durationLabel, new Tooltip("Insert the duration of the figure in seconds (i.e. 10, 20, 30, etc.) \nThe duration cannot exceed 24 hours (86400 seconds)"));
+    }
+
+    private void installTooltip(Label label, Control fallback, Tooltip tooltip) {
+        tooltip.setStyle("-fx-font-size: 12px;");
+        tooltip.setShowDelay(javafx.util.Duration.millis(300));
+        if (label != null) {
+            Tooltip.install(label, tooltip);
+        } else {
+            Tooltip.install(fallback, tooltip);
+        }
     }
 
 

@@ -22,7 +22,7 @@ class UserTest {
 
     @BeforeEach
     void setUp() {
-        email = new Email("test@shodrone.com");
+        email = new Email("test@shodrone.com", true);
         password = new Password("Password123!"); // Assuming Password constructor validates rules
         name = new Name("John", "Doe");
         phoneNumber = new PhoneNumber("+351", "123456789");
@@ -62,7 +62,7 @@ class UserTest {
 
     @Test
     void testSetGetEmail() {
-        Email newEmail = new Email("new@shodrone.com");
+        Email newEmail = new Email("new@shodrone.com", true);
         user.setEmail(newEmail);
         assertEquals(newEmail, user.getEmail());
     }
@@ -152,7 +152,7 @@ class UserTest {
     void testEquals() {
         // Same email should be equal
         User sameEmailUser = new User(
-                new Email("test@shodrone.com"),
+                new Email("test@shodrone.com", true),
                 new Password("OtherPassword123!"),
                 new Name("Other", "Person"),
                 new PhoneNumber("+1", "5551234567")
@@ -161,7 +161,7 @@ class UserTest {
 
         // Different email should not be equal
         User differentEmailUser = new User(
-                new Email("different@shodrone.com"),
+                new Email("different@shodrone.com", true),
                 password,
                 name,
                 phoneNumber
@@ -182,7 +182,7 @@ class UserTest {
     void testHashCode() {
         // Same email should produce same hashcode
         User sameEmailUser = new User(
-                new Email("test@shodrone.com"),
+                new Email("test@shodrone.com", true),
                 new Password("OtherPassword123!"),
                 new Name("Other", "Person"),
                 new PhoneNumber("+1", "5551234567")
@@ -191,7 +191,7 @@ class UserTest {
 
         // Different email should produce different hashcode
         User differentEmailUser = new User(
-                new Email("different@shodrone.com"),
+                new Email("different@shodrone.com", true),
                 password,
                 name,
                 phoneNumber

@@ -2,6 +2,7 @@ package domain.drone;
 
 import domain.droneModel.DroneModel;
 import jakarta.persistence.*;
+import utils.NotificationService;
 
 import java.time.LocalDateTime;
 
@@ -52,9 +53,16 @@ public class Drone {
      * @param droneModel   The model of this drone
      */
     public Drone(SerialNumber serialNumber, DroneModel droneModel) {
-        this();
-        this.serialNumber = serialNumber;
-        this.droneModel = droneModel;
+        try {
+            if (serialNumber == null || droneModel == null) {
+                throw new IllegalArgumentException("Serial number and drone model must be provided.");
+            }
+            this.serialNumber = serialNumber;
+            this.droneModel = droneModel;
+            this.droneStatus = DroneStatus.ACTIVE;
+        }catch (Exception e) {
+            NotificationService.error("Error creating drone " + e.getMessage());
+        }
     }
 
     /**

@@ -2,6 +2,7 @@ package domain.droneModel;
 
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Embeddable;
+import utils.NotificationService;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -28,9 +29,16 @@ public class WindTolerance {
      * @param levels the wind tolerance levels
      */
     public WindTolerance(List<WindToleranceLevel> levels) {
-        // Ordenar os níveis por limite de vento crescente
-        levels.sort(Comparator.comparingDouble(WindToleranceLevel::getMaxWindSpeed));
-        this.levels = levels;
+        try {
+            if (levels == null || levels.size() < 3) {
+                throw new IllegalArgumentException("Wind tolerance levels cannot be null, empty or less than 3");
+            }
+            // Ordenar os níveis por limite de vento crescente
+            levels.sort(Comparator.comparingDouble(WindToleranceLevel::getMaxWindSpeed));
+            this.levels = levels;
+        }catch (Exception e) {
+            NotificationService.error("Error creating wind tolerance "+ e.getMessage());
+        }
     }
 
     /**

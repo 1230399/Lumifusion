@@ -50,20 +50,31 @@
                     </children>
                 </HBox>
 
-                <Label fx:id="firstNameLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
-                       GridPane.rowIndex="7"/>
-                <Label fx:id="phoneLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+
+
+                <ListView fx:id="categoriesListView" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                <Label fx:id="versionLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                       GridPane.rowIndex="0"/>
+                <Label fx:id="styleLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                       GridPane.rowIndex="1"/>
+                <Label fx:id="typeLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                       GridPane.rowIndex="2"/>
+                <Label fx:id="descriptionLabelHelp" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                       GridPane.rowIndex="3"/>
+                <Label fx:id="categoryLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                       GridPane.rowIndex="4"/>
+                <Label fx:id="dslCodeLabelHelper" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                       GridPane.rowIndex="5"/>
+                <Label fx:id="dslVersionLabelHelper" styleClass="info-icon" text="?" GridPane.columnIndex="2"
                        GridPane.rowIndex="6"/>
-                <Label fx:id="zipLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="5"/>
-                <Label fx:id="versionLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"/>
+                <Label fx:id="durationLabelHelper" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                       GridPane.rowIndex="7"/>
+
+
                 <ComboBox fx:id="typeComboBox" promptText="Select Type" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
                 <TextArea fx:id="descriptionLabel" promptText="Description" GridPane.columnIndex="1"
                           GridPane.rowIndex="3"/>
-                <Label fx:id="vatLabel1" styleClass="info-icon" text="?" GridPane.columnIndex="2"
-                       GridPane.rowIndex="1"/>
-                <Label fx:id="vatLabel11" styleClass="info-icon" text="?" GridPane.columnIndex="2"
-                       GridPane.rowIndex="2"/>
-                <ListView fx:id="categoriesListView" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
             </children>
 
 

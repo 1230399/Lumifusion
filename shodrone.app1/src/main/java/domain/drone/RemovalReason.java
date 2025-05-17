@@ -2,6 +2,7 @@ package domain.drone;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
+import utils.NotificationService;
 
 import java.util.Objects;
 
@@ -26,8 +27,12 @@ public class RemovalReason {
      * @param removalValue the reason string
      */
     public RemovalReason(String removalValue) {
-        validateReason(removalValue);
-        this.removalValue = removalValue;
+        try {
+            validateReason(removalValue);
+            this.removalValue = removalValue;
+        }catch (Exception e) {
+            NotificationService.error("Error creating representative "+ e.getMessage());
+        }
     }
 
     private void validateReason(String value) {

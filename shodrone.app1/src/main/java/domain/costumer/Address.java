@@ -1,6 +1,7 @@
 package domain.costumer;
 
 import jakarta.persistence.*;
+import utils.NotificationService;
 
 /**
  * Entity representing a postal address.
@@ -35,10 +36,17 @@ public class Address {
      * @param zipCode the zip code
      */
     public Address(Street street, City city, Country country, ZipCode zipCode) {
-        this.street = street;
-        this.city = city;
-        this.country = country;
-        this.zipCode = zipCode;
+        try {
+            if (street == null || city == null || country == null || zipCode == null) {
+                throw new IllegalArgumentException("All fields must be provided");
+            }
+            this.street = street;
+            this.city = city;
+            this.country = country;
+            this.zipCode = zipCode;
+        } catch (Exception e) {
+            NotificationService.error("Error creating representative " + e.getMessage());
+        }
     }
 
     /**
