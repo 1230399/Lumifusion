@@ -5,7 +5,6 @@ import domain.valueObjects.Name;
 import domain.valueObjects.Password;
 import domain.valueObjects.PhoneNumber;
 import jakarta.persistence.*;
-import utils.NotificationService;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -50,17 +49,10 @@ public class User {
      * @param phoneNumber the phone number
      */
     public User(Email email, Password password, Name name, PhoneNumber phoneNumber) {
-        try {
-            if (email == null || password == null || name == null || phoneNumber == null) {
-                throw new IllegalArgumentException("All fields are required.");
-            }
-            this.email = email;
-            this.password = password;
-            this.name = name;
-            this.phoneNumber = phoneNumber;
-        }catch(Exception e){
-            NotificationService.error("Error creating user: " + e.getMessage());
-        }
+        this.email = email;
+        this.password = password;
+        this.name = name;
+        this.phoneNumber = phoneNumber;
     }
 
     /**

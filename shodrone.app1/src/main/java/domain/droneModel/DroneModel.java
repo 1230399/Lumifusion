@@ -4,7 +4,6 @@ import domain.drone.Drone;
 import domain.drone.DroneStatus;
 import domain.droneLanguage.DroneLanguage;
 import jakarta.persistence.*;
-import utils.NotificationService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -54,18 +53,11 @@ public class DroneModel {
      * @param droneLanguage Drone language
      */
     public DroneModel(String name, String description, WindTolerance windTolerance, DroneType droneType, DroneLanguage droneLanguage) {
-        try {
-            if (name == null || name.isEmpty() || description == null || description.isEmpty() || windTolerance == null || droneType == null || droneLanguage == null) {
-                throw new IllegalArgumentException("All fields must be provided.");
-            }
-            this.name = name;
-            this.description = description;
-            this.windTolerance = windTolerance;
-            this.droneType = droneType;
-            this.droneLanguage = droneLanguage;
-        }catch (Exception e) {
-            NotificationService.error("Error creating representative " + e.getMessage());
-        }
+        this.name = name;
+        this.description = description;
+        this.windTolerance = windTolerance;
+        this.droneType = droneType;
+        this.droneLanguage = droneLanguage;
     }
 
     /**

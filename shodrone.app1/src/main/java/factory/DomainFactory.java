@@ -43,12 +43,16 @@ public abstract class DomainFactory {
      * @return the User or null if error
      */
     public static User createUser(String password, String email, String name, String surname, String phoneNumber) {
-        Email emailObj = new Email(email,true);
-        Name nameObj = new Name(name, surname);
-        PhoneNumber phoneNumberObj = new PhoneNumber(phoneNumber);
-        Password passwordObj = new Password(password);
-        return new User(emailObj, passwordObj, nameObj, phoneNumberObj);
-
+        try {
+            Email emailObj = new Email(email);
+            Name nameObj = new Name(name, surname);
+            PhoneNumber phoneNumberObj = new PhoneNumber(phoneNumber);
+            Password passwordObj = new Password(password);
+            return new User(emailObj, passwordObj, nameObj, phoneNumberObj);
+        } catch (Exception e) {
+            NotificationService.error("Error creating user: " + e.getMessage());
+            return null;
+        }
     }
 
     /**
@@ -67,13 +71,17 @@ public abstract class DomainFactory {
      * @return the Customer or null if error
      */
     public static Customer createCostumer(TypeCostumer type, StatusCostumer status, String vatNumber, String street, String city, String country, String zipCode, String phoneNumber, String fname, String lname) {
-        VatNumber vat = new VatNumber(vatNumber);
-        Address address = createAddress(street, city, country, zipCode);
-        PhoneNumber phone = new PhoneNumber(phoneNumber);
-        Name name = new Name(fname, lname);
-        List<Representative> representatives = new ArrayList<>();
-        return new Customer(type, status, vat, address, phone, name, representatives);
-
+        try {
+            VatNumber vat = new VatNumber(vatNumber);
+            Address address = createAddress(street, city, country, zipCode);
+            PhoneNumber phone = new PhoneNumber(phoneNumber);
+            Name name = new Name(fname, lname);
+            List<Representative> representatives = new ArrayList<>();
+            return new Customer(type, status, vat, address, phone, name, representatives);
+        } catch (Exception e) {
+            NotificationService.error(e.getMessage());
+            return null;
+        }
     }
 
     /**
@@ -87,12 +95,16 @@ public abstract class DomainFactory {
      * @return the Representative or null if error
      */
     public static Representative createRepresentative(String firstName, String lastName, String position, String email, String phoneNumber) {
-        Name c = new Name(firstName, lastName);
-        Position p = new Position(position);
-        Email e = new Email(email,false);
-        PhoneNumber phone = new PhoneNumber(phoneNumber);
-        return new Representative(c, p, e, phone);
-
+        try {
+            Name c = new Name(firstName, lastName);
+            Position p = new Position(position);
+            Email e = new Email(email);
+            PhoneNumber phone = new PhoneNumber(phoneNumber);
+            return new Representative(c, p, e, phone);
+        } catch (Exception e) {
+            NotificationService.error(e.getMessage());
+            return null;
+        }
     }
 
     /**
@@ -105,14 +117,17 @@ public abstract class DomainFactory {
      * @return the Address or null if error
      */
     public static Address createAddress(String street, String city, String country, String zipCode) {
-
-        Street streetObj = new Street(street);
-        City cityObj = new City(city);
-        Country countryObj = new Country(country);
-        ZipCode zipCodeObj = new ZipCode(zipCode);
-        Address address = new Address(streetObj, cityObj, countryObj, zipCodeObj);
-        return address;
-
+        try {
+            Street streetObj = new Street(street);
+            City cityObj = new City(city);
+            Country countryObj = new Country(country);
+            ZipCode zipCodeObj = new ZipCode(zipCode);
+            Address address = new Address(streetObj, cityObj, countryObj, zipCodeObj);
+            return address;
+        } catch (Exception e) {
+            NotificationService.error(e.getMessage());
+            return null;
+        }
     }
 
     /**
@@ -139,23 +154,44 @@ public abstract class DomainFactory {
      * @return the WindTolerance or null if error
      */
     public static WindTolerance createWindTolerance(Map<Double, Double> windTolerances) {
-        // Criar lista de níveis a partir do mapa
-        List<WindToleranceLevel> levels = new ArrayList<>();
+        try {
+            if (windTolerances == null || windTolerances.isEmpty()) {
+                NotificationService.error("Wind tolerances cannot be null or empty");
+                return null;
+            }
 
-        for (Map.Entry<Double, Double> entry : windTolerances.entrySet()) {
-            double windSpeed = entry.getKey();
-            double tolerance = entry.getValue();
+            // Criar lista de níveis a partir do mapa
+            List<WindToleranceLevel> levels = new ArrayList<>();
 
+            for (Map.Entry<Double, Double> entry : windTolerances.entrySet()) {
+                double windSpeed = entry.getKey();
+                double tolerance = entry.getValue();
 
-            levels.add(new WindToleranceLevel(windSpeed, tolerance));
+                if (windSpeed < 0) {
+                    NotificationService.error("Wind speed thresholds cannot be negative");
+                    return null;
+                }
+                if (tolerance < 0) {
+                    NotificationService.error("Position tolerance values cannot be negative");
+                    return null;
+                }
+
+                levels.add(new WindToleranceLevel(windSpeed, tolerance));
+            }
+
+            if (levels.size() < 3) {
+                NotificationService.error("Wind tolerances must have at least 3 levels");
+                return null;
+            }
+
+            // Ordenar por limite de vento ascendente
+            levels.sort(Comparator.comparingDouble(WindToleranceLevel::getMaxWindSpeed));
+
+            return new WindTolerance(levels);
+        } catch (Exception e) {
+            NotificationService.error("Error creating wind tolerance: " + e.getMessage());
+            return null;
         }
-
-
-        // Ordenar por limite de vento ascendente
-        levels.sort(Comparator.comparingDouble(WindToleranceLevel::getMaxWindSpeed));
-
-        return new WindTolerance(levels);
-
     }
 
     /**
@@ -169,8 +205,35 @@ public abstract class DomainFactory {
      * @return the DroneModel or null if error
      */
     public static DroneModel createDroneModel(String modelName, String description, WindTolerance windTolerance, DroneType droneType, DroneLanguage language) {
-        return new DroneModel(modelName, description, windTolerance, droneType, language);
+        try {
 
+            if (windTolerance == null) {
+                NotificationService.error("Wind tolerance settings cannot be null");
+                return null;
+            }
+
+            if (description == null || description.trim().isEmpty()) {
+                NotificationService.error("Description cannot be empty");
+                return null;
+            }
+
+
+            if (droneType == null) {
+                NotificationService.error("Drone type cannot be null");
+                return null;
+            }
+
+            if (language == null) {
+                NotificationService.error("Language cannot be null");
+                return null;
+            }
+
+
+            return new DroneModel(modelName, description, windTolerance, droneType, language);
+        } catch (Exception e) {
+            NotificationService.error(e.getMessage());
+            return null;
+        }
     }
 
     /**
@@ -181,13 +244,25 @@ public abstract class DomainFactory {
      * @return the Drone or null if error
      */
     public static Drone createDrone(DroneModel droneModel, String serialNumber) {
+        try {
+            if (droneModel == null) {
+                NotificationService.error("Drone model cannot be null");
+                return null;
+            }
 
+            if (serialNumber == null || serialNumber.trim().isEmpty()) {
+                NotificationService.error("Serial number cannot be empty");
+                return null;
+            }
 
-        SerialNumber serialNumberObj = new SerialNumber(serialNumber);
-        Drone drone = new Drone(serialNumberObj, droneModel);
-        droneModel.addDrone(drone);
-        return drone;
-
+            SerialNumber serialNumberObj = new SerialNumber(serialNumber);
+            Drone drone = new Drone(serialNumberObj, droneModel);
+            droneModel.addDrone(drone);
+            return drone;
+        } catch (Exception e) {
+            NotificationService.error("Error creating drone: " + e.getMessage());
+            return null;
+        }
     }
 
     /**
@@ -198,8 +273,22 @@ public abstract class DomainFactory {
      * @return the DroneLanguage or null if error
      */
     public static DroneLanguage createDroneLanguage(String language, String version) {
-        return new DroneLanguage(language, version);
+        try {
+            if (language == null || language.trim().isEmpty()) {
+                NotificationService.error("Language name cannot be empty");
+                return null;
+            }
 
+            if (version == null || version.trim().isEmpty()) {
+                NotificationService.error("Language version cannot be empty");
+                return null;
+            }
+
+            return new DroneLanguage(language, version);
+        } catch (Exception e) {
+            NotificationService.error("Error creating drone language: " + e.getMessage());
+            return null;
+        }
     }
 
     /**
@@ -210,8 +299,20 @@ public abstract class DomainFactory {
      * @return the DroneType or null if error
      */
     public static DroneType createDroneType(String name, String description) {
-        return new DroneType(name, description);
-
+        try {
+            if (name == null || name.trim().isEmpty()) {
+                NotificationService.error("Drone type name cannot be empty");
+                return null;
+            }
+            if (description == null || description.trim().isEmpty()) {
+                NotificationService.error("Description cannot be empty");
+                return null;
+            }
+            return new DroneType(name, description);
+        } catch (Exception e) {
+            NotificationService.error("Error creating drone type: " + e.getMessage());
+            return null;
+        }
     }
 
     /**
@@ -250,8 +351,12 @@ public abstract class DomainFactory {
      * @return the RemovalReason or null if error
      */
     public static RemovalReason createReason(String reason) {
-        return new RemovalReason(reason);
-
+        try {
+            return new RemovalReason(reason);
+        } catch (Exception e) {
+            NotificationService.error("Error creating reason: " + e.getMessage());
+            return null;
+        }
     }
 
     /**

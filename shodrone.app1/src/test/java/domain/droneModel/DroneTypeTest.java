@@ -68,5 +68,11 @@ public class DroneTypeTest {
         assertNull(droneType.getDescription());
     }
 
+    @Test
+    void testEmptyValues() {
+        DroneType droneType = new DroneType("", "");
 
+        assertEquals("", droneType.getName());
+        assertEquals("", droneType.getDescription());
+    }
 }

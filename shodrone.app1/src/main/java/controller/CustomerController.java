@@ -78,7 +78,7 @@ public class CustomerController {
     public boolean addCostumerRepresentative(long cID, String firstName, String lastName, String position, String email, String phoneNumber, String password) {
         try {
             Customer c = customerRepository.findById(cID);
-            if (userRepository.exists(new Email(email, false))) return false;
+            if (userRepository.exists(new Email(email))) return false;
             Representative r = DomainFactory.createRepresentative(firstName, lastName, position, email, phoneNumber);
             if (c == null) return false;
             if (r == null) return false;
@@ -201,7 +201,7 @@ public class CustomerController {
         if (r != null) {
             Long oldUID = userRepository.findByEmail(r.getEmail()).get().getId();
             try {
-                Email d = new Email(newMail, false);
+                Email d = new Email(newMail);
                 r.changeEmail(d);
             } catch (Exception e) {
                 NotificationService.error(e.getMessage());

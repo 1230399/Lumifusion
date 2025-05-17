@@ -23,6 +23,19 @@ public class RemovalReasonTest {
         assertTrue(removalReason instanceof RemovalReason);
     }
 
+    @Test
+    public void ensureRemovalReasonRejectsValueLongerThan255Characters() {
+        // Arrange
+        String tooLongValue = "a".repeat(256); // Creates a string with 256 'a' characters
+
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new RemovalReason(tooLongValue)
+        );
+
+        assertEquals("Removal reason must be less than 255 characters", exception.getMessage());
+    }
 
     @Test
     public void ensureRemovalReasonAcceptsValidValue() {
@@ -59,6 +72,38 @@ public class RemovalReasonTest {
         assertEquals(expectedValue, removalReason.toString());
     }
 
+    // Creating a RemovalReason with null value should throw IllegalArgumentException
+    @Test
+    public void test_create_removal_reason_with_null_value() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new RemovalReason(null)
+        );
+
+        assertEquals("Removal reason cannot be empty", exception.getMessage());
+    }
+
+    // Creating a RemovalReason with empty string should throw IllegalArgumentException
+    @Test
+    public void test_create_removal_reason_with_empty_string() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new RemovalReason("")
+        );
+
+        assertEquals("Removal reason cannot be empty", exception.getMessage());
+    }
+
+    // Creating a RemovalReason with only whitespace should throw IllegalArgumentException
+    @Test
+    public void test_create_removal_reason_with_only_whitespace() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new RemovalReason("   ")
+        );
+
+        assertEquals("Removal reason cannot be empty", exception.getMessage());
+    }
 
     @Test
     public void test_valid_eight_character_serial_number() {

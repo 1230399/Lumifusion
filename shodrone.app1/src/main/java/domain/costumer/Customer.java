@@ -4,7 +4,6 @@ import domain.representative.Representative;
 import domain.valueObjects.Name;
 import domain.valueObjects.PhoneNumber;
 import jakarta.persistence.*;
-import utils.NotificationService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -54,20 +53,13 @@ public class Customer {
      * @param representatives the list of representatives
      */
     public Customer(TypeCostumer type, StatusCostumer status, VatNumber vat, Address address, PhoneNumber phone, Name name, List<Representative> representatives) {
-        try {
-            if (type == null || status == null || vat == null || address == null || phone == null || name == null || representatives == null) {
-                throw new IllegalArgumentException("All fields are required.");
-            }
-            this.vatNumber = vat;
-            this.address = address;
-            this.phoneNumber = phone;
-            this.type = type;
-            this.status = status;
-            this.representatives = representatives;
-            this.name = name;
-        }catch (Exception e){
-            NotificationService.error("Error creating customer: " + e.getMessage());
-        }
+        this.vatNumber = vat;
+        this.address = address;
+        this.phoneNumber = phone;
+        this.type = type;
+        this.status = status;
+        this.representatives = representatives;
+        this.name = name;
     }
 
     /**

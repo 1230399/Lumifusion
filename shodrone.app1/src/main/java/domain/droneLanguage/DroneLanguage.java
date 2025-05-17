@@ -1,7 +1,6 @@
 package domain.droneLanguage;
 
 import jakarta.persistence.*;
-import utils.NotificationService;
 
 /**
  * Represents a drone language used for programming drone operations.
@@ -32,16 +31,8 @@ public class DroneLanguage {
      * @param version      the version
      */
     public DroneLanguage(String languageName, String version) {
-        try {
-            if (languageName == null || languageName.isEmpty()) {
-                throw new IllegalArgumentException("Language name cannot be null or empty");
-            }
-            this.languageName = languageName;
-            this.version = version;
-        } catch (Exception e) {
-            NotificationService.error("Error creating representative " + e.getMessage());
-        }
-
+        this.languageName = languageName;
+        this.version = version;
     }
 
     /**

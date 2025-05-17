@@ -416,18 +416,18 @@ public abstract class BootstrapData {
         List<CustomerDTO> customers = customerController.getAllCostumers();
         //System.out.println("Number of customers found: " + customers.size());
 
-        if (!customers.isEmpty()) {
+           if (!customers.isEmpty()) {
             customerController.addCostumerRepresentative(customers.get(0).internID,
-                    "Ricardo", "Meireles", "CEO", "ric@shodrone.com", "917634152", "RicardM233!!");
+                    "Ricardo", "Meireles", "CEO", "ric@gmail.com", "917634152", "RicardM233!!");
 
             if (customers.size() > 1) {
                 customerController.addCostumerRepresentative(customers.get(1).internID,
-                        "Ana", "Meireles", "Cordenadora", "ana@shodrone.com", "902836478", "AnaM233!!");
+                        "Ana", "Meireles", "Cordenadora", "ana@gmail.com", "902836478", "AnaM233!!");
             }
 
             if (customers.size() > 2) {
                 customerController.addCostumerRepresentative(customers.get(2).internID,
-                        "Louis", "Dupont", "Manager", "louis.dupont@shodrone.com", "933344455", "LouisD2025!");
+                        "Louis", "Dupont", "Manager", "louis.dupont@gmail.com", "933344455", "LouisD2025!");
             }
 
         } else {

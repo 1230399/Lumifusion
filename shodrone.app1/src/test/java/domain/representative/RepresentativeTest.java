@@ -14,7 +14,7 @@ class RepresentativeTest {
         Representative representative = new Representative(
                 new Name("John", "Doe"),
                 new Position("Manager"),
-                new Email("john.doe@example.com", false),
+                new Email("john.doe@example.com"),
                 new PhoneNumber("123456789")
         );
 
@@ -28,15 +28,15 @@ class RepresentativeTest {
         Representative representative = new Representative(
                 new Name("John", "Doe"),
                 new Position("Manager"),
-                new Email("john.doe@example.com", false),
+                new Email("john.doe@example.com"),
                 new PhoneNumber("123456789")
         );
 
-        representative.changeEmail(new Email("new.email@example.com", false));
+        representative.changeEmail(new Email("new.email@example.com"));
         assertEquals("new.email@example.com", representative.getEmail().toString());
 
         assertThrows(IllegalArgumentException.class, () -> {
-            representative.changeEmail(new Email("invalid-email", false));
+            representative.changeEmail(new Email("invalid-email"));
         });
     }
 
@@ -45,7 +45,7 @@ class RepresentativeTest {
         Representative representative = new Representative(
                 new Name("John", "Doe"),
                 new Position("Manager"),
-                new Email("john.doe@example.com", false),
+                new Email("john.doe@example.com"),
                 new PhoneNumber("123456789")
         );
 
@@ -62,7 +62,7 @@ class RepresentativeTest {
         Representative representative = new Representative(
                 new Name("John", "Doe"),
                 new Position("Manager"),
-                new Email("john.doe@example.com", false),
+                new Email("john.doe@example.com"),
                 new PhoneNumber("123456789")
         );
 
@@ -75,7 +75,7 @@ class RepresentativeTest {
         Representative representative = new Representative(
                 name,
                 new Position("Manager"),
-                new Email("john.doe@example.com", false),
+                new Email("john.doe@example.com"),
                 new PhoneNumber("123456789")
         );
 
@@ -88,7 +88,7 @@ class RepresentativeTest {
         Representative representative = new Representative(
                 new Name("John", "Doe"),
                 position,
-                new Email("john.doe@example.com", false),
+                new Email("john.doe@example.com"),
                 new PhoneNumber("123456789")
         );
 
@@ -97,7 +97,7 @@ class RepresentativeTest {
 
     @Test
     void getEmail() {
-        Email email = new Email("john.doe@example.com", false);
+        Email email = new Email("john.doe@example.com");
         Representative representative = new Representative(
                 new Name("John", "Doe"),
                 new Position("Manager"),
@@ -114,7 +114,7 @@ class RepresentativeTest {
         Representative representative = new Representative(
                 new Name("John", "Doe"),
                 new Position("Manager"),
-                new Email("john.doe@example.com", false),
+                new Email("john.doe@example.com"),
                 phoneNumber
         );
 
@@ -126,7 +126,7 @@ class RepresentativeTest {
         Representative representative = new Representative(
                 new Name("John", "Doe"),
                 new Position("Manager"),
-                new Email("john.doe@example.com", false),
+                new Email("john.doe@example.com"),
                 new PhoneNumber("123456789")
         );
 

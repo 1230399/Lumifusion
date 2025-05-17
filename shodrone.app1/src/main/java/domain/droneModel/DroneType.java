@@ -1,7 +1,6 @@
 package domain.droneModel;
 
 import jakarta.persistence.*;
-import utils.NotificationService;
 
 /**
  * Entity representing a type of drone.
@@ -31,15 +30,8 @@ public class DroneType {
      * @param description the description
      */
     public DroneType(String name, String description) {
-        try {
-            if (name == null || name.isEmpty()) {
-                throw new IllegalArgumentException("Name cannot be null or empty");
-            }
-            this.name = name;
-            this.description = description;
-        }catch (Exception e) {
-            NotificationService.error("Error creating representative "+ e.getMessage());
-        }
+        this.name = name;
+        this.description = description;
     }
 
     // Getters and setters

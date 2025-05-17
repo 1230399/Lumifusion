@@ -59,7 +59,7 @@ public class LoginGUI {
 
             Email email;
             try {
-                email = new Email(emailInput, true);
+                email = new Email(emailInput, false);
             } catch (IllegalArgumentException e) {
                 usernameField.setBorder(ERROR_BORDER);
                 showError("Invalid email format");

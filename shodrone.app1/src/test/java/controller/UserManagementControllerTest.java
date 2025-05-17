@@ -47,35 +47,35 @@ class UserManagementControllerTest {
     @Test
     void testGetAllUsers() {
         // Preparar dados de teste
-        User user1 = createTestUser("test1@shodrone.com", "Test", "User", "+1", "123456789", Role.CUSTOMER);
-        User user2 = createTestUser("test2@shodrone.com", "Test", "User", "+1", "987654321", Role.ADMIN);
+        User user1 = createTestUser("test1@example.com", "Test", "User", "+1", "123456789", Role.CUSTOMER);
+        User user2 = createTestUser("test2@example.com", "Test", "User", "+1", "987654321", Role.ADMIN);
         mockRepository.addUsers(Arrays.asList(user1, user2));
 
         List<UserDTO> result = controller.getAllUsers();
 
         // Verificar resultados
         assertEquals(2, result.size());
-        assertEquals("test1@shodrone.com", result.get(0).email.getEmail());
-        assertEquals("test2@shodrone.com", result.get(1).email.getEmail());
+        assertEquals("test1@example.com", result.get(0).email.getEmail());
+        assertEquals("test2@example.com", result.get(1).email.getEmail());
     }
 
     @Test
     void testCreateUserSuccess() {
         boolean result = controller.createUser(
-                "Password123!", "new@shodrone.com", "New", "User",
+                "Password123!", "new@example.com", "New", "User",
                 "123456789", Arrays.asList(Role.CUSTOMER));
 
         assertTrue(result);
         assertEquals(1, mockRepository.findAll().size());
 
         User createdUser = mockRepository.findAll().get(0);
-        assertEquals("new@shodrone.com", createdUser.getEmail().getEmail());
+        assertEquals("new@example.com", createdUser.getEmail().getEmail());
         assertTrue(createdUser.hasRole(Role.CUSTOMER));
     }
 
     /*@Test
         void testCreateUserWithExistingEmail() {
-            User existingUser = createTestUser("existing12@shodrone.com", "Existing", "User", "+1", "123456789", Role.CRM_MANAGER);
+            User existingUser = createTestUser("existing12@example.com", "Existing", "User", "+1", "123456789", Role.CRM_MANAGER);
             mockRepository.addUsers(Arrays.asList(existingUser));
 
             Platform.startup(() -> {});
@@ -100,23 +100,23 @@ class UserManagementControllerTest {
 
     @Test
     void testGetUserById() {
-        User user1 = createTestUser("test1@shodrone.com", "Test", "User", "+1", "123456789", Role.DRONE_TECH);
+        User user1 = createTestUser("test1@example.com", "Test", "User", "+1", "123456789", Role.DRONE_TECH);
         user1.setId(1L);
-        User user2 = createTestUser("test2@shodrone.com", "Test", "User", "+1", "987654321", Role.ADMIN);
+        User user2 = createTestUser("test2@example.com", "Test", "User", "+1", "987654321", Role.ADMIN);
         user2.setId(2L);
         mockRepository.addUsers(Arrays.asList(user1, user2));
 
         User result = controller.getUserById(2L);
 
         assertNotNull(result);
-        assertEquals("test2@shodrone.com", result.getEmail().getEmail());
+        assertEquals("test2@example.com", result.getEmail().getEmail());
 
         assertNull(controller.getUserById(99L));
     }
 
     @Test
     void testEnableUser() {
-        User user = createTestUser("test@shodrone.com", "Test", "User", "+1", "123456789", Role.DRONE_TECH);
+        User user = createTestUser("test@example.com", "Test", "User", "+1", "123456789", Role.DRONE_TECH);
         user.setId(1L);
         user.disable();
         assertFalse(user.isActive());
@@ -133,9 +133,9 @@ class UserManagementControllerTest {
 
     @Test
     void testDisableUserSuccess() {
-        User admin1 = createTestUser("admin1@shodrone.com", "Admin", "User", "+1", "123456789", Role.ADMIN);
+        User admin1 = createTestUser("admin1@example.com", "Admin", "User", "+1", "123456789", Role.ADMIN);
         admin1.setId(1L);
-        User admin2 = createTestUser("admin2@shodrone.com", "Admin", "User", "+1", "987654321", Role.ADMIN);
+        User admin2 = createTestUser("admin2@example.com", "Admin", "User", "+1", "987654321", Role.ADMIN);
         admin2.setId(2L);
         mockRepository.addUsers(Arrays.asList(admin1, admin2));
 
@@ -148,7 +148,7 @@ class UserManagementControllerTest {
 
     @Test
     void testDisableLastAdmin() {
-        User admin = createTestUser("admin@shodrone.com", "Admin", "User", "+1", "123456789", Role.ADMIN);
+        User admin = createTestUser("admin@example.com", "Admin", "User", "+1", "123456789", Role.ADMIN);
         admin.setId(1L);
         mockRepository.addUsers(Arrays.asList(admin));
 
@@ -170,8 +170,8 @@ class UserManagementControllerTest {
 
     @Test
     void testFilterByStatusActive() {
-        User activeUser = createTestUser("active@shodrone.com", "Active", "User", "+1", "123456789", Role.SHOW_DESIGNER);
-        User inactiveUser = createTestUser("inactive@shodrone.com", "Inactive", "User", "+1", "987654321", Role.SHOW_DESIGNER);
+        User activeUser = createTestUser("active@example.com", "Active", "User", "+1", "123456789", Role.SHOW_DESIGNER);
+        User inactiveUser = createTestUser("inactive@example.com", "Inactive", "User", "+1", "987654321", Role.SHOW_DESIGNER);
         inactiveUser.disable();
         mockRepository.addUsers(Arrays.asList(activeUser, inactiveUser));
 
@@ -179,29 +179,29 @@ class UserManagementControllerTest {
 
         // Verificar resultados
         assertEquals(1, activeUsers.size());
-        assertEquals("active@shodrone.com", activeUsers.get(0).email.getEmail());
+        assertEquals("active@example.com", activeUsers.get(0).email.getEmail());
         assertTrue(activeUsers.get(0).isActive);
     }
 
     @Test
     void testFilterByStatusInactive() {
-        User activeUser = createTestUser("active@shodrone.com", "Active", "User", "+1", "123456789", Role.SHOW_DESIGNER);
-        User inactiveUser = createTestUser("inactive@shodrone.com", "Inactive", "User", "+1", "987654321", Role.SHOW_DESIGNER);
+        User activeUser = createTestUser("active@example.com", "Active", "User", "+1", "123456789", Role.SHOW_DESIGNER);
+        User inactiveUser = createTestUser("inactive@example.com", "Inactive", "User", "+1", "987654321", Role.SHOW_DESIGNER);
         inactiveUser.disable();
         mockRepository.addUsers(Arrays.asList(activeUser, inactiveUser));
 
         List<UserDTO> inactiveUsers = controller.filterByStatus(false);
 
         assertEquals(1, inactiveUsers.size());
-        assertEquals("inactive@shodrone.com", inactiveUsers.get(0).email.getEmail());
+        assertEquals("inactive@example.com", inactiveUsers.get(0).email.getEmail());
         assertFalse(inactiveUsers.get(0).isActive);
     }
 
     @Test
     void testFilterByName() {
-        User user1 = createTestUser("john@shodrone.com", "John", "Doe", "+1", "123456789", Role.SHOW_DESIGNER);
-        User user2 = createTestUser("jane@shodrone.com", "Jane", "Smith", "+1", "987654321", Role.SHOW_DESIGNER);
-        User user3 = createTestUser("bob@shodrone.com", "Bob", "Johnson", "+1", "555555555", Role.SHOW_DESIGNER);
+        User user1 = createTestUser("john@example.com", "John", "Doe", "+1", "123456789", Role.SHOW_DESIGNER);
+        User user2 = createTestUser("jane@example.com", "Jane", "Smith", "+1", "987654321", Role.SHOW_DESIGNER);
+        User user3 = createTestUser("bob@example.com", "Bob", "Johnson", "+1", "555555555", Role.SHOW_DESIGNER);
         mockRepository.addUsers(Arrays.asList(user1, user2, user3));
 
         List<UserDTO> result = controller.filterByName("jo");
@@ -216,27 +216,26 @@ class UserManagementControllerTest {
 
     @Test
     void testFilterByEmail() {
-        User user1 = createTestUser("john@shodrone.com", "John", "Doe", "+1", "123456789", Role.CUSTOMER);
-        User user2 = createTestUser("jane@shodrone.com", "Jane", "Smith", "+1", "987654321", Role.CUSTOMER);
-        User user3 = createTestUser("bob@shodrone.com", "Bob", "Johnson", "+1", "555555555", Role.CUSTOMER);
+        User user1 = createTestUser("john@example.com", "John", "Doe", "+1", "123456789", Role.CUSTOMER);
+        User user2 = createTestUser("jane@gmail.com", "Jane", "Smith", "+1", "987654321", Role.CUSTOMER);
+        User user3 = createTestUser("bob@example.com", "Bob", "Johnson", "+1", "555555555", Role.CUSTOMER);
         mockRepository.addUsers(Arrays.asList(user1, user2, user3));
 
-        List<UserDTO> result = controller.filterByEmail("shodrone");
+        List<UserDTO> result = controller.filterByEmail("example");
 
-        assertEquals(3, result.size());
+        assertEquals(2, result.size());
         List<String> emails = result.stream()
                 .map(dto -> dto.email.getEmail())
                 .toList();
-        assertTrue(emails.contains("john@shodrone.com"));
-        assertTrue(emails.contains("bob@shodrone.com"));
-        assertTrue(emails.contains("jane@shodrone.com"));
+        assertTrue(emails.contains("john@example.com"));
+        assertTrue(emails.contains("bob@example.com"));
     }
 
     @Test
     void testFilterByRole() {
-        User user1 = createTestUser("user@shodrone.com", "Regular", "User", "+1", "123456789", Role.DRONE_TECH);
-        User user2 = createTestUser("admin@shodrone.com", "Admin", "User", "+1", "987654321", Role.ADMIN);
-        User user3 = createTestUser("both@shodrone.com", "Both", "Roles", "+1", "555555555", Role.DRONE_TECH);
+        User user1 = createTestUser("user@example.com", "Regular", "User", "+1", "123456789", Role.DRONE_TECH);
+        User user2 = createTestUser("admin@example.com", "Admin", "User", "+1", "987654321", Role.ADMIN);
+        User user3 = createTestUser("both@example.com", "Both", "Roles", "+1", "555555555", Role.DRONE_TECH);
         user3.addRole(Role.ADMIN);
         mockRepository.addUsers(Arrays.asList(user1, user2, user3));
 
@@ -246,8 +245,8 @@ class UserManagementControllerTest {
         List<String> adminEmails = admins.stream()
                 .map(dto -> dto.email.getEmail())
                 .toList();
-        assertTrue(adminEmails.contains("admin@shodrone.com"));
-        assertTrue(adminEmails.contains("both@shodrone.com"));
+        assertTrue(adminEmails.contains("admin@example.com"));
+        assertTrue(adminEmails.contains("both@example.com"));
 
         List<UserDTO> users = controller.filterByRole(Role.DRONE_TECH);
 
@@ -255,13 +254,13 @@ class UserManagementControllerTest {
         List<String> userEmails = users.stream()
                 .map(dto -> dto.email.getEmail())
                 .toList();
-        assertTrue(userEmails.contains("user@shodrone.com"));
-        assertTrue(userEmails.contains("both@shodrone.com"));
+        assertTrue(userEmails.contains("user@example.com"));
+        assertTrue(userEmails.contains("both@example.com"));
     }
 
     private User createTestUser(String email, String firstName, String lastName, String countryCode, String phone, Role... roles) {
         User user = new User(
-                new Email(email, true),
+                new Email(email),
                 new Password("Password123!"),
                 new Name(firstName, lastName),
                 new PhoneNumber(countryCode, phone)
