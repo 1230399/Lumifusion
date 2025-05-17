@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * Repository for Category entities, providing CRUD operations.
  */
-public class FigureCategoryRepository implements Repository<Category, Long> {
+public class FigureCategoryRepository implements Repository<Category, Long>, repository.interfaces.FigureCategoryRepository {
     private final EntityManager entityManager = JPAUtil.getEntityManager();
 
     /**
@@ -59,5 +59,17 @@ public class FigureCategoryRepository implements Repository<Category, Long> {
             //System.err.println("Error persisting customer: " + e.getMessage());
             NotificationService.error(e.getMessage());
         }
+    }
+
+    /**
+     * Find the active categories in the database
+     *
+     * @return the list of categories
+     */
+    @Override
+    public List<Category> findActiveCategories() {
+        return entityManager.createQuery(
+                        "SELECT f FROM Category f WHERE f.active = domain.figureCategory.Status.ACTIVE", Category.class)
+                .getResultList();
     }
 }

@@ -9,7 +9,6 @@ import factory.DomainFactory;
 import repository.FigureCategoryRepository;
 import utils.NotificationService;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -17,12 +16,14 @@ import java.util.List;
  */
 public class FigureCategoryController {
     private final FigureCategoryRepository figureCategoryRepository;
+    // private final FigureCatalogueController figController;
 
     /**
      * Default constructor initializing the repository.
      */
     public FigureCategoryController() {
         figureCategoryRepository = new FigureCategoryRepository();
+        //figController = new FigureCatalogueController();
     }
 
     /**
@@ -63,12 +64,7 @@ public class FigureCategoryController {
      * @return list of CategoryDTO
      */
     public List<CategoryDTO> getActiveFigureCategories() {
-        List<Category> activeCateg = new ArrayList<>();
-        for (Category category : figureCategoryRepository.findAll()) {
-            if (category.isActive() == Status.ACTIVE) {
-                activeCateg.add(category);
-            }
-        }
+        List<Category> activeCateg = figureCategoryRepository.findActiveCategories();
         return CategoryMapper.toDTOList(activeCateg);
     }
 
@@ -83,6 +79,10 @@ public class FigureCategoryController {
         if (r != null) {
             r.disableCategory();
             figureCategoryRepository.save(r);
+            // List<FigureDTO> toDeactivate = figController.getFiguresByCategory(id);
+            // for (FigureDTO figure : toDeactivate) {
+            //   figController.decommissionFigure(figure.internID);
+            //}
             return true;
         } else {
             return false;
@@ -100,6 +100,10 @@ public class FigureCategoryController {
         if (r != null) {
             r.enableCategory();
             figureCategoryRepository.save(r);
+            //List<FigureDTO> toDeactivate = figController.getFiguresByCategory(id);
+            //for (FigureDTO figure : toDeactivate) {
+            //   figController.activateFigure(figure.internID);
+            //}
             return true;
         } else {
             return false;

@@ -97,7 +97,6 @@ public class CreateShowRequestGUI {
     private Label newFigureDescriptionLabel;
 
 
-
     private ObservableList<FigureDTO> availableFigures = FXCollections.observableArrayList();
     private ObservableList<FigureDTO> selectedFigures = FXCollections.observableArrayList();
 
@@ -171,18 +170,18 @@ public class CreateShowRequestGUI {
     }
 
     private void setupTooltips() {
-        installTooltip(numberOfDronesLabelHelper,numberOfDronesLabel , new Tooltip("Insert the number of drones for the show\nThe number must be superior to 0"));
-        installTooltip(durationLabelHelper,durationLabel , new Tooltip("Insert a duration for the Show in minutes\nThe duration cannot be superior to 24 hours(1440 minutes)"));
-        installTooltip(latitudeLabelHelper,latitudeLabel , new Tooltip("Insert the latitude for the Show\nMust be between -90 and 90 degrees"));
-        installTooltip(longitudeLabelHelper,longitudeLabel , new Tooltip("Insert the longitude for the Show\nMust be between -180 and 180 degrees"));
-        installTooltip(clientLabel,comboCustomer , new Tooltip("Select the customer for the Show"));
-        installTooltip(showTimeLabelHelp,dateField , new Tooltip("Select the date and time for the Show\nThe date must be in the future"));
-        installTooltip(FigureSequenceLabelHelper,selectedFiguresTable , new Tooltip("Insert the sequence of the Figures for the Show\nTo select more than one Figure, hold down the CTRL key"));
-        installTooltip(descriptionLabelHelper,descriptionText , new Tooltip("Insert a description for the Show"));
-        installTooltip(newFigureLabelHelper,hasNewFigureCheckBox , new Tooltip("Do you want to request a new figure?"));
-        installTooltip(ExclusivityLabelHelper,lifetimeExclusivityCheckBox , new Tooltip("Do you want exclusive rights to this figure?\nThis means no other customer can use it"));
-        installTooltip(newFigureDescriptionLabel,newFigureDescriptionField , new Tooltip("Please provide a detailed description of the new figure you want to request\nBe as specific as possible"));
-        installTooltip(lifetimeExclusivityLabelHelper,exclusivityEndDateField , new Tooltip("Do you want a lifetime exclusivity?"));
+        installTooltip(numberOfDronesLabelHelper, numberOfDronesLabel, new Tooltip("Insert the number of drones for the show\nThe number must be superior to 0"));
+        installTooltip(durationLabelHelper, durationLabel, new Tooltip("Insert a duration for the Show in minutes\nThe duration cannot be superior to 24 hours(1440 minutes)"));
+        installTooltip(latitudeLabelHelper, latitudeLabel, new Tooltip("Insert the latitude for the Show\nMust be between -90 and 90 degrees"));
+        installTooltip(longitudeLabelHelper, longitudeLabel, new Tooltip("Insert the longitude for the Show\nMust be between -180 and 180 degrees"));
+        installTooltip(clientLabel, comboCustomer, new Tooltip("Select the customer for the Show"));
+        installTooltip(showTimeLabelHelp, dateField, new Tooltip("Select the date and time for the Show\nThe date must be in the future"));
+        installTooltip(FigureSequenceLabelHelper, selectedFiguresTable, new Tooltip("Insert the sequence of the Figures for the Show\nTo select more than one Figure, hold down the CTRL key"));
+        installTooltip(descriptionLabelHelper, descriptionText, new Tooltip("Insert a description for the Show"));
+        installTooltip(newFigureLabelHelper, hasNewFigureCheckBox, new Tooltip("Do you want to request a new figure?"));
+        installTooltip(ExclusivityLabelHelper, lifetimeExclusivityCheckBox, new Tooltip("Do you want exclusive rights to this figure?\nThis means no other customer can use it"));
+        installTooltip(newFigureDescriptionLabel, newFigureDescriptionField, new Tooltip("Please provide a detailed description of the new figure you want to request\nBe as specific as possible"));
+        installTooltip(lifetimeExclusivityLabelHelper, exclusivityEndDateField, new Tooltip("Do you want a lifetime exclusivity?"));
 
 
     }
@@ -196,7 +195,6 @@ public class CreateShowRequestGUI {
             Tooltip.install(fallback, tooltip);
         }
     }
-
 
 
     private void loadAvailableFigures() {

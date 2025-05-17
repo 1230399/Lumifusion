@@ -108,10 +108,9 @@ public class EmailTest {
         assertEquals("example.com", email.getDomain());
     }
 
-     /**
-         * Tests creating an email with a company domain is working.
-         *
-         */
+    /**
+     * Tests creating an email with a company domain is working.
+     */
     @Test
     public void test_creating_email_with_domain() {
         String email = "user1@shodrone.com";

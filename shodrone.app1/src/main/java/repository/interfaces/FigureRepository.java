@@ -3,6 +3,7 @@ package repository.interfaces;
 import domain.catalogue.Figure;
 import domain.catalogue.FigureStyle;
 import domain.catalogue.FigureType;
+import domain.figureCategory.Category;
 
 import java.util.List;
 import java.util.Optional;
@@ -64,4 +65,11 @@ public interface FigureRepository {
      * @return list of public figures
      */
     List<Figure> findPublicFigures();
+
+    /**
+     * Finds all the figures with a given category.
+     *
+     * @return list of figures
+     */
+    List<Figure> getFiguresByCategory(Category category);
 }

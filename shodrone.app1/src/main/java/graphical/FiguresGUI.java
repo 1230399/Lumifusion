@@ -1,47 +1,29 @@
 package graphical;
 
-import controller.CustomerController;
 import controller.FigureCatalogueController;
 import controller.FigureCategoryController;
 import controller.ReportToPDF;
-import domain.catalogue.Figure;
-import domain.catalogue.FigureStyle;
-import domain.catalogue.FigureType;
-import domain.costumer.Customer;
-import domain.figureCategory.Category;
 import domain.users.Role;
 import domainDTO.CategoryDTO;
 import domainDTO.FigureDTO;
-import domainDTO.RepresentativeDTO;
-import domainDTO.mapper.FigureMapper;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
-import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.geometry.Insets;
-import javafx.scene.Node;
 import javafx.scene.control.*;
-import javafx.scene.control.Button;
-import javafx.scene.control.Dialog;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.GridPane;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 
-import javax.swing.*;
-import java.awt.*;
 import java.io.IOException;
 import java.net.URL;
 import java.text.Normalizer;
-import java.util.*;
 import java.util.List;
+import java.util.Optional;
+import java.util.ResourceBundle;
 import java.util.stream.Collectors;
 
 public class FiguresGUI implements Initializable {
@@ -168,14 +150,14 @@ public class FiguresGUI implements Initializable {
             boolean success = catalogueController.decommissionFigure(selectedFigure.internID);
             if (success) {
                 // Remove da tabela visual imediatamente
-                figuresTable.getItems().remove(selectedFigure);
-                NotificationService.info("Figure removed successfully.");
+                //figuresTable.getItems().remove(selectedFigure);
                 // Opcional: atualizar labels ou limpar seleção
                 clearDurationLabel();
             } else {
                 NotificationService.error("Failed to remove figure.");
             }
         }
+        refreshFigureTable();
     }
 
 
@@ -207,70 +189,16 @@ public class FiguresGUI implements Initializable {
     }
 
     @FXML
-    void editCategoryAction(ActionEvent event) {
+    void editCategoryAction(ActionEvent event) throws IOException {
         CategoryDTO selectedCategory = categoryTable.getSelectionModel().getSelectedItem();
         if (selectedCategory == null) {
             NotificationService.warning("Please select a category to edit");
             return;
         }
 
-        try {
-            Dialog<String> dialog = new Dialog<>();
-            dialog.setTitle("Edit Category");
-            dialog.setHeaderText("Edit category designation");
-
-            ButtonType saveButtonType = new ButtonType("Save", ButtonBar.ButtonData.OK_DONE);
-            dialog.getDialogPane().getButtonTypes().addAll(saveButtonType, ButtonType.CANCEL);
-
-            GridPane grid = new GridPane();
-            grid.setHgap(10);
-            grid.setVgap(10);
-            grid.setPadding(new Insets(20, 150, 10, 10));
-
-            TextField designationField = new TextField();
-            designationField.setText(selectedCategory.designation);
-
-            grid.add(new Label("Designation:"), 0, 0);
-            grid.add(designationField, 1, 0);
-
-            Node saveButton = dialog.getDialogPane().lookupButton(saveButtonType);
-            saveButton.setDisable(true);
-
-            designationField.textProperty().addListener((observable, oldValue, newValue) -> {
-                saveButton.setDisable(newValue.trim().isEmpty());
-            });
-
-            dialog.getDialogPane().setContent(grid);
-            dialog.getDialogPane().getStylesheets().add(Objects.requireNonNull(getClass().getResource("/GUI/stylesheets/alert-styles.css")).toExternalForm());
-
-            Platform.runLater(() -> designationField.requestFocus());
-
-            dialog.setResultConverter(dialogButton -> {
-                if (dialogButton == saveButtonType) {
-                    return designationField.getText();
-                }
-                return null;
-            });
-
-            Optional<String> result = dialog.showAndWait();
-
-            result.ifPresent(newDesignation -> {
-                try {
-                    boolean success = categoryController.updateCategoryDesignation(selectedCategory.internID, newDesignation);
-
-                    if (success) {
-                        refreshCategoryTable();
-                    } else {
-                        NotificationService.error("Failed to update category");
-                    }
-                } catch (Exception e) {
-                    NotificationService.error("Error updating category: " + e.getMessage());
-                }
-            });
-
-        } catch (Exception e) {
-            NotificationService.error("Error editing category: " + e.getMessage());
-        }
+        EditCatGUI.setCategoryToEdit(selectedCategory);
+        GlobalGUIController.openNewScene(FileLocs.EDIT_CATEGORY, "Edit Category " + selectedCategory.designation);
+        refreshCategoryTable(); // Refresh table
     }
 
     @FXML
@@ -287,6 +215,7 @@ public class FiguresGUI implements Initializable {
 
                 if (success) {
                     refreshCategoryTable();
+                    //refreshFigureTable();
                 } else {
                     NotificationService.error("Failed to disable category");
                 }
@@ -295,20 +224,23 @@ public class FiguresGUI implements Initializable {
 
                 if (success) {
                     refreshCategoryTable();
+                    //refreshFigureTable();
                 } else {
                     NotificationService.error("Failed to disable category");
                 }
             }
 
         } catch (Exception e) {
+            //e.printStackTrace();
             NotificationService.error("Error disabling category: " + e.getMessage());
         }
     }
 
     private void refreshCategoryTable() {
+        FigureCategoryController controller = new FigureCategoryController();
         try {
             categoryList.clear();
-            categoryList.addAll(categoryController.getFigureCategories());
+            categoryList.addAll(controller.getFigureCategories());
         } catch (Exception e) {
             NotificationService.error("Error loading categories: " + e.getMessage());
         }
@@ -488,18 +420,19 @@ public class FiguresGUI implements Initializable {
     }
 
 
-
     private void updateDurationLabel(FigureDTO figure) {
         if (figure != null) {
             String catalogueCode = figure.catalogCode != null ? figure.catalogCode : "No information found";
-            String duration = (Double)figure.duration != null ? String.format("%.2f", figure.duration) : "No information found";
+            String duration = (Double) figure.duration != null ? String.format("%.2f", figure.duration) : "No information found";
             String version = figure.version != null ? figure.version : "No information found";
             String dslVersion = figure.dslVersion != null ? figure.dslVersion : "No information found";
+            String status = figure.status != null ? figure.status : "No information found";
 
             catalogueCodeLabel.setText(catalogueCode);
             durationLabel.setText(duration);
             versionLabel.setText(version);
             dslversionLabel.setText(dslVersion);
+            creatorEmailLabel.setText(status);
         } else {
             // Limpar ou mostrar mensagem padrão
             catalogueCodeLabel.setText("");
@@ -512,7 +445,6 @@ public class FiguresGUI implements Initializable {
     private void clearDurationLabel() {
         durationLabel.setText("No figure selected");
     }
-
 
 
     private String normalize(String text) {
@@ -575,7 +507,6 @@ public class FiguresGUI implements Initializable {
             figuresTable.scrollTo(0);
         }
     }
-
 
 
 }

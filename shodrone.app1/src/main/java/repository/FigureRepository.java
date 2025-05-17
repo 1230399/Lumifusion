@@ -3,6 +3,7 @@ package repository;
 import domain.catalogue.Figure;
 import domain.catalogue.FigureStyle;
 import domain.catalogue.FigureType;
+import domain.figureCategory.Category;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 import repository.interfaces.Repository;
@@ -180,4 +181,20 @@ public class FigureRepository implements Repository<Figure, Long>, repository.in
                         "SELECT f FROM Figure f WHERE f.type = domain.catalogue.FigureType.PUBLIC", Figure.class)
                 .getResultList();
     }
+
+    /**
+     * Finds all figures that have the given category.
+     *
+     * @param category the category to search by
+     * @return list of matching figures
+     */
+    @Override
+    public List<Figure> getFiguresByCategory(Category category) {
+        return entityManager.createQuery(
+                        "SELECT f FROM Figure f WHERE :category MEMBER OF f.category", Figure.class)
+                .setParameter("category", category)
+                .getResultList();
+    }
+
+
 }

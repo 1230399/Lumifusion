@@ -6,6 +6,7 @@ import domain.showRequest.Schedule;
 import domain.showRequest.ShowRequest;
 import domain.showRequest.Status;
 import domain.valueObjects.*;
+import domainDTO.FigureDTO;
 import domainDTO.ShowRequestDTO;
 import domainDTO.mapper.ShowRequestMapper;
 import factory.DomainFactory;
@@ -146,8 +147,12 @@ public class ShowRequestController {
             if (dto.figures != null) {
                 // Use FigureCatalogueController to get figures by codes
                 FigureCatalogueController figureCatalogueController = new FigureCatalogueController();
-                List<Figure> updatedFigures = figureCatalogueController.getFiguresByCode(dto.figures);
-                existing.setFigures(updatedFigures);
+                List<FigureDTO> updatedFiguresDto = figureCatalogueController.getFiguresByCode(dto.figures);
+                List<Figure> domainFigures = new ArrayList<>();
+                for (FigureDTO f : updatedFiguresDto) {
+                    domainFigures.add(figureRepo.findById(f.internID));
+                }
+                existing.setFigures(domainFigures);
             } else {
                 existing.setFigures(new ArrayList<>());
             }

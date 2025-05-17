@@ -62,7 +62,7 @@ class AddressTest {
         });
     }
 
-        // Create an Address with valid Street, City, Country, and ZipCode objects
+    // Create an Address with valid Street, City, Country, and ZipCode objects
     @Test
     public void test_create_address_with_valid_components() {
         // Arrange
@@ -82,7 +82,7 @@ class AddressTest {
         assertEquals(zipCode, address.getZipCode());
     }
 
-        // Retrieve address components using getters (getStreet, getCity, getCountry, getZipCode)
+    // Retrieve address components using getters (getStreet, getCity, getCountry, getZipCode)
     @Test
     public void test_retrieve_address_components_using_getters() {
         // Arrange

@@ -131,29 +131,25 @@ public class CustomersGUI {
 
 
     @FXML
-    void editPhoneRep(ActionEvent event) {
+    void editPhoneRep(ActionEvent event) throws IOException {
         CustomerDTO selectedCustomer = customersTable.getSelectionModel().getSelectedItem();
         RepresentativeDTO selectedRep = repsTable.getSelectionModel().getSelectedItem();
         if (selectedCustomer == null || selectedRep == null) return;
 
-        String newPhone = showTextInput("Edit Phone", "Enter new phone number:");
-        if (newPhone != null && !newPhone.trim().isEmpty()) {
-            controller.changePhoneNumber(selectedCustomer.internID, selectedRep.internID, newPhone);
-            loadRepresentativesForCustomer(selectedCustomer); // Refresh table
-        }
+        EditPhoneGUI.setRepresentativeToEdit(selectedCustomer, selectedRep);
+        GlobalGUIController.openNewScene(FileLocs.EDIT_PHONE, "Edit Phone for " + selectedRep.name);
+        loadRepresentativesForCustomer(selectedCustomer); // Refresh table
     }
 
     @FXML
-    void editMailRep(ActionEvent event) {
+    void editMailRep(ActionEvent event) throws IOException {
         CustomerDTO selectedCustomer = customersTable.getSelectionModel().getSelectedItem();
         RepresentativeDTO selectedRep = repsTable.getSelectionModel().getSelectedItem();
         if (selectedCustomer == null || selectedRep == null) return;
 
-        String newEmail = showTextInput("Edit Email", "Enter new email address:");
-        if (newEmail != null && !newEmail.trim().isEmpty()) {
-            controller.changeEmail(selectedCustomer.internID, selectedRep.internID, newEmail);
-            loadRepresentativesForCustomer(selectedCustomer); // Refresh table
-        }
+        EditMailGUI.setRepresentativeToEdit(selectedCustomer, selectedRep);
+        GlobalGUIController.openNewScene(FileLocs.EDIT_MAIL, "Edit Email for " + selectedRep.name);
+        loadRepresentativesForCustomer(selectedCustomer); // Refresh table
     }
 
     @FXML
@@ -172,7 +168,7 @@ public class CustomersGUI {
         if (selected == null) return;
 
         AddRepresentativeGUI.setCustomer(selected);
-        GlobalGUIController.openNewScene(FileLocs.ADD_REP, "Add Representative");
+        GlobalGUIController.openNewScene(FileLocs.ADD_REP, "Add Representative for " + selected.name);
         loadRepresentativesForCustomer(selected);
     }
 

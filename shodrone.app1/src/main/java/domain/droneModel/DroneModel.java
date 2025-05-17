@@ -59,7 +59,7 @@ public class DroneModel {
         if (description == null || description.isEmpty()) {
             throw new IllegalArgumentException("Description cannot be null or empty.");
         }
-        if (windTolerance == null || windTolerance.getLevels()== null || windTolerance.getLevels().isEmpty()) {
+        if (windTolerance == null || windTolerance.getLevels() == null || windTolerance.getLevels().isEmpty()) {
             throw new IllegalArgumentException("Wind tolerance cannot be null or empty.");
         }
         if (droneType == null) {

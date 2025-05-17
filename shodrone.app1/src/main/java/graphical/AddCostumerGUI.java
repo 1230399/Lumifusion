@@ -98,7 +98,7 @@ public class AddCostumerGUI implements Initializable {
 
     private boolean validateEmailField() {
         try {
-            new Email(repEmailField.getText().trim(),false);
+            new Email(repEmailField.getText().trim(), false);
             repEmailField.setBorder(DEFAULT_BORDER);
             return true;
         } catch (Exception e) {

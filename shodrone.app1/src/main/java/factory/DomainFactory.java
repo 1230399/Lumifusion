@@ -98,7 +98,7 @@ public abstract class DomainFactory {
         try {
             Name c = new Name(firstName, lastName);
             Position p = new Position(position);
-            Email e = new Email(email,false);
+            Email e = new Email(email, false);
             PhoneNumber phone = new PhoneNumber(phoneNumber);
             return new Representative(c, p, e, phone);
         } catch (Exception e) {

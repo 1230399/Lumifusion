@@ -78,7 +78,7 @@
         </ToolBar>
     </top>
     <center>
-        <SplitPane dividerPositions="0.7598187311178247" orientation="VERTICAL" styleClass="split-pane-custom"
+        <SplitPane dividerPositions="0.6257575757575757" orientation="VERTICAL" styleClass="split-pane-custom"
                    BorderPane.alignment="CENTER">
             <items>
                 <!-- Drones section (moved first) -->

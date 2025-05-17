@@ -98,6 +98,13 @@ public class Figure {
     }
 
     /**
+     * Activate this figure.
+     */
+    public void activateFigure() {
+        status = Status.ACTIVATED;
+    }
+
+    /**
      * Gets the status of the figure.
      *
      * @return the status

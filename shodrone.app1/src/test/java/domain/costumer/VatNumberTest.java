@@ -76,6 +76,7 @@ class VatNumberTest {
         VatNumber vat = new VatNumber("PT123456789");
         assertEquals("PT123456789", vat.toString());
     }
+
     @Test
     void hashCodeShouldBeEqualForSameVat() {
         VatNumber vat1 = new VatNumber("PT123456789");

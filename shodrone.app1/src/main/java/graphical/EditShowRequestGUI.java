@@ -1,11 +1,8 @@
 package graphical;
 
-import controller.CustomerController;
 import controller.FigureCatalogueController;
 import controller.ShowRequestController;
-import domain.catalogue.Figure;
 import domain.showRequest.Status;
-import domainDTO.CustomerDTO;
 import domainDTO.FigureDTO;
 import domainDTO.ShowRequestDTO;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -22,7 +19,6 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 

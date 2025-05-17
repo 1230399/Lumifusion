@@ -18,8 +18,10 @@ public enum FileLocs {
     FIGURE("/GUI/main-figure-view.fxml", 1202, 727),
     ADD_CATEGORY("/GUI/addCategory-view.fxml", 430, 189),
     ADD_FIGURE("/GUI/addFigure-view.fxml", 417, 628),
-    EDIT_FIGURE("/GUI/editFigure-view.fxml", 417, 628);
-
+    EDIT_FIGURE("/GUI/editFigure-view.fxml", 417, 628),
+    EDIT_PHONE("/GUI/editPhone-view.fxml", 455, 189),
+    EDIT_MAIL("/GUI/editMail-view.fxml", 455, 189),
+    EDIT_CATEGORY("/GUI/editCat-view.fxml", 455, 189);
 
     private final String path;
     private final int i1;

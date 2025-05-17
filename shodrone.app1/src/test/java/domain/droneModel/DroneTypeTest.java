@@ -60,6 +60,7 @@ public class DroneTypeTest {
         assertThrows(IllegalArgumentException.class, () -> new DroneType("test", null));
         assertThrows(IllegalArgumentException.class, () -> new DroneType(null, null));
     }
+
     @Test
     void testEmptyValues() {
         assertThrows(IllegalArgumentException.class, () -> new DroneType("", ""));

@@ -409,7 +409,7 @@ public abstract class BootstrapData {
         List<CustomerDTO> customers = customerController.getAllCostumers();
         //System.out.println("Number of customers found: " + customers.size());
 
-           if (!customers.isEmpty()) {
+        if (!customers.isEmpty()) {
             customerController.addCostumerRepresentative(customers.get(0).internID,
                     "Ricardo", "Meireles", "CEO", "ric@gmail.com", "917634152", "RicardM233!!");
 

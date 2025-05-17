@@ -13,7 +13,7 @@ import java.util.List;
  * Repository for managing ShowRequest persistence using JPA.
  * Provides CRUD operations and custom queries.
  */
-public class ShowRequestRepository implements Repository<ShowRequest, Long> {
+public class ShowRequestRepository implements Repository<ShowRequest, Long>, repository.interfaces.ShowRequestRepository {
 
     private final EntityManager entityManager = JPAUtil.getEntityManager();
 
@@ -46,6 +46,7 @@ public class ShowRequestRepository implements Repository<ShowRequest, Long> {
      * @param customerId the ID of the customer
      * @return list of ShowRequests for the customer
      */
+    @Override
     public List<ShowRequest> findByCustomerId(Long customerId) {
         try {
             TypedQuery<ShowRequest> query = entityManager.createQuery(
@@ -65,6 +66,7 @@ public class ShowRequestRepository implements Repository<ShowRequest, Long> {
      * @param year the year
      * @return the next order number (count + 1)
      */
+    @Override
     public int getNextOrderNumberForYear(int year) {
         try {
             TypedQuery<Long> query = entityManager.createQuery(

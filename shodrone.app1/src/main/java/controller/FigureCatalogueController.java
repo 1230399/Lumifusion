@@ -83,9 +83,9 @@ public class FigureCatalogueController {
      * Gets a list of Figure domain objects from a list of catalog codes.
      *
      * @param figureCodes List of figure catalog codes
-     * @return List of corresponding Figure domain objects
+     * @return List of corresponding Figure dto objects
      */
-    public List<Figure> getFiguresByCode(List<String> figureCodes) {
+    public List<FigureDTO> getFiguresByCode(List<String> figureCodes) {
         if (figureCodes == null || figureCodes.isEmpty()) {
             return new ArrayList<>();
         }
@@ -98,8 +98,9 @@ public class FigureCatalogueController {
             }
         }
 
-        return result;
+        return FigureMapper.toDTOList(result);
     }
+
     /**
      * Decommissions (deactivates) a figure by its ID.
      *
@@ -110,6 +111,23 @@ public class FigureCatalogueController {
         Figure figure = figureRepository.findById(figID);
         if (figure != null) {
             figure.decommissionFigure();
+            figureRepository.save(figure);
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    /**
+     * Activates a figure by its ID.
+     *
+     * @param figID the figure ID
+     * @return true if decommissioned, false otherwise
+     */
+    public boolean activateFigure(Long figID) {
+        Figure figure = figureRepository.findById(figID);
+        if (figure != null) {
+            figure.activateFigure();
             figureRepository.save(figure);
             return true;
         } else {
@@ -252,5 +270,13 @@ public class FigureCatalogueController {
         }
     }
 
-
+    /**
+     * Finds all figures with a category.
+     *
+     * @return list of figures DTO
+     */
+    public List<FigureDTO> getFiguresByCategory(Long id) {
+        Category a = figureCategoryRepository.findById(id);
+        return FigureMapper.toDTOList(figureRepository.getFiguresByCategory(a));
+    }
 }

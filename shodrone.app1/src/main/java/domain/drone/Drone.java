@@ -52,7 +52,7 @@ public class Drone {
      * @param droneModel   The model of this drone
      */
     public Drone(SerialNumber serialNumber, DroneModel droneModel) {
-        if (serialNumber == null || droneModel == null ) {
+        if (serialNumber == null || droneModel == null) {
             throw new IllegalArgumentException("Serial number and drone model must be provided.");
         }
         this.droneStatus = DroneStatus.ACTIVE;

@@ -34,3 +34,20 @@
     -fx-border-width: 2; /* Define a largura da borda para 2 pixels */
     -fx-text-fill: white;
 }
+
+.check-box {
+    -fx-background-color: white;
+}
+
+.check-box .box {
+    -fx-background-color: rgb(225, 225, 225);
+}
+
+.check-box:selected .box {
+    -fx-background-color: rgba(0, 114, 186, 1);
+}
+
+.check-box:selected .mark {
+    -fx-background-color: transparent;
+    -fx-shape: "";
+}

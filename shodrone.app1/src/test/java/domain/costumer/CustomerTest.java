@@ -175,6 +175,7 @@ class CustomerTest {
         );
         assertEquals(TypeCostumer.REGULAR, customer.getType());
     }
+
     @Test
     void removeCustomerWithInfringementStatus() {
         Customer customer = DomainFactory.createCostumer(

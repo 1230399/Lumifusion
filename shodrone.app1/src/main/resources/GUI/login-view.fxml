@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="472.0"
-            prefWidth="373.0" stylesheets="@stylesheets/auth-styles.css" xmlns="http://javafx.com/javafx/8"
+            prefWidth="373.0" stylesheets="@stylesheets/auth-styles.css" xmlns="http://javafx.com/javafx/17.0.12"
             xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.LoginGUI">
     <center>
         <GridPane alignment="CENTER" prefHeight="167.0" prefWidth="431.0" vgap="10" BorderPane.alignment="CENTER">
@@ -35,17 +35,17 @@
                 </PasswordField>
 
                 <!-- Row 1: VisiblePasswordField (overlaps with PasswordField) -->
-                <TextField fx:id="visiblePasswordField" promptText="Password" styleClass="text-field-custom"
-                           prefHeight="37.0" prefWidth="301.0" GridPane.columnIndex="1" GridPane.rowIndex="1"
-                           visible="false" managed="false">
+                <TextField fx:id="visiblePasswordField" managed="false" prefHeight="37.0" prefWidth="301.0"
+                           promptText="Password" styleClass="text-field-custom" visible="false" GridPane.columnIndex="1"
+                           GridPane.rowIndex="1">
                     <font>
                         <Font name="Arial" size="12.0"/>
                     </font>
                 </TextField>
 
                 <!-- Row 2: Checkbox -->
-                <CheckBox fx:id="showPasswordCheckBox" text="Show Password"
-                          GridPane.columnIndex="1" GridPane.rowIndex="2">
+                <CheckBox fx:id="showPasswordCheckBox" text="Show Password" GridPane.columnIndex="1"
+                          GridPane.rowIndex="2">
                     <font>
                         <Font name="Arial" size="11.0"/>
                     </font>
