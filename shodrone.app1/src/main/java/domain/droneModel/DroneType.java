@@ -30,6 +30,12 @@ public class DroneType {
      * @param description the description
      */
     public DroneType(String name, String description) {
+        if (name == null || name.isEmpty()) {
+            throw new IllegalArgumentException("Name cannot be null or empty.");
+        }
+        if (description == null || description.isEmpty()) {
+            throw new IllegalArgumentException("Description cannot be null or empty.");
+        }
         this.name = name;
         this.description = description;
     }

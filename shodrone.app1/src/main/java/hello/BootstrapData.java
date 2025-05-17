@@ -164,34 +164,27 @@ public abstract class BootstrapData {
                 });
 
         boolean success5 = userManagementController.createUser(
-                "Tech@456", "tech@shodrone.com", "Maria", "Santos", "916789012", new ArrayList<>() {
-                    {
-                        add(Role.DRONE_TECH);
-                    }
-                });
-
-        boolean success6 = userManagementController.createUser(
                 "Show@789", "designer@shodrone.com", "Pedro", "Costa", "913456789", new ArrayList<>() {
                     {
                         add(Role.SHOW_DESIGNER);
                     }
                 });
 
-        boolean success7 = userManagementController.createUser(
+        boolean success6 = userManagementController.createUser(
                 "Crm@3210", "manager@shodrone.com", "Ana", "Ferreira", "917890123", new ArrayList<>() {
                     {
                         add(Role.CRM_MANAGER);
                     }
                 });
 
-        boolean success8 = userManagementController.createUser(
+        boolean success7 = userManagementController.createUser(
                 "Collab@567", "collab@shodrone.com", "Miguel", "Oliveira", "919876543", new ArrayList<>() {
                     {
                         add(Role.CRM_COLLABORATOR);
                     }
                 });
 
-        boolean success9 = userManagementController.createUser(
+        boolean success8 = userManagementController.createUser(
                 "Client@890", "customer@shodrone.com", "Sofia", "Rodrigues", "915432109", new ArrayList<>() {
                     {
                         add(Role.CUSTOMER);

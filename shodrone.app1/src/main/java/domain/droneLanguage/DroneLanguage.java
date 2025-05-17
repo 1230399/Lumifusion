@@ -31,6 +31,12 @@ public class DroneLanguage {
      * @param version      the version
      */
     public DroneLanguage(String languageName, String version) {
+        if (languageName == null || languageName.trim().isEmpty()) {
+            throw new IllegalArgumentException("Language name cannot be empty");
+        }
+        if (version == null || version.trim().isEmpty()) {
+            throw new IllegalArgumentException("Version cannot be empty");
+        }
         this.languageName = languageName;
         this.version = version;
     }

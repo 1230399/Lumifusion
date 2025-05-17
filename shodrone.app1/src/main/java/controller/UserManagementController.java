@@ -26,11 +26,19 @@ public class UserManagementController {
 
     public boolean createUser(String password, String email, String name, String surname, String phoneNumber, List<Role> roles) {
         try {
-            if (userRepository.exists(new Email(email))) {
+            // if boolean b = true, emails has to have domain
+            boolean b = true;
+
+            if (roles.size() == 1 && roles.get(0).equals(Role.CUSTOMER)) {
+                b = false;
+            }
+            if (userRepository.exists(new Email(email, b))) {
                 NotificationService.error("Email already exists! " + email);
                 return false;
             }
-            User user = DomainFactory.createUser(password, email, name, surname, phoneNumber);
+
+
+            User user = DomainFactory.createUser(password, email, name, surname, phoneNumber, b);
             if (user != null) {
                 for (Role role : roles) {
                     user.addRole(role);
@@ -103,12 +111,19 @@ public class UserManagementController {
      */
     public boolean changeEmail(Long userId, String newEmail) {
         User user = getUserById(userId);
+        // if boolean b = true, emals has to have domain
+        boolean b = true;
         if (user != null) {
             if (user.hasRole(Role.ADMIN) && countActiveAdmins() <= 1) {
                 throw new IllegalArgumentException("Cannot disable the last active administrator");
             }
 
-            user.setEmail(new Email(newEmail));
+            // if user is customer, email don't need to have domain
+            if (user.hasRole(Role.CUSTOMER)) {
+                b = false;
+            }
+
+            user.setEmail(new Email(newEmail, b));
             userRepository.update(user);
             return true;
         }

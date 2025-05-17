@@ -6,6 +6,7 @@ import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
@@ -28,6 +29,35 @@ public class LoginGUI {
 
     @FXML
     private PasswordField passwordField;
+
+    @FXML
+    private TextField visiblePasswordField;
+
+    @FXML
+    private CheckBox showPasswordCheckBox;
+
+
+    @FXML
+    public void initialize() {
+        visiblePasswordField.setManaged(false);
+        visiblePasswordField.setVisible(false);
+
+        visiblePasswordField.textProperty().bindBidirectional(passwordField.textProperty());
+
+        showPasswordCheckBox.selectedProperty().addListener((obs, wasSelected, isSelected) -> {
+            if (isSelected) {
+                visiblePasswordField.setManaged(true);
+                visiblePasswordField.setVisible(true);
+                passwordField.setManaged(false);
+                passwordField.setVisible(false);
+            } else {
+                visiblePasswordField.setManaged(false);
+                visiblePasswordField.setVisible(false);
+                passwordField.setManaged(true);
+                passwordField.setVisible(true);
+            }
+        });
+    }
 
 
     @FXML

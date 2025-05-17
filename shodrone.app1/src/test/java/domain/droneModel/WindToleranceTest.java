@@ -74,8 +74,9 @@ public class WindToleranceTest {
 
     @Test
     void testCalculateToleranceWithEmptyLevels() {
-        WindTolerance emptyTolerance = new WindTolerance(new ArrayList<>());
-        assertEquals(-1.0, emptyTolerance.calculateTolerance(5.0)); // Sem níveis, não é seguro voar
+        assertThrows(IllegalArgumentException.class, () -> {
+            new WindTolerance(new ArrayList<>());
+        });
     }
 
     @Test
@@ -86,8 +87,9 @@ public class WindToleranceTest {
 
     @Test
     void testGetMaxSafeWindSpeedWithEmptyLevels() {
-        WindTolerance emptyTolerance = new WindTolerance(new ArrayList<>());
-        assertEquals(0.0, emptyTolerance.getMaxSafeWindSpeed());
+        assertThrows(IllegalArgumentException.class, () -> {
+            new WindTolerance(new ArrayList<>());
+        });
     }
 
     @Test

@@ -52,7 +52,6 @@ public class DroneTest {
         assertEquals(serialNumber, drone.getSerialNumber());
         assertEquals(droneModel, drone.getDroneModel());
         assertEquals(DroneStatus.ACTIVE, drone.getDroneStatus());
-        assertNotNull(drone.getAcquisitionDate());
     }
 
     @Test

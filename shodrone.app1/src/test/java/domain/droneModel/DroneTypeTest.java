@@ -56,23 +56,14 @@ public class DroneTypeTest {
 
     @Test
     void testNullValues() {
-        DroneType droneType = new DroneType(null, null);
-
-        assertNull(droneType.getName());
-        assertNull(droneType.getDescription());
-
-        droneType.setName(null);
-        droneType.setDescription(null);
-
-        assertNull(droneType.getName());
-        assertNull(droneType.getDescription());
+        assertThrows(IllegalArgumentException.class, () -> new DroneType(null, "test"));
+        assertThrows(IllegalArgumentException.class, () -> new DroneType("test", null));
+        assertThrows(IllegalArgumentException.class, () -> new DroneType(null, null));
     }
-
     @Test
     void testEmptyValues() {
-        DroneType droneType = new DroneType("", "");
-
-        assertEquals("", droneType.getName());
-        assertEquals("", droneType.getDescription());
+        assertThrows(IllegalArgumentException.class, () -> new DroneType("", ""));
+        assertThrows(IllegalArgumentException.class, () -> new DroneType("test", ""));
+        assertThrows(IllegalArgumentException.class, () -> new DroneType("", "test"));
     }
 }

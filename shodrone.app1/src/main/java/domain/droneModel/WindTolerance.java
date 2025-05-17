@@ -28,7 +28,9 @@ public class WindTolerance {
      * @param levels the wind tolerance levels
      */
     public WindTolerance(List<WindToleranceLevel> levels) {
-        // Ordenar os níveis por limite de vento crescente
+        if (levels == null || levels.isEmpty()) {
+            throw new IllegalArgumentException("Wind tolerance levels cannot be null or empty");
+        }
         levels.sort(Comparator.comparingDouble(WindToleranceLevel::getMaxWindSpeed));
         this.levels = levels;
     }

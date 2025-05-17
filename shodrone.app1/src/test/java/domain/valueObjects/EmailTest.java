@@ -107,4 +107,36 @@ public class EmailTest {
         assertEquals(emailWithDots, email.getEmail());
         assertEquals("example.com", email.getDomain());
     }
+
+     /**
+         * Tests creating an email with a company domain is working.
+         *
+         */
+    @Test
+    public void test_creating_email_with_domain() {
+        String email = "user1@shodrone.com";
+        Email email1 = new Email(email, true);
+        assertEquals(email, email1.getEmail());
+        assertEquals("shodrone.com", email1.getDomain());
+    }
+
+    /**
+     * Tests that creating an email with a non-company domain fails when domain restriction is enforced.
+     * Verifies that attempting to create an Email instance with a non-company domain
+     * (e.g., gmail.com) throws an IllegalArgumentException when the fromDomain flag is true.
+     */
+    @Test
+    public void test_creating_email_with_domain_fail() {
+
+        String nonCompanyEmail = "user@gmail.com";
+        boolean fromDomain = true;
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new Email(nonCompanyEmail, fromDomain)
+        );
+
+        assertTrue(exception.getMessage().contains("Email must use the company domain"));
+
+    }
 }

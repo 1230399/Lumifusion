@@ -82,7 +82,7 @@ public class DroneModelTest {
     void testAddDrone() {
         // Criar drone
         SerialNumber serialNumber = new SerialNumber("DRN12345");
-        Drone drone = new Drone(serialNumber, null); // Inicialmente sem modelo
+        Drone drone = new Drone(serialNumber, droneModel); // Inicialmente sem modelo
 
         // Adicionar drone ao modelo
         droneModel.addDrone(drone);
@@ -99,7 +99,7 @@ public class DroneModelTest {
     void testRemoveDrone() {
         // Criar e adicionar drone
         SerialNumber serialNumber = new SerialNumber("DRN12345");
-        Drone drone = new Drone(serialNumber, null);
+        Drone drone = new Drone(serialNumber, droneModel);
         droneModel.addDrone(drone);
 
         // Verificar se foi adicionado
@@ -180,8 +180,8 @@ public class DroneModelTest {
 
         // Testar Drones
         List<Drone> drones = new ArrayList<>();
-        Drone drone1 = new Drone(new SerialNumber("DRN123000"), null);
-        Drone drone2 = new Drone(new SerialNumber("DRN456000"), null);
+        Drone drone1 = new Drone(new SerialNumber("DRN123000"), droneModel);
+        Drone drone2 = new Drone(new SerialNumber("DRN456000"), droneModel);
         drones.add(drone1);
         drones.add(drone2);
         droneModel.setDrones(drones);

@@ -42,9 +42,9 @@ public abstract class DomainFactory {
      * @param phoneNumber the phone number
      * @return the User or null if error
      */
-    public static User createUser(String password, String email, String name, String surname, String phoneNumber) {
+    public static User createUser(String password, String email, String name, String surname, String phoneNumber, boolean needDomain) {
         try {
-            Email emailObj = new Email(email);
+            Email emailObj = new Email(email, needDomain);
             Name nameObj = new Name(name, surname);
             PhoneNumber phoneNumberObj = new PhoneNumber(phoneNumber);
             Password passwordObj = new Password(password);
@@ -98,7 +98,7 @@ public abstract class DomainFactory {
         try {
             Name c = new Name(firstName, lastName);
             Position p = new Position(position);
-            Email e = new Email(email);
+            Email e = new Email(email,false);
             PhoneNumber phone = new PhoneNumber(phoneNumber);
             return new Representative(c, p, e, phone);
         } catch (Exception e) {

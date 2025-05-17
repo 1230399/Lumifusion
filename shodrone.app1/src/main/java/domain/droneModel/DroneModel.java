@@ -53,6 +53,19 @@ public class DroneModel {
      * @param droneLanguage Drone language
      */
     public DroneModel(String name, String description, WindTolerance windTolerance, DroneType droneType, DroneLanguage droneLanguage) {
+        if (name == null || name.isEmpty()) {
+            throw new IllegalArgumentException("Name cannot be null or empty.");
+        }
+        if (description == null || description.isEmpty()) {
+            throw new IllegalArgumentException("Description cannot be null or empty.");
+        }
+        if (windTolerance == null || windTolerance.getLevels()== null || windTolerance.getLevels().isEmpty()) {
+            throw new IllegalArgumentException("Wind tolerance cannot be null or empty.");
+        }
+        if (droneType == null) {
+            throw new IllegalArgumentException("Drone type cannot be null.");
+        }
+
         this.name = name;
         this.description = description;
         this.windTolerance = windTolerance;

@@ -49,6 +49,9 @@ public class User {
      * @param phoneNumber the phone number
      */
     public User(Email email, Password password, Name name, PhoneNumber phoneNumber) {
+        if (email == null || password == null || name == null || phoneNumber == null) {
+            throw new IllegalArgumentException("All fields are required.");
+        }
         this.email = email;
         this.password = password;
         this.name = name;
