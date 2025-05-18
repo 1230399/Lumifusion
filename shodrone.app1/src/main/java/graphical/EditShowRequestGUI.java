@@ -336,11 +336,12 @@ public class EditShowRequestGUI {
 
     private void updateExclusivityFieldsVisibility() {
         boolean hasNew = hasNewFigureCheckBox.isSelected();
-        figureExclusiveCheckBox.setVisible(hasNew);
+        figureExclusiveCheckBox.setDisable(!hasNew);
         boolean figExcl = figureExclusiveCheckBox.isSelected();
-        lifetimeExclusivityCheckBox.setVisible(hasNew && figExcl);
-        exclusivityEndDateField.setVisible(hasNew && figExcl && !lifetimeExclusivityCheckBox.isSelected());
-        newFigureDescriptionField.setVisible(hasNew);
+        lifetimeExclusivityCheckBox.setDisable(!hasNew || !figExcl);
+        boolean lifetimeSelected = lifetimeExclusivityCheckBox.isSelected();
+        exclusivityEndDateField.setDisable(!hasNew || !figExcl || lifetimeSelected);
+        newFigureDescriptionField.setDisable(!hasNew);
     }
 
     private boolean validateForm() {

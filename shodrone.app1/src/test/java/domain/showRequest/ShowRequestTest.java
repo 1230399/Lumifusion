@@ -258,5 +258,110 @@ class ShowRequestTest {
         assertEquals(req1.hashCode(), req2.hashCode());
     }
 
+    @Test
+    void hashCode_differentIdentifiers_differentHashCodes() {
+        ShowRequestIdentifier id2 = ShowRequestIdentifier.generateCustomIdentifier(2, 2025);
+
+        ShowRequest req1 = new ShowRequest(
+                identifier, customer, drones, duration, schedule, location, figures,
+                description, false, null, false, null, null
+        );
+        ShowRequest req2 = new ShowRequest(
+                id2, customer, drones, duration, schedule, location, figures,
+                description, false, null, false, null, null
+        );
+
+        assertNotEquals(req1.hashCode(), req2.hashCode());
+    }
+
+    @Test
+    void equals_nullAndDifferentType_returnsFalse() {
+        ShowRequest req = new ShowRequest(
+                identifier, customer, drones, duration, schedule, location, figures,
+                description, false, null, false, null, null
+        );
+
+        assertNotEquals(req, null);
+        assertNotEquals(req, "Not a ShowRequest");
+    }
+
+    @Test
+    void constructor_newFigureWithoutExclusivity_valid() {
+        ShowRequest request = new ShowRequest(
+                identifier,
+                customer,
+                drones,
+                duration,
+                schedule,
+                location,
+                figures,
+                description,
+                true,
+                false,
+                false,
+                null,
+                newFigureDesc
+        );
+
+        assertTrue(request.isHasNewFigure());
+        assertFalse(request.getFigureExclusive());
+        assertNull(request.getExclusivityEndDate());
+    }
+
+    @Test
+    void getId_initiallyNull() {
+        ShowRequest request = new ShowRequest(
+                identifier,
+                customer,
+                drones,
+                duration,
+                schedule,
+                location,
+                figures,
+                description,
+                false,
+                null,
+                false,
+                null,
+                null
+        );
+
+        assertNull(request.getId());
+    }
+
+    @Test
+    void getters_returnCorrectValues() {
+        ShowRequest request = new ShowRequest(
+                identifier,
+                customer,
+                drones,
+                duration,
+                schedule,
+                location,
+                figures,
+                description,
+                true,
+                true,
+                false,
+                endDate,
+                newFigureDesc
+        );
+
+        assertNull(request.getId());
+        assertEquals(identifier, request.getShowRequestIdentifier());
+        assertEquals(customer, request.getCustomer());
+        assertEquals(drones, request.getNumberOfDrones());
+        assertEquals(duration, request.getDuration());
+        assertEquals(schedule, request.getSchedule());
+        assertEquals(location, request.getLocation());
+        assertEquals(figures, request.getFigures());
+        assertEquals(description, request.getDescription());
+        assertEquals(Status.NOT_SIMULATED, request.getStatus());
+        assertTrue(request.isHasNewFigure());
+        assertTrue(request.getFigureExclusive());
+        assertFalse(request.getLifetimeExclusivity());
+        assertEquals(endDate, request.getExclusivityEndDate());
+        assertEquals(newFigureDesc, request.getNewFigureDescription());
+    }
 
 }
