@@ -2,8 +2,7 @@
 
 ## 1. Context
 
-*A CRM Collaborator must be able to edit a show request of a client. However, only show requests that do not have an associated proposal can be edited.*
-*This protects business logic by preventing changes after a proposal has been prepared based on the initial request.*
+*A CRM Collaborator must be able to edit a show request of a client.*
 
 ### 1.1 List of issues
 
@@ -18,14 +17,24 @@ Only show requests without a proposal can be edited.
 ### Acceptance Criteria:
 - **US236.1:** The CRM Collaborator selects a specific show request to edit.
 - **US236.2:** The system must check if the show request is still without an associated proposal.
-- **US236.3:** If it has no proposal: The user can edit description, schedule, duration, number of drones, and location.
+- **US236.3:** The user can edit:
+  - Description of the show (text)
+  - Schedule (date + time)
+  - Duration (in minutes)
+  - Number of drones (estimate)
+  - Geolocation (latitude and longitude)
+  - Show request status
+  - Selection of a new figure
+  - Exclusivity of the new figure (if selected)
+  - Duration of the exclusivity: Lifetime or date of the end of the exclusivity
+  - Description of the new figure (if selected)
 - **US236.4:** If it already has a proposal: An error message must be shown.
 
 
 ### Dependencies/References:
 
-- The costumer profile.
 - H2 database configured.
+- US230
 
 ## 3. Analysis
 
@@ -61,16 +70,22 @@ public void ensureXxxxYyyy() {
 
 ## 5. Implementation
 
-- **Artifacts used/created:** H2, Java, ShowRequest, ShowProposal, ShowRequestRepository, ShowProposalRepository, ShowRequestEditingController, ShowRequestEditDTO
-- **Commit codes:** 0b9832
+- **Artifacts used/created:**
+    - **H2 Database:** For persistent storage of show requests.
+    - **Java:** Implementation language for domain and persistence logic.
+    - **Entities and Values:**
+        - **ShowRequest**
+    - **Supporting Value Objects:** `Description`, `Duration`.
 
 ## 6. Integration/Demonstration
 
-- Form in UI loads selected ShowRequest fields into editable form.
-- System checks if associated ShowProposal exists before allowing edit.
-- System updates fields and saves if no proposal is attached.
-- Java testing.
+- **Java Testing:**  
+  The functionality is verified through automated unit and integration tests.
+
+- **Practical Testing in the GUI:**  
+  The feature is also tested in the application's graphical user interface, confirming that CRM collaborators can register new show requests through the provided screens and workflows.
+
 
 ## 7. Observations
-- Once a ShowProposal is created, a ShowRequest must become immutable.
-- Fields allowed to be edited: description, date/time (schedule), location (lat/lng), duration, number of drones.
+
+*none*

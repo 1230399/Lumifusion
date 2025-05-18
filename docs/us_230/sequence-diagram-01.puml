@@ -2,53 +2,52 @@
 skinparam monochrome true
 skinparam packageStyle rectangle
 skinparam shadowing false
-
 autonumber
 
-actor "CRM Collaborator" as USER
+actor "Show Designer" as USER
 participant ":UI" as UI
-participant ":Controller" as CTRL
-participant "repoManager\n:RepositoryManager" as REPOS
-participant "customerRepo:\nCustomerRepository" as CUSTOMER_REPO
-participant "showRequestRepo:\nShowRequestRepository" as REQUEST_REPO
-participant "customer\n:Customer" as CUSTOMER
+participant ":ShowRequestController" as CTRL
+participant "DomainFactory" as FACTORY
+participant ":ShowRequestRepository" as REPO
+participant ":CustomerRepository" as CUSTOMER_REPO
+participant "ShowRequest" as REQUEST
 
 activate USER
-    USER -> UI : create new show request
+    USER -> UI : insert show request data
     activate UI
-        UI -> CTRL : createShowRequest(customerId, desc, date, time, duration, drones, lat, lng)
-        activate CTRL
 
-            CTRL -> REPOS : getCustomerRepository()
-            activate REPOS
-            REPOS --> CTRL : customerRepo
-            deactivate REPOS
+        UI -> CTRL : registerShowRequest(customerId, numberOfDrones, \nduration, schedule, time, latitude, longitude, figures, \ndescription, hasNewFigure, figureExclusive, \nlifetimeExclusive, exclusivityEndDate, newFigureDescription)
+        activate CTRL
 
             CTRL -> CUSTOMER_REPO : findById(customerId)
             activate CUSTOMER_REPO
-            CUSTOMER_REPO --> CTRL : customer
+            CUSTOMER_REPO --> CTRL : Customer or null
             deactivate CUSTOMER_REPO
 
-            alt customer.status in [DELETED, INFRINGEMENT]
-                CTRL --> UI : error("Customer status invalid")
-            else
-                CTRL --> CUSTOMER : createShowRequest(...)
-                activate CUSTOMER
-                CUSTOMER --> CTRL : showRequest
-                deactivate CUSTOMER
+            alt customer found
+                CTRL -> FACTORY : registerShowRequest(customerId, numberOfDrones, \nduration, schedule, time, latitude, longitude, figures, \ndescription, hasNewFigure, figureExclusive, \nlifetimeExclusive, exclusivityEndDate, newFigureDescription)
+                activate FACTORY
 
-                CTRL -> REPOS : getShowRequestRepository()
-                activate REPOS
-                REPOS --> CTRL : requestRepo
-                deactivate REPOS
+                    FACTORY -> REQUEST : create
+                    activate REQUEST
+                    REQUEST --> FACTORY : ShowRequest
+                    deactivate REQUEST
 
-                CTRL -> REQUEST_REPO : save(showRequest)
-                deactivate CTRL
+                FACTORY --> CTRL : ShowRequest
+                deactivate FACTORY
 
-                REQUEST_REPO --> CTRL : success
+                CTRL -> REPO : save(ShowRequest)
+                activate REPO
+                REPO --> CTRL : success
+                deactivate REPO
+
                 CTRL --> UI : success
+            else customer not found
+                CTRL --> UI : error ("Customer not found")
             end
-        UI --> USER : show result
+
+        deactivate CTRL
+    UI --> USER : show result
     deactivate UI
 deactivate USER
 @enduml

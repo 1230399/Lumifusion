@@ -13,6 +13,18 @@ skinparam package {
     BorderColor #ADD8E6
 }
 
+' Agrupamento Schedule
+package _Agenda_ <<Rectangle>> {
+    entity Schedule <<Entity>> <<Root>> {
+        +getTime(): Time
+        +getDate(): Date
+    }
+    entity Time <<Value object>> {
+    }
+    entity Date <<Value object>> {
+    }
+}
+
 ' Definição de objetos de valor comuns
 entity Email <<Value object>> {
 }
@@ -62,17 +74,7 @@ package _Users_ <<Rectangle>> {
 
 }
 
-' Agrupamento Schedule
-package _Agenda_ <<Rectangle>> {
-    entity Schedule <<Entity>> <<Root>> {
-        +getTime(): Time
-        +getDate(): Date
-    }
-    entity Time <<Value object>> {
-    }
-    entity Date <<Value object>> {
-    }
-}
+
 
 ' Agrupamento Customer
 package _Costumer_ <<Rectangle>>{
@@ -130,14 +132,15 @@ package _Representative_ <<Rectangle>>{
 
 ' Agrupamento Request
 package _Request_ <<Rectangle>> {
-   entity ShowRequest <<Entity>> <<Root>> {
+    entity ShowRequest <<Entity>> <<Root>> {
         +createRequest()
         +getDescription(): RequestDescription
         +getGeolocation(): Geolocation
         +getSchedule(): Schedule
-        +getCostumer(): Costumer
+        +getCustomer(): Customer
         +getNumberOfDrones(): NumberOfDrones
         +getDuration(): Duration
+        +getFigures(): List<FigureSelection>
     }
     entity RequestDescription <<Value object>> {
     }
@@ -145,9 +148,9 @@ package _Request_ <<Rectangle>> {
         +getLatitude(): Latitude
         +getLongitude(): Longitude
     }
-    entity Latitude {
+    entity Latitude <<Value object>> {
     }
-    entity Longitude {
+    entity Longitude <<Value object>> {
     }
 }
 
@@ -365,6 +368,8 @@ ShowRequest --> RequestDescription
 ShowRequest "1" <--- Schedule
 ShowRequest --> "1" Duration
 ShowRequest --> Geolocation
+ShowRequest --> "1..*" Figure
+
 ' createRequest()
 
 NumberOfDrones "1" <--- ShowRequest
@@ -460,5 +465,6 @@ Category --> Designation
 Category --> StatusCat
 ActiveCat --> StatusCat
 InactiveCat --> StatusCat
+
 
 @enduml

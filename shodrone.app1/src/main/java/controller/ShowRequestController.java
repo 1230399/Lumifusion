@@ -2,9 +2,7 @@ package controller;
 
 import domain.catalogue.Figure;
 import domain.costumer.Customer;
-import domain.showRequest.Schedule;
-import domain.showRequest.ShowRequest;
-import domain.showRequest.Status;
+import domain.showRequest.*;
 import domain.valueObjects.*;
 import domainDTO.FigureDTO;
 import domainDTO.ShowRequestDTO;

@@ -3,7 +3,6 @@
 ## 1. Context
 
 *CRM Managers and CRM Collaborators need visibility over all the show requests submitted by a specific customer, including their current status.*
-*This feature enables support and strategic decision-making regarding customer follow-ups, proposal generation, or request prioritization.*
 
 ### 1.1 List of issues
 
@@ -19,12 +18,13 @@ The show request status information should be provided.
 - **US235.1:** The user selects or provides a valid customer's identity
 - **US235.2:** The system returns all registered show requests for that customer.
 - **US235.3:** The result includes:
-  - Request description
+  - Unique identifier
   - Schedule (date and time)
   - Number of drones
-  - Duration
-  - Geolocation
-  - Current status (Pending, Approved, Rejected)
+  - Duration (in minutes)
+  - Geolocation (latitude and longitude)
+  - Current status
+  - Figure Sequence
 
 ### Dependencies/References:
 
@@ -66,28 +66,22 @@ public void ensureXxxxYyyy() {
 
 ## 5. Implementation
 
-- **Artifacts used/created:** H2, Java
-- **Classes Created/Modified:** ShowRequest, Customer, ShowRequestDTO, ShowRequestListingController
-- **Commit codes:** 0b9832
-- 
+- **Artifacts used/created:**
+  - **H2 Database:** For persistent storage of show requests.
+  - **Java:** Implementation language for domain and persistence logic.
+  - **Entities and Values:**
+    - **ShowRequest**
+  - **Supporting Value Objects:** `Description`, `Duration`.
+
 ## 6. Integration/Demonstration
 
-- UI provides a dropdown or search field for selecting a customer.
-- After selection, a table displays:
-  - Description
-  - Date and Time
-  - Drone count
-  - Duration
-  - Location
-  - Status
-- Backend fetches the customer, retrieves the requests, maps to DTOs, and sends to the UI.
-- Java testing.
+- **Java Testing:**  
+  The functionality is verified through automated unit and integration tests.
+
+- **Practical Testing in the GUI:**  
+  The feature is also tested in the application's graphical user interface, confirming that CRM collaborators can register new show requests through the provided screens and workflows.
+
 
 ## 7. Observations
 
-Each Customer can have multiple ShowRequests, and each request has a status. This use case focuses only on read-only operations. 
-This feature is especially useful for:
-- Reviewing past activity from a client
-- Identifying requests still waiting on proposals or simulations
-
-Results can later support filtering by status or date range (enhancement idea).
+*none*

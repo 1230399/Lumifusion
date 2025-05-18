@@ -89,7 +89,6 @@ public class ShowsGUI implements Initializable {
 
         idShowColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().showRequestIdentifier));
 
-        // Get customer name from VAT and display it instead of VAT number
         customerShowColumn.setCellValueFactory(cellData -> {
             String vatNumber = cellData.getValue().customerVatNumber;
             Long customerId = customerController.findCustomerByVat(vatNumber);
@@ -99,7 +98,7 @@ public class ShowsGUI implements Initializable {
                     return new SimpleStringProperty(customer.name);
                 }
             }
-            return new SimpleStringProperty(vatNumber); // Fallback to VAT if name can't be found
+            return new SimpleStringProperty(vatNumber);
         });
 
         statusShowColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().status));
@@ -138,7 +137,6 @@ public class ShowsGUI implements Initializable {
 
         List<ShowRequestDTO> filteredShows = allShows.stream()
                 .filter(show -> {
-                    // Search by Customer Name
                     String vat = show.customerVatNumber;
                     Long customerId = customerController.findCustomerByVat(vat);
                     if (customerId != null) {

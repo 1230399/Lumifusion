@@ -81,7 +81,7 @@
                 </HBox>
 
                 <!-- Descrição -->
-                <Label text="Description / Figure Sequence:" GridPane.columnIndex="0" GridPane.rowIndex="9"/>
+                <Label text="Description:" GridPane.columnIndex="0" GridPane.rowIndex="9"/>
                 <TextArea fx:id="descriptionText" prefRowCount="3" GridPane.columnIndex="1" GridPane.rowIndex="9"/>
 
                 <!-- Nova Figura -->

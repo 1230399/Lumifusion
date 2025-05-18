@@ -1,106 +1,117 @@
 @startuml
-skinparam packageStyle rectangle
-skinparam shadowing false
-skinparam classAttributeIconSize 0
-'skinparam linetype ortho
-skinparam horizontalSpacing 50
-skinparam verticalSpacing 50
-skinparam padding 10
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 12
 hide circle
-hide methods
+skinparam linetype ortho
+skinparam padding 9
+skinparam ranksep 70
+skinparam nodesep 50
 left to right direction
 
-skinparam PackageBackgroundColor #ADD8E6
-skinparam PackageBorderColor #87CEEB
+skinparam package {
+    BackgroundColor #ADD8E6
+    BorderColor #ADD8E6
+}
 
-package _Request_ <<Rectangle>> {
-    entity ShowRequest <<Entity>> <<Root>> {
+package _Agenda_ <<Rectangle>> {
+    entity Schedule <<Entity>> <<Root>> {
+        +getTime(): Time
+        +getDate(): Date
     }
-
-    entity RequestDescription <<Value object>> {
-    }
-
-    entity Schedule <<Value object>> {
-    }
-
-    entity Date <<Value object>> {
-    }
-
     entity Time <<Value object>> {
     }
-
-    entity Duration <<Value object>> {
-    }
-
-    entity NumberOfDrones <<Value object>> {
-    }
-
-    entity Geolocation <<Value object>> {
-    }
-
-    entity Latitude <<Value object>> {
-    }
-
-    entity Longitude <<Value object>> {
-    }
-
-    entity RequestStatus <<Entity>> {
-    }
-
-    entity Pending {
-    }
-
-    entity Approved {
-    }
-
-    entity Rejected {
+    entity Date <<Value object>> {
     }
 }
 
-package _Customer_ <<Rectangle>> {
-    entity Customer <<Entity>> <<Root>> {
-    }
+package _Costumer_ <<Rectangle>>{
 
-    entity StatusCustomer <<Entity>> {
+    entity Costumer <<Entity>> <<Root>> {
+        +getName(): Name
+        +getStatus(): StatusCostumer
     }
-
-    entity VIP {
+    entity StatusCostumer <<Value object>> {
     }
-
-    entity Regular {
-    }
-
     entity Created {
     }
-
     entity Deleted {
     }
-
-    entity Infringement {
+    entity Infrigment {
     }
 }
 
-' Relationships
+package _Request_ <<Rectangle>> {
+
+    entity ShowRequest <<Entity>> <<Root>> {
+        +createRequest()
+        +getDescription(): RequestDescription
+        +getGeolocation(): Geolocation
+        +getSchedule(): Schedule
+        +getCustomer(): Customer
+        +getNumberOfDrones(): NumberOfDrones
+        +getDuration(): Duration
+        +getFigures(): List<FigureSelection>
+    }
+    entity RequestDescription <<Value object>> {
+    }
+    entity Geolocation <<Value object>> {
+        +getLatitude(): Latitude
+        +getLongitude(): Longitude
+    }
+    entity Latitude <<Value object>> {
+    }
+    entity Longitude <<Value object>> {
+    }
+}
+
+package _Catalogue_ <<Rectangle>> {
+    entity Figure <<Entity>> <<Root>> {
+    }
+    entity FigureType <<Entity>> {
+    }
+    entity Exclusive {
+    }
+    entity Public {
+    }
+    entity CatalogCode <<Value object>> {
+    }
+    entity Description <<Value object>> {
+    }
+}
+
+entity Name <<Value object>> {
+}
+
+
+
+Costumer --> StatusCostumer
+Name "1" <--- Costumer
+StatusCostumer <-- Created
+StatusCostumer <-- Deleted
+StatusCostumer <-- Infrigment
+Costumer "1" <--- ShowRequest : {StatusCostumer!=(Deleted&&Infringment)}
+
 ShowRequest --> RequestDescription
-ShowRequest --> Schedule
-Schedule --> Date
-Schedule --> Time
-ShowRequest --> Duration
-ShowRequest --> NumberOfDrones
+ShowRequest "1" <--- Schedule
+ShowRequest --> "1" Duration
 ShowRequest --> Geolocation
+ShowRequest --> "1..*" Figure
+NumberOfDrones "1" <--- ShowRequest
 Geolocation --> Latitude
 Geolocation --> Longitude
-ShowRequest --> RequestStatus
-RequestStatus --> Pending
-RequestStatus --> Approved
-RequestStatus --> Rejected
 
-ShowRequest --> "1" Customer
-Customer --> StatusCustomer
-StatusCustomer --> VIP
-StatusCustomer --> Regular
-StatusCustomer --> Created
-StatusCustomer --> Deleted
-StatusCustomer --> Infringement
+Time <-- Schedule
+Date <-- Schedule
+
+Figure --> Description
+Figure --> CatalogCode
+Figure --> FigureType
+
+FigureType <-- Exclusive
+FigureType <-- Public
+
+
+
 
 @enduml

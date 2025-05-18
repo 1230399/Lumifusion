@@ -7,10 +7,7 @@ autonumber
 actor "CRM Manager / Collaborator" as USER
 participant ":UI" as UI
 participant ":Controller" as CTRL
-participant "repoManager\n:RepositoryManager" as REPOS
-participant "customerRepo:\nCustomerRepository" as CUSTOMER_REPO
 participant "requestRepo:\nShowRequestRepository" as REQUEST_REPO
-participant "customer\n:Customer" as CUSTOMER
 
 activate USER
     USER -> UI : request list of show requests (select customer)
@@ -19,31 +16,10 @@ activate USER
         UI -> CTRL : listRequestsByCustomer(customerId)
         activate CTRL
 
-            CTRL -> REPOS : getCustomerRepository()
-            activate REPOS
-            REPOS --> CTRL : customerRepo
-            deactivate REPOS
-
-            CTRL -> CUSTOMER_REPO : findById(customerId)
-            activate CUSTOMER_REPO
-            CUSTOMER_REPO --> CTRL : customer
-            deactivate CUSTOMER_REPO
-
-            CTRL -> CUSTOMER : getAllShowRequests()
-            activate CUSTOMER
-
-                CUSTOMER -> REPOS : getShowRequestRepository()
-                activate REPOS
-                REPOS --> CUSTOMER : requestRepo
-                deactivate REPOS
-
-                CUSTOMER -> REQUEST_REPO : findByCustomer(self)
-                activate REQUEST_REPO
-                REQUEST_REPO --> CUSTOMER : list<ShowRequest>
-                deactivate REQUEST_REPO
-
-            CUSTOMER --> CTRL : list<ShowRequest>
-            deactivate CUSTOMER
+            CTRL -> REQUEST_REPO : findByCustomerId(customerId)
+            activate REQUEST_REPO
+            REQUEST_REPO --> CTRL : list<ShowRequest>
+            deactivate REQUEST_REPO
 
         CTRL --> UI : list<ShowRequestDTO>
         deactivate CTRL

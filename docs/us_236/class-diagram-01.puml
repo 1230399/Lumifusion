@@ -6,107 +6,174 @@ skinparam linetype polyline
 package UI {
     class EditShowRequestUI {
         + displayForm()
+        + requestData()
         + showSuccess()
         + showError()
     }
 }
 
 package Controller {
-    class ShowRequestEditingController {
-        + editShowRequest(requestId, newData): void
+    class ShowRequestController {
+        - customerRepo: CustomerRepository
+        - showReqRepo: ShowRequestRepository
+        - figureRepo: FigureRepository
+        + registerShowRequest( ... ): boolean
+        + getAllShowRequests(): List<ShowRequestDTO>
+        + updateShowRequest(dto: ShowRequestDTO): boolean
     }
 }
 
-package Repository {
+package repository {
+
+
+    interface _CustomerRepository {
+        + findByVatNumber(String): Customer
+        + getRepresentativeById(Long, Long): Representative
+    }
+
+    class CustomerRepository {
+        + findById(Long): Customer
+        + findAll(): List<Customer>
+        + save(Customer)
+        + update(Customer)
+        + findByVatNumber(String): Customer
+        + getRepresentativeById(Long, Long): Representative
+    }
+
+    interface _ShowRequestRepository {
+        + findByCustomerId(Long): List<ShowRequest>
+        + getNextOrderNumberForYear(int): int
+    }
+
+    class ShowRequestRepository {
+        - entityManager: EntityManager
+        + findById(Long): ShowRequest
+        + findAll(): List<ShowRequest>
+        + findByCustomerId(Long): List<ShowRequest>
+        + getNextOrderNumberForYear(int): int
+        + save(ShowRequest)
+    }
+
+    interface _FigureRepository {
+        + findAll(): List<Figure>
+    }
+
+    class FigureRepository {
+        - entityManager: EntityManager
+        + findById(Long): Figure
+        + findAll(): List<Figure>
+    }
+
     interface Repository<T, ID> {
-        + findById(ID): T
-        + findAll(): List<T>
-        + save(T): void
-    }
-
-    class RepositoryManager {
-        + getShowRequestRepository(): ShowRequestRepository
-        + getShowProposalRepository(): ShowProposalRepository
-    }
-
-    class ShowRequestRepository implements Repository {
-        + findById(id): ShowRequest
-        + save(request): void
-    }
-
-    class ShowProposalRepository implements Repository {
-        + findByShowRequest(request): ShowProposal
-    }
+                + findById(ID): T
+                + findAll(): List<T>
+                + save(T): void
+                + update(T): void
+            }
 }
 
-package _Domain {
+package domain.showRequest {
     class ShowRequest {
-        - description: RequestDescription
-        - schedule: Schedule
-        - duration: Duration
+        - id: Long
+        - showRequestIdentifier: ShowRequestIdentifier
+        - customer: Customer
         - numberOfDrones: NumberOfDrones
-        - geolocation: Geolocation
-        - status: RequestStatus
-        + update(newData)
+        - duration: Duration
+        - schedule: Schedule
+        - location: Geolocation
+        - figures: List<Figure>
+        - description: Description
+        - status: Status
+        - hasNewFigure: boolean
+        - figureExclusive: Boolean
+        - lifetimeExclusivity: Boolean
+        - exclusivityEndDate: ExclusivityEndDate
+        - newFigureDescription: Description
+        + getters / edit...()
     }
 
-    class ShowProposal {
-        - showRequest: ShowRequest
+    enum Status {
+         NOT_APPROVED;
+         SIMULATION_APPROVED;
+         SIMULATION_FAILED;
+         NOT_SIMULATED;
+         APPROVED;
+
     }
 
-    class RequestDescription {
-        - text: String
-    }
 
-    class Schedule {
-        - date: Date
-        - time: Time
-    }
-
-    class Date {
-    }
-
-    class Time {
-    }
-
-    class Geolocation {
-        - latitude: Latitude
-        - longitude: Longitude
-    }
-
-    class Latitude {
-    }
-
-    class Longitude {
+    class ShowRequestIdentifier {
+        - id: String
+        + generateCustomIdentifier(int, int): ShowRequestIdentifier
+        + getId(): String
     }
 
     class NumberOfDrones {
-        - value: int
+        - nod: int
+        + NumberOfDrones(int)
+        + toString(): String
     }
 
-    class Duration {
-        - minutes: int
+    class Schedule {
+        - date: LocalDate
+        - time: LocalTime
+        + Schedule(LocalDate, LocalTime)
+        + toString(): String
     }
 
-    class RequestStatus {
+    class Geolocation {
+        - latitude: double
+        - longitude: double
+        + Geolocation(double, double)
+        + toString(): String
+    }
+
+    class ExclusivityEndDate {
+        - endDate: LocalDate
+        + ExclusivityEndDate(LocalDate)
+        + isActive(): boolean
     }
 }
 
-EditShowRequestUI ..> ShowRequestEditingController: uses
-ShowRequestEditingController ..> RepositoryManager: uses
-ShowRequestEditingController --> ShowRequest: modifies
-RepositoryManager --> ShowRequestRepository
-RepositoryManager --> ShowProposalRepository
+package domain.valueObjects {
+    class Description {
+        - text: String
+        + Description(String)
+        + getText(): String
+    }
+    class Duration {
+        - seconds: int
+        + Duration(int)
+        + fromMinutes(int): Duration
+        + toString(): String
+    }
+}
+
+EditShowRequestUI ..> ShowRequestController
+ShowRequestController ..> CustomerRepository
+ShowRequestController ..> ShowRequestRepository
+ShowRequestController ..> FigureRepository
 ShowRequestRepository --> ShowRequest
-ShowProposalRepository --> ShowProposal
-ShowProposal --> ShowRequest
-ShowRequest --> RequestDescription
-ShowRequest --> Schedule
-Schedule --> Date
-Schedule --> Time
-ShowRequest --> Duration
-ShowRequest --> NumberOfDrones
-ShowRequest --> Geolocation
-Geolocation --> Latitude
-Geolocation --> Longitude
+
+
+CustomerRepository   ..> Repository
+CustomerRepository   ..> _CustomerRepository
+
+ShowRequestRepository ..> Repository
+ShowRequestRepository ..> _ShowRequestRepository
+
+FigureRepository ..> Repository
+FigureRepository ..> _FigureRepository
+
+
+
+ShowRequest ..> ShowRequestIdentifier
+ShowRequest ..> NumberOfDrones
+ShowRequest ..> Duration
+ShowRequest ..> Schedule
+ShowRequest ..> Geolocation
+ShowRequest ..> Description
+ShowRequest ..> Status
+ShowRequest ..> ExclusivityEndDate
+
 @enduml

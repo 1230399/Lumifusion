@@ -1,117 +1,117 @@
 @startuml
-skinparam packageStyle rectangle
-skinparam shadowing false
-skinparam classAttributeIconSize 0
-'skinparam linetype ortho
-skinparam horizontalSpacing 50
-skinparam verticalSpacing 50
-skinparam padding 10
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 12
 hide circle
-hide methods
+skinparam linetype ortho
+skinparam padding 9
+skinparam ranksep 70
+skinparam nodesep 50
 left to right direction
 
-skinparam PackageBackgroundColor #ADD8E6
-skinparam PackageBorderColor #87CEEB
-
-entity Name <<Value object>> {
+skinparam package {
+    BackgroundColor #ADD8E6
+    BorderColor #ADD8E6
 }
 
-entity NumberOfDrones <<Value object>> {
-}
-entity Duration <<Value object>> {
-}
-entity RequestDescription <<Value object>> {
-}
-entity Latitude <<Value object>> {
-}
-entity Longitude <<Value object>> {
-}
-entity Date <<Value object>> {
-}
-entity Time <<Value object>> {
-}
-
-
-
-' Agenda
 package _Agenda_ <<Rectangle>> {
     entity Schedule <<Entity>> <<Root>> {
+        +getTime(): Time
+        +getDate(): Date
+    }
+    entity Time <<Value object>> {
+    }
+    entity Date <<Value object>> {
     }
 }
 
-' Cliente
-package _Costumer_ <<Rectangle>> {
-    entity Customer <<Entity>> <<Root>> {
-    }
+package _Costumer_ <<Rectangle>>{
 
-    entity VatNumber <<Value object>> {
+    entity Costumer <<Entity>> <<Root>> {
+        +getName(): Name
+        +getStatus(): StatusCostumer
     }
-
-    entity StatusCostumer <<Entity>> {
-    }
-
-    entity VIP {
-    }
-    entity Regular {
+    entity StatusCostumer <<Value object>> {
     }
     entity Created {
     }
     entity Deleted {
     }
-    entity Infringement {
+    entity Infrigment {
     }
 }
 
-' Pedido de Espetáculo
 package _Request_ <<Rectangle>> {
+
     entity ShowRequest <<Entity>> <<Root>> {
+        +createRequest()
+        +getDescription(): RequestDescription
+        +getGeolocation(): Geolocation
+        +getSchedule(): Schedule
+        +getCustomer(): Customer
+        +getNumberOfDrones(): NumberOfDrones
+        +getDuration(): Duration
+        +getFigures(): List<FigureSelection>
     }
-
+    entity RequestDescription <<Value object>> {
+    }
     entity Geolocation <<Value object>> {
+        +getLatitude(): Latitude
+        +getLongitude(): Longitude
     }
-
-    entity RequestStatus <<Entity>> {
+    entity Latitude <<Value object>> {
     }
-
-    entity Pending {
-    }
-
-    entity Approved {
-    }
-
-    entity Rejected {
+    entity Longitude <<Value object>> {
     }
 }
 
-' Relações
+package _Catalogue_ <<Rectangle>> {
+    entity Figure <<Entity>> <<Root>> {
+    }
+    entity FigureType <<Entity>> {
+    }
+    entity Exclusive {
+    }
+    entity Public {
+    }
+    entity CatalogCode <<Value object>> {
+    }
+    entity Description <<Value object>> {
+    }
+}
+
+entity Name <<Value object>> {
+}
 
 
-Customer --> VatNumber
-Customer --> Name
-Customer --> StatusCostumer
 
-StatusCostumer --> VIP
-StatusCostumer --> Regular
-StatusCostumer --> Created
-StatusCostumer --> Deleted
-StatusCostumer --> Infringement
+Costumer --> StatusCostumer
+Name "1" <--- Costumer
+StatusCostumer <-- Created
+StatusCostumer <-- Deleted
+StatusCostumer <-- Infrigment
+Costumer "1" <--- ShowRequest : {StatusCostumer!=(Deleted&&Infringment)}
 
-Customer "1" --> "0..*" ShowRequest : listShowRequests()
 ShowRequest --> RequestDescription
-ShowRequest --> Schedule
-ShowRequest --> NumberOfDrones
-ShowRequest --> Duration
+ShowRequest "1" <--- Schedule
+ShowRequest --> "1" Duration
 ShowRequest --> Geolocation
-ShowRequest --> RequestStatus
-
-Schedule --> Date
-Schedule --> Time
-
+ShowRequest --> "1..*" Figure
+NumberOfDrones "1" <--- ShowRequest
 Geolocation --> Latitude
 Geolocation --> Longitude
 
-RequestStatus --> Pending
-RequestStatus --> Approved
-RequestStatus --> Rejected
+Time <-- Schedule
+Date <-- Schedule
+
+Figure --> Description
+Figure --> CatalogCode
+Figure --> FigureType
+
+FigureType <-- Exclusive
+FigureType <-- Public
+
+
+
 
 @enduml

@@ -4,8 +4,6 @@
 
 *CRM Collaborators must be able to register show requests.*
 
-*This includes selecting the customer, providing the show’s geolocation, duration, number of drones, and schedule (date + time).*
-
 ### 1.1 List of issues
 
 **Github codes**: #19
@@ -16,18 +14,24 @@
 As a CRM Collaborator, I want to register a show request
 
 ### Acceptance Criteria:
-- **US230.1:** CRM Collaborator selects a valid customer (must not be Deleted or in Infringement status).
+- **US230.1:** CRM Collaborator selects a valid customer (Status CREATED, can't be DELETED or INFRINGEMENT).
 - **US230.2:** Request includes:
-  - Description (text)
+  - Unique identifier (automatically generated)
+  - Description of the show (text)
   - Schedule (date + time)
-  - Duration
+  - Duration (in minutes)
   - Number of drones (estimate)
-  - Geolocation (lat/lng)
-- **US230.3:** The request is persisted and marked with status Pending.
+  - Geolocation (latitude and longitude)
+  - (Optional) Selection of a new figure
+  - Exclusivity of the new figure (if selected)
+  - Duration of the exclusivity: Lifetime or date of the end of the exclusivity
+  - Description of the new figure (if selected)
+- **US230.3:** The request is persisted and marked with status NOT_SIMULATED.
 
 ### Dependencies/References:
 
 - The costumer profile.
+- FIgure catalog.
 - H2 database configured.
 
 ## 3. Analysis
@@ -64,16 +68,22 @@ public void ensureXxxxYyyy() {
 
 ## 5. Implementation
 
-- **Artifacts used/created:** H2, Java
-- **Classes Created/Modified:** ShowRequest, Schedule, Geolocation, RequestDescription, NumberOfDrones, Duration, RequestStatus, Customer, ShowRequestRepository, CustomerRepository, ShowRequestController, ShowRequestService, ShowRequestDTO
-- **Commit codes:** 0b9832
+- **Artifacts used/created:**
+  - **H2 Database:** For persistent storage of show requests.
+  - **Java:** Implementation language for domain and persistence logic.
+  - **Entities and Values:**
+    - **ShowRequest**
+  - **Supporting Value Objects:** `Description`, `Duration`.
 
 ## 6. Integration/Demonstration
 
-- Form in UI collects: customer, time, date, description, location, drone count.
-- Backend validates and persists.
-- Java testing.
+- **Java Testing:**  
+  The functionality is verified through automated unit and integration tests.
+
+- **Practical Testing in the GUI:**  
+  The feature is also tested in the application's graphical user interface, confirming that CRM collaborators can register new show requests through the provided screens and workflows.
+
 
 ## 7. Observations
 
-*Ensure geographic coordinates are within valid bounds*
+*none*
