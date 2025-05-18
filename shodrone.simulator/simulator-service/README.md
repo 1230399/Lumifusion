@@ -56,6 +56,6 @@ With limited human resources, we were forced to optimize time and prioritize ess
 
 | Name                       | Percentage |
 |----------------------------|------------|
-| 1230399 - Joana Gama       | %          |
-| 1230744 - Ricardo Meireles | %          |
-| 1230741 - Bruno Teixeira   | %          |
+| 1230399 - Joana Gama       | 20%        |
+| 1230744 - Ricardo Meireles | 47.5%      |
+| 1230741 - Bruno Teixeira   | 32.5%      |
