@@ -1,10 +1,9 @@
 package domain.showRequest;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 class ShowRequestIdentifierTest {
 
@@ -16,9 +15,9 @@ class ShowRequestIdentifierTest {
 
     @Test
     void equalsAndHashCode() {
-        ShowRequestIdentifier id1 = ShowRequestIdentifier.generateCustomIdentifier(1,2025);
-        ShowRequestIdentifier id2 = ShowRequestIdentifier.generateCustomIdentifier(1,2025);
-        ShowRequestIdentifier id3 = ShowRequestIdentifier.generateCustomIdentifier(2,2025);
+        ShowRequestIdentifier id1 = ShowRequestIdentifier.generateCustomIdentifier(1, 2025);
+        ShowRequestIdentifier id2 = ShowRequestIdentifier.generateCustomIdentifier(1, 2025);
+        ShowRequestIdentifier id3 = ShowRequestIdentifier.generateCustomIdentifier(2, 2025);
 
         assertEquals(id1, id2);
         assertEquals(id1.hashCode(), id2.hashCode());

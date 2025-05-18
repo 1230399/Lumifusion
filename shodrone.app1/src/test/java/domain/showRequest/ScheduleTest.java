@@ -19,9 +19,9 @@ class ScheduleTest {
 
     @Test
     void equalsAndHashCode() {
-        Schedule s1 = new Schedule(LocalDate.of(2025,1,1), LocalTime.of(10,0));
-        Schedule s2 = new Schedule(LocalDate.of(2025,1,1), LocalTime.of(10,0));
-        Schedule s3 = new Schedule(LocalDate.of(2025,1,2), LocalTime.of(11,0));
+        Schedule s1 = new Schedule(LocalDate.of(2025, 1, 1), LocalTime.of(10, 0));
+        Schedule s2 = new Schedule(LocalDate.of(2025, 1, 1), LocalTime.of(10, 0));
+        Schedule s3 = new Schedule(LocalDate.of(2025, 1, 2), LocalTime.of(11, 0));
 
         assertEquals(s1, s2);
         assertEquals(s1.hashCode(), s2.hashCode());

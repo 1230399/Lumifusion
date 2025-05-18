@@ -1,7 +1,5 @@
 package domain.valueObjects;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -33,6 +31,7 @@ class DescriptionTest {
         assertEquals(d1.hashCode(), d2.hashCode());
         assertNotEquals(d1, d3);
     }
+
     @Test
     void toString_returnsText() {
         Description d = new Description("Hello");

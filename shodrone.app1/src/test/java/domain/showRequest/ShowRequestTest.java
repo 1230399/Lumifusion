@@ -2,7 +2,8 @@ package domain.showRequest;
 
 import domain.catalogue.Figure;
 import domain.costumer.Customer;
-import domain.valueObjects.*;
+import domain.valueObjects.Description;
+import domain.valueObjects.Duration;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

@@ -2,7 +2,8 @@ package domain.showRequest;
 
 import domain.catalogue.Figure;
 import domain.costumer.Customer;
-import domain.valueObjects.*;
+import domain.valueObjects.Description;
+import domain.valueObjects.Duration;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -37,7 +38,7 @@ public class ShowRequest {
     private Geolocation location;
 
     @OneToMany(
-            cascade = { CascadeType.MERGE },
+            cascade = {CascadeType.MERGE},
             orphanRemoval = false
     )
     @JoinColumn(name = "showrequest_id")
