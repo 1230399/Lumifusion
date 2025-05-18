@@ -36,7 +36,11 @@ public class ShowRequest {
     @Column(nullable = false)
     private Geolocation location;
 
-    @OneToMany
+    @OneToMany(
+            cascade = { CascadeType.MERGE },
+            orphanRemoval = false
+    )
+    @JoinColumn(name = "showrequest_id")
     private List<Figure> figures;
 
     @Column(nullable = false)

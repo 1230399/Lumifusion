@@ -277,7 +277,7 @@ public class CreateShowRequestGUI {
         boolean figureExclusive = figureExclusiveCheckBox.isSelected();
         boolean lifeTimeExclusive = lifetimeExclusivityCheckBox.isSelected();
         LocalDate exclusivityEndDate = null;
-        if (hasNewFigure && figureExclusive && lifeTimeExclusive) {
+        if (hasNewFigure && figureExclusive && !lifeTimeExclusive) {
             exclusivityEndDate = exclusivityEndDateField.getValue();
         }
         String newFigureDescription = null;
