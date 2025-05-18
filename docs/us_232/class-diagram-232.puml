@@ -1,83 +1,148 @@
+```puml
 @startuml
 skinparam defaultFontName "Segoe UI"
 skinparam defaultFontSize 18
 skinparam classAttributeIconSize 12
-hide circle
 skinparam linetype ortho
 skinparam padding 9
 skinparam ranksep 70
 skinparam nodesep 50
 
-skinparam package {
-    BackgroundColor #ADD8E6
-    BorderColor #ADD8E6
+' Domínio geral
+package domain <<Rectangle>> {
+    class Figure {
+        - internID: Long
+        - catalogCode: CatalogCode
+        - version: Version
+        - style: FigureStyle
+        - type: FigureType
+        - description: Description
+        - duration: Duration
+        - dslCode: DSLCode
+        - dslVersion: DSLVersion
+        - category: List<Category>
+        - status: Status
+        + getInternID(): Long
+        + getCatalogCode(): CatalogCode
+        + getVersion(): Version
+        + getStyle(): FigureStyle
+        + getType(): FigureType
+        + getDescription(): Description
+        + getDuration(): Duration
+        + getDslCode(): DSLCode
+        + getDslVersion(): DSLVersion
+        + getCategory(): List<Category>
+        + getStatus(): Status
+    }
+
+    class Category {
+        - internID: Long
+        - designation: Designation
+        + isActive(): boolean
+        + disableCategory(): void
+        + enableCategory(): void
+        + getDesignation(): Designation
+    }
+
+    class CatalogCode {
+        - ccode: String
+        + validate(): boolean
+    }
+
+    class Version {
+        - valueVersion: String
+    }
+
+    class FigureStyle {
+        DYNAMIC
+        STATIC
+        CLASSIC
+    }
+
+    class FigureType {
+        PUBLIC
+        EXCLUSIVE
+    }
+
+    class Description {
+        - text: String
+    }
+
+    class Duration {
+        - minutes: int
+    }
+
+    class DSLCode {
+        - code: String
+    }
+
+    class DSLVersion {
+        - version: String
+    }
+
+    class Status {
+        ACTIVATED
+        DEACTIVATED
+    }
 }
 
-' Agrupamento Catalogue
-package _Catalogue_ <<Rectangle>> {
-    entity Figure <<Entity>> <<Root>> {
-        +getCatalogCode(): CatalogCode
-        +getVersion(): Version
-        +getStyle(): FigureStyle
-        +getType(): FigureType
-        +getDescription(): Description
-        +getDuration(): Duration
-        +getDSLCode(): DSL_Code
-        +getDSLVersion(): DSL_Version
-        +isPublic(): boolean
-        +isExclusive(): boolean
-        +getCostumer(): Costumer
+' US 232 - Pesquisar figuras
+@startuml
+package "US 232" <<Rectangle>> {
+    package UI {
+        class FiguresGUI {
+            + searchBarAction(event: ActionEvent): void
+            - normalize(text: String): String
+        }
     }
 
-    entity FigureStyle <<Entity>> {
-    }
-    entity Dynamic {
-    }
-    entity Static {
-    }
-    entity FigureType <<Entity>> {
-    }
-    entity Exclusive {
-    }
-    entity Public {
-    }
-    entity CatalogCode <<Value object>> {
-    }
-    entity Version <<Value object>> {
-    }
-    entity DSL_Version <<Value object>> {
-        +getId(): ID
+    package Controller {
+        class FigureCatalogueController {
+            + searchFigure(category: Category, keyword: String): List<FigureDTO>
+        }
     }
 
-    entity DSL_Code <<Value object>> {
+    package DTO {
+        class FigureDTO {
+            + internID: Long
+            + catalogCode: String
+            + version: String
+            + style: String
+            + type: String
+            + description: String
+            + duration: double
+            + dslCode: String
+            + dslVersion: String
+            + category: List<CategoryDTO>
+            + status: String
+        }
+
+        class CategoryDTO {
+            + internID: Long
+            + designation: String
+            + active: boolean
+        }
     }
 
-    entity DSL_Validator <<Service>> {
-        +validateCode(DSL_Code dsl): boolean
-        +validateVersion(DSL_Version v): boolean
+    package repository {
+        class FigureRepository {
+            + findAll(): List<Figure>
+        }
+
+        class CategoryRepository {
+            + findById(id: Long): Category
+            + findAll(): List<Category>
+        }
     }
 
-    entity ID <<Value object>> {
-    }
-    entity Description <<Value object>> {
-    }
+    FiguresGUI --> FigureCatalogueController
+    FigureCatalogueController --> FigureDTO
+    FigureCatalogueController --> FigureRepository
+    FigureCatalogueController --> CategoryRepository
+    FigureDTO --> CategoryDTO
+    FigureRepository --> Figure
+    CategoryRepository --> Category
+    Figure --> Category
 }
-'createFigure()
-
-Figure --> DSL_Version
-Figure --> DSL_Code
-Figure --> "1" Duration
-Figure --> FigureStyle
-Figure --> Description
-Figure --> CatalogCode
-Figure --> Version
-Figure --> FigureType
-
-' Outras relações de Figure
-DSL_Code <-- DSL_Validator
-DSL_Version --> ID
-FigureStyle --> Dynamic
-FigureStyle --> Static
-FigureType --> Exclusive
-FigureType --> Public
 @enduml
+```

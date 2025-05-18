@@ -1,6 +1,6 @@
 @startuml
 actor ShowDesigner
-participant AddFigureUI
+participant AddFigureGUI
 participant FigureCatalogController
 participant FigureCatalogService
 participant DSL_Validator

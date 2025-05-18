@@ -1,0 +1,71 @@
+@startuml
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 12
+hide circle
+skinparam linetype ortho
+skinparam padding 9
+skinparam ranksep 70
+skinparam nodesep 50
+
+skinparam package {
+    BackgroundColor #ADD8E6
+    BorderColor #ADD8E6
+}
+
+package _Catalogue_ <<Rectangle>> {
+    entity Figure <<Entity>> <<Root>> {
+    }
+    entity FigureStyle <<Entity>> {
+    }
+    entity Dynamic {
+    }
+    entity Static {
+    }
+    entity FigureType <<Entity>> {
+    }
+    entity Exclusive {
+    }
+    entity Public {
+    }
+    entity CatalogCode <<Value object>> {
+    }
+    entity Version <<Value object>> {
+    }
+    entity DSL_Version <<Value object>> {
+        +getId(): ID
+    }
+
+    entity DSL_Code <<Value object>> {
+    }
+
+    entity DSL_Validator <<Service>> {
+        +validateCode(DSL_Code dsl): boolean
+        +validateVersion(DSL_Version v): boolean
+    }
+
+    entity ID <<Value object>> {
+    }
+    entity Description <<Value object>> {
+    }
+}
+
+' Relações externas ligadas a _Catalogue_
+Figure --> DSL_Version
+Figure --> DSL_Code
+Figure --> "1" Duration
+Figure --> FigureStyle
+Figure --> Description
+Figure --> CatalogCode
+Figure --> Version
+Figure --> FigureType
+Figure --> "1..*" Category
+
+DSL_Code <-- DSL_Validator
+DSL_Version --> ID
+FigureStyle <-- Dynamic
+FigureStyle <-- Static
+FigureType <-- Exclusive
+FigureType <-- Public
+
+@enduml

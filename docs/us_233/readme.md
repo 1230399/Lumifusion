@@ -70,6 +70,8 @@ Adding a figure to the catalogue requires capturing several key pieces of inform
     - Figure code must be unique within the system
     - DSL code must be valid according to the current DSL specification (although validation can be deferred to US341)
 
+### 3.1 Use Case Diagram
+![use-233.svg](use-233.svg)
 ---
 
 ## 4. Design
@@ -77,7 +79,6 @@ Adding a figure to the catalogue requires capturing several key pieces of inform
 ### 4.1 Class Diagram
 
 ![class-diagram-233.svg](class-diagram-233.svg)
-
 ### 4.2 Sequence Diagram
 ![sequence-diagram-233.svg](sequence-diagram-233.svg)
 
@@ -90,22 +91,57 @@ Adding a figure to the catalogue requires capturing several key pieces of inform
 
 ### 4.4 Tests
 
-**Unit Tests:**
+Based on our test implementation, the following key tests validate the core functionality:
 
 ```java
 @Test
-void ensureFigureIsCreatedWithRequiredFields() {
+void shouldCreateFigureWithExclusiveType() {
+    Figure figure = new Figure(validCatalogCode, validVersion, validStyle, exclusiveType, 
+                              validDescription, validDuration, validDslCode, validDslVersion, categories);
     
+    assertEquals(exclusiveType, figure.getType());
+    assertEquals(Status.ACTIVATED, figure.getStatus());
+    assertEquals(validCatalogCode, figure.getCatalogCode());
+    assertEquals(validVersion, figure.getVersion());
+    assertEquals(validStyle, figure.getStyle());
 }
 
 @Test
-void ensureCustomerSpecificFigureIsNotPublic() {
-    
+void shouldCreateFigureWithPublicType() {
+    Figure figure = new Figure(validCatalogCode, validVersion, validStyle, publicType, 
+                              validDescription, validDuration, validDslCode, validDslVersion, categories);
+
+    assertEquals(publicType, figure.getType());
+    assertEquals(Status.ACTIVATED, figure.getStatus());
 }
 
 @Test
-void ensureDuplicateFigureCodeIsRejected() {
-    
+void shouldThrowExceptionForInvalidFigureType() {
+    FigureType invalidType = null;
+
+    IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> {
+        new Figure(validCatalogCode, validVersion, validStyle, invalidType, 
+                   validDescription, validDuration, validDslCode, validDslVersion, categories);
+    });
+
+    assertEquals("Figure requires customer or type EXCLUSIVE", thrown.getMessage());
+}
+
+@Test
+void shouldValidateCatalogCode() {
+    IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> {
+        new CatalogCode("INVALID");
+    });
+    assertEquals("Catalog code must follow the pattern XXX-1234", e.getMessage());
+}
+
+@Test
+void shouldValidateDSLCode() {
+    IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> new DSLCode(null));
+    assertEquals("DSL code cannot be null or empty", e1.getMessage());
+
+    IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> new DSLCode("  "));
+    assertEquals("DSL code cannot be null or empty", e2.getMessage());
 }
 ```
 

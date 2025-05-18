@@ -1,3 +1,58 @@
+
+' US 231 - Listar figuras públicas
+@startuml
+package "US 231" <<Rectangle>> {
+    package UI {
+        class FiguresGUI {
+            + refreshFigureTable(): void
+            + searchBarAction(event: ActionEvent): void
+        }
+    }
+
+    package Controller {
+        class FigureCatalogueController {
+            + getFigureCatalogue(): List<FigureDTO>
+        }
+    }
+
+    package DTO {
+        class FigureDTO {
+            + internID: Long
+            + catalogCode: String
+            + version: String
+            + style: String
+            + type: String
+            + description: String
+            + duration: double
+            + dslCode: String
+            + dslVersion: String
+            + category: List<CategoryDTO>
+            + status: String
+        }
+
+        class CategoryDTO {
+            + internID: Long
+            + designation: String
+            + active: boolean
+        }
+    }
+
+    package repository {
+        class FigureRepository {
+            + findAll(): List<Figure>
+        }
+    }
+
+    FiguresGUI --> FigureCatalogueController
+    FigureCatalogueController --> FigureDTO
+    FigureCatalogueController --> FigureRepository
+    FigureDTO --> CategoryDTO
+    FigureRepository --> Figure
+    Figure --> Category
+}
+@enduml
+```
+
 @startuml
 skinparam defaultFontName "Segoe UI"
 skinparam defaultFontSize 18
@@ -13,7 +68,6 @@ skinparam package {
     BorderColor #ADD8E6
 }
 
-' Pacote Catalogue
 package _Catalogue_ <<Rectangle>> {
     entity Figure <<Entity>> <<Root>> {
     }
@@ -36,34 +90,22 @@ package _Catalogue_ <<Rectangle>> {
     entity DSL_Version <<Value object>> {
         +getId(): ID
     }
+
     entity DSL_Code <<Value object>> {
     }
+
     entity DSL_Validator <<Service>> {
         +validateCode(DSL_Code dsl): boolean
         +validateVersion(DSL_Version v): boolean
     }
+
     entity ID <<Value object>> {
     }
     entity Description <<Value object>> {
     }
 }
 
-package FigureCategory <<Rectangle>> {
-    entity Category <<Entity>> <<Root>> {
-    }
-    entity Designation <<Value Object>> {
-    }
-    entity StatusCat <<Value Object>> {
-    }
-    entity ActiveCat {
-    }
-    entity InactiveCat {
-    }
-}
-
-' Relacionamentos do Catalogue
-Figure --> "1..*" Category
-
+' Relações externas ligadas a _Catalogue_
 Figure --> DSL_Version
 Figure --> DSL_Code
 Figure --> "1" Duration
@@ -81,9 +123,5 @@ FigureStyle <-- Static
 FigureType <-- Exclusive
 FigureType <-- Public
 
-Category --> Designation
-Category --> StatusCat
-ActiveCat --> StatusCat
-InactiveCat --> StatusCat
-
 @enduml
+

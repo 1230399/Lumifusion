@@ -1,6 +1,6 @@
 @startuml
 actor CRM_Collaborator
-participant SearchFiguresUI
+participant FiguresGUI
 participant FigureCatalogController
 participant FigureCatalogService
 participant FigureRepository

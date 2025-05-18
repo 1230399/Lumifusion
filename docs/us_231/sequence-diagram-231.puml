@@ -4,7 +4,7 @@ skinparam packageStyle rectangle
 skinparam shadowing false
 
 actor "CRM Collaborator" as USER
-participant ":UI" as UI
+participant ":FigureGUI" as UI
 participant ":Controller" as CTRL
 participant "repoManager\n:RepositoryManager" as REPOS
 participant "showRequestRepo:\nShowRequestRepository" as REQUEST_REPO

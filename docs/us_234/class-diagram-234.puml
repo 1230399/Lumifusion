@@ -2,102 +2,54 @@
 skinparam defaultFontName "Segoe UI"
 skinparam defaultFontSize 18
 skinparam classAttributeIconSize 12
-hide circle
 skinparam linetype ortho
 skinparam padding 9
 skinparam ranksep 70
 skinparam nodesep 50
 
-skinparam package {
-    BackgroundColor #ADD8E6
-    BorderColor #ADD8E6
-}
-
-' Agrupamento Catalogue
-package _Catalogue_ <<Rectangle>> {
-    entity Figure <<Entity>> <<Root>> {
-        +getCatalogCode(): CatalogCode
-        +getVersion(): Version
-        +getStyle(): FigureStyle
-        +getType(): FigureType
-        +getDescription(): Description
-        +getDuration(): Duration
-        +getDSLCode(): DSL_Code
-        +getDSLVersion(): DSL_Version
-        +isPublic(): boolean
-        +isExclusive(): boolean
-        +getCostumer(): Costumer
-    }
-
-    entity FigureStyle <<Entity>> {
-    }
-    entity Dynamic {
-    }
-    entity Static {
-    }
-    entity FigureType <<Entity>> {
-    }
-    entity Exclusive {
-    }
-    entity Public {
-    }
-    entity CatalogCode <<Value object>> {
-    }
-    entity Version <<Value object>> {
-    }
-    entity DSL_Version <<Value object>> {
-        +getId(): ID
-    }
-
-    entity DSL_Code <<Value object>> {
-    }
-
-    entity DSL_Validator <<Service>> {
-        +validateCode(DSL_Code dsl): boolean
-        +validateVersion(DSL_Version v): boolean
-    }
-
-    entity ID <<Value object>> {
-    }
-    entity Description <<Value object>> {
-    }
-}
-' Agrupamento ShowProposal
-package _ShowProposal_ <<Rectangle>> {
-    entity ShowProposal <<Entity>> <<Root>> {
-        +createProposal()
-        +simulate(): SimulationReport
-        +getSimulationReport(): SimulationReport
-        +getVideo(): Video
-        +getStatus(): StatusProposal
-        +getSchedule(): Schedule
-        +getNumberOfDrones(): NumberOfDrones
-        +getShowRequest(): ShowRequest
-    }
-    entity StatusProposal <<Entity>> {
+' General domain
+package domain <<Rectangle>> {
+    class Figure {
+        - internID: Long
+        - catalogCode: CatalogCode
+        - version: Version
+        - style: FigureStyle
+        - type: FigureType
+        - description: Description
+        - duration: Duration
+        - dslCode: DSLCode
+        - dslVersion: DSLVersion
+        - category: List<Category>
+        - status: Status
+        + getInternID(): Long
+        + decommissionFigure(): void
+        + activateFigure(): void
     }
 }
 
-ShowProposal --* Figure
+package controller <<Rectangle>> {
+    class FigureCatalogueController {
+        + decommissionFigure(figID: Long): boolean
+    }
+}
 
-'createFigure()
+package UI <<Rectangle>> {
+    class EditFigureGUI {
+        + handleDeleteAction(event: ActionEvent): void
+        + initialize(): void
+    }
+}
 
-Figure --> DSL_Version
-Figure --> DSL_Code
-Figure --> "1" Duration
-Figure --> FigureStyle
-Figure --> Description
-Figure --> CatalogCode
-Figure --> Version
-Figure --> FigureType
+package repository <<Rectangle>> {
+    class FigureRepository {
+        + findById(id: Long): Figure
+        + save(figure: Figure): void
+    }
+}
 
-' Outras relações de Figure
-DSL_Code <-- DSL_Validator
-DSL_Version --> ID
-FigureStyle --> Dynamic
-FigureStyle --> Static
-FigureType --> Exclusive
-FigureType --> Public
+' Relationships
+EditFigureGUI --> FigureCatalogueController : uses
+FigureCatalogueController --> FigureRepository : uses
+FigureRepository --> Figure : manages
 
-ShowProposal --> StatusProposal
 @enduml
