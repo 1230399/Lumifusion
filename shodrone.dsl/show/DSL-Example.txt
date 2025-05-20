@@ -1,10 +1,10 @@
 DSL version 2.2.1;
 
 Timeline {
-    execute Opening
-    pause(15)
-    execute CompanyLogo
-    execute End
+    execute Opening;
+    pause(15);
+    execute CompanyLogo;
+    execute End;
 }
 
 Fleet {
