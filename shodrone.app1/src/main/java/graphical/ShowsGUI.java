@@ -203,6 +203,9 @@ public class ShowsGUI implements Initializable {
     private Button searchProposal;
 
     @FXML
+    private Button createProposal;
+
+    @FXML
     private TableView<?> tableShowsProps;
 
     @FXML
@@ -239,6 +242,10 @@ public class ShowsGUI implements Initializable {
     void simulateProposalAction(ActionEvent event) {
         //AINDA NÃO FEITO
         ReportToPDF.generateReport("simulate-show-" + System.currentTimeMillis() + ".pdf");
+    }
+
+    @FXML
+    void createProposalAction(ActionEvent event) {
     }
 
     /*
