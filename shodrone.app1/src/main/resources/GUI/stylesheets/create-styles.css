@@ -84,3 +84,20 @@
 .choice-box:focused {
     -fx-border-color: rgba(29, 67, 132, 255);
 }
+
+.check-box {
+    -fx-background-color: white;
+}
+
+.check-box .box {
+    -fx-background-color: rgb(225, 225, 225);
+}
+
+.check-box:selected .box {
+    -fx-background-color: rgba(0, 114, 186, 1);
+}
+
+.check-box:selected .mark {
+    -fx-background-color: transparent;
+    -fx-shape: "";
+}

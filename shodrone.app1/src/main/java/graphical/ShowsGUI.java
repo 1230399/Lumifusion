@@ -182,12 +182,66 @@ public class ShowsGUI implements Initializable {
         loadShowRequests();
     }
 
+    /*
+    TO PROPOSAL...
+     */
+    @FXML
+    private TextField searchBarProposal;
 
     @FXML
-    void simulateAction(ActionEvent event) {
+    void searchBarProposalAction(ActionEvent event) {}
+
+    @FXML
+    void editProposalAction(ActionEvent event) {}
+
+    @FXML
+    private Button editProposal;
+
+    @FXML
+    private Button searchProposal;
+
+    @FXML
+    private TableView<?> tableShowsProps;
+
+    @FXML
+    private TableColumn<?, ?> idShowPropsColumn;
+
+    @FXML
+    private TableColumn<?, ?> customerShowPropsColumn;
+
+    @FXML
+    private TableColumn<?, ?> statusShowPropsColumn;
+
+    @FXML
+    private ListView<String> showPropsFiguresListView;
+
+    @FXML
+    private Label numberOfDronesLabelProps;
+
+    @FXML
+    private Label durationLabelProps;
+
+    @FXML
+    private Label locationLabelProps;
+
+    @FXML
+    private Label scheduleLabelProps;
+
+    @FXML
+    private Label videoLabelProps;
+
+    @FXML
+    private Label repLabelProps;
+
+    @FXML
+    void simulateProposalAction(ActionEvent event) {
         //AINDA NÃO FEITO
         ReportToPDF.generateReport("simulate-show-" + System.currentTimeMillis() + ".pdf");
     }
+
+    /*
+    UNDEFINED
+    */
 
     @FXML
     void logoutAction(ActionEvent event) {
