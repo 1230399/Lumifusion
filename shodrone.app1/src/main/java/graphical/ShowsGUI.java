@@ -189,10 +189,12 @@ public class ShowsGUI implements Initializable {
     private TextField searchBarProposal;
 
     @FXML
-    void searchBarProposalAction(ActionEvent event) {}
+    void searchBarProposalAction(ActionEvent event) {
+    }
 
     @FXML
-    void editProposalAction(ActionEvent event) {}
+    void editProposalAction(ActionEvent event) {
+    }
 
     @FXML
     private Button editProposal;
