@@ -152,6 +152,12 @@ package _Request_ <<Rectangle>> {
     }
     entity Longitude <<Value object>> {
     }
+    entity ShowRequestStatus <<Value object>> {
+    }
+    entity WithProposal {
+    }
+    entity WhitoutProposal {
+    }
 }
 
 ' Agrupamento ProposalTemplate
@@ -369,7 +375,9 @@ ShowRequest "1" <--- Schedule
 ShowRequest --> "1" Duration
 ShowRequest --> Geolocation
 ShowRequest --> "1..*" Figure
-
+ShowRequestStatus --> WithProposal
+ShowRequestStatus --> WhitoutProposal
+ShowRequest--> ShowRequestStatus
 ' createRequest()
 
 NumberOfDrones "1" <--- ShowRequest

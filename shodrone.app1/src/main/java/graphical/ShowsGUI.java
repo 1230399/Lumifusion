@@ -326,8 +326,12 @@ public class ShowsGUI implements Initializable {
         });
 
         tableShows.getSelectionModel().selectedItemProperty().addListener((obs, old, sel) -> {
-            edit.setDisable(sel == null);
-            if (sel != null) fillDetailLabels(sel);
+            if (sel != null) {
+                fillDetailLabels(sel);
+                edit.setDisable("WITH_PROPOSAL".equals(sel.status));
+            } else {
+                edit.setDisable(true);
+            }
         });
 
         loadShowRequests();

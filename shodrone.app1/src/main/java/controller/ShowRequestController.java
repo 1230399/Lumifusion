@@ -107,6 +107,11 @@ public class ShowRequestController {
                 return false;
             }
 
+            if (existing.getStatus() == Status.WITH_PROPOSAL) {
+                NotificationService.error("Cannot edit a Show Request with status 'WITH_PROPOSAL'.");
+                return false;
+            }
+
             existing.editNumberOfDrones(new NumberOfDrones(dto.numberOfDrones));
 
             existing.editDuration(Duration.fromMinutes((int) dto.duration));

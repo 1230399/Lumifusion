@@ -68,7 +68,7 @@ class ShowRequestTest {
         assertEquals(figures, request.getFigures());
         assertEquals(description, request.getDescription());
         assertFalse(request.isHasNewFigure());
-        assertEquals(Status.NOT_SIMULATED, request.getStatus());
+        assertEquals(Status.WITHOUT_PROPOSAL, request.getStatus());
     }
 
     @Test
@@ -201,8 +201,8 @@ class ShowRequestTest {
         request.editDescription(newDesc);
         assertEquals(newDesc, request.getDescription());
 
-        request.editStatus(Status.APPROVED);
-        assertEquals(Status.APPROVED, request.getStatus());
+        request.editStatus(Status.WITH_PROPOSAL);
+        assertEquals(Status.WITH_PROPOSAL, request.getStatus());
 
         request.setHasNewFigure(true);
         assertTrue(request.isHasNewFigure());
@@ -357,7 +357,7 @@ class ShowRequestTest {
         assertEquals(location, request.getLocation());
         assertEquals(figures, request.getFigures());
         assertEquals(description, request.getDescription());
-        assertEquals(Status.NOT_SIMULATED, request.getStatus());
+        assertEquals(Status.WITHOUT_PROPOSAL, request.getStatus());
         assertTrue(request.isHasNewFigure());
         assertTrue(request.getFigureExclusive());
         assertFalse(request.getLifetimeExclusivity());

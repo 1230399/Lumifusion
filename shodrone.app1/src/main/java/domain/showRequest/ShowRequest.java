@@ -141,7 +141,7 @@ public class ShowRequest {
         this.lifetimeExclusivity = lifetimeExclusivity;
         this.exclusivityEndDate = exclusivityEndDate;
         this.newFigureDescription = newFigureDescription;
-        this.status = Status.NOT_SIMULATED;
+        this.status = Status.WITHOUT_PROPOSAL;
     }
 
 
