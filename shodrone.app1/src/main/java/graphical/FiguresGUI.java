@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.text.Normalizer;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.stream.Collectors;
@@ -144,6 +145,10 @@ public class FiguresGUI implements Initializable {
         confirmationAlert.setTitle("Confirm Removal");
         confirmationAlert.setHeaderText(null);
         confirmationAlert.setContentText("Are you sure you want to remove the selected figure?");
+        confirmationAlert.getDialogPane().getStylesheets().add(
+                Objects.requireNonNull(NotificationService.class.getResource("/GUI/stylesheets/alert-styles.css")).toExternalForm()
+        );
+        confirmationAlert.getDialogPane().getStyleClass().add("alert-dialog");
         Optional<ButtonType> result = confirmationAlert.showAndWait();
 
         if (result.isPresent() && result.get() == ButtonType.OK) {
@@ -449,7 +454,10 @@ public class FiguresGUI implements Initializable {
     }
 
     private void clearDurationLabel() {
-        durationLabel.setText("No figure selected");
+        catalogueCodeLabel.setText("nod");
+        durationLabel.setText("nod");
+        versionLabel.setText("nod");
+        dslversionLabel.setText("nod");
     }
 
 

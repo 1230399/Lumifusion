@@ -13,6 +13,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 import repository.FigureRepository;
+import utils.NotificationService;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -32,8 +33,6 @@ public class EditShowRequestGUI {
     private TextField latitudeField;
     @FXML
     private TextField longitudeField;
-    @FXML
-    private ComboBox<Status> statusComboBox;
     @FXML
     private DatePicker dateField;
     @FXML
@@ -82,17 +81,6 @@ public class EditShowRequestGUI {
 
     @FXML
     private void initialize() {
-        // Popula statusComboBox a partir do enum Status
-        statusComboBox.getItems().setAll(Status.values());
-        statusComboBox.setCellFactory(cb -> new ListCell<>() {
-            @Override
-            protected void updateItem(Status item, boolean empty) {
-                super.updateItem(item, empty);
-                setText(empty || item == null ? null : item.name().replace('_', ' '));
-            }
-        });
-        statusComboBox.setButtonCell(statusComboBox.getCellFactory().call(null));
-
         // Initialize figure tables
         initializeFigureTables();
 
@@ -193,11 +181,7 @@ public class EditShowRequestGUI {
             updateShowRequestFromForm();
             boolean success = new ShowRequestController().updateShowRequest(currentShowRequest);
             if (success) {
-                Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Success");
-                alert.setHeaderText(null);
-                alert.setContentText("Show Request saved successfully!");
-                alert.showAndWait();
+                NotificationService.info("Show Request saved successfully!");
             }
             clearForm();
 
@@ -211,7 +195,7 @@ public class EditShowRequestGUI {
         currentShowRequest.numberOfDrones = Integer.parseInt(numberOfDronesField.getText().trim());
         currentShowRequest.duration = Double.parseDouble(durationField.getText().trim());
         currentShowRequest.location = "lat:" + latitudeField.getText().trim() + ", lon:" + longitudeField.getText().trim();
-        currentShowRequest.status = statusComboBox.getValue().name();
+        //currentShowRequest.status = statusComboBox.getValue().name();
 
         LocalDate date = dateField.getValue();
         LocalTime time = LocalTime.parse(timeField.getText().trim());
@@ -274,14 +258,6 @@ public class EditShowRequestGUI {
 
             latitudeField.setText(latitude);
             longitudeField.setText(longitude);
-        }
-
-        // Status
-        if (currentShowRequest.status != null) {
-            try {
-                statusComboBox.setValue(Status.valueOf(currentShowRequest.status));
-            } catch (IllegalArgumentException ignored) {
-            }
         }
 
         // Data e hora do agendamento
@@ -424,11 +400,7 @@ public class EditShowRequestGUI {
         }
 
         if (errors.length() > 0) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Validation Error");
-            alert.setHeaderText("Please correct the following errors:");
-            alert.setContentText(errors.toString());
-            alert.showAndWait();
+            NotificationService.error("Please correct the following errors: \n" + errors.toString());
             return false;
         }
         return true;
@@ -439,7 +411,6 @@ public class EditShowRequestGUI {
         durationField.clear();
         latitudeField.clear();
         longitudeField.clear();
-        statusComboBox.getSelectionModel().clearSelection();
         dateField.setValue(null);
         timeField.clear();
         descriptionText.clear();

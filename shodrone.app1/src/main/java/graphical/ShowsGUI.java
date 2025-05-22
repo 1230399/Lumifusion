@@ -169,11 +169,7 @@ public class ShowsGUI implements Initializable {
         ShowRequestDTO selectedShow = tableShows.getSelectionModel().getSelectedItem();
 
         if (selectedShow == null) {
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("No Selection");
-            alert.setHeaderText(null);
-            alert.setContentText("Please select a show request to edit.");
-            alert.showAndWait();
+            NotificationService.warning("Please select a show request to edit.");
             return;
         }
         EditShowRequestGUI.setShowRequestDTO(selectedShow);
@@ -246,6 +242,7 @@ public class ShowsGUI implements Initializable {
 
     @FXML
     void createProposalAction(ActionEvent event) {
+        //mudar o status do request para WITH_PROPOSAL automaticamente após criar a proposta
     }
 
     /*
@@ -375,6 +372,7 @@ public class ShowsGUI implements Initializable {
             throw new RuntimeException(e);
         }
         edit.setDisable(true);
+        createProposal.setDisable(true);
 
         showFiguresListView.setCellFactory(lv -> new ListCell<>() {
             @Override
@@ -392,6 +390,7 @@ public class ShowsGUI implements Initializable {
             if (sel != null) {
                 fillDetailLabels(sel);
                 edit.setDisable("WITH_PROPOSAL".equals(sel.status));
+                createProposal.setDisable("WITH_PROPOSAL".equals(sel.status));
             } else {
                 edit.setDisable(true);
             }
