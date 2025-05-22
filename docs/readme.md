@@ -6,12 +6,15 @@ Welcome to the central README for all the User Stories (US). This document serve
 
 ## Table of Contents
 
+### SPRINT 1
 - [User Story 101](./us_101/readme.md)
 - [User Story 102](./us_102/readme.md)
 - [User Story 103](./us_103/readme.md)
 - [User Story 104](./us_104/readme.md)
 - [User Story 105](./us_105/readme.md)
 - [User Story 110](./us_110/readme.md)
+
+### SPRINT 2
 - [User Story 210](./us_210/readme.md)
 - [User Story 211](./us_211/readme.md)
 - [User Story 212](./us_212/readme.md)
@@ -31,10 +34,9 @@ Welcome to the central README for all the User Stories (US). This document serve
 - [User Story 246](./us_246/readme.md)
 - [User Story 247](./us_247/readme.md)
 - [User Story 248](./us_248/readme.md)
-- [User Story 251](./us_251/readme.md)
-- [User Story 264](./us_264/readme.md)
-- [User Story 265](./us_265/readme.md)
 
-...
+### SPRINT 3
+- [User Story 312](./us_312/readme.md)
+
 
 ---
