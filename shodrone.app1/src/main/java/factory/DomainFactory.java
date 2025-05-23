@@ -366,7 +366,6 @@ public abstract class DomainFactory {
      * @param longitude            a longitude do local do espetáculo
      * @param description          a descrição geral do espetáculo
      * @param hasNewFigure         indica se há uma nova figura no espetáculo
-     * @param figureExclusive      indica se a nova figura tem exclusividade
      * @param newFigureDescription a descrição da nova figura, pode ser {@code null}
      * @param order                o número do pedido para gerar um identificador customizado
      * @return uma nova instância de {@link ShowRequest} ou {@code null} se ocorrer algum erro durante a criação
@@ -380,9 +379,6 @@ public abstract class DomainFactory {
                                                 List<Figure> figures,
                                                 String description,
                                                 boolean hasNewFigure,
-                                                boolean figureExclusive,
-                                                boolean lifeTimeExclusivity,
-                                                LocalDate exclusivityEndDate,
                                                 String newFigureDescription,
                                                 int order) {
 
@@ -393,15 +389,13 @@ public abstract class DomainFactory {
             Geolocation geolocationObj = new Geolocation(latitude, longitude);
             Description descriptionObj = new Description(description);
 
-            ExclusivityEndDate exclusEndDateObj = exclusivityEndDate != null ?
-                    new ExclusivityEndDate(exclusivityEndDate) : null;
             Description newDescriptionObj = newFigureDescription != null && !newFigureDescription.isBlank() ? new Description(newFigureDescription) : null;
 
             ShowRequestIdentifier i = ShowRequestIdentifier.generateCustomIdentifier(order, schedule.getYear());
 
             return new ShowRequest(
                     i, customer, numberOfDrone, durationObj, scheduleObj, geolocationObj, figures,
-                    descriptionObj, hasNewFigure, figureExclusive, lifeTimeExclusivity, exclusEndDateObj, newDescriptionObj
+                    descriptionObj, hasNewFigure, newDescriptionObj
             );
 
         } catch (Exception e) {

@@ -39,12 +39,7 @@ public class CreateShowRequestGUI {
     private TextField longitudeLabel;
     @FXML
     private CheckBox hasNewFigureCheckBox;
-    @FXML
-    private CheckBox figureExclusiveCheckBox;
-    @FXML
-    private CheckBox lifetimeExclusivityCheckBox;
-    @FXML
-    private DatePicker exclusivityEndDateField;
+
     @FXML
     private TextArea newFigureDescriptionField;
     @FXML
@@ -89,10 +84,7 @@ public class CreateShowRequestGUI {
     private Label descriptionLabelHelper;
     @FXML
     private Label newFigureLabelHelper;
-    @FXML
-    private Label ExclusivityLabelHelper;
-    @FXML
-    private Label lifetimeExclusivityLabelHelper;
+
     @FXML
     private Label newFigureDescriptionLabel;
 
@@ -128,10 +120,6 @@ public class CreateShowRequestGUI {
             }
         });
 
-        figureExclusiveCheckBox.setDisable(true);
-        lifetimeExclusivityCheckBox.setDisable(true);
-        exclusivityEndDateField.setDisable(true);
-
         codeAvailableColumn.setCellValueFactory(cd ->
                 new ReadOnlyStringWrapper(cd.getValue().catalogCode));
         descAvailableColumn.setCellValueFactory(cd ->
@@ -160,13 +148,6 @@ public class CreateShowRequestGUI {
             updateNewFigureFields();
         });
 
-        figureExclusiveCheckBox.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> {
-            updateExclusivityFields();
-        });
-
-        lifetimeExclusivityCheckBox.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> {
-            updateExclusivityFields();
-        });
     }
 
     private void setupTooltips() {
@@ -179,11 +160,7 @@ public class CreateShowRequestGUI {
         installTooltip(FigureSequenceLabelHelper, selectedFiguresTable, new Tooltip("Insert the sequence of the Figures for the Show\nTo select more than one Figure, hold down the CTRL key"));
         installTooltip(descriptionLabelHelper, descriptionText, new Tooltip("Insert a description for the Show"));
         installTooltip(newFigureLabelHelper, hasNewFigureCheckBox, new Tooltip("Do you want to request a new figure?"));
-        installTooltip(ExclusivityLabelHelper, lifetimeExclusivityCheckBox, new Tooltip("Do you want exclusive rights to this figure?\nThis means no other customer can use it"));
         installTooltip(newFigureDescriptionLabel, newFigureDescriptionField, new Tooltip("Please provide a detailed description of the new figure you want to request\nBe as specific as possible"));
-        installTooltip(lifetimeExclusivityLabelHelper, exclusivityEndDateField, new Tooltip("Do you want a lifetime exclusivity?"));
-
-
     }
 
     private void installTooltip(Label label, Control fallback, Tooltip tooltip) {
@@ -224,27 +201,7 @@ public class CreateShowRequestGUI {
 
     private void updateNewFigureFields() {
         boolean hasNewFigure = hasNewFigureCheckBox.isSelected();
-        figureExclusiveCheckBox.setDisable(!hasNewFigure);
-        updateExclusivityFields();
         newFigureDescriptionField.setDisable(!hasNewFigure);
-    }
-
-    private void updateExclusivityFields() {
-        boolean hasNewFigure = hasNewFigureCheckBox.isSelected();
-        boolean isExclusive = figureExclusiveCheckBox.isSelected();
-        boolean isLifetimeExclusive = lifetimeExclusivityCheckBox.isSelected();
-
-        // Gerenciar estado da checkbox de exclusividade vitalícia
-        lifetimeExclusivityCheckBox.setDisable(!hasNewFigure || !isExclusive);
-
-        // Gerenciar estado do campo data de fim de exclusividade
-        // Habilita a data de exclusividade APENAS se a exclusividade vitalícia NÃO estiver selecionada
-        exclusivityEndDateField.setDisable(!hasNewFigure || !isExclusive || isLifetimeExclusive);
-
-        // Opcional: se lifetimeExclusivityCheckBox foi selecionada, limpar a data para evitar inconsistência
-        if (isLifetimeExclusive) {
-            exclusivityEndDateField.setValue(null);
-        }
     }
 
 
@@ -274,12 +231,6 @@ public class CreateShowRequestGUI {
         String description = descriptionText.getText();
 
         boolean hasNewFigure = hasNewFigureCheckBox.isSelected();
-        boolean figureExclusive = figureExclusiveCheckBox.isSelected();
-        boolean lifeTimeExclusive = lifetimeExclusivityCheckBox.isSelected();
-        LocalDate exclusivityEndDate = null;
-        if (hasNewFigure && figureExclusive && !lifeTimeExclusive) {
-            exclusivityEndDate = exclusivityEndDateField.getValue();
-        }
         String newFigureDescription = null;
 
         if (hasNewFigure) {
@@ -297,9 +248,6 @@ public class CreateShowRequestGUI {
                 figures,
                 description,
                 hasNewFigure,
-                figureExclusive,
-                lifeTimeExclusive,
-                exclusivityEndDate,
                 newFigureDescription
         );
 
@@ -309,13 +257,11 @@ public class CreateShowRequestGUI {
     }
 
     private boolean validateAllInputs() {
-        // 1. Validar se cliente foi selecionado
         if (comboCustomer.getSelectionModel().getSelectedItem() == null) {
             NotificationService.error("Please select a client.");
             return false;
         }
 
-        // 2. Validar número de drones
         if (numberOfDronesLabel.getText().isEmpty()) {
             NotificationService.error("Please define the number of drones");
             return false;
@@ -400,25 +346,6 @@ public class CreateShowRequestGUI {
             if (newFigureDescriptionField.getText().trim().isEmpty()) {
                 NotificationService.error("Please provide a description for the new figure.");
                 return false;
-            }
-            if (figureExclusiveCheckBox.isSelected()) {
-                boolean isLifetimeExclusive = lifetimeExclusivityCheckBox.isSelected();
-
-                if (!isLifetimeExclusive) {
-                    if (exclusivityEndDateField.getValue() == null) {
-                        NotificationService.error("Please select an end date for exclusivity.");
-                        return false;
-                    }
-                    if (exclusivityEndDateField.getValue().isBefore(LocalDate.now())) {
-                        NotificationService.error("The exclusivity end date must be after the current date.");
-                        return false;
-                    }
-                } else {
-                    if (exclusivityEndDateField.getValue() != null) {
-                        NotificationService.error("Exclusivity end date must be empty if lifetime exclusivity is selected.");
-                        return false;
-                    }
-                }
             }
         }
         return true;

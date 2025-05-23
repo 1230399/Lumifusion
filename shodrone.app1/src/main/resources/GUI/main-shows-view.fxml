@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="1202.0" stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.ShowsGUI">
+<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="1202.0" stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.ShowsGUI">
     <top>
         <ToolBar orientation="HORIZONTAL" styleClass="toolbar">
             <items>
@@ -105,7 +104,7 @@
                                         <TableView fx:id="tableShows" prefHeight="616.0" prefWidth="616.0">
                                             <columns>
                                                 <TableColumn fx:id="idShowColumn" editable="false" minWidth="-Infinity" prefWidth="134.0" resizable="false" text="ID" />
-                                                <TableColumn fx:id="statusShowColumn" editable="false" minWidth="-Infinity" prefWidth="173.0" resizable="false" text="Status" />
+                                                <TableColumn fx:id="scheduleShowColumn" editable="false" minWidth="-Infinity" prefWidth="173.0" resizable="false" text="Schedule" />
                                                 <TableColumn fx:id="customerShowColumn" editable="false" minWidth="-Infinity" prefWidth="295.0" resizable="false" text="Customer" />
                                             </columns>
                                         </TableView>
@@ -141,7 +140,6 @@
                                                         <RowConstraints vgrow="SOMETIMES" />
                                                         <RowConstraints vgrow="SOMETIMES" />
                                                         <RowConstraints vgrow="SOMETIMES" />
-                                                        <RowConstraints vgrow="SOMETIMES" />
                                                     </rowConstraints>
                                                     <VBox.margin>
                                                         <Insets bottom="10.0" left="10.0" right="10.0" />
@@ -150,11 +148,9 @@
                                                         <Label text="Number of drones:" />
                                                         <Label text="Duration:" GridPane.rowIndex="1" />
                                                         <Label text="Location:" GridPane.rowIndex="2" />
-                                                        <Label text="Schedule:" GridPane.rowIndex="3" />
                                                         <Label fx:id="numberOfDronesLabel" text="nod" GridPane.columnIndex="1" />
                                                         <Label fx:id="durationLabel" text="nod" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                                         <Label fx:id="locationLabel" text="nod" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                                        <Label fx:id="scheduleLabel" text="nod" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                                                     </children>
                                                 </GridPane>
                                             </children>

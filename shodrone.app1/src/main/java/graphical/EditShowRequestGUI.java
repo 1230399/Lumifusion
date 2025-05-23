@@ -2,7 +2,6 @@ package graphical;
 
 import controller.FigureCatalogueController;
 import controller.ShowRequestController;
-import domain.showRequest.Status;
 import domainDTO.FigureDTO;
 import domainDTO.ShowRequestDTO;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -42,12 +41,6 @@ public class EditShowRequestGUI {
     @FXML
     private CheckBox hasNewFigureCheckBox;
     @FXML
-    private CheckBox figureExclusiveCheckBox;
-    @FXML
-    private CheckBox lifetimeExclusivityCheckBox;
-    @FXML
-    private DatePicker exclusivityEndDateField;
-    @FXML
     private TextArea newFigureDescriptionField;
 
     // Table for available figures
@@ -84,14 +77,15 @@ public class EditShowRequestGUI {
         // Initialize figure tables
         initializeFigureTables();
 
-        // Controla visibilidade dos campos de exclusividade
-        hasNewFigureCheckBox.selectedProperty().addListener((obs, o, n) -> updateExclusivityFieldsVisibility());
-        figureExclusiveCheckBox.selectedProperty().addListener((obs, o, n) -> updateExclusivityFieldsVisibility());
-        lifetimeExclusivityCheckBox.selectedProperty().addListener((obs, o, n) -> updateExclusivityFieldsVisibility());
-        updateExclusivityFieldsVisibility();
 
         // Load the show request data
         loadShowRequest();
+        hasNewFigureCheckBox.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> {
+            newFigureDescriptionField.setDisable(!isNowSelected); // ativa/desativa o campo
+            if (!isNowSelected) {
+                newFigureDescriptionField.clear(); // limpa o campo se for desmarcado
+            }
+        });
     }
 
     private void initializeFigureTables() {
@@ -204,9 +198,6 @@ public class EditShowRequestGUI {
 
         currentShowRequest.description = descriptionText.getText();
         currentShowRequest.hasNewFigure = hasNewFigureCheckBox.isSelected();
-        currentShowRequest.figureExclusive = figureExclusiveCheckBox.isSelected();
-        currentShowRequest.lifetimeExclusivity = lifetimeExclusivityCheckBox.isSelected();
-        currentShowRequest.exclusivityEndDate = exclusivityEndDateField.getValue();
         currentShowRequest.newFigureDescription = newFigureDescriptionField.getText();
 
         // Update selected figures
@@ -260,6 +251,7 @@ public class EditShowRequestGUI {
             longitudeField.setText(longitude);
         }
 
+
         // Data e hora do agendamento
         if (currentShowRequest.schedule != null && !currentShowRequest.schedule.isBlank()) {
             String sched = currentShowRequest.schedule.trim();
@@ -285,12 +277,12 @@ public class EditShowRequestGUI {
         // Demais campos
         descriptionText.setText(currentShowRequest.description != null ? currentShowRequest.description : "");
         hasNewFigureCheckBox.setSelected(currentShowRequest.hasNewFigure);
-        figureExclusiveCheckBox.setSelected(currentShowRequest.figureExclusive);
-        lifetimeExclusivityCheckBox.setSelected(currentShowRequest.lifetimeExclusivity);
-        exclusivityEndDateField.setValue(currentShowRequest.exclusivityEndDate);
-        newFigureDescriptionField.setText(currentShowRequest.newFigureDescription != null ? currentShowRequest.newFigureDescription : "");
+        if (hasNewFigureCheckBox.isSelected()) {
+            newFigureDescriptionField.setText(currentShowRequest.newFigureDescription != null ? currentShowRequest.newFigureDescription : "");
+        } else {
+            newFigureDescriptionField.setDisable(true);
+        }
 
-        updateExclusivityFieldsVisibility();
     }
 
     private void loadSelectedFigures() {
@@ -310,15 +302,6 @@ public class EditShowRequestGUI {
         }
     }
 
-    private void updateExclusivityFieldsVisibility() {
-        boolean hasNew = hasNewFigureCheckBox.isSelected();
-        figureExclusiveCheckBox.setDisable(!hasNew);
-        boolean figExcl = figureExclusiveCheckBox.isSelected();
-        lifetimeExclusivityCheckBox.setDisable(!hasNew || !figExcl);
-        boolean lifetimeSelected = lifetimeExclusivityCheckBox.isSelected();
-        exclusivityEndDateField.setDisable(!hasNew || !figExcl || lifetimeSelected);
-        newFigureDescriptionField.setDisable(!hasNew);
-    }
 
     private boolean validateForm() {
         StringBuilder errors = new StringBuilder();
@@ -394,10 +377,6 @@ public class EditShowRequestGUI {
             errors.append("- New figure description cannot be empty when new figure is selected\n");
         }
 
-        if (hasNewFigureCheckBox.isSelected() && figureExclusiveCheckBox.isSelected()
-                && !lifetimeExclusivityCheckBox.isSelected() && exclusivityEndDateField.getValue() == null) {
-            errors.append("- Exclusivity end date is required when exclusivity is enabled but not lifetime\n");
-        }
 
         if (errors.length() > 0) {
             NotificationService.error("Please correct the following errors: \n" + errors.toString());
@@ -415,13 +394,9 @@ public class EditShowRequestGUI {
         timeField.clear();
         descriptionText.clear();
         hasNewFigureCheckBox.setSelected(false);
-        figureExclusiveCheckBox.setSelected(false);
-        lifetimeExclusivityCheckBox.setSelected(false);
-        exclusivityEndDateField.setValue(null);
         newFigureDescriptionField.clear();
         availableFigures.clear();
         selectedFigures.clear();
         currentShowRequest = null;
-        updateExclusivityFieldsVisibility();
     }
 }

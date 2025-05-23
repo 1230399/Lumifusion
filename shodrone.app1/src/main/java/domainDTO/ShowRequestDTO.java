@@ -18,9 +18,6 @@ public class ShowRequestDTO {
     public String description;
     public String status;
     public boolean hasNewFigure;
-    public Boolean figureExclusive;
-    public Boolean lifetimeExclusivity;
-    public LocalDate exclusivityEndDate;
     public String newFigureDescription;
 
     public ShowRequestDTO() {
@@ -37,11 +34,7 @@ public class ShowRequestDTO {
      * @param schedule              schedule as a date-time string
      * @param location              location as "lat:..., lon:..."
      * @param description           description of the show
-     * @param status                current status
      * @param hasNewFigure          if a new figure is included
-     * @param figureExclusive       if the new figure is exclusive
-     * @param lifetimeExclusivity   if the exclusivity is lifetime
-     * @param exclusivityEndDate    exclusivity expiration date
      * @param newFigureDescription  description of the new figure
      */
     public ShowRequestDTO(Long id,
@@ -53,11 +46,7 @@ public class ShowRequestDTO {
                           String location,
                           List<String> figures,
                           String description,
-                          String status,
                           boolean hasNewFigure,
-                          Boolean figureExclusive,
-                          Boolean lifetimeExclusivity,
-                          LocalDate exclusivityEndDate,
                           String newFigureDescription) {
         this.id = id;
         this.showRequestIdentifier = showRequestIdentifier;
@@ -70,9 +59,6 @@ public class ShowRequestDTO {
         this.description = description;
         this.status = status;
         this.hasNewFigure = hasNewFigure;
-        this.figureExclusive = figureExclusive;
-        this.lifetimeExclusivity = lifetimeExclusivity;
-        this.exclusivityEndDate = exclusivityEndDate;
         this.newFigureDescription = newFigureDescription;
     }
 }

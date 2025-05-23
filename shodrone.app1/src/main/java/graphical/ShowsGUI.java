@@ -53,7 +53,7 @@ public class ShowsGUI implements Initializable {
     private TableColumn<ShowRequestDTO, String> customerShowColumn;
 
     @FXML
-    private TableColumn<ShowRequestDTO, String> statusShowColumn;
+    private TableColumn<ShowRequestDTO, String> scheduleShowColumn;
 
     @FXML
     private ListView<String> showFiguresListView;
@@ -61,8 +61,6 @@ public class ShowsGUI implements Initializable {
     @FXML
     private Label durationLabel;
 
-    @FXML
-    private Label scheduleLabel;
 
     @FXML
     private Label numberOfDronesLabel;
@@ -101,7 +99,7 @@ public class ShowsGUI implements Initializable {
             return new SimpleStringProperty(vatNumber);
         });
 
-        statusShowColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().status));
+        scheduleShowColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().schedule.toString()));
 
         tableShows.setItems(observableShows);
     }
@@ -109,7 +107,6 @@ public class ShowsGUI implements Initializable {
 
     private void fillDetailLabels(ShowRequestDTO show) {
         durationLabel.setText(show.duration + " min");
-        scheduleLabel.setText(show.schedule.toString());
         numberOfDronesLabel.setText(String.valueOf(show.numberOfDrones));
         locationLabel.setText(show.location.toString());
 
@@ -389,10 +386,11 @@ public class ShowsGUI implements Initializable {
         tableShows.getSelectionModel().selectedItemProperty().addListener((obs, old, sel) -> {
             if (sel != null) {
                 fillDetailLabels(sel);
-                edit.setDisable("WITH_PROPOSAL".equals(sel.status));
-                createProposal.setDisable("WITH_PROPOSAL".equals(sel.status));
+                edit.setDisable(false);
+                createProposal.setDisable(false);
             } else {
                 edit.setDisable(true);
+                createProposal.setDisable(true);
             }
         });
 

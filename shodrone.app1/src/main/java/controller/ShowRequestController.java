@@ -47,9 +47,6 @@ public class ShowRequestController {
      * @param longitude            Longitude of the show location.
      * @param description          Description of the show.
      * @param hasNewFigure         Whether the show includes a new figure.
-     * @param figureExclusive      Whether the figure is exclusive to the customer.
-     * @param lifeTimeExclusive    Whether the exclusivity lasts for a lifetime.
-     * @param exclusivityEndDate   Date when the exclusivity ends (if applicable).
      * @param newFigureDescription Description of the new figure (if applicable).
      * @return true if the show request was successfully registered; false otherwise.
      */
@@ -62,16 +59,13 @@ public class ShowRequestController {
                                        List<Figure> figures,
                                        String description,
                                        boolean hasNewFigure,
-                                       boolean figureExclusive,
-                                       boolean lifeTimeExclusive,
-                                       LocalDate exclusivityEndDate,
                                        String newFigureDescription) {
 
         try {
             Customer c = customerRepo.findById(cId);
             int order = showReqRepo.getNextOrderNumberForYear(schedule.getYear());
 
-            ShowRequest sR = DomainFactory.createShowRequest(c, numberOfDrones, duration, schedule, time, latitude, longitude, figures, description, hasNewFigure, figureExclusive, lifeTimeExclusive, exclusivityEndDate, newFigureDescription, order);
+            ShowRequest sR = DomainFactory.createShowRequest(c, numberOfDrones, duration, schedule, time, latitude, longitude, figures, description, hasNewFigure, newFigureDescription, order);
             showReqRepo.save(sR);
 
             return true;
@@ -107,10 +101,6 @@ public class ShowRequestController {
                 return false;
             }
 
-            if (existing.getStatus() == Status.WITH_PROPOSAL) {
-                NotificationService.error("Cannot edit a Show Request with status 'WITH_PROPOSAL'.");
-                return false;
-            }
 
             existing.editNumberOfDrones(new NumberOfDrones(dto.numberOfDrones));
 
@@ -126,20 +116,11 @@ public class ShowRequestController {
 
             existing.editDescription(new Description(dto.description));
 
-            existing.editStatus(Status.valueOf(dto.status));
 
             LocalDateTime dateTime = LocalDateTime.parse(dto.schedule, DateTimeFormatter.ISO_LOCAL_DATE_TIME);
             existing.editSchedule(new Schedule(dateTime.toLocalDate(), dateTime.toLocalTime()));
 
             existing.setHasNewFigure(dto.hasNewFigure);
-            existing.changeExclusivity(dto.figureExclusive != null && dto.figureExclusive);
-            existing.setLifetimeExclusivity(dto.lifetimeExclusivity != null && dto.lifetimeExclusivity);
-
-            if (dto.exclusivityEndDate != null) {
-                existing.changeExclusivityEndDate(new ExclusivityEndDate(dto.exclusivityEndDate));
-            } else {
-                existing.changeExclusivityEndDate(new ExclusivityEndDate());
-            }
 
             if (dto.newFigureDescription != null && !dto.newFigureDescription.isBlank()) {
                 existing.editNewFigureDescription(new Description(dto.newFigureDescription));
@@ -147,9 +128,7 @@ public class ShowRequestController {
                 existing.editNewFigureDescription(null);
             }
 
-            // Update the figures with the new selection using FigureCatalogueController
             if (dto.figures != null) {
-                // Use FigureCatalogueController to get figures by codes
                 FigureCatalogueController figureCatalogueController = new FigureCatalogueController();
                 List<FigureDTO> updatedFiguresDto = figureCatalogueController.getFiguresByCode(dto.figures);
                 List<Figure> domainFigures = new ArrayList<>();
@@ -166,7 +145,6 @@ public class ShowRequestController {
 
         } catch (Exception e) {
             NotificationService.error("Error editing Show Request: " + e.getMessage());
-            //e.printStackTrace(); // For debugging
             return false;
         }
     }

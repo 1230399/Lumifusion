@@ -132,32 +132,14 @@
                        GridPane.rowIndex="8"/>
 
                 <!-- Nova Figura -->
-                <Label text="New Figure?" GridPane.columnIndex="0" GridPane.rowIndex="9"/>
+                <Label text="New Figures?" GridPane.columnIndex="0" GridPane.rowIndex="9"/>
                 <CheckBox fx:id="hasNewFigureCheckBox" GridPane.columnIndex="1" GridPane.rowIndex="9"/>
 
                 <Label fx:id="newFigureLabelHelper" styleClass="info-icon" text="?" GridPane.columnIndex="2"
                        GridPane.rowIndex="9"/>
 
-                <Label text="Exclusive?" GridPane.columnIndex="0" GridPane.rowIndex="10"/>
-                <CheckBox fx:id="figureExclusiveCheckBox" GridPane.columnIndex="1" GridPane.rowIndex="10"/>
-
-                <Label fx:id="ExclusivityLabelHelper" styleClass="info-icon" text="?" GridPane.columnIndex="2"
-                       GridPane.rowIndex="10"/>
-
-                <!-- Nova opção: Exclusividade Vitalícia -->
-                <Label text="Lifetime Exclusivity?" GridPane.columnIndex="0" GridPane.rowIndex="11"/>
-                <CheckBox fx:id="lifetimeExclusivityCheckBox" GridPane.columnIndex="1" GridPane.rowIndex="11"/>
-
-                <Label fx:id="lifetimeExclusivityLabelHelper" styleClass="info-icon" text="?" GridPane.columnIndex="2"
-                       GridPane.rowIndex="11"/>
-
-                <!-- Campo para data fim de exclusividade (quando vitalícia) -->
-                <Label text="Exclusivity End Date:" GridPane.columnIndex="0" GridPane.rowIndex="12"/>
-                <DatePicker fx:id="exclusivityEndDateField" GridPane.columnIndex="1" GridPane.rowIndex="12"/>
-
-
-                <Label text="Description Of New Figure:" GridPane.columnIndex="0" GridPane.rowIndex="13"/>
-                <TextArea fx:id="newFigureDescriptionField" prefRowCount="3" promptText="Describe the figure"
+                <Label text="Description Of New Figures:" GridPane.columnIndex="0" GridPane.rowIndex="13"/>
+                <TextArea fx:id="newFigureDescriptionField" prefRowCount="3" promptText="Describe the figures"
                           GridPane.columnIndex="1" GridPane.rowIndex="13"/>
 
                 <Label fx:id="newFigureDescriptionLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"

@@ -252,9 +252,6 @@ public abstract class BootstrapData {
                 birthdayFigures,
                 "Show de aniversário com drones coloridos",
                 true,               // hasNewFigure
-                false,              // figureExclusive
-                false,              // lifetimeExclusivity
-                null,               // exclusivityEndDate
                 "Formação em formato de bolo de aniversário com velas"
         );
 
@@ -272,9 +269,6 @@ public abstract class BootstrapData {
                 graduationFigures,
                 "Show de formatura para Universidade de Lisboa",
                 false,              // hasNewFigure
-                false,              // figureExclusive
-                false,              // lifetimeExclusivity
-                null,               // exclusivityEndDate
                 null                // newFigureDescription
         );
 
@@ -292,9 +286,6 @@ public abstract class BootstrapData {
                 regularFigures,
                 "Lançamento de produto com drones luminosos",
                 true,               // hasNewFigure
-                true,               // figureExclusive
-                false,              // lifetimeExclusivity
-                LocalDate.of(2026, 3, 10), // exclusivityEndDate
                 "Logo da empresa Alpha em 3D com efeitos de transição"
         );
 
@@ -312,9 +303,6 @@ public abstract class BootstrapData {
                 regularFigures,
                 "Show para celebração de casamento na praia",
                 true,
-                false,
-                false,
-                null,
                 "Corações entrelaçados com efeito cascata de estrelas"
         );
 
@@ -332,9 +320,6 @@ public abstract class BootstrapData {
                 festivalFigures,
                 "Show para encerramento de festival de verão",
                 true,
-                true,
-                true,   // lifetimeExclusivity = true
-                null,   // exclusivityEndDate deve ser null
                 "Notas musicais animadas que se transformam em ondas sonoras"
         );
 
@@ -352,9 +337,6 @@ public abstract class BootstrapData {
                 festivalFigures,
                 "Inauguração do novo edifício da empresa",
                 false,
-                false,
-                false,
-                null,
                 null
         );
     }

@@ -38,10 +38,6 @@ public abstract class ShowRequestMapper {
                 ? sr.getNewFigureDescription().getText()
                 : null;
 
-        LocalDate exclEndDate = sr.getExclusivityEndDate() != null
-                ? sr.getExclusivityEndDate().getEndDate()
-                : null;
-
         VatNumber vat = sr.getCustomer().getVatNumber();
         String vatStr = vat != null ? vat.getVat() : null;
 
@@ -55,11 +51,7 @@ public abstract class ShowRequestMapper {
                 loc.toString(),
                 figDes,
                 desc,
-                sr.getStatus().toString(),
                 sr.isHasNewFigure(),
-                sr.getFigureExclusive(),
-                sr.getLifetimeExclusivity(),
-                exclEndDate,
                 newFigDesc
         );
     }
