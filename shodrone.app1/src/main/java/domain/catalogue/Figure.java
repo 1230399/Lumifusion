@@ -22,9 +22,6 @@ public class Figure {
     private Version version;
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
-    private FigureStyle style;
-    @Column(nullable = false)
-    @Enumerated(EnumType.STRING)
     private FigureType type;
     @Column(nullable = false)
     private Description description;
@@ -46,7 +43,6 @@ public class Figure {
      *
      * @param catalogCode the catalog code
      * @param version     the version
-     * @param style       the figure style
      * @param type        the figure type
      * @param description the description
      * @param duration    the duration
@@ -55,11 +51,10 @@ public class Figure {
      * @param category    the list of categories
      * @throws IllegalArgumentException if type/customer combination is invalid
      */
-    public Figure(CatalogCode catalogCode, Version version, FigureStyle style, FigureType type, Description description, Duration duration, DSLCode dslCode, DSLVersion dslVersion, List<Category> category) {
+    public Figure(CatalogCode catalogCode, Version version, FigureType type, Description description, Duration duration, DSLCode dslCode, DSLVersion dslVersion, List<Category> category) {
         if (type == FigureType.EXCLUSIVE) {
             this.catalogCode = catalogCode;
             this.version = version;
-            this.style = style;
             this.type = type;
             this.description = description;
             this.duration = duration;
@@ -71,7 +66,6 @@ public class Figure {
         } else if (type == FigureType.PUBLIC) {
             this.catalogCode = catalogCode;
             this.version = version;
-            this.style = style;
             this.type = type;
             this.description = description;
             this.duration = duration;
@@ -168,15 +162,6 @@ public class Figure {
     }
 
     /**
-     * Gets the figure style.
-     *
-     * @return the figure style
-     */
-    public FigureStyle getStyle() {
-        return style;
-    }
-
-    /**
      * Gets the version.
      *
      * @return the version
@@ -203,48 +188,32 @@ public class Figure {
         return internID;
     }
 
-    public void setInternID(Long internID) {
-        this.internID = internID;
-    }
-
-    public void setCatalogCode(CatalogCode catalogCode) {
-        this.catalogCode = catalogCode;
-    }
-
-    public void setVersion(Version version) {
+    public void changeVersion(Version version) {
         this.version = version;
     }
 
-    public void setStyle(FigureStyle style) {
-        this.style = style;
-    }
-
-    public void setType(FigureType type) {
+    public void changeType(FigureType type) {
         this.type = type;
     }
 
-    public void setDescription(Description description) {
+    public void changeDescription(Description description) {
         this.description = description;
     }
 
-    public void setDuration(Duration duration) {
+    public void changeDuration(Duration duration) {
         this.duration = duration;
     }
 
-    public void setDslCode(DSLCode dslCode) {
+    public void changeDSLCode(DSLCode dslCode) {
         this.dslCode = dslCode;
     }
 
-    public void setDslVersion(DSLVersion dslVersion) {
+    public void changeDSLVersion(DSLVersion dslVersion) {
         this.dslVersion = dslVersion;
     }
 
-    public void setCategory(List<Category> category) {
+    public void changeCategories(List<Category> category) {
         this.category = category;
-    }
-
-    public void setStatus(Status status) {
-        this.status = status;
     }
 }
 

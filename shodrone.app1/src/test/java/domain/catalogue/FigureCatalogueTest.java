@@ -17,7 +17,6 @@ class FigureCatalogueTest {
 
     private CatalogCode validCatalogCode;
     private Version validVersion;
-    private FigureStyle validStyle;
     private FigureType exclusiveType;
     private FigureType publicType;
     private Description validDescription;
@@ -30,7 +29,6 @@ class FigureCatalogueTest {
     void setUp() {
         validCatalogCode = new CatalogCode("FG-1234ABCD");
         validVersion = new Version("v1.0");
-        validStyle = FigureStyle.CLASSIC;
         exclusiveType = FigureType.EXCLUSIVE;
         publicType = FigureType.PUBLIC;
         validDescription = new Description("Descrição válida");
@@ -42,13 +40,12 @@ class FigureCatalogueTest {
 
     @Test
     void shouldCreateFigureWithExclusiveType() {
-        Figure figure = new Figure(validCatalogCode, validVersion, validStyle, exclusiveType, validDescription, validDuration, validDslCode, validDslVersion, categories);
+        Figure figure = new Figure(validCatalogCode, validVersion, exclusiveType, validDescription, validDuration, validDslCode, validDslVersion, categories);
 
         assertEquals(exclusiveType, figure.getType());
         assertEquals(Status.ACTIVATED, figure.getStatus());
         assertEquals(validCatalogCode, figure.getCatalogCode());
         assertEquals(validVersion, figure.getVersion());
-        assertEquals(validStyle, figure.getStyle());
         assertEquals(validDescription, figure.getDescription());
         assertEquals(validDuration, figure.getDuration());
         assertEquals(validDslCode, figure.getDslCode());
@@ -58,7 +55,7 @@ class FigureCatalogueTest {
 
     @Test
     void shouldCreateFigureWithPublicType() {
-        Figure figure = new Figure(validCatalogCode, validVersion, validStyle, publicType, validDescription, validDuration, validDslCode, validDslVersion, categories);
+        Figure figure = new Figure(validCatalogCode, validVersion, publicType, validDescription, validDuration, validDslCode, validDslVersion, categories);
 
         assertEquals(publicType, figure.getType());
         assertEquals(Status.ACTIVATED, figure.getStatus());
@@ -70,7 +67,7 @@ class FigureCatalogueTest {
         FigureType invalidType = null;
 
         IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> {
-            new Figure(validCatalogCode, validVersion, validStyle, invalidType, validDescription, validDuration, validDslCode, validDslVersion, categories);
+            new Figure(validCatalogCode, validVersion, invalidType, validDescription, validDuration, validDslCode, validDslVersion, categories);
         });
 
         assertEquals("Figure requires customer or type EXCLUSIVE", thrown.getMessage());
@@ -78,61 +75,12 @@ class FigureCatalogueTest {
 
     @Test
     void shouldDecommissionFigure() {
-        Figure figure = new Figure(validCatalogCode, validVersion, validStyle, exclusiveType, validDescription, validDuration, validDslCode, validDslVersion, categories);
+        Figure figure = new Figure(validCatalogCode, validVersion, exclusiveType, validDescription, validDuration, validDslCode, validDslVersion, categories);
         assertEquals(Status.ACTIVATED, figure.getStatus());
 
         figure.decommissionFigure();
         assertEquals(Status.DEACTIVATED, figure.getStatus());
     }
-
-    @Test
-    void testSettersAndGetters() {
-        Figure figure = new Figure(validCatalogCode, validVersion, validStyle, exclusiveType, validDescription, validDuration, validDslCode, validDslVersion, categories);
-
-        CatalogCode newCatalogCode = new CatalogCode("FG-8765WXYZ");
-        figure.setCatalogCode(newCatalogCode);
-        assertEquals(newCatalogCode, figure.getCatalogCode());
-
-        Version newVersion = new Version("v2.0");
-        figure.setVersion(newVersion);
-        assertEquals(newVersion, figure.getVersion());
-
-        FigureStyle newStyle = FigureStyle.DYNAMIC;
-        figure.setStyle(newStyle);
-        assertEquals(newStyle, figure.getStyle());
-
-        FigureType newType = FigureType.PUBLIC;
-        figure.setType(newType);
-        assertEquals(newType, figure.getType());
-
-        Description newDescription = new Description("Nova descrição");
-        figure.setDescription(newDescription);
-        assertEquals(newDescription, figure.getDescription());
-
-        Duration newDuration = new Duration(300);
-        figure.setDuration(newDuration);
-        assertEquals(newDuration, figure.getDuration());
-
-        DSLCode newDslCode = new DSLCode("DSL-999");
-        figure.setDslCode(newDslCode);
-        assertEquals(newDslCode, figure.getDslCode());
-
-        DSLVersion newDslVersion = new DSLVersion("2.0");
-        figure.setDslVersion(newDslVersion);
-        assertEquals(newDslVersion, figure.getDslVersion());
-
-        List<Category> newCategories = Collections.singletonList(new Category(new Designation("New Category")));
-        figure.setCategory(newCategories);
-        assertEquals(newCategories, figure.getCategory());
-
-        figure.setStatus(Status.DEACTIVATED);
-        assertEquals(Status.DEACTIVATED, figure.getStatus());
-
-        Long newInternID = 123L;
-        figure.setInternID(newInternID);
-        assertEquals(newInternID, figure.getInternID());
-    }
-
     // Testes para os Value Objects CatalogCode, DSLCode, Version com seus construtores e validações
     @Test
     void shouldCreateValidCatalogCode() {

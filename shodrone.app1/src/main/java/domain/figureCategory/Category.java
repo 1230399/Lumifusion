@@ -52,7 +52,7 @@ public class Category {
      *
      * @param designation the new designation
      */
-    public void setDesignation(Designation designation) {
+    public void changeDesignation(Designation designation) {
         this.designation = designation;
     }
 

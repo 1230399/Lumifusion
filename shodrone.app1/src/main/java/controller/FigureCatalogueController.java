@@ -36,7 +36,6 @@ public class FigureCatalogueController {
      * Adds a new figure to the catalogue.
      *
      * @param strVersion     the version
-     * @param figureStyle    the style of the figure
      * @param figureType     the type of the figure
      * @param strDescription the description
      * @param IntDuration    the duration in seconds
@@ -45,7 +44,7 @@ public class FigureCatalogueController {
      * @param listCategory   the list of categories
      * @return true if created successfully, false otherwise
      */
-    public boolean createFigure(String strVersion, FigureStyle figureStyle, FigureType figureType, String strDescription, int IntDuration, String strDslCode, String strDslVersion, List<CategoryDTO> listCategory) {
+    public boolean createFigure(String strVersion, FigureType figureType, String strDescription, int IntDuration, String strDslCode, String strDslVersion, List<CategoryDTO> listCategory) {
         try {
             List<Category> listCategory1 = new ArrayList<>();
             for (CategoryDTO categoryDTO : listCategory) {
@@ -55,7 +54,7 @@ public class FigureCatalogueController {
             long figureCount = figureRepository.findAll().size();
             String strCatalogCode = String.format("FG-%08d", figureCount + 1);
 
-            Figure figure = DomainFactory.createFigure(strCatalogCode, strVersion, figureStyle, figureType, strDescription, IntDuration, strDslCode, strDslVersion, listCategory1);
+            Figure figure = DomainFactory.createFigure(strCatalogCode, strVersion, figureType, strDescription, IntDuration, strDslCode, strDslVersion, listCategory1);
             if (figure == null) return false;
             figureRepository.save(figure);
             return true;
@@ -208,7 +207,6 @@ public class FigureCatalogueController {
      *
      * @param idString        the ID of the figure to update
      * @param strVersion      the updated version
-     * @param strStyle        the updated style as a string
      * @param strType         the updated type as a string
      * @param strDescription  the updated description
      * @param strDuration     the updated duration as a string
@@ -217,7 +215,7 @@ public class FigureCatalogueController {
      * @param listCategoryIDs the updated list of category IDs as strings
      * @return true if the update was successful, false otherwise
      */
-    public boolean updateFigure(Long idString, String strVersion, String strStyle, String strType, String strDescription, String strDuration, String strDslCode, String strDslVersion, List<String> listCategoryIDs) {
+    public boolean updateFigure(Long idString, String strVersion, String strType, String strDescription, String strDuration, String strDslCode, String strDslVersion, List<String> listCategoryIDs) {
         try {
             // Parse the ID and find the existing figure
             Figure existingFigure = figureRepository.findById(idString);
@@ -227,8 +225,6 @@ public class FigureCatalogueController {
                 return false;
             }
 
-            // Convert style and type from strings to enums
-            FigureStyle figureStyle = FigureStyle.valueOf(strStyle.toUpperCase());
             FigureType figureType = FigureType.valueOf(strType.toUpperCase());
 
             // Convert duration from string to integer
@@ -247,14 +243,13 @@ public class FigureCatalogueController {
             }
 
             // Update the fields of the existing figure
-            existingFigure.setVersion(new Version(strVersion));
-            existingFigure.setStyle(figureStyle);
-            existingFigure.setType(figureType);
-            existingFigure.setDescription(new Description(strDescription));
-            existingFigure.setDuration(new Duration((int) intDuration));
-            existingFigure.setDslCode(new DSLCode(strDslCode));
-            existingFigure.setDslVersion(new DSLVersion(strDslVersion));
-            existingFigure.setCategory(categories);
+            existingFigure.changeVersion(new Version(strVersion));
+            existingFigure.changeType(figureType);
+            existingFigure.changeDescription(new Description(strDescription));
+            existingFigure.changeDuration(new Duration((int) intDuration));
+            existingFigure.changeDSLCode(new DSLCode(strDslCode));
+            existingFigure.changeDSLVersion(new DSLVersion(strDslVersion));
+            existingFigure.changeCategories(categories);
 
             // Save the updated figure back to the repository
             figureRepository.save(existingFigure);

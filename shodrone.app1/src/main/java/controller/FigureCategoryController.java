@@ -148,7 +148,7 @@ public class FigureCategoryController {
         Category r = figureCategoryRepository.findById(internID);
         if (r != null) {
             try {
-                r.setDesignation(new Designation(newDesignation));
+                r.changeDesignation(new Designation(newDesignation));
                 figureCategoryRepository.save(r);
                 return true;
             } catch (Exception e) {

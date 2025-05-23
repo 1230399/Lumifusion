@@ -32,7 +32,6 @@ public class NumberOfDrones {
         this.nod = nod;
     }
 
-
     @Override
     public String toString() {
         return String.valueOf(nod);

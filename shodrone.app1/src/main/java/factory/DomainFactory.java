@@ -316,7 +316,6 @@ public abstract class DomainFactory {
      *
      * @param strCatalogCode the catalog code
      * @param strVersion     the version
-     * @param figureStyle    the style
      * @param figureType     the type
      * @param strDescription the description
      * @param IntDuration    the duration in seconds
@@ -325,7 +324,7 @@ public abstract class DomainFactory {
      * @param listCategory   the list of categories
      * @return the Figure or null if error
      */
-    public static Figure createFigure(String strCatalogCode, String strVersion, FigureStyle figureStyle, FigureType figureType, String strDescription, int IntDuration, String strDslCode, String strDslVersion, List<Category> listCategory) {
+    public static Figure createFigure(String strCatalogCode, String strVersion, FigureType figureType, String strDescription, int IntDuration, String strDslCode, String strDslVersion, List<Category> listCategory) {
         try {
             CatalogCode catalogCode = new CatalogCode(strCatalogCode);
             Version version = new Version(strVersion);
@@ -333,7 +332,7 @@ public abstract class DomainFactory {
             Duration duration = new Duration(IntDuration);
             DSLCode dslCode = new DSLCode(strDslCode);
             DSLVersion dslVersion = new DSLVersion(strDslVersion);
-            return new Figure(catalogCode, version, figureStyle, figureType, description, duration, dslCode, dslVersion, listCategory);
+            return new Figure(catalogCode, version, figureType, description, duration, dslCode, dslVersion, listCategory);
         } catch (Exception e) {
             NotificationService.error("Error creating figure: " + e.getMessage());
             return null;

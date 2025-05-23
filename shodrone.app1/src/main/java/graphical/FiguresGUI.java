@@ -67,9 +67,6 @@ public class FiguresGUI implements Initializable {
     private Label durationLabel;
 
     @FXML
-    private Label creatorEmailLabel;
-
-    @FXML
     private TableColumn<CategoryDTO, String> categoryDesignationColumn;
 
     @FXML
@@ -407,7 +404,7 @@ public class FiguresGUI implements Initializable {
                         .collect(Collectors.joining(", "));
                 return new SimpleStringProperty(joinedCategories);
             });
-            styleColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().style));
+            styleColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().status));
             typeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().type));
 
             refreshFigureTable();
@@ -437,13 +434,11 @@ public class FiguresGUI implements Initializable {
             String duration = (Double) figure.duration != null ? String.format("%.2f", figure.duration) : "No information found";
             String version = figure.version != null ? figure.version : "No information found";
             String dslVersion = figure.dslVersion != null ? figure.dslVersion : "No information found";
-            String status = figure.status != null ? figure.status : "No information found";
 
             catalogueCodeLabel.setText(catalogueCode);
             durationLabel.setText(duration);
             versionLabel.setText(version);
             dslversionLabel.setText(dslVersion);
-            creatorEmailLabel.setText(status);
         } else {
             // Limpar ou mostrar mensagem padrão
             catalogueCodeLabel.setText("");
@@ -492,7 +487,6 @@ public class FiguresGUI implements Initializable {
                     String normalizedCode = normalize(figure.catalogCode != null ? figure.catalogCode : "");
                     String normalizedDescription = normalize(figure.description != null ? figure.description : "");
                     String normalizedType = normalize(figure.type != null ? figure.type : "");
-                    String normalizedStyle = normalize(figure.style != null ? figure.style : "");
                     String normalizedCategories = figure.category.stream()
                             .map(category -> normalize(category.designation))
                             .collect(Collectors.joining(", "));
@@ -501,7 +495,6 @@ public class FiguresGUI implements Initializable {
                     return normalizedCode.contains(normalizedKeyword)
                             || normalizedDescription.contains(normalizedKeyword)
                             || normalizedType.contains(normalizedKeyword)
-                            || normalizedStyle.contains(normalizedKeyword)
                             || normalizedCategories.contains(normalizedKeyword);
                 })
                 .collect(Collectors.toList());

@@ -1,7 +1,6 @@
 package repository.interfaces;
 
 import domain.catalogue.Figure;
-import domain.catalogue.FigureStyle;
 import domain.catalogue.FigureType;
 import domain.figureCategory.Category;
 
@@ -42,14 +41,6 @@ public interface FigureRepository {
      * @return list of figures of the given type
      */
     List<Figure> findByType(FigureType type);
-
-    /**
-     * Finds figures by style.
-     *
-     * @param style the figure style
-     * @return list of figures of the given style
-     */
-    List<Figure> findByStyle(FigureStyle style);
 
     /**
      * Finds figures by customer ID.

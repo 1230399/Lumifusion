@@ -2,7 +2,6 @@ package hello;
 
 import controller.*;
 import domain.catalogue.Figure;
-import domain.catalogue.FigureStyle;
 import domain.catalogue.FigureType;
 import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
@@ -447,7 +446,6 @@ public abstract class BootstrapData {
         // Figura EXCLUSIVE (com cliente)
         catalogueController.createFigure(
                 "1",
-                FigureStyle.CLASSIC,
                 FigureType.EXCLUSIVE,
                 "Graduation photo of the class of 2025.",
                 45,
@@ -458,7 +456,6 @@ public abstract class BootstrapData {
         // Figura PUBLIC (sem cliente)
         catalogueController.createFigure(
                 "1",
-                FigureStyle.DYNAMIC,
                 FigureType.PUBLIC,
                 "Panoramic view of mountain ranges at sunrise.",
                 30,
@@ -468,7 +465,6 @@ public abstract class BootstrapData {
 
         catalogueController.createFigure(
                 "1", // id do cliente que cria a figura, ou "1" se for default
-                FigureStyle.DYNAMIC,
                 FigureType.PUBLIC,
                 "Colorful fireworks display during a birthday celebration.",
                 25,
@@ -478,7 +474,6 @@ public abstract class BootstrapData {
 
         catalogueController.createFigure(
                 "1",
-                FigureStyle.CLASSIC,
                 FigureType.PUBLIC,
                 "Aerial shot of a famous landmark from the travel series.",
                 35,
@@ -488,7 +483,6 @@ public abstract class BootstrapData {
 
         catalogueController.createFigure(
                 "1",
-                FigureStyle.STATIC,
                 FigureType.PUBLIC,
                 "Sunset over a serene lake with reflections of trees.",
                 40,
@@ -498,7 +492,6 @@ public abstract class BootstrapData {
 
         catalogueController.createFigure(
                 "1",
-                FigureStyle.DYNAMIC,
                 FigureType.PUBLIC,
                 "Exciting drone formation replicating a soccer ball in motion.",
                 50,
@@ -511,7 +504,6 @@ public abstract class BootstrapData {
 
             catalogueController.createFigure(
                     "2",
-                    FigureStyle.STATIC,
                     FigureType.EXCLUSIVE,
                     "Group birthday celebration with balloons and cake.",
                     60,

@@ -35,11 +35,11 @@ class CategoryTest {
     }
 
     @Test
-    void testSetDesignationUpdatesValue() {
+    void testChangeDesignationUpdatesValue() {
         Category category = new Category(new Designation("Old"));
         Designation newDesignation = new Designation("New");
 
-        category.setDesignation(newDesignation);
+        category.changeDesignation(newDesignation);
 
         assertEquals(newDesignation, category.getDesignation());
     }
@@ -92,7 +92,7 @@ class CategoryTest {
     void testChangingDesignationDoesNotAffectStatus() {
         Category category = new Category(new Designation("Original"));
         category.disableCategory();
-        category.setDesignation(new Designation("Updated"));
+        category.changeDesignation(new Designation("Updated"));
         assertEquals(Status.INACTIVE, category.isActive(), "Status should remain unchanged");
         assertEquals("Updated", category.getDesignation().getDesignation());
     }
@@ -100,7 +100,7 @@ class CategoryTest {
     @Test
     void testToStringReflectsUpdatedDesignationAndStatus() {
         Category category = new Category(new Designation("Miniature"));
-        category.setDesignation(new Designation("Collectible"));
+        category.changeDesignation(new Designation("Collectible"));
         category.disableCategory();
         String toString = category.toString();
         assertTrue(toString.contains("Collectible"));
@@ -110,7 +110,7 @@ class CategoryTest {
     @Test
     void testDesignationCannotBeNullInSetter() {
         Category category = new Category(new Designation("Test"));
-        assertThrows(IllegalArgumentException.class, () -> category.setDesignation(new Designation(null)));
+        assertThrows(IllegalArgumentException.class, () -> category.changeDesignation(new Designation(null)));
     }
 
     @Test
@@ -119,10 +119,10 @@ class CategoryTest {
     }
 
     @Test
-    void testSetDesignationWithSameValueStillWorks() {
+    void testChangeDesignationWithSameValueStillWorks() {
         Designation d = new Designation("Same");
         Category category = new Category(d);
-        category.setDesignation(new Designation("Same"));
+        category.changeDesignation(new Designation("Same"));
         assertEquals("Same", category.getDesignation().getDesignation());
     }
 }

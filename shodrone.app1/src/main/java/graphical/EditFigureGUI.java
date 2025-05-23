@@ -2,7 +2,6 @@ package graphical;
 
 import controller.FigureCatalogueController;
 import controller.FigureCategoryController;
-import domain.catalogue.FigureStyle;
 import domain.catalogue.FigureType;
 import domainDTO.CategoryDTO;
 import domainDTO.FigureDTO;
@@ -21,9 +20,6 @@ public class EditFigureGUI {
 
     @FXML
     private TextField dslVersionLabel;
-
-    @FXML
-    private ComboBox<FigureStyle> styleComboBox;
 
     @FXML
     private ComboBox<FigureType> typeComboBox;
@@ -51,7 +47,6 @@ public class EditFigureGUI {
     @FXML
     private void initialize() {
         // Populate ComboBoxes with enums
-        styleComboBox.setItems(FXCollections.observableArrayList(FigureStyle.values()));
         typeComboBox.setItems(FXCollections.observableArrayList(FigureType.values()));
 
         // Populate ListView with category data
@@ -83,7 +78,6 @@ public class EditFigureGUI {
         dslCodeLabel.setText(figure.dslCode);
         versionField.setText(figure.version);
         descriptionLabel.setText(figure.description);
-        styleComboBox.setValue(FigureStyle.valueOf(figure.style));
         typeComboBox.setValue(FigureType.valueOf(figure.type));
         durationLabel.setText(String.valueOf(figure.duration));
 
@@ -116,7 +110,6 @@ public class EditFigureGUI {
             // Collect values from fields
             Long idString = figure.internID;
             String strVersion = versionField.getText();
-            String strStyle = styleComboBox.getValue().name();
             String strType = typeComboBox.getValue().name();
             String strDescription = descriptionLabel.getText();
             String strDuration = durationLabel.getText();
@@ -133,7 +126,6 @@ public class EditFigureGUI {
             boolean success = catalogueController.updateFigure(
                     idString,
                     strVersion,
-                    strStyle,
                     strType,
                     strDescription,
                     strDuration,

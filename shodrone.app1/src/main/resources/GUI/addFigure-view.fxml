@@ -1,101 +1,81 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<BorderPane prefHeight="628.0" prefWidth="417.0" styleClass="root" stylesheets="@stylesheets/create-styles.css"
-            xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="graphical.AddFigureGUI">
+
+<BorderPane prefHeight="628.0" prefWidth="417.0" styleClass="root" stylesheets="@stylesheets/create-styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.AddFigureGUI">
 
 
     <center>
         <GridPane alignment="CENTER" hgap="10" prefHeight="749.0" prefWidth="417.0" vgap="10">
             <padding>
-                <Insets bottom="20" left="20" right="20" top="20"/>
+                <Insets bottom="20" left="20" right="20" top="20" />
             </padding>
             <children>
 
                 <!-- Customer Info -->
-                <Label text="Version:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                <TextField fx:id="versionField" promptText="Version" styleClass="text-field-custom"
-                           GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Version:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="versionField" promptText="Version" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-                <Label text="Style:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                <ComboBox fx:id="styleComboBox" promptText="Select Style" GridPane.columnIndex="1"
-                          GridPane.rowIndex="1"/>
+                <Label text="Type:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
 
-                <Label text="Type:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <Label text="Description:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
 
-                <Label text="Description:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <Label text="Categories:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
 
-                <Label text="Categories:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <Label text="DSL Code:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <TextField fx:id="dslCodeLabel" promptText="DSL Code" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
-                <Label text="DSL Code:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
-                <TextField fx:id="dslCodeLabel" promptText="DSL Code" styleClass="text-field-custom"
-                           GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                <Label text="DSL Version:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                <TextField fx:id="dslVersionLabel" promptText="DSL Version" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="5" />
 
-                <Label text="DSL Version:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
-                <TextField fx:id="dslVersionLabel" promptText="DSL Version" styleClass="text-field-custom"
-                           GridPane.columnIndex="1" GridPane.rowIndex="6"/>
-
-                <Label text="Duration:" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
-                <TextField fx:id="durationLabel" promptText="Duration" styleClass="text-field-custom"
-                           GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+                <Label text="Duration:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                <TextField fx:id="durationLabel" promptText="Duration" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="6" />
 
                 <!-- Buttons -->
-                <HBox alignment="CENTER_RIGHT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="11">
+                <HBox alignment="CENTER_RIGHT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="10">
                     <children>
-                        <Button onAction="#handleCancelAction" styleClass="button-custom" text="Cancel"/>
-                        <Button onAction="#handleSaveAction" styleClass="button-custom" text="Save"/>
+                        <Button onAction="#handleCancelAction" styleClass="button-custom" text="Cancel" />
+                        <Button onAction="#handleSaveAction" styleClass="button-custom" text="Save" />
                     </children>
                 </HBox>
 
 
-                <ListView fx:id="categoriesListView" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
-                <Label fx:id="versionLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
-                       GridPane.rowIndex="0"/>
-                <Label fx:id="styleLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
-                       GridPane.rowIndex="1"/>
-                <Label fx:id="typeLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
-                       GridPane.rowIndex="2"/>
-                <Label fx:id="descriptionLabelHelp" styleClass="info-icon" text="?" GridPane.columnIndex="2"
-                       GridPane.rowIndex="3"/>
-                <Label fx:id="categoryLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
-                       GridPane.rowIndex="4"/>
-                <Label fx:id="dslCodeLabelHelper" styleClass="info-icon" text="?" GridPane.columnIndex="2"
-                       GridPane.rowIndex="5"/>
-                <Label fx:id="dslVersionLabelHelper" styleClass="info-icon" text="?" GridPane.columnIndex="2"
-                       GridPane.rowIndex="6"/>
-                <Label fx:id="durationLabelHelper" styleClass="info-icon" text="?" GridPane.columnIndex="2"
-                       GridPane.rowIndex="7"/>
+                <ListView fx:id="categoriesListView" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <Label fx:id="versionLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <Label fx:id="typeLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                <Label fx:id="descriptionLabelHelp" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                <Label fx:id="categoryLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                <Label fx:id="dslCodeLabelHelper" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+                <Label fx:id="dslVersionLabelHelper" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="5" />
+                <Label fx:id="durationLabelHelper" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="6" />
 
 
-                <ComboBox fx:id="typeComboBox" promptText="Select Type" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
-                <TextArea fx:id="descriptionLabel" promptText="Description" GridPane.columnIndex="1"
-                          GridPane.rowIndex="3"/>
+                <ComboBox fx:id="typeComboBox" promptText="Select Type" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <TextArea fx:id="descriptionLabel" promptText="Description" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
             </children>
 
 
             <columnConstraints>
-                <ColumnConstraints halignment="RIGHT" minWidth="100.0"/>
-                <ColumnConstraints hgrow="ALWAYS" minWidth="250.0"/>
-                <ColumnConstraints/>
+                <ColumnConstraints halignment="RIGHT" minWidth="100.0" />
+                <ColumnConstraints hgrow="ALWAYS" minWidth="250.0" />
+                <ColumnConstraints />
             </columnConstraints>
             <rowConstraints>
-                <RowConstraints/>
-                <RowConstraints/>
-                <RowConstraints/>
-                <RowConstraints/>
-                <RowConstraints/>
-                <RowConstraints/>
-                <RowConstraints/>
-                <RowConstraints/>
-                <RowConstraints/>
-                <RowConstraints/>
-                <RowConstraints/>
-                <RowConstraints/>
-                <RowConstraints/>
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
             </rowConstraints>
         </GridPane>
     </center>

@@ -2,7 +2,6 @@ package graphical;
 
 import controller.FigureCatalogueController;
 import controller.FigureCategoryController;
-import domain.catalogue.FigureStyle;
 import domain.catalogue.FigureType;
 import domainDTO.CategoryDTO;
 import javafx.collections.FXCollections;
@@ -19,9 +18,6 @@ public class AddFigureGUI {
 
     @FXML
     private TextField dslVersionLabel;
-
-    @FXML
-    private ComboBox<FigureStyle> styleComboBox;
 
     @FXML
     private ComboBox<FigureType> typeComboBox;
@@ -64,7 +60,6 @@ public class AddFigureGUI {
 
     @FXML
     private void initialize() {
-        styleComboBox.setItems(FXCollections.observableArrayList(FigureStyle.values()));
         typeComboBox.setItems(FXCollections.observableArrayList(FigureType.values()));
         setupTooltips();
 
@@ -92,7 +87,6 @@ public class AddFigureGUI {
 
     private void setupTooltips() {
         installTooltip(versionLabel, versionField, new Tooltip("Insert the version of the figure"));
-        installTooltip(styleLabel, styleComboBox, new Tooltip("Select the figure style from the available options"));
         installTooltip(typeLabel, typeComboBox, new Tooltip("Select the figure type from the available options"));
         installTooltip(descriptionLabelHelp, descriptionLabel, new Tooltip("Insert the description of the figure"));
         installTooltip(categoryLabel, categoriesListView, new Tooltip("Select the category of the figure\nYou can select multiple categories by pressing Ctrl + clicking"));
@@ -129,14 +123,13 @@ public class AddFigureGUI {
             String strDslCode = dslCodeLabel.getText();
             String strVersion = versionField.getText();
             String strDescription = descriptionLabel.getText();
-            FigureStyle figureStyle = styleComboBox.getValue();
             FigureType figureType = typeComboBox.getValue();
             List<CategoryDTO> selectedCategories = categoriesListView.getSelectionModel().getSelectedItems();
             int duration = Integer.parseInt(durationLabel.getText());
 
             // Validação básica
             if (strDslVersion.isBlank() || strDslCode.isBlank() || strVersion.isBlank() || strDescription.isBlank()
-                    || figureStyle == null || figureType == null || selectedCategories.isEmpty()) {
+                    || figureType == null || selectedCategories.isEmpty()) {
                 NotificationService.error("All fields must be filled.");
                 return;
             }
@@ -144,7 +137,7 @@ public class AddFigureGUI {
             // Chama o controlador para salvar a figura
             FigureCatalogueController controller = new FigureCatalogueController();
             boolean success = controller.createFigure(
-                    strVersion, figureStyle, figureType, strDescription, duration, strDslCode, strVersion, selectedCategories);
+                    strVersion, figureType, strDescription, duration, strDslCode, strVersion, selectedCategories);
 
             if (success) {
                 NotificationService.info("Figure created successfully.");

@@ -1,7 +1,6 @@
 package repository;
 
 import domain.catalogue.Figure;
-import domain.catalogue.FigureStyle;
 import domain.catalogue.FigureType;
 import domain.figureCategory.Category;
 import jakarta.persistence.EntityManager;
@@ -139,20 +138,6 @@ public class FigureRepository implements Repository<Figure, Long>, repository.in
         TypedQuery<Figure> query = entityManager.createQuery(
                 "SELECT f FROM Figure f WHERE f.type = :type", Figure.class);
         query.setParameter("type", type);
-        return query.getResultList();
-    }
-
-    /**
-     * Finds figures by style.
-     *
-     * @param style the figure style
-     * @return list of figures of the given style
-     */
-    @Override
-    public List<Figure> findByStyle(FigureStyle style) {
-        TypedQuery<Figure> query = entityManager.createQuery(
-                "SELECT f FROM Figure f WHERE f.style = :style", Figure.class);
-        query.setParameter("style", style);
         return query.getResultList();
     }
 
