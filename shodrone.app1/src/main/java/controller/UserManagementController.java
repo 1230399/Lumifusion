@@ -123,7 +123,7 @@ public class UserManagementController {
                 b = false;
             }
 
-            user.setEmail(new Email(newEmail, b));
+            user.changeEmail(new Email(newEmail, b));
             userRepository.update(user);
             return true;
         }
@@ -145,7 +145,7 @@ public class UserManagementController {
                 throw new IllegalArgumentException("Cannot disable the last active administrator");
             }
 
-            user.setPhoneNumber(new PhoneNumber(newPhone));
+            user.changePhoneNumber(new PhoneNumber(newPhone));
             userRepository.update(user);
             return true;
         }
@@ -155,7 +155,7 @@ public class UserManagementController {
     private int countActiveAdmins() {
         int count = 0;
         for (User user : userRepository.findAll()) {
-            if (user.isEnabled() && user.hasRole(Role.ADMIN)) {
+            if (user.isActive() && user.hasRole(Role.ADMIN)) {
                 count++;
             }
         }

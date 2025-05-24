@@ -11,18 +11,11 @@ import java.util.Objects;
 @Embeddable
 public class Email {
     @Column
-    private final String email;
+    private  String email;
     @Column
-    private final String domain;
+    private  String domain;
     private static final String COMPANY_DOMAIN = "shodrone.com";
 
-    /**
-     * Protected constructor for JPA.
-     */
-    protected Email() {
-        this.email = null;
-        this.domain = null;
-    }
 
     /**
      * Constructs an Email with validation and optional domain check.
@@ -46,6 +39,14 @@ public class Email {
 
         this.email = email;
         this.domain = extractedDomain;
+    }
+
+        /**
+     * Protected constructor for JPA.
+     */
+    protected Email() {
+        this.email = null;
+        this.domain = null;
     }
 
     /**

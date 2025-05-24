@@ -120,15 +120,12 @@ public class User {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
 
     public Email getEmail() {
         return email;
     }
 
-    public void setEmail(Email email) {
+    public void changeEmail(Email email) {
         this.email = email;
     }
 
@@ -136,40 +133,29 @@ public class User {
         return password;
     }
 
-    public void setPassword(Password password) {
-        this.password = password;
-    }
 
     public Name getName() {
         return name;
     }
 
-    public void setName(Name name) {
-        this.name = name;
-    }
 
     public PhoneNumber getPhoneNumber() {
         return phoneNumber;
     }
 
-    public void setPhoneNumber(PhoneNumber phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
 
     public Set<Role> getRoles() {
         return roles;
     }
 
-    public void setRoles(Set<Role> roles) {
-        this.roles = roles;
-    }
 
     public boolean isEnabled() {
         return enabled;
     }
 
-    public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
+
+        public void changePhoneNumber(PhoneNumber phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 
     @Override
@@ -184,5 +170,6 @@ public class User {
     public int hashCode() {
         return email.hashCode();
     }
+
 
 }

@@ -20,7 +20,6 @@ public class RemovalReasonTest {
         RemovalReason removalReason = new RemovalReason();
 
         assertNotNull(removalReason);
-        assertTrue(removalReason instanceof RemovalReason);
     }
 
     @Test

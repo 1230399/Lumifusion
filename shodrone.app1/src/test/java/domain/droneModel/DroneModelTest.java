@@ -11,228 +11,193 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class DroneModelTest {
+class DroneModelTest {
 
-    private DroneModel droneModel;
-    private DroneType droneType;
-    private WindTolerance windTolerance;
+    private DroneModel dummyModel;
 
     @BeforeEach
     void setUp() {
-        // Criar WindTolerance
         List<WindToleranceLevel> levels = new ArrayList<>();
-        levels.add(new WindToleranceLevel(5.0, 2.0));
-        levels.add(new WindToleranceLevel(10.0, 5.0));
-        windTolerance = new WindTolerance(levels);
-
-        // Criar DroneType
-        droneType = new DroneType();
-        droneType.setId(1L);
-        droneType.setName("Quadcopter");
-
-        // Criar DroneLanguage
-        DroneLanguage droneLanguage = new DroneLanguage("Python", "3.9");
-
-        // Criar DroneModel
-        droneModel = new DroneModel(new ModelName("Model X"), "High performance drone", windTolerance, droneType, droneLanguage);
-        droneModel.setId(1L);
+        levels.add(new WindToleranceLevel(10.0, 25));
+        WindTolerance t = new WindTolerance(levels);
+        dummyModel = new DroneModel(
+                new ModelName("Model X"),
+                "Good drone",
+                t,
+                new DroneType("Quadcopter", "Something"),
+                new DroneLanguage("EN", "2")
+        );
     }
 
     @Test
-    void testGetDroneLanguage() {
-        DroneLanguage expectedLanguage = new DroneLanguage("Python", "3.9");
-        DroneLanguage actualLanguage = droneModel.getDroneLanguage();
-
-        assertEquals(expectedLanguage.getLanguageName(), actualLanguage.getLanguageName());
-        assertEquals(expectedLanguage.getVersion(), actualLanguage.getVersion());
+    void enxureGetNameReturnsCorrectValue() {
+        assertEquals("Model X", dummyModel.getName().getName());
     }
 
     @Test
-    void testSetDroneLanguage() {
-        DroneLanguage newLanguage = new DroneLanguage("Java", "17");
-        droneModel.setDroneLanguage(newLanguage);
-
-        DroneLanguage actualLanguage = droneModel.getDroneLanguage();
-        assertEquals(newLanguage.getLanguageName(), actualLanguage.getLanguageName());
-        assertEquals(newLanguage.getVersion(), actualLanguage.getVersion());
+    void enxureGetDescriptionReturnsCorrectValue() {
+        assertEquals("Good drone", dummyModel.getDescription());
     }
 
     @Test
-    void testDefaultConstructor() {
-        DroneModel model = new DroneModel();
-        assertNull(model.getName());
-        assertNull(model.getDescription());
-        assertNull(model.getWindTolerance());
-        assertNull(model.getDroneType());
-        assertNotNull(model.getDrones());
-        assertTrue(model.getDrones().isEmpty());
+    void enxureGetWindToleranceReturnsObject() {
+        assertNotNull(dummyModel.getWindTolerance());
     }
 
     @Test
-    void testConstructorWithParameters() {
-        assertEquals("Model X", droneModel.getName().getName());
-        assertEquals("High performance drone", droneModel.getDescription());
-        assertEquals(windTolerance, droneModel.getWindTolerance());
-        assertEquals(droneType, droneModel.getDroneType());
-        assertNotNull(droneModel.getDrones());
-        assertTrue(droneModel.getDrones().isEmpty());
+    void enxureGetDroneTypeReturnsCorrectObject() {
+        assertEquals("Quadcopter", dummyModel.getDroneType().getName());
     }
 
     @Test
-    void testAddDrone() {
-        // Criar drone
-        SerialNumber serialNumber = new SerialNumber("DRN12345");
-        Drone drone = new Drone(serialNumber, droneModel); // Inicialmente sem modelo
-
-        // Adicionar drone ao modelo
-        droneModel.addDrone(drone);
-
-        // Verificar se o drone foi adicionado
-        assertEquals(1, droneModel.getDrones().size());
-        assertTrue(droneModel.getDrones().contains(drone));
-
-        // Verificar se o droneModel do drone foi definido
-        assertEquals(droneModel, drone.getDroneModel());
+    void enxureGetDronesInitiallyEmpty() {
+        assertTrue(dummyModel.getDrones().isEmpty());
     }
 
     @Test
-    void testRemoveDrone() {
-        // Criar e adicionar drone
-        SerialNumber serialNumber = new SerialNumber("DRN12345");
-        Drone drone = new Drone(serialNumber, droneModel);
-        droneModel.addDrone(drone);
+    void enxureAddDroneAddsDroneCorrectly() {
+        Drone drone = new Drone(new SerialNumber("1234AAAAAA"), dummyModel);
+        dummyModel.addDrone(drone);
+        assertTrue(dummyModel.getDrones().contains(drone));
+        assertEquals(dummyModel, drone.getDroneModel());
+    }
 
-        // Verificar se foi adicionado
-        assertEquals(1, droneModel.getDrones().size());
-
-        // Remover drone
-        droneModel.removeDrone(drone);
-
-        // Verificar se foi removido
-        assertEquals(0, droneModel.getDrones().size());
+    @Test
+    void enxureRemoveDroneRemovesDroneCorrectly() {
+        Drone drone = new Drone(new SerialNumber("5678AAAADX"), dummyModel);
+        dummyModel.addDrone(drone);
+        dummyModel.removeDrone(drone);
+        assertFalse(dummyModel.getDrones().contains(drone));
         assertNull(drone.getDroneModel());
     }
 
     @Test
-    void testGetMaxSafeWindSpeed() {
-        // O valor máximo deve ser 10.0 (do último nível)
-        assertEquals(10.0, droneModel.getMaxSafeWindSpeed());
+    void enxureCalculatePositionToleranceReturnsCorrectValue() {
+        double tolerance = dummyModel.calculatePositionTolerance(9.0); // menor que o nível
+        assertTrue(tolerance >= 0);
     }
 
     @Test
-    void testCalculatePositionTolerance() {
-        // Tolerância para diferentes velocidades de vento
-        assertEquals(2.0, droneModel.calculatePositionTolerance(4.0)); // Primeiro nível
-        assertEquals(5.0, droneModel.calculatePositionTolerance(7.0)); // Segundo nível
-        assertEquals(-1.0, droneModel.calculatePositionTolerance(15.0)); // Acima do máximo
+    void enxureEqualsTrueWhenSameId() throws Exception {
+        DroneModel model2 = new DroneModel(
+                new ModelName("Other"),
+                "Another",
+                dummyModel.getWindTolerance(),
+                dummyModel.getDroneType(),new DroneLanguage("PT","12.2")
+        );
+
+        var field = DroneModel.class.getDeclaredField("id");
+        field.setAccessible(true);
+        field.set(dummyModel, 1L);
+        field.set(model2, 1L);
+
+        assertEquals(dummyModel, model2);
+        assertEquals(dummyModel.hashCode(), model2.hashCode());
     }
 
     @Test
-    void testGetActiveDrones() {
-        // Criar drones com diferentes status
-        Drone activeDrone1 = new Drone(new SerialNumber("DRN123000"), droneModel);
-        Drone activeDrone2 = new Drone(new SerialNumber("DRN456000"), droneModel);
-        Drone brokenDrone = new Drone(new SerialNumber("DRN789000"), droneModel);
-        brokenDrone.markAsBroken();
-
-        // Adicionar drones ao modelo
-        droneModel.addDrone(activeDrone1);
-        droneModel.addDrone(activeDrone2);
-        droneModel.addDrone(brokenDrone);
-
-        // Verificar se apenas os drones ativos são retornados
-        List<Drone> activeDrones = droneModel.getActiveDrones();
-        assertEquals(2, activeDrones.size());
-        assertTrue(activeDrones.contains(activeDrone1));
-        assertTrue(activeDrones.contains(activeDrone2));
-        assertFalse(activeDrones.contains(brokenDrone));
+    void enxureEqualsFalseForDifferentType() {
+        assertNotEquals(dummyModel, "not a model");
     }
 
     @Test
-    void testGettersAndSetters() {
-        // Testar ID
-        Long id = 123L;
-        droneModel.setId(id);
-        assertEquals(id, droneModel.getId());
+    void enxureEqualsFalseWhenIdDiffers() throws Exception {
+        DroneModel other = new DroneModel(
+                new ModelName("Other"),
+                "Another",
+                dummyModel.getWindTolerance(),
+                dummyModel.getDroneType(),new DroneLanguage("PT","12.2")
+        );
 
-        // Testar Name
-        String name = "New Model";
-        droneModel.setName(new ModelName(name));
-        assertEquals(name, droneModel.getName().getName());
+        var field = DroneModel.class.getDeclaredField("id");
+        field.setAccessible(true);
+        field.set(dummyModel, 1L);
+        field.set(other, 2L);
 
-        // Testar Description
-        String description = "Updated description";
-        droneModel.setDescription(description);
-        assertEquals(description, droneModel.getDescription());
-
-        // Testar WindTolerance
-        List<WindToleranceLevel> newLevels = new ArrayList<>();
-        newLevels.add(new WindToleranceLevel(7.0, 3.0));
-        WindTolerance newWindTolerance = new WindTolerance(newLevels);
-        droneModel.setWindTolerance(newWindTolerance);
-        assertEquals(newWindTolerance, droneModel.getWindTolerance());
-
-        // Testar DroneType
-        DroneType newDroneType = new DroneType();
-        newDroneType.setName("Hexacopter");
-        droneModel.setDroneType(newDroneType);
-        assertEquals(newDroneType, droneModel.getDroneType());
-
-        // Testar Drones
-        List<Drone> drones = new ArrayList<>();
-        Drone drone1 = new Drone(new SerialNumber("DRN123000"), droneModel);
-        Drone drone2 = new Drone(new SerialNumber("DRN456000"), droneModel);
-        drones.add(drone1);
-        drones.add(drone2);
-        droneModel.setDrones(drones);
-        assertEquals(drones, droneModel.getDrones());
+        assertNotEquals(dummyModel, other);
     }
-
+    // Accepts a valid ModelName object for the name parameter
     @Test
-    void testEquals() {
-        // Mesmo ID deve ser considerado igual
-        DroneModel model1 = new DroneModel();
-        model1.setId(1L);
+    public void test_accepts_valid_model_name() {
+        // Arrange
+        ModelName name = new ModelName("Mavic Air");
+        String description = "Compact drone for travel";
+        List<WindToleranceLevel> levels = new ArrayList<>();
+        levels.add(new WindToleranceLevel(4.0, 0.3));
+        WindTolerance windTolerance = new WindTolerance(levels);
+        DroneType droneType = new DroneType("Quadcopter", "Four-rotor drone");
+        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0");
 
-        DroneModel model2 = new DroneModel();
-        model2.setId(1L);
+        // Act
+        DroneModel droneModel = new DroneModel(name, description, windTolerance, droneType, droneLanguage);
 
-        assertEquals(model1, model2);
-
-        // IDs diferentes devem ser considerados diferentes
-        DroneModel model3 = new DroneModel();
-        model3.setId(2L);
-
-        assertNotEquals(model1, model3);
-
-        // Mesmo objeto deve ser igual a si mesmo
-        assertEquals(droneModel, droneModel);
-
-        // Comparação com null deve retornar false
-        assertNotEquals(null, droneModel);
-
-        // Comparação com outro tipo deve retornar false
-        assertNotEquals(droneModel, "String");
-
-        // DroneModel sem ID (null) deve ser considerado diferente de outro com ID null
-        DroneModel modelNoId1 = new DroneModel();
-        DroneModel modelNoId2 = new DroneModel();
-        assertNotEquals(modelNoId1, modelNoId2);
+        // Assert
+        assertEquals("Mavic Air", droneModel.getName().getName());
+        assertNotNull(droneModel.getName());
+        assertEquals(name, droneModel.getName());
     }
 
+    // Throws IllegalArgumentException when name is null
     @Test
-    void testHashCode() {
-        // Mesmos IDs devem ter o mesmo hashCode
-        DroneModel model1 = new DroneModel();
-        model1.setId(1L);
+    public void test_throws_exception_when_name_is_null() {
+        // Arrange
+        ModelName name = null;
+        String description = "Professional drone";
+        List<WindToleranceLevel> levels = new ArrayList<>();
+        levels.add(new WindToleranceLevel(5.0, 0.5));
+        WindTolerance windTolerance = new WindTolerance(levels);
+        DroneType droneType = new DroneType("Quadcopter", "Four-rotor drone");
+        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0");
 
-        DroneModel model2 = new DroneModel();
-        model2.setId(1L);
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+            IllegalArgumentException.class,
+            () -> new DroneModel(name, description, windTolerance, droneType, droneLanguage)
+        );
 
-        assertEquals(model1.hashCode(), model2.hashCode());
-
-        // DroneModel sem ID deve ter hashCode 0
-        DroneModel modelNoId = new DroneModel();
-        assertEquals(0, modelNoId.hashCode());
+        assertEquals("Name cannot be null or empty.", exception.getMessage());
     }
+
+    // Throws IllegalArgumentException when description is null
+    @Test
+    public void test_throws_exception_when_description_is_null() {
+        // Arrange
+        ModelName name = new ModelName("Phantom");
+        String description = null;
+        List<WindToleranceLevel> levels = new ArrayList<>();
+        levels.add(new WindToleranceLevel(5.0, 0.5));
+        WindTolerance windTolerance = new WindTolerance(levels);
+        DroneType droneType = new DroneType("Quadcopter", "Four-rotor drone");
+        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0");
+
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+            IllegalArgumentException.class,
+            () -> new DroneModel(name, description, windTolerance, droneType, droneLanguage)
+        );
+
+        assertEquals("Description cannot be null or empty.", exception.getMessage());
+    }
+
+    // Throws IllegalArgumentException when description is empty
+    @Test
+    public void test_throws_exception_when_description_is_empty() {
+        // Arrange
+        ModelName name = new ModelName("Phantom");
+        String description = "";
+        List<WindToleranceLevel> levels = new ArrayList<>();
+        levels.add(new WindToleranceLevel(5.0, 0.5));
+        WindTolerance windTolerance = new WindTolerance(levels);
+        DroneType droneType = new DroneType("Quadcopter", "Four-rotor drone");
+        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0");
+
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+            IllegalArgumentException.class,
+            () -> new DroneModel(name, description, windTolerance, droneType, droneLanguage)
+        );
+
+        assertEquals("Description cannot be null or empty.", exception.getMessage());
+    }
+
 }

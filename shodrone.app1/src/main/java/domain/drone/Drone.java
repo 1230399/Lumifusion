@@ -37,13 +37,7 @@ public class Drone {
     @Column(nullable = false)
     private LocalDateTime acquisitionDate;
 
-    /**
-     * Default constructor required by JPA.
-     */
-    public Drone() {
-        this.droneStatus = DroneStatus.ACTIVE;
-        this.acquisitionDate = LocalDateTime.now();
-    }
+
 
     /**
      * Create a new drone.
@@ -59,6 +53,12 @@ public class Drone {
         this.serialNumber = serialNumber;
         this.droneModel = droneModel;
         this.acquisitionDate = LocalDateTime.now();
+    }
+
+     /**
+     * Default constructor required by JPA.
+     */
+    public Drone() {
     }
 
     /**
@@ -99,23 +99,15 @@ public class Drone {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
     public SerialNumber getSerialNumber() {
         return serialNumber;
-    }
-
-    public void setSerialNumber(SerialNumber serialNumber) {
-        this.serialNumber = serialNumber;
     }
 
     public DroneStatus getDroneStatus() {
         return droneStatus;
     }
 
-    public void setDroneStatus(DroneStatus droneStatus) {
+    public void changeDroneStatus(DroneStatus droneStatus) {
         this.droneStatus = droneStatus;
     }
 
@@ -123,7 +115,7 @@ public class Drone {
         return droneModel;
     }
 
-    public void setDroneModel(DroneModel droneModel) {
+    public void changeDroneModel(DroneModel droneModel) {
         this.droneModel = droneModel;
     }
 
@@ -134,7 +126,7 @@ public class Drone {
         return removalReason.getRemovalValue();
     }
 
-    public void setRemovalReason(RemovalReason removalReason) {
+    public void addRemovalReason(RemovalReason removalReason) {
         this.removalReason = removalReason;
     }
 
@@ -142,7 +134,7 @@ public class Drone {
         return removalDate;
     }
 
-    public void setRemovalDate(LocalDateTime removalDate) {
+    public void changeRemovalDate(LocalDateTime removalDate) {
         this.removalDate = removalDate;
     }
 
@@ -150,17 +142,11 @@ public class Drone {
         return maintenanceDate;
     }
 
-    public void setMaintenanceDate(LocalDateTime maintenanceDate) {
-        this.maintenanceDate = maintenanceDate;
-    }
 
     public LocalDateTime getAcquisitionDate() {
         return acquisitionDate;
     }
 
-    public void setAcquisitionDate(LocalDateTime acquisitionDate) {
-        this.acquisitionDate = acquisitionDate;
-    }
 
     @Override
     public boolean equals(Object o) {

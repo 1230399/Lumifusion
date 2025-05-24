@@ -69,13 +69,4 @@ public class WindTolerance {
         return levels;
     }
 
-    /**
-     * Sets the wind tolerance levels.
-     *
-     * @param levels the list of levels
-     */
-    public void setLevels(List<WindToleranceLevel> levels) {
-        levels.sort(Comparator.comparingDouble(WindToleranceLevel::getMaxWindSpeed));
-        this.levels = levels;
-    }
 }

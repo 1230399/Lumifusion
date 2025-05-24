@@ -18,11 +18,6 @@ public class DroneLanguage {
     @Column(nullable = false)
     private String version;
 
-    /**
-     * Default constructor for JPA.
-     */
-    public DroneLanguage() {
-    }
 
     /**
      * Constructs a DroneLanguage with name and version.
@@ -42,6 +37,12 @@ public class DroneLanguage {
     }
 
     /**
+     * Default constructor for JPA.
+     */
+    public DroneLanguage() {
+    }
+
+    /**
      * Gets the ID.
      *
      * @return the ID
@@ -50,9 +51,6 @@ public class DroneLanguage {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
 
     /**
      * Gets the language name.
@@ -63,9 +61,6 @@ public class DroneLanguage {
         return languageName;
     }
 
-    public void setLanguageName(String languageName) {
-        this.languageName = languageName;
-    }
 
     /**
      * Gets the version.
@@ -76,9 +71,6 @@ public class DroneLanguage {
         return version;
     }
 
-    public void setVersion(String version) {
-        this.version = version;
-    }
 
     @Override
     public boolean equals(Object o) {

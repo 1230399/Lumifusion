@@ -11,17 +11,10 @@ import java.util.Objects;
 @Embeddable
 public class Name {
     @Column
-    private final String firstName;
+    private  String firstName;
     @Column
-    private final String lastName;
+    private  String lastName;
 
-    /**
-     * Protected constructor for JPA.
-     */
-    protected Name() {
-        firstName = null;
-        lastName = null;
-    }
 
     /**
      * Constructs a Name with validation.
@@ -37,6 +30,12 @@ public class Name {
         this.lastName = lastName;
     }
 
+     /**
+     * Protected constructor for JPA.
+     */
+    protected Name() {
+    }
+
     private void validateName(String name, String fieldName) {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException(fieldName + " cannot be null or empty.");
@@ -50,9 +49,6 @@ public class Name {
             throw new IllegalArgumentException(fieldName + " must be at least 2 characters.");
         }
 
-        if (name.length() > 50) {
-            throw new IllegalArgumentException(fieldName + " cannot exceed 50 characters.");
-        }
     }
 
     private boolean isValidNameFormat(String name) {

@@ -11,169 +11,125 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class DroneTest {
+class DroneTest {
 
-    private Drone drone;
-    private SerialNumber serialNumber;
-    private DroneModel droneModel;
+    private  DroneModel dummyModel;
+
+    private final SerialNumber serialNumber = new SerialNumber("SN12355512");
+
 
     @BeforeEach
     void setUp() {
-        // Criar objetos necessários para os testes
-        serialNumber = new SerialNumber("DRN12345");
-
-        // Criar WindTolerance para o DroneModel
         List<WindToleranceLevel> levels = new ArrayList<>();
-        levels.add(new WindToleranceLevel(5.0, 2.0));
-        levels.add(new WindToleranceLevel(10.0, 5.0));
-        WindTolerance windTolerance = new WindTolerance(levels);
+        levels.add(new WindToleranceLevel(10.0,25));
+        WindTolerance t = new WindTolerance(levels);
+        dummyModel = new DroneModel(
+            new ModelName("Model X"),
+            "Good drone",
+            t,
+            new DroneType("Quadcopter", "Something"),
+            new DroneLanguage("EN","2")
+    );
 
-        // Criar DroneType
-        DroneType droneType = new DroneType();
-        droneType.setId(1L);
-        droneType.setName("Quadcopter");
-
-        DroneLanguage droneLanguage = new DroneLanguage("Python", "3.9");
-
-        // Criar DroneModel
-        droneModel = new DroneModel(new ModelName("Model X"), "High performance drone", windTolerance, droneType, droneLanguage);
-        droneModel.setId(1L);
-
-        // Criar Drone
-        drone = new Drone(serialNumber, droneModel);
     }
 
     @Test
-    void testConstructor() {
-        // Verificar se o construtor inicializa corretamente
+    void enxureDroneIsCreatedWithCorrectFields() {
+        Drone drone = new Drone(serialNumber, dummyModel);
         assertEquals(serialNumber, drone.getSerialNumber());
-        assertEquals(droneModel, drone.getDroneModel());
+        assertEquals(dummyModel, drone.getDroneModel());
         assertEquals(DroneStatus.ACTIVE, drone.getDroneStatus());
+        assertNotNull(drone.getAcquisitionDate());
     }
 
     @Test
-    void testDefaultConstructor() {
-        // Testar construtor padrão
-        Drone defaultDrone = new Drone();
-        assertEquals(DroneStatus.ACTIVE, defaultDrone.getDroneStatus());
-        assertNotNull(defaultDrone.getAcquisitionDate());
+    void enxureThrowsWhenSerialOrModelIsNull() {
+        assertThrows(IllegalArgumentException.class, () -> new Drone(null, dummyModel));
+        assertThrows(IllegalArgumentException.class, () -> new Drone(serialNumber, null));
     }
 
     @Test
-    void testMarkAsBroken() {
+    void enxureMarkAsBrokenChangesStatus() {
+        Drone drone = new Drone(serialNumber, dummyModel);
         drone.markAsBroken();
         assertEquals(DroneStatus.BROKEN, drone.getDroneStatus());
     }
 
     @Test
-    void testSendToMaintenance() {
+    void enxureSendToMaintenanceSetsStatusAndDate() {
+        Drone drone = new Drone(serialNumber, dummyModel);
         drone.sendToMaintenance();
         assertEquals(DroneStatus.MAINTENANCE, drone.getDroneStatus());
         assertNotNull(drone.getMaintenanceDate());
     }
 
     @Test
-    void testMarkAsActive() {
-        // Primeiro mudar para outro status
-        drone.markAsBroken();
-        assertEquals(DroneStatus.BROKEN, drone.getDroneStatus());
-
-        // Depois marcar como ativo
+    void enxureMarkAsActiveChangesStatus() {
+        Drone drone = new Drone(serialNumber, dummyModel);
         drone.markAsActive();
         assertEquals(DroneStatus.ACTIVE, drone.getDroneStatus());
     }
 
     @Test
-    void testRemoveDrone() {
-        String reason = "End of life cycle";
-        drone.removeDrone(reason);
-
+    void enxureRemoveDroneSetsStatusReasonAndDate() {
+        Drone drone = new Drone(serialNumber, dummyModel);
+        drone.removeDrone("Battery failure");
         assertEquals(DroneStatus.REMOVED, drone.getDroneStatus());
-        assertEquals(reason, drone.getRemovalReason());
+        assertEquals("Battery failure", drone.getRemovalReason());
         assertNotNull(drone.getRemovalDate());
     }
 
     @Test
-    void testGettersAndSetters() {
-        // Testar ID
-        Long id = 123L;
-        drone.setId(id);
-        assertEquals(id, drone.getId());
-
-        // Testar SerialNumber
-        SerialNumber newSerialNumber = new SerialNumber("DRN54321");
-        drone.setSerialNumber(newSerialNumber);
-        assertEquals(newSerialNumber, drone.getSerialNumber());
-
-        // Testar DroneStatus
-        drone.setDroneStatus(DroneStatus.BROKEN);
-        assertEquals(DroneStatus.BROKEN, drone.getDroneStatus());
-
-        // Testar DroneModel
-        DroneType newDroneType = new DroneType();
-        newDroneType.setName("Hexacopter");
-
-        List<WindToleranceLevel> newLevels = new ArrayList<>();
-        newLevels.add(new WindToleranceLevel(7.0, 3.0));
-        WindTolerance newWindTolerance = new WindTolerance(newLevels);
-
-        DroneModel newDroneModel = new DroneModel(new ModelName("Model Y"), "New drone model", newWindTolerance, newDroneType, new DroneLanguage("Python", "3.9"));
-        drone.setDroneModel(newDroneModel);
-        assertEquals(newDroneModel, drone.getDroneModel());
-
-        // Testar RemovalReason
-        String removalReason = "Damaged beyond repair";
-        drone.setRemovalReason(new RemovalReason(removalReason));
-        assertEquals(removalReason, drone.getRemovalReason());
-
-        // Testar RemovalDate
-        LocalDateTime removalDate = LocalDateTime.now().minusDays(1);
-        drone.setRemovalDate(removalDate);
-        assertEquals(removalDate, drone.getRemovalDate());
-
-        // Testar MaintenanceDate
-        LocalDateTime maintenanceDate = LocalDateTime.now().minusHours(5);
-        drone.setMaintenanceDate(maintenanceDate);
-        assertEquals(maintenanceDate, drone.getMaintenanceDate());
-
-        // Testar AcquisitionDate
-        LocalDateTime acquisitionDate = LocalDateTime.now().minusMonths(2);
-        drone.setAcquisitionDate(acquisitionDate);
-        assertEquals(acquisitionDate, drone.getAcquisitionDate());
+    void enxureChangeDroneStatusUpdatesStatus() {
+        Drone drone = new Drone(serialNumber, dummyModel);
+        drone.changeDroneStatus(DroneStatus.MAINTENANCE);
+        assertEquals(DroneStatus.MAINTENANCE, drone.getDroneStatus());
     }
 
     @Test
-    void testEquals() {
-        // Mesmo serial number deve ser igual
-        Drone drone1 = new Drone(serialNumber, droneModel);
-        Drone drone2 = new Drone(serialNumber, droneModel);
-        assertEquals(drone1, drone2);
+    void enxureChangeDroneModelUpdatesModel() {
+        Drone drone = new Drone(serialNumber, dummyModel);
 
-        // Diferentes serial numbers devem ser diferentes
-        SerialNumber differentSerialNumber = new SerialNumber("DRN99999");
-        Drone drone3 = new Drone(differentSerialNumber, droneModel);
-        assertNotEquals(drone1, drone3);
-
-        // Mesmo objeto deve ser igual a si mesmo
-        assertEquals(drone, drone);
-
-        // Comparar com null deve retornar false
-        assertNotEquals(null, drone);
-
-        // Comparar com objeto de outro tipo deve retornar false
-        assertNotEquals(drone, "String");
+        List<WindToleranceLevel> levels = new ArrayList<>();
+        levels.add(new WindToleranceLevel(10.0,25));
+        WindTolerance t = new WindTolerance(levels);
+        DroneModel newModel = new DroneModel(
+                new ModelName("Model Y"),
+                "New description",
+                t,
+                new DroneType("Hexacopter", "coisa"),
+                new DroneLanguage("PT", "qualquer cpia")
+        );
+        drone.changeDroneModel(newModel);
+        assertEquals(newModel, drone.getDroneModel());
     }
 
     @Test
-    void testHashCode() {
-        // Drones com o mesmo serial number devem ter o mesmo hashCode
-        Drone drone1 = new Drone(serialNumber, droneModel);
-        Drone drone2 = new Drone(serialNumber, droneModel);
-        assertEquals(drone1.hashCode(), drone2.hashCode());
+    void enxureAddRemovalReasonSetsReason() {
+        Drone drone = new Drone(serialNumber, dummyModel);
+        drone.addRemovalReason(new RemovalReason("Lost signal"));
+        assertEquals("Lost signal", drone.getRemovalReason());
+    }
 
-        // Drones com diferentes serial numbers devem ter hashCodes diferentes
-        SerialNumber differentSerialNumber = new SerialNumber("DRN99999");
-        Drone drone3 = new Drone(differentSerialNumber, droneModel);
-        assertNotEquals(drone1.hashCode(), drone3.hashCode());
+    @Test
+    void enxureChangeRemovalDateSetsDate() {
+        Drone drone = new Drone(serialNumber, dummyModel);
+        LocalDateTime now = LocalDateTime.now();
+        drone.changeRemovalDate(now);
+        assertEquals(now, drone.getRemovalDate());
+    }
+
+    @Test
+    void enxureEqualsAndHashCodeWork() {
+        Drone d1 = new Drone(new SerialNumber("SAME121212"), dummyModel);
+        Drone d2 = new Drone(new SerialNumber("SAME121212"), dummyModel);
+        assertEquals(d1, d2);
+        assertEquals(d1.hashCode(), d2.hashCode());
+    }
+
+    @Test
+    void enxureEqualsReturnsFalseForDifferentType() {
+        Drone drone = new Drone(serialNumber, dummyModel);
+        assertNotEquals(drone, "not a drone");
     }
 }

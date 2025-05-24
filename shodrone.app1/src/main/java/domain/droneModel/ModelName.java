@@ -6,14 +6,16 @@ import jakarta.persistence.Embeddable;
 public class ModelName {
     private String name;
 
-    protected ModelName() {
-    }
 
     public ModelName(String name) {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Model name cannot be null or empty");
         }
         this.name = name;
+    }
+
+
+    protected ModelName() {
     }
 
     public String getName() {

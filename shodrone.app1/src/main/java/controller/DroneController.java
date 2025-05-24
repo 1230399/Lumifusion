@@ -172,9 +172,9 @@ public class DroneController {
 
             // Set removal details and update status
             RemovalReason removalReason = DomainFactory.createReason(reason);
-            drone.setRemovalReason(removalReason);
-            drone.setRemovalDate(LocalDate.now().atStartOfDay());
-            drone.setDroneStatus(DroneStatus.REMOVED);
+            drone.addRemovalReason(removalReason);
+            drone.changeRemovalDate(LocalDate.now().atStartOfDay());
+            drone.changeDroneStatus(DroneStatus.REMOVED);
 
             // Update the drone in repository
             droneRepository.update(drone);
@@ -278,7 +278,7 @@ public class DroneController {
                 return false;
             }
 
-            drone.setDroneStatus(DroneStatus.ACTIVE);
+            drone.changeDroneStatus(DroneStatus.ACTIVE);
             droneRepository.update(drone);
             NotificationService.info("Drone restored from maintenance: " + serialNumber);
             return true;

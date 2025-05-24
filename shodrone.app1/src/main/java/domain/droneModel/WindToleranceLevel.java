@@ -41,9 +41,6 @@ public class WindToleranceLevel {
         return maxWindSpeed;
     }
 
-    public void setMaxWindSpeed(double maxWindSpeed) {
-        this.maxWindSpeed = maxWindSpeed;
-    }
 
     /**
      * Gets the tolerance value.
@@ -54,7 +51,4 @@ public class WindToleranceLevel {
         return tolerance;
     }
 
-    public void setTolerance(double tolerance) {
-        this.tolerance = tolerance;
-    }
 }

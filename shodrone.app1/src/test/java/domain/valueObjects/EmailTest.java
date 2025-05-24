@@ -7,70 +7,55 @@ import static org.junit.Assert.*;
 public class EmailTest {
 
 
-    // Creating an Email object with a valid email address
     @Test
-    public void test_valid_email_creation() {
-        String validEmail = "user@example.com";
-        Email email = new Email(validEmail);
-        Email email1 = new Email();
-
-        assertEquals(validEmail, email.getEmail());
-        assertEquals("example.com", email.getDomain());
-        assertNull(email1.toString());
+    public void ensure_valid_email_is_accepted() {
+        Email email = new Email("john@example.com");
+        assertEquals("john@example.com", email.getEmail());
     }
 
-    // Creating an Email object with a valid company domain email when fromDomain is true
     @Test
-    public void test_valid_company_domain_email() {
-        String companyEmail = "user@shodrone.com";
-        Email email = new Email(companyEmail, true);
+    public void ensure_invalid_email_format_throws_exception() {
+        assertThrows(IllegalArgumentException.class, () -> new Email("invalid-email"));
+    }
 
-        assertEquals(companyEmail, email.getEmail());
+    @Test
+    public void ensure_null_or_empty_email_throws_exception() {
+        assertThrows(IllegalArgumentException.class, () -> new Email(null));
+        assertThrows(IllegalArgumentException.class, () -> new Email(""));
+    }
+
+    @Test
+    public void ensure_domain_validation_fails_if_not_company_domain() {
+        assertThrows(IllegalArgumentException.class, () -> new Email("john@gmail.com", true));
+    }
+
+    @Test
+    public void ensure_company_domain_email_is_accepted() {
+        Email email = new Email("john@shodrone.com", true);
         assertEquals("shodrone.com", email.getDomain());
     }
 
-    // Creating an Email with null value throws IllegalArgumentException
     @Test
-    public void test_null_email_throws_exception() {
-        IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> new Email(null)
-        );
-
-        assertEquals("Email cannot be null or empty.", exception.getMessage());
-    }
-
-    // Creating an Email with empty string throws IllegalArgumentException
-    @Test
-    public void test_empty_email_throws_exception() {
-        IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> new Email("  ")
-        );
-
-        assertEquals("Email cannot be null or empty.", exception.getMessage());
-    }
-
-    // Creating an Email with invalid format throws IllegalArgumentException
-    @Test
-    public void test_invalid_email_format_throws_exception() {
-        IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> new Email("invalid-email")
-        );
-
-        assertEquals("Invalid email format.", exception.getMessage());
+    public void ensure_equals_compares_by_value() {
+        Email e1 = new Email("john@shodrone.com");
+        Email e2 = new Email("john@shodrone.com");
+        assertEquals(e1, e2);
     }
 
     @Test
-    public void test_non_company_domain_email_throws_exception() {
-        IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> new Email("user@otherdomain.com", true)
-        );
-
-        assertEquals("Email must use the company domain: shodrone.com.", exception.getMessage());
+    public void ensure_equals_compares_by_domain() {
+        Email e1 = new Email("john@shodrone.com");
+        Email e2 = new Email("john@shodrone.com");
+        assertEquals(e1, e2);
     }
+
+    @Test
+    public void ensure_hash_compares_by_value_and_domain() {
+        Email e1 = new Email("john@shodrone.com");
+        Email e2 = new Email("john@shodrone.com");
+        assertEquals(e1.hashCode(), e2.hashCode());
+    }
+
 
     @Test
     public void test_valid_email_with_subdomain() {

@@ -37,11 +37,7 @@ public class DroneModel {
     @ManyToOne
     private DroneLanguage droneLanguage;
 
-    /**
-     * Default constructor required by JPA.
-     */
-    public DroneModel() {
-    }
+
 
     /**
      * Create a new drone model.
@@ -73,6 +69,12 @@ public class DroneModel {
         this.droneLanguage = droneLanguage;
     }
 
+      /**
+     * Default constructor required by JPA.
+     */
+    public DroneModel() {
+    }
+
     /**
      * Add a drone to this model's inventory.
      *
@@ -80,7 +82,7 @@ public class DroneModel {
      */
     public void addDrone(Drone drone) {
         drones.add(drone);
-        drone.setDroneModel(this);
+        drone.changeDroneModel(this);
     }
 
     /**
@@ -90,17 +92,9 @@ public class DroneModel {
      */
     public void removeDrone(Drone drone) {
         drones.remove(drone);
-        drone.setDroneModel(null);
+        drone.changeDroneModel(null);
     }
 
-    /**
-     * Get the safe wind speed limit for this drone model.
-     *
-     * @return Maximum safe wind speed in m/s
-     */
-    public double getMaxSafeWindSpeed() {
-        return windTolerance.getMaxSafeWindSpeed();
-    }
 
     /**
      * Calculate position tolerance based on current wind speed.
@@ -112,72 +106,37 @@ public class DroneModel {
         return windTolerance.calculateTolerance(windSpeedMps);
     }
 
-    /**
-     * Get active drones of this model.
-     *
-     * @return List of active drones
-     */
-    public List<Drone> getActiveDrones() {
-        return drones.stream()
-                .filter(drone -> drone.getDroneStatus() == DroneStatus.ACTIVE)
-                .toList();
-    }
 
     public Long getId() {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
 
     public ModelName getName() {
         return name;
     }
 
-    public void setName(ModelName name) {
-        this.name = name;
-    }
 
     public String getDescription() {
         return description;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
 
     public WindTolerance getWindTolerance() {
         return windTolerance;
     }
 
-    public void setWindTolerance(WindTolerance windTolerance) {
-        this.windTolerance = windTolerance;
-    }
 
     public DroneType getDroneType() {
         return droneType;
     }
 
-    public void setDroneType(DroneType droneType) {
-        this.droneType = droneType;
-    }
 
     public List<Drone> getDrones() {
         return drones;
     }
 
-    public void setDrones(List<Drone> drones) {
-        this.drones = drones;
-    }
 
-    public DroneLanguage getDroneLanguage() {
-        return droneLanguage;
-    }
-
-    public void setDroneLanguage(DroneLanguage droneLanguage) {
-        this.droneLanguage = droneLanguage;
-    }
 
     @Override
     public boolean equals(Object o) {

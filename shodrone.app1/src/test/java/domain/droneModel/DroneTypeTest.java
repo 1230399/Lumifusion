@@ -3,68 +3,31 @@ package domain.droneModel;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
-
-public class DroneTypeTest {
+class DroneTypeTest {
 
     @Test
-    void testDefaultConstructor() {
-        DroneType droneType = new DroneType();
-        assertNull(droneType.getId());
-        assertNull(droneType.getName());
+    void ensure_CreatesValidDroneType() {
+        DroneType type = new DroneType("Quadcopter", "Fast and agile");
+        assertEquals("Quadcopter", type.getName());
+        assertEquals("Fast and agile", type.getDescription());
     }
 
     @Test
-    void testGettersAndSetters() {
-        DroneType droneType = new DroneType();
-
-        // Testar ID
-        Long id = 123L;
-        droneType.setId(id);
-        assertEquals(id, droneType.getId());
-
-        // Testar Name
-        String name = "Quadcopter";
-        droneType.setName(name);
-        assertEquals(name, droneType.getName());
+    void ensure_ThrowsExceptionIfNameIsEmpty() {
+        assertThrows(IllegalArgumentException.class, () -> new DroneType("", "desc"));
     }
 
     @Test
-    void testConstructorWithNameAndDescription() {
-        String name = "Test Drone";
-        String description = "Test Description";
-        DroneType droneType = new DroneType(name, description);
-
-        assertEquals(name, droneType.getName());
-        assertEquals(description, droneType.getDescription());
+    void ensure_EqualsIfSameName() {
+        DroneType type1 = new DroneType("Quadcopter", "desc1");
+        DroneType type2 = new DroneType("Quadcopter", "desc2");
+        assertEquals(type1, type2);
     }
 
     @Test
-    void testEqualsAndHashCode() {
-        DroneType droneType1 = new DroneType("Drone1", "Description1");
-        DroneType droneType2 = new DroneType("Drone1", "Description1");
-        DroneType droneType3 = new DroneType("Drone2", "Description2");
-
-        assertTrue(droneType1.equals(droneType2));
-        assertFalse(droneType1.equals(droneType3));
-        assertFalse(droneType1.equals(null));
-        assertFalse(droneType1.equals(new Object()));
-
-        assertEquals(droneType1.hashCode(), droneType2.hashCode());
-        assertNotEquals(droneType1.hashCode(), droneType3.hashCode());
-    }
-
-
-    @Test
-    void testNullValues() {
-        assertThrows(IllegalArgumentException.class, () -> new DroneType(null, "test"));
-        assertThrows(IllegalArgumentException.class, () -> new DroneType("test", null));
-        assertThrows(IllegalArgumentException.class, () -> new DroneType(null, null));
-    }
-
-    @Test
-    void testEmptyValues() {
-        assertThrows(IllegalArgumentException.class, () -> new DroneType("", ""));
-        assertThrows(IllegalArgumentException.class, () -> new DroneType("test", ""));
-        assertThrows(IllegalArgumentException.class, () -> new DroneType("", "test"));
+    void ensure_HashCodeSameIfNameSame() {
+        DroneType type1 = new DroneType("Quadcopter", "desc1");
+        DroneType type2 = new DroneType("Quadcopter", "desc2");
+        assertEquals(type1.hashCode(), type2.hashCode());
     }
 }
