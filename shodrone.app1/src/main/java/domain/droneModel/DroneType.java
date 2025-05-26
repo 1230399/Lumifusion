@@ -46,17 +46,14 @@ public class DroneType {
     }
 
 
-
     public String getName() {
         return name;
     }
 
 
-
     public String getDescription() {
         return description;
     }
-
 
 
     @Override

@@ -11,9 +11,9 @@ import java.util.Objects;
 @Embeddable
 public class Name {
     @Column
-    private  String firstName;
+    private String firstName;
     @Column
-    private  String lastName;
+    private String lastName;
 
 
     /**
@@ -30,7 +30,7 @@ public class Name {
         this.lastName = lastName;
     }
 
-     /**
+    /**
      * Protected constructor for JPA.
      */
     protected Name() {

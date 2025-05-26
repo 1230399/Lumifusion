@@ -11,9 +11,9 @@ import java.util.Objects;
 @Embeddable
 public class Email {
     @Column
-    private  String email;
+    private String email;
     @Column
-    private  String domain;
+    private String domain;
     private static final String COMPANY_DOMAIN = "shodrone.com";
 
 
@@ -41,7 +41,7 @@ public class Email {
         this.domain = extractedDomain;
     }
 
-        /**
+    /**
      * Protected constructor for JPA.
      */
     protected Email() {

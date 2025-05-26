@@ -38,7 +38,6 @@ public class Drone {
     private LocalDateTime acquisitionDate;
 
 
-
     /**
      * Create a new drone.
      *
@@ -55,7 +54,7 @@ public class Drone {
         this.acquisitionDate = LocalDateTime.now();
     }
 
-     /**
+    /**
      * Default constructor required by JPA.
      */
     public Drone() {

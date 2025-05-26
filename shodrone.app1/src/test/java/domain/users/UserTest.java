@@ -4,16 +4,14 @@ import domain.valueObjects.Email;
 import domain.valueObjects.Name;
 import domain.valueObjects.Password;
 import domain.valueObjects.PhoneNumber;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.HashSet;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class UserTest {
-private final Email email = new Email("john@shodrone.com");
+    private final Email email = new Email("john@shodrone.com");
     private final Password password = new Password("Abcdef1!");
     private final Name name = new Name("John", "Doe");
     private final PhoneNumber phone = new PhoneNumber("+351", "912345678");
@@ -96,13 +94,13 @@ private final Email email = new Email("john@shodrone.com");
     }
 
     @Test
-    void ensure_get_password(){
+    void ensure_get_password() {
         User user = new User(email, password, name, phone);
         assertEquals(password, user.getPassword());
     }
 
     @Test
-    void ensure_get_roles(){
+    void ensure_get_roles() {
         User user = new User(email, password, name, phone);
         user.addRole(Role.ADMIN);
         Set<Role> roles = user.getRoles();

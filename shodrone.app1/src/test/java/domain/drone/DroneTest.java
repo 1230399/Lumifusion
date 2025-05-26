@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class DroneTest {
 
-    private  DroneModel dummyModel;
+    private DroneModel dummyModel;
 
     private final SerialNumber serialNumber = new SerialNumber("SN12355512");
 
@@ -21,15 +21,15 @@ class DroneTest {
     @BeforeEach
     void setUp() {
         List<WindToleranceLevel> levels = new ArrayList<>();
-        levels.add(new WindToleranceLevel(10.0,25));
+        levels.add(new WindToleranceLevel(10.0, 25));
         WindTolerance t = new WindTolerance(levels);
         dummyModel = new DroneModel(
-            new ModelName("Model X"),
-            "Good drone",
-            t,
-            new DroneType("Quadcopter", "Something"),
-            new DroneLanguage("EN","2")
-    );
+                new ModelName("Model X"),
+                "Good drone",
+                t,
+                new DroneType("Quadcopter", "Something"),
+                new DroneLanguage("EN", "2")
+        );
 
     }
 
@@ -91,7 +91,7 @@ class DroneTest {
         Drone drone = new Drone(serialNumber, dummyModel);
 
         List<WindToleranceLevel> levels = new ArrayList<>();
-        levels.add(new WindToleranceLevel(10.0,25));
+        levels.add(new WindToleranceLevel(10.0, 25));
         WindTolerance t = new WindTolerance(levels);
         DroneModel newModel = new DroneModel(
                 new ModelName("Model Y"),

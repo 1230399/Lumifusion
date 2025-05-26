@@ -88,10 +88,9 @@ public class ShowRequest {
                        Description newFigureDescription) {
 
 
-
-            if (hasNewFigure && ( newFigureDescription == null || newFigureDescription.toString().trim().isEmpty())) {
-                throw new IllegalArgumentException("New figure is selected, but description is missing.");
-            }
+        if (hasNewFigure && (newFigureDescription == null || newFigureDescription.toString().trim().isEmpty())) {
+            throw new IllegalArgumentException("New figure is selected, but description is missing.");
+        }
 
 
         this.showRequestIdentifier = showRequestIdentifier;

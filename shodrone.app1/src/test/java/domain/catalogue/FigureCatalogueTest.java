@@ -2,7 +2,6 @@ package domain.catalogue;
 
 
 import domain.figureCategory.Category;
-import domain.figureCategory.Designation;
 import domain.valueObjects.Description;
 import domain.valueObjects.Duration;
 import org.junit.jupiter.api.BeforeEach;
@@ -81,6 +80,7 @@ class FigureCatalogueTest {
         figure.decommissionFigure();
         assertEquals(Status.DEACTIVATED, figure.getStatus());
     }
+
     // Testes para os Value Objects CatalogCode, DSLCode, Version com seus construtores e validações
     @Test
     void shouldCreateValidCatalogCode() {

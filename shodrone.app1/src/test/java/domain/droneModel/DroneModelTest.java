@@ -83,7 +83,7 @@ class DroneModelTest {
                 new ModelName("Other"),
                 "Another",
                 dummyModel.getWindTolerance(),
-                dummyModel.getDroneType(),new DroneLanguage("PT","12.2")
+                dummyModel.getDroneType(), new DroneLanguage("PT", "12.2")
         );
 
         var field = DroneModel.class.getDeclaredField("id");
@@ -106,7 +106,7 @@ class DroneModelTest {
                 new ModelName("Other"),
                 "Another",
                 dummyModel.getWindTolerance(),
-                dummyModel.getDroneType(),new DroneLanguage("PT","12.2")
+                dummyModel.getDroneType(), new DroneLanguage("PT", "12.2")
         );
 
         var field = DroneModel.class.getDeclaredField("id");
@@ -116,6 +116,7 @@ class DroneModelTest {
 
         assertNotEquals(dummyModel, other);
     }
+
     // Accepts a valid ModelName object for the name parameter
     @Test
     public void test_accepts_valid_model_name() {
@@ -151,8 +152,8 @@ class DroneModelTest {
 
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
-            IllegalArgumentException.class,
-            () -> new DroneModel(name, description, windTolerance, droneType, droneLanguage)
+                IllegalArgumentException.class,
+                () -> new DroneModel(name, description, windTolerance, droneType, droneLanguage)
         );
 
         assertEquals("Name cannot be null or empty.", exception.getMessage());
@@ -172,8 +173,8 @@ class DroneModelTest {
 
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
-            IllegalArgumentException.class,
-            () -> new DroneModel(name, description, windTolerance, droneType, droneLanguage)
+                IllegalArgumentException.class,
+                () -> new DroneModel(name, description, windTolerance, droneType, droneLanguage)
         );
 
         assertEquals("Description cannot be null or empty.", exception.getMessage());
@@ -193,8 +194,8 @@ class DroneModelTest {
 
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
-            IllegalArgumentException.class,
-            () -> new DroneModel(name, description, windTolerance, droneType, droneLanguage)
+                IllegalArgumentException.class,
+                () -> new DroneModel(name, description, windTolerance, droneType, droneLanguage)
         );
 
         assertEquals("Description cannot be null or empty.", exception.getMessage());

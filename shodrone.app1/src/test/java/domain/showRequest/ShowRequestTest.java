@@ -17,26 +17,26 @@ import static org.junit.jupiter.api.Assertions.*;
 class ShowRequestTest {
 
     private ShowRequestIdentifier identifier;
-    private Customer          customer;
-    private NumberOfDrones    drones;
-    private Duration          duration;
-    private Schedule          schedule;
-    private Geolocation       location;
-    private List<Figure>      figures;
-    private Description       description;
-    private Description       newFigureDesc;
+    private Customer customer;
+    private NumberOfDrones drones;
+    private Duration duration;
+    private Schedule schedule;
+    private Geolocation location;
+    private List<Figure> figures;
+    private Description description;
+    private Description newFigureDesc;
 
     @BeforeEach
     void setUp() {
-        identifier     = ShowRequestIdentifier.generateCustomIdentifier(1, 2025);
-        customer       = new Customer();                         // construtor vazio assumido
-        drones         = new NumberOfDrones(5);
-        duration       = new Duration(3_600);                    // 60 min
-        schedule       = new Schedule(LocalDate.now().plusDays(1), LocalTime.NOON);
-        location       = new Geolocation(10.0, 20.0);
-        figures        = Collections.singletonList(new Figure());
-        description    = new Description("Standard show");
-        newFigureDesc  = new Description("New heart-shaped formation");
+        identifier = ShowRequestIdentifier.generateCustomIdentifier(1, 2025);
+        customer = new Customer();                         // construtor vazio assumido
+        drones = new NumberOfDrones(5);
+        duration = new Duration(3_600);                    // 60 min
+        schedule = new Schedule(LocalDate.now().plusDays(1), LocalTime.NOON);
+        location = new Geolocation(10.0, 20.0);
+        figures = Collections.singletonList(new Figure());
+        description = new Description("Standard show");
+        newFigureDesc = new Description("New heart-shaped formation");
     }
 
     /* ---------- CONSTRUTOR ---------- */
@@ -49,13 +49,13 @@ class ShowRequestTest {
         );
 
         assertEquals(identifier, req.getShowRequestIdentifier());
-        assertEquals(customer,   req.getCustomer());
-        assertEquals(drones,     req.getNumberOfDrones());
-        assertEquals(duration,   req.getDuration());
-        assertEquals(schedule,   req.getSchedule());
-        assertEquals(location,   req.getLocation());
-        assertEquals(figures,    req.getFigures());
-        assertEquals(description,req.getDescription());
+        assertEquals(customer, req.getCustomer());
+        assertEquals(drones, req.getNumberOfDrones());
+        assertEquals(duration, req.getDuration());
+        assertEquals(schedule, req.getSchedule());
+        assertEquals(location, req.getLocation());
+        assertEquals(figures, req.getFigures());
+        assertEquals(description, req.getDescription());
         assertFalse(req.isHasNewFigure());
     }
 
@@ -185,14 +185,14 @@ class ShowRequestTest {
         );
 
         assertNull(req.getId());
-        assertEquals(identifier,    req.getShowRequestIdentifier());
-        assertEquals(customer,      req.getCustomer());
-        assertEquals(drones,        req.getNumberOfDrones());
-        assertEquals(duration,      req.getDuration());
-        assertEquals(schedule,      req.getSchedule());
-        assertEquals(location,      req.getLocation());
-        assertEquals(figures,       req.getFigures());
-        assertEquals(description,   req.getDescription());
+        assertEquals(identifier, req.getShowRequestIdentifier());
+        assertEquals(customer, req.getCustomer());
+        assertEquals(drones, req.getNumberOfDrones());
+        assertEquals(duration, req.getDuration());
+        assertEquals(schedule, req.getSchedule());
+        assertEquals(location, req.getLocation());
+        assertEquals(figures, req.getFigures());
+        assertEquals(description, req.getDescription());
         assertTrue(req.isHasNewFigure());
         assertEquals(newFigureDesc, req.getNewFigureDescription());
     }

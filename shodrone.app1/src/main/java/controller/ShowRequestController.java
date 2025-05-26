@@ -2,7 +2,10 @@ package controller;
 
 import domain.catalogue.Figure;
 import domain.costumer.Customer;
-import domain.showRequest.*;
+import domain.showRequest.Geolocation;
+import domain.showRequest.NumberOfDrones;
+import domain.showRequest.Schedule;
+import domain.showRequest.ShowRequest;
 import domain.valueObjects.Description;
 import domain.valueObjects.Duration;
 import domainDTO.FigureDTO;

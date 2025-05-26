@@ -2,12 +2,13 @@ package domain.valueObjects;
 
 import org.junit.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
 
 public class NameTest {
 
-@Test
-public void ensure_valid_name_is_created() {
+    @Test
+    public void ensure_valid_name_is_created() {
         Name name = new Name("John", "Doe");
         assertEquals("John", name.getFirstName());
         assertEquals("Doe", name.getLastName());
@@ -28,8 +29,8 @@ public void ensure_valid_name_is_created() {
 
     @Test
     public void ensure_to_strings_concatenated_name() {
-    Name name = new Name("John", "Doe");
-    assertEquals("John Doe", name.toString());
+        Name name = new Name("John", "Doe");
+        assertEquals("John Doe", name.toString());
 
     }
 
@@ -42,8 +43,8 @@ public void ensure_valid_name_is_created() {
 
     @Test
     public void ensure_hash_compares_by_name() {
-    Name name1 = new Name("John", "Doe");
-    Name name2 = new Name("John", "Doe");
-    assertEquals(name1.hashCode(), name2.hashCode());
+        Name name1 = new Name("John", "Doe");
+        Name name2 = new Name("John", "Doe");
+        assertEquals(name1.hashCode(), name2.hashCode());
     }
 }

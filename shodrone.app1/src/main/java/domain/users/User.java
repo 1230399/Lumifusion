@@ -154,7 +154,7 @@ public class User {
     }
 
 
-        public void changePhoneNumber(PhoneNumber phoneNumber) {
+    public void changePhoneNumber(PhoneNumber phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
 

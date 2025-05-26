@@ -1,7 +1,6 @@
 package domain.droneModel;
 
 import domain.drone.Drone;
-import domain.drone.DroneStatus;
 import domain.droneLanguage.DroneLanguage;
 import jakarta.persistence.*;
 
@@ -38,7 +37,6 @@ public class DroneModel {
     private DroneLanguage droneLanguage;
 
 
-
     /**
      * Create a new drone model.
      *
@@ -69,7 +67,7 @@ public class DroneModel {
         this.droneLanguage = droneLanguage;
     }
 
-      /**
+    /**
      * Default constructor required by JPA.
      */
     public DroneModel() {
@@ -135,7 +133,6 @@ public class DroneModel {
     public List<Drone> getDrones() {
         return drones;
     }
-
 
 
     @Override
