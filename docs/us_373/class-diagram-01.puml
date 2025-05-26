@@ -1,0 +1,25 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+class Customer {
+    + getShowDetails(showId)
+}
+
+class Show {
+    + id
+    + dateTime
+    + duration
+    + getDetails()
+}
+
+class DroneModel {
+    + name
+    + figure
+}
+
+Customer --> Show : requests details
+Show "1" o-- "*" DroneModel : includes
+
+@enduml

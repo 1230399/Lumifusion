@@ -1,0 +1,42 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+actor "Customer" as CUSTOMER
+participant ":ShowDetailsUI" as UI
+participant ":ShowDetailsController" as CTRL
+participant ":ShowRepository" as SHOW_REPO
+participant "show: Show" as SHOW
+
+activate CUSTOMER
+
+    CUSTOMER -> UI : requests show details (showId)
+    activate UI
+
+        UI -> CTRL : getShowDetails(showId)
+        activate CTRL
+
+            CTRL -> SHOW_REPO : findShowById(showId)
+            activate SHOW_REPO
+
+                SHOW_REPO -> SHOW : getDetails()
+                activate SHOW
+
+                    SHOW --> SHOW_REPO : showDetails (models, figures, duration, etc.)
+                deactivate SHOW
+
+                SHOW_REPO --> CTRL : showDetails
+            deactivate SHOW_REPO
+
+            CTRL --> UI : showDetails
+        deactivate CTRL
+
+        UI --> CUSTOMER : displays show details
+    deactivate UI
+
+deactivate CUSTOMER
+
+@enduml
