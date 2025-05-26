@@ -3,19 +3,40 @@ skinparam packageStyle rectangle
 skinparam shadowing false
 skinparam linetype polyline
 
-
-class RunTestsUI{
+class ShowProposal {
+    + addFigure(figure: Figure, position: int)
+    figures: List<FigureOccurrence>
 }
 
-class RunTestsController{
-+ executeMultiple()
+class Figure {
+    isActive: boolean
+    droneTypes: List<DroneType>
 }
 
-class Gnuplot {
-    + execute()
+class FigureOccurrence {
+    figure: Figure
+    position: int
+    droneTypeModelRelations: List<DroneTypeModelRelation>
 }
 
-RunTestsUI..>RunTestsController
-RunTestsController..>Gnuplot
+class DroneType {
+    name: String
+}
+
+class DroneModel {
+    name: String
+}
+
+class DroneTypeModelRelation {
+    droneType: DroneType
+    droneModel: DroneModel
+}
+
+ShowProposal "1" o-- "*" FigureOccurrence
+FigureOccurrence "*" --> "1" Figure
+FigureOccurrence "*" o-- "*" DroneTypeModelRelation
+DroneTypeModelRelation "*" --> "1" DroneType
+DroneTypeModelRelation "*" --> "1" DroneModel
+Figure "*" --> "*" DroneType
 
 @enduml

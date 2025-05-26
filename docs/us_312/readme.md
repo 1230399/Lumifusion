@@ -49,58 +49,72 @@ For each figure, it must be established the relation between each drone type in 
 
 ### 4.3. Acceptance Tests
 
-**Test 1:** *The representative should be deactivated successfully.*
+**Test 1:** *Add a single active figure to a show proposal.*
 
-``` java
-    @Test
-    void deactivateRepresentative() {
-        CustomerController controller = new CustomerController();
-        controller.createCostumer(
-                TypeCostumer.REGULAR,
-                StatusCostumer.CREATED,
-                "PT123456789",
-                "123 Main St",
-                "City",
-                "Portugal",
-                "1234-999",
-                "123456789",
-                "John",
-                "Doe"
-        );
-        long customerId = controller.findCustomerByVat("PT123456789");
-        controller.addCostumerRepresentative(
-                customerId,
-                "Jane",
-                "Smith",
-                "Manager",
-                "jane.smith@example.com",
-                "987654321",
-                "password123A!"
-        );
-        long repId = controller.listCustomerRepresentatives(customerId).get(0).internID;
-        boolean result = controller.deativateRepresentative(customerId, repId);
-        assertTrue(result, "Representative should be deactivated successfully");
-    }
-````
+**Given** a show proposal and a list of active figures,  
+**When** the CRM Collaborator selects an active figure and adds it to the proposal,  
+**Then** the figure is added to the proposal and the mapping between drone types and drone models is established.
+
+**Test 2:** *Add the same figure multiple times, but not consecutively.*
+
+**Given** a show proposal with a figure already added,  
+**When** the CRM Collaborator adds the same figure again, but not in consecutive positions,  
+**Then** the figure is added successfully.
+
+**Test 3:** *Prevent consecutive duplicate figures.*
+
+**Given** a show proposal with a figure in the last position,  
+**When** the CRM Collaborator tries to add the same figure again consecutively,  
+**Then** the system rejects the addition and displays an error.
+
+**Test 4:** *Establish mapping between drone types and drone models.*
+
+**Given** a figure with specific drone types and a show proposal with available drone models,  
+**When** the CRM Collaborator adds the figure,  
+**Then** the system prompts for and stores the mapping between each drone type in the figure and a drone model in the proposal.
+
+**Test 5:** *Validate and store the mapping.*
+
+**Given** a completed mapping between drone types and drone models,  
+**When** the mapping is submitted,  
+**Then** the system validates the mapping and stores it with the proposal.
 
 ## 5. Implementation
 
 - **Artifacts used/created:**
-    - **H2 Database:** For persistent storage of customer and representative data.
-    - **Java:** Implementation language for domain and persistence logic.
-    - **Entities and Values:**
-        - **Customer**
-        - **Representative**
-    - **Supporting Value Objects:** `Name`, `Position`, `Email`, `PhoneNumber`.
+  - **H2 Database:** For persistent storage of show proposals, figures, and mappings between drone types and models.
+  - **Java:** Implementation language for domain logic, persistence, and application services.
+  - **Entities and Value Objects:**
+    - **ShowProposal:** Represents a proposal for a drone show, containing a sequence of figures and associated mappings.
+    - **Figure:** Represents a figure that can be added to a show proposal.
+    - **DroneType:** Value object representing a type of drone required by a figure.
+    - **DroneModel:** Entity representing a specific drone model available for the show.
+    - **FigureOccurrence:** Value object representing an instance of a figure within a show proposal.
+    - **DroneTypeToModelMapping:** Value object representing the mapping between a drone type in a figure and a drone model in the proposal.
+  - **Repositories:**
+    - **ShowProposalRepository:** For storing and retrieving show proposals.
+    - **FigureRepository:** For accessing available (active) figures.
+    - **DroneModelRepository:** For accessing available drone models.
+  - **Services:**
+    - **ShowProposalService:** Application service for managing the addition of figures and enforcing business rules (e.g., no consecutive duplicates, mapping validation).
+  - **Supporting Value Objects:** `FigureId`, `ShowProposalId`, `DroneTypeId`, `DroneModelId`.
+
+- **Key Implementation Steps:**
+  1. **List Active Figures:** Retrieve and display all active figures for selection.
+  2. **Add Figure to Proposal:** Allow the CRM Collaborator to add a selected figure, enforcing that the same figure is not added in consecutive positions.
+  3. **Allow Multiple Occurrences:** Permit the same figure to be added more than once, provided they are not consecutive.
+  4. **Establish Mapping:** Prompt the user to map each drone type in the figure to a drone model available in the proposal.
+  5. **Validate and Store Mapping:** Ensure the mapping is valid (e.g., all drone types are mapped to available models) and persist the mapping with the proposal.
+  6. **Persistence:** Store updated show proposals, figures, and mappings in the H2 database.
 
 
 ## 6. Integration/Demonstration
 
 - **Java Testing:**  
-  The functionality is verified through automated unit and integration tests, ensuring that representatives can be deactivated.
+  Unit and integration tests for business rules (e.g., no consecutive duplicates, mapping validation).
 
 - **Practical Testing in the GUI:**  
-  The feature is also tested in the application's graphical user interface, confirming that CRM collaborators can deactivate customer representatives through the provided screens and workflows.
+  GUI tests to verify user interactions for adding figures and establishing mappings.
 
 ## 7. Observations
 

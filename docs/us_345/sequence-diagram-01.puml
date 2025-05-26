@@ -1,0 +1,71 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+actor "Drone Tech" as TECH
+participant ":DeployPluginUI" as UI
+participant ":DeployPluginController" as CTRL
+participant ":PluginManager" as PLUGIN_MANAGER
+participant "pluginRepository:\nPluginRepository" as PLUGIN_REPO
+participant "plugin\n:Plugin" as PLUGIN
+
+activate TECH
+
+    TECH -> UI : requests to deploy new plugin
+    activate UI
+
+        UI -> CTRL : startDeployment()
+        activate CTRL
+
+            CTRL -> PLUGIN_MANAGER : getAvailableLanguages()
+            activate PLUGIN_MANAGER
+
+                PLUGIN_MANAGER --> CTRL : languageList
+            deactivate PLUGIN_MANAGER
+
+            CTRL --> UI : languageList
+        deactivate CTRL
+
+        UI --> TECH : shows language list and asks to select one
+    deactivate UI
+
+    TECH -> UI : selects language and provides plugin file/config
+    activate UI
+
+        UI -> CTRL : deployPlugin(language, pluginFile, config)
+        activate CTRL
+
+            CTRL -> PLUGIN_MANAGER : validatePlugin(pluginFile, language)
+            activate PLUGIN_MANAGER
+
+                PLUGIN_MANAGER -> PLUGIN : loadAndValidate(pluginFile, config)
+                activate PLUGIN
+
+                    PLUGIN --> PLUGIN_MANAGER : validationResult
+                deactivate PLUGIN
+
+                PLUGIN_MANAGER --> CTRL : validationResult
+            deactivate PLUGIN_MANAGER
+
+            alt validationResult is valid
+                CTRL -> PLUGIN_REPO : savePlugin(pluginFile, language, config)
+                activate PLUGIN_REPO
+
+                    PLUGIN_REPO --> CTRL : pluginSaved
+                deactivate PLUGIN_REPO
+
+                CTRL --> UI : deploymentSuccess
+            else validationResult is invalid
+                CTRL --> UI : deploymentFailed(error)
+            end
+        deactivate CTRL
+
+        UI --> TECH : shows deployment result
+    deactivate UI
+
+deactivate TECH
+
+@enduml
