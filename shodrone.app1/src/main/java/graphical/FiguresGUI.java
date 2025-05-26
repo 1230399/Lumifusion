@@ -43,6 +43,9 @@ public class FiguresGUI implements Initializable {
     private Button droneBtn;
 
     @FXML
+    private Button auditBtn;
+
+    @FXML
     private Button calendarBtn;
 
     @FXML
@@ -309,6 +312,15 @@ public class FiguresGUI implements Initializable {
     }
 
     @FXML
+    void auditAction(ActionEvent event) {
+        try {
+            GlobalGUIController.changeScene(FileLocs.AUDIT);
+        } catch (IOException e) {
+            NotificationService.error(e.getMessage());
+        }
+    }
+
+    @FXML
     void dronesAction(ActionEvent event) {
         try {
             GlobalGUIController.changeScene(FileLocs.DRONES);
@@ -345,6 +357,7 @@ public class FiguresGUI implements Initializable {
         calendarBtn.setDisable(true);
         droneBtn.setDisable(true);
         userBtn.setDisable(true);
+        auditBtn.setDisable(true);
 
         for (Role role : GlobalGUIController.getAuthController().getCurrentUser().getRoles()) {
             switch (role) {
@@ -356,6 +369,7 @@ public class FiguresGUI implements Initializable {
                     calendarBtn.setDisable(false);
                     droneBtn.setDisable(false);
                     userBtn.setDisable(false);
+                    auditBtn.setDisable(false);
                 }
                 case CRM_MANAGER -> {
                     costumBtn.setDisable(false);

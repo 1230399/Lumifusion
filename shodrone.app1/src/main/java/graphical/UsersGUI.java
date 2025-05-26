@@ -33,6 +33,9 @@ public class UsersGUI implements Initializable {
     private Button userBtn;
 
     @FXML
+    private Button auditBtn;
+
+    @FXML
     private Button costumBtn;
 
     @FXML
@@ -311,6 +314,15 @@ public class UsersGUI implements Initializable {
     }
 
     @FXML
+    void auditAction(ActionEvent event) {
+        try {
+            GlobalGUIController.changeScene(FileLocs.AUDIT);
+        } catch (IOException e) {
+            NotificationService.error(e.getMessage());
+        }
+    }
+
+    @FXML
     void usersAction(ActionEvent event) {
         try {
             GlobalGUIController.changeScene(FileLocs.USERS);
@@ -326,6 +338,7 @@ public class UsersGUI implements Initializable {
         calendarBtn.setDisable(true);
         droneBtn.setDisable(true);
         userBtn.setDisable(true);
+        auditBtn.setDisable(true);
 
         for (Role role : GlobalGUIController.getAuthController().getCurrentUser().getRoles()) {
             switch (role) {
@@ -337,6 +350,7 @@ public class UsersGUI implements Initializable {
                     calendarBtn.setDisable(false);
                     droneBtn.setDisable(false);
                     userBtn.setDisable(false);
+                    auditBtn.setDisable(false);
                 }
                 case CRM_MANAGER -> {
                     costumBtn.setDisable(false);

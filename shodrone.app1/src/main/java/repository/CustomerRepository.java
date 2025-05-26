@@ -2,6 +2,7 @@ package repository;
 
 import domain.costumer.Customer;
 import domain.representative.Representative;
+import factory.JPAUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 import repository.interfaces.Repository;

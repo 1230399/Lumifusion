@@ -34,6 +34,9 @@ public class CustomersGUI {
     private Button userBtn;
 
     @FXML
+    private Button auditBtn;
+
+    @FXML
     private Button costumBtn;
 
     @FXML
@@ -251,6 +254,15 @@ public class CustomersGUI {
         }
     }
 
+    @FXML
+    void auditAction(ActionEvent event) {
+        try {
+            GlobalGUIController.changeScene(FileLocs.AUDIT);
+        } catch (IOException e) {
+            NotificationService.error(e.getMessage());
+        }
+    }
+
     public void initialize() {
         try {
             disableByRole();
@@ -340,6 +352,7 @@ public class CustomersGUI {
         calendarBtn.setDisable(true);
         droneBtn.setDisable(true);
         userBtn.setDisable(true);
+        auditBtn.setDisable(true);
 
         for (Role role : GlobalGUIController.getAuthController().getCurrentUser().getRoles()) {
             switch (role) {
@@ -351,6 +364,7 @@ public class CustomersGUI {
                     calendarBtn.setDisable(false);
                     droneBtn.setDisable(false);
                     userBtn.setDisable(false);
+                    auditBtn.setDisable(false);
                 }
                 case CRM_MANAGER -> {
                     costumBtn.setDisable(false);

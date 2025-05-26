@@ -1,4 +1,4 @@
-package repository;
+package factory;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;

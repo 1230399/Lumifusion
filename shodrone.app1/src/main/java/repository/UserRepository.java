@@ -3,6 +3,7 @@ package repository;
 
 import domain.users.User;
 import domain.valueObjects.Email;
+import factory.JPAUtil;
 import jakarta.persistence.EntityManager;
 import repository.interfaces.Repository;
 import utils.NotificationService;

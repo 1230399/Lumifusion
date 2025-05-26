@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 <BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="1202.0"
-            stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/17.0.12"
+            stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/8"
             xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.ShowsGUI">
     <top>
         <ToolBar orientation="HORIZONTAL" styleClass="toolbar">
@@ -70,6 +70,15 @@
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                             <image>
                                 <Image url="@icons/manage_accounts_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="auditBtn" onAction="#auditAction" styleClass="menu-btn-cstm" text="Audit">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/policy_alert_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
                             </image>
                         </ImageView>
                     </graphic>

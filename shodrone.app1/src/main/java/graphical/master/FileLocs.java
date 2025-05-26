@@ -6,6 +6,7 @@ public enum FileLocs {
     AUTH("/GUI/authenticate-operation-view.fxml", 515, 307),
     CUSTOMERS("/GUI/main-costumers-view.fxml", 1202, 727),
     DRONES("/GUI/main-drone-view.fxml", 1202, 727),
+    AUDIT("/GUI/main-audit-view.fxml", 1202, 727),
     USERS("/GUI/main-users-view.fxml", 1202, 727),
     ADD_COSTUMER("/GUI/addCustomer-view.fxml", 400, 700),
     ADD_USER("/GUI/addUser-view.fxml", 400, 300),

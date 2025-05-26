@@ -19,6 +19,9 @@ public class MainMenuGUI {
     private Button calendarBtn;
 
     @FXML
+    private Button auditBtn;
+
+    @FXML
     private Button showBtn;
 
     @FXML
@@ -35,6 +38,15 @@ public class MainMenuGUI {
         try {
             GlobalGUIController.getAuthController().logout();
             GlobalGUIController.changeScene(FileLocs.LOGIN);
+        } catch (IOException e) {
+            NotificationService.error(e.getMessage());
+        }
+    }
+
+    @FXML
+    void auditAction(ActionEvent event) {
+        try {
+            GlobalGUIController.changeScene(FileLocs.AUDIT);
         } catch (IOException e) {
             NotificationService.error(e.getMessage());
         }
@@ -112,6 +124,7 @@ public class MainMenuGUI {
         calendarBtn.setDisable(true);
         droneBtn.setDisable(true);
         userBtn.setDisable(true);
+        auditBtn.setDisable(true);
 
         for (Role role : GlobalGUIController.getAuthController().getCurrentUser().getRoles()) {
             switch (role) {
@@ -123,6 +136,7 @@ public class MainMenuGUI {
                     calendarBtn.setDisable(false);
                     droneBtn.setDisable(false);
                     userBtn.setDisable(false);
+                    auditBtn.setDisable(false);
                 }
                 case CRM_MANAGER -> {
                     costumBtn.setDisable(false);

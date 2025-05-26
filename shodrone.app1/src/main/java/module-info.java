@@ -30,4 +30,6 @@ module shodrone.app1 {
     opens domain.showRequest;
     opens repository.interfaces;
     opens domain.catalogue;
+    opens services.auditLog;
+    opens factory;
 }

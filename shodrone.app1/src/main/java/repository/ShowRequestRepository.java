@@ -1,6 +1,7 @@
 package repository;
 
 import domain.showRequest.ShowRequest;
+import factory.JPAUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 import repository.interfaces.Repository;

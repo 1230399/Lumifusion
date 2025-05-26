@@ -1,6 +1,7 @@
 package repository;
 
 import domain.figureCategory.Category;
+import factory.JPAUtil;
 import jakarta.persistence.EntityManager;
 import repository.interfaces.Repository;
 import utils.NotificationService;

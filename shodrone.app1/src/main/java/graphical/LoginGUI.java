@@ -1,6 +1,7 @@
 package graphical;
 
 import domain.users.Role;
+import domain.users.User;
 import domain.valueObjects.Email;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
@@ -128,7 +129,7 @@ public class LoginGUI {
 
 
     private void redirectToRoleMenu() throws IOException, UnauthorizedException {
-        var user = GlobalGUIController.getAuthController().getCurrentUser();
+        User user = GlobalGUIController.getAuthController().getCurrentUser();
 
         if (user == null) {
             NotificationService.error("User not authenticated.");

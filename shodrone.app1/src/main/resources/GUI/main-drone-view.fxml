@@ -74,6 +74,15 @@
                         </ImageView>
                     </graphic>
                 </Button>
+                <Button fx:id="auditBtn" onAction="#auditAction" styleClass="menu-btn-cstm" text="Audit">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/policy_alert_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
             </items>
         </ToolBar>
     </top>
