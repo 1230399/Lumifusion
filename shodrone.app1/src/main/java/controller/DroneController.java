@@ -21,6 +21,7 @@ import repository.DroneLanguageRepository;
 import repository.DroneModelRepository;
 import repository.DroneRepository;
 import repository.DroneTypeRepository;
+import services.auditLog.ActionHistoryService;
 import utils.NotificationService;
 
 import java.time.LocalDate;
@@ -36,6 +37,7 @@ public class DroneController {
     private final DroneModelRepository droneModelRepository;
     private final DroneTypeRepository droneTypeRepository;
     private final DroneLanguageRepository droneLanguageRepository;
+    private final ActionHistoryService actionHistoryService;
 
     /**
      * Constructs a DroneController and initializes repositories.
@@ -45,6 +47,7 @@ public class DroneController {
         this.droneModelRepository = new DroneModelRepository();
         this.droneTypeRepository = new DroneTypeRepository();
         this.droneLanguageRepository = new DroneLanguageRepository();
+        this.actionHistoryService = new ActionHistoryService();
     }
 
     /**
@@ -61,6 +64,7 @@ public class DroneController {
                 return false;
             }
             droneTypeRepository.save(droneType);
+            actionHistoryService.logAction("CREATE", "DRONE TYPE", "Drone type " + name + " created.");
             return true;
         } catch (Exception e) {
             NotificationService.error("Error creating the type: " + e.getMessage());
@@ -110,6 +114,7 @@ public class DroneController {
             DroneModel droneModel = DomainFactory.createDroneModel(modelName1, description, windTolerance, droneType, droneLanguage);
             if (droneModel != null) {
                 droneModelRepository.save(droneModel);
+                actionHistoryService.logAction("CREATE", "DRONE MODEL", "Drone model " + modelName + " created.");
                 return true;
             }
             return false;
@@ -145,6 +150,7 @@ public class DroneController {
             Drone drone = DomainFactory.createDrone(droneModel, serialNumber);
             if (drone != null) {
                 droneRepository.save(drone);
+                actionHistoryService.logAction("CREATE", "DRONE", "Drone " + droneModel.getName() + " created.");
                 return true;
             }
             return false;
@@ -178,6 +184,7 @@ public class DroneController {
 
             // Update the drone in repository
             droneRepository.update(drone);
+            actionHistoryService.logAction("REMOVE", "DRONE", "Drone " + drone.getSerialNumber() + " removed.");
             NotificationService.info("Drone removed from inventory: " + serialNumber);
             return true;
         } catch (Exception e) {
@@ -203,6 +210,7 @@ public class DroneController {
 
             // Get active drones of the specified model
             List<DroneDTO> activeDrones = DroneMapper.toDTOList(droneRepository.findActiveByModel(droneModel));
+            actionHistoryService.logAction("REQUEST", "DRONE", "Request access to the database to access the list of all drones of a model.");
 
             return activeDrones;
         } catch (Exception e) {
@@ -227,6 +235,7 @@ public class DroneController {
 
             drone.markAsBroken();
             droneRepository.update(drone);
+            actionHistoryService.logAction("STATUS", "DRONE", "Drone " + drone.getSerialNumber() + " masked as broken.");
             NotificationService.info("Drone marked as broken: " + serialNumber);
             return true;
         } catch (Exception e) {
@@ -251,6 +260,7 @@ public class DroneController {
 
             drone.sendToMaintenance();
             droneRepository.update(drone);
+            actionHistoryService.logAction("STATUS", "DRONE", "Drone " + drone.getSerialNumber() + " sent to maintenance.");
             NotificationService.info("Drone sent to maintenance: " + serialNumber);
             return true;
         } catch (Exception e) {
@@ -280,6 +290,7 @@ public class DroneController {
 
             drone.changeDroneStatus(DroneStatus.ACTIVE);
             droneRepository.update(drone);
+            actionHistoryService.logAction("STATUS", "DRONE", "Drone " + drone.getSerialNumber() + " restored from maintenance.");
             NotificationService.info("Drone restored from maintenance: " + serialNumber);
             return true;
         } catch (Exception e) {
@@ -294,6 +305,7 @@ public class DroneController {
      * @return list of all drone models
      */
     public List<DroneModelDTO> getAllDroneModels() {
+        actionHistoryService.logAction("REQUEST", "DRONE MODEL", "Request access to the database to access the list of all drone models.");
         return DroneModelMapper.toDTOList(droneModelRepository.findAll());
     }
 
@@ -303,6 +315,7 @@ public class DroneController {
      * @return list of all drones
      */
     public List<DroneDTO> getAllDrones() {
+        actionHistoryService.logAction("REQUEST", "DRONE", "Request access to the database to access the list of all drones.");
         return DroneMapper.toDTOList(droneRepository.findAll());
     }
 
@@ -317,6 +330,7 @@ public class DroneController {
                 NotificationService.error("Drone language cannot be null");
                 return;
             }
+            actionHistoryService.logAction("CREATE", "DRONE LANGUAGE", "Drone language added " + droneLanguage.getLanguageName() + ".");
             droneLanguageRepository.save(droneLanguage);
         } catch (Exception e) {
             NotificationService.error("Error adding drone language: " + e.getMessage());
@@ -329,6 +343,7 @@ public class DroneController {
      * @return list of all drone languages
      */
     public List<DroneLanguageDTO> getAllDroneLanguages() {
+        actionHistoryService.logAction("REQUEST", "DRONE LANGUAGES", "Request access to the database to access the list of all drone languages.");
         return DroneLanguageMapper.toDTOList(droneLanguageRepository.findAll());
     }
 
