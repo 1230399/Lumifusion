@@ -8,6 +8,9 @@ module shodrone.app1 {
     requires org.hibernate.orm.core;
     requires jbcrypt;
     requires java.desktop;
+    requires antlr4;
+    requires org.antlr.antlr4.runtime;
+    requires java.compiler;
 
     opens graphical to javafx.fxml;
     exports graphical;
@@ -31,5 +34,6 @@ module shodrone.app1 {
     opens repository.interfaces;
     opens domain.catalogue;
     opens services.auditLog;
+    opens services.droneLanguageValidator;
     opens factory;
 }
