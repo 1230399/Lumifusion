@@ -1,0 +1,132 @@
+@startuml
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 12
+hide circle
+skinparam linetype ortho
+skinparam padding 9
+skinparam ranksep 70
+skinparam nodesep 50
+
+skinparam package {
+    BackgroundColor #ADD8E6
+    BorderColor #ADD8E6
+}
+
+' Agrupamento Schedule
+package _Agenda_ <<Rectangle>> {
+    entity Schedule <<Entity>> <<Root>> {
+        +getTime(): Time
+        +getDate(): Date
+    }
+    entity Time <<Value object>> {
+    }
+    entity Date <<Value object>> {
+    }
+}
+
+entity NumberOfDrones <<Value object>> {
+}
+entity Duration <<Value object>> {
+}
+
+
+' Agrupamento Request
+package _Request_ <<Rectangle>> {
+    entity ShowRequest <<Entity>> <<Root>> {
+        +createRequest()
+        +getDescription(): RequestDescription
+        +getGeolocation(): Geolocation
+        +getSchedule(): Schedule
+        +getCustomer(): Customer
+        +getNumberOfDrones(): NumberOfDrones
+        +getDuration(): Duration
+        +getFigures(): List<FigureSelection>
+    }
+    entity RequestDescription <<Value object>> {
+    }
+    entity Geolocation <<Value object>> {
+        +getLatitude(): Latitude
+        +getLongitude(): Longitude
+    }
+    entity Latitude <<Value object>> {
+    }
+    entity Longitude <<Value object>> {
+    }
+}
+
+' Agrupamento ProposalTemplate
+package _ProposalTemplate_ <<Rectangle>> {
+    entity Document <<Entity>> <<Root>> {
+        +generateFromTemplate(): void
+    }
+
+    entity DocumentValidator <<Service>> {
+        +validate(Document d): boolean
+    }
+
+}
+
+' Agrupamento ShowProposal
+package _ShowProposal_ <<Rectangle>> {
+    entity ShowProposal <<Entity>> <<Root>> {
+        +createProposal()
+        +simulate(): SimulationReport
+        +getSimulationReport(): SimulationReport
+        +getVideo(): Video
+        +getStatus(): StatusProposal
+        +getSchedule(): Schedule
+        +getNumberOfDrones(): NumberOfDrones
+        +getShowRequest(): ShowRequest
+    }
+    entity StatusProposal <<Entity>> {
+    }
+    entity Approved {
+    }
+    entity NotApproved {
+    }
+    entity SimulationApproved {
+    }
+    entity SimulationFailed {
+    }
+    entity NotSimulated {
+    }
+    entity Video <<Value object>> {
+    }
+    entity SimulationReport <<Value object>> {
+    }
+}
+
+
+ShowRequest --> RequestDescription
+ShowRequest "1" <--- Schedule
+ShowRequest --> "1" Duration
+ShowRequest --> Geolocation
+ShowRequest --> "1..*" Figure
+' createRequest()
+
+NumberOfDrones "1" <--- ShowRequest
+
+Geolocation --> Latitude
+Geolocation --> Longitude
+
+ShowRequest "1" <--- ShowProposal
+
+ShowProposal ----> "1" Document
+ShowProposal "1" <--- Schedule
+ShowProposal --* Figure
+ShowProposal --> StatusProposal
+ShowProposal ---> "1" NumberOfDrones
+ShowProposal --> Video
+ShowProposal --> SimulationReport
+' Document createProposal()
+
+Document --> DocumentValidator
+
+StatusProposal --> Approved
+StatusProposal --> NotApproved
+StatusProposal --> SimulationApproved
+StatusProposal --> SimulationFailed
+StatusProposal --> NotSimulated
+
+@enduml

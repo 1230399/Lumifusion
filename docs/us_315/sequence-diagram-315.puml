@@ -1,0 +1,94 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+autonumber
+
+actor "CRM" as CRM
+participant ":ShowsUI" as UI
+participant ":ShowProposalController" as CTRL
+participant "ShowProposalRepository" as repo
+participant "ShowProposalMapper" as mapper
+participant "ShowProposalDTO" as dto
+participant "ShowProposal" as proposal
+
+
+
+activate CRM
+
+CRM -> UI : asks to see all ShowProposal
+activate UI
+
+    UI -> CTRL**: create
+
+    UI -> CTRL : getAllProposals()
+    activate CTRL
+
+        CTRL -> repo: findAll()
+        activate repo
+
+            repo -> repo : find all showRequests
+            repo --> CTRL : return all showRequests
+            deactivate repo
+
+        CTRL -> mapper: toDTOList(showProposalList)
+        activate mapper
+
+            mapper -> dto: toDTO(showProposal)
+            activate dto
+
+            dto --> mapper : return DTO
+            deactivate dto
+
+        mapper --> CTRL : return DTO list
+        deactivate mapper
+
+    CTRL --> UI : return DTO list
+    deactivate CTRL
+
+    UI --> CRM : return DTO list
+    deactivate UI
+
+    CRM -> UI : select one ShowProposal and insert video URL
+    activate UI
+
+
+        UI -> CTRL : updateVideoUrl(url, showProposalId)
+        activate CTRL
+
+            CTRL -> repo: findById(showProposalId)
+            activate repo
+
+                repo->repo: find showProposal
+
+            repo --> CTRL: showProposal
+            deactivate repo
+
+            CTRL -> proposal: updateVideoUrl(url)
+            activate proposal
+
+                proposal -> proposal: update Video
+
+            proposal --> CTRL : return showProposal
+            deactivate proposal
+        CTRL -> repo: save(showProposal)
+        activate repo
+
+            repo -> repo: save showProposal
+            repo --> CTRL : return showProposal
+           deactivate repo
+
+        CTRL --> UI : return result
+        deactivate CTRL
+
+    UI --> CRM : return result
+
+
+
+
+
+
+'
+deactivate CRM
+
+@enduml
