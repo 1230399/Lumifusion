@@ -93,11 +93,10 @@ artifact "collision_log.log" as logfile
 ' === INTERFACES - MECANISMOS DE COMUNICAÇÃO ===
 rectangle "SIGUSR1" as sig1 #FFEBEE
 rectangle "SIGUSR2" as sig2 #FFEBEE
-rectangle "ACK Signal" as ack #FFEBEE
+rectangle "ACK *Signal*" as ack #FFEBEE
 
 ' Pipes para comunicação
 rectangle "Child to Parent Pipe" as c2p
-rectangle "Parent to Child Pipe" as p2c
 
 ' === RELAÇÕES ENTRE COMPONENTES ===
 
@@ -111,8 +110,8 @@ simulator --> drone1 : "cria (fork)"
 movements ----> drone1 : "lê posições"
 
 ' Comunicação de posições
-drone1 ---> c2p : "envia posição\n(x,y,z,t)"
-c2p --> simulator : "lê posições\ndos drones"
+drone1 --> c2p : "envia posição\n(x,y,z,t)"
+c2p ---> simulator : "lê posições\ndos drones"
 
 ' Verificação e atualização de grid
 check --> grid : "verifica e\natualiza"
@@ -122,17 +121,13 @@ simulator ---> sig1 : "envia sinal\nde colisão"
 sig1 ---> collisionHandler1 : "notifica"
 
 ' Sinais de sincronização
-simulator ---> sig2 : "envia sinal de\nsincronização"
+simulator ----> sig2 : "envia sinal de\nsincronização"
 sig2 --> syncHandler1 : "avança para\npróximo timestep"
 
 
 ' Confirmação de sincronização
-drone1 ---> ack : "confirma\nsincronização
+drone1 ----> ack : "confirma\nsincronização"
 ack ---> simulator : "todos drones\nsincronizados"
-
-' Controle de sincronização via pipe
-simulator --> p2c : "controle de\nsincronização"
-p2c ---> drone1 : "recebe\ncontrole"
 
 ' Log de eventos
 log ---> logfile : "registra eventos\ne colisões"

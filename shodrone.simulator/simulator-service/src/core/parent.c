@@ -39,13 +39,6 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
     sa.sa_flags = 0;
     sigaction(SIGUSR1, &sa, NULL);
 
-    // Configuração do sinal para sincronização
-    struct sigaction sa_sync;
-    sa_sync.sa_handler = handleSyncSignal;
-    sigemptyset(&sa_sync.sa_mask);
-    sa_sync.sa_flags = 0;
-    sigaction(SIGUSR2, &sa_sync, NULL);
-
     if (drones == NULL) {
         writeInLog("ERROR: Failed to allocate memory for drones.");
         perror("ERROR: Failed to allocate memory for drones.");
@@ -55,12 +48,12 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
     // Criar pipes bidirecionais para comunicação entre pai e filho
     for (int i = 0; i < droneNumber; i++) {
         int c2p[2]; // child to parent
-        int p2c[2]; // parent to child (for sync acknowledgment)
         
-        if (pipe(c2p) == -1 || pipe(p2c) == -1) {
-            writeInLog("ERROR: Failed to create pipes.");
-            perror("ERROR: Failed to create pipes.");
+        if (pipe(c2p) == -1) {
+            writeInLog("ERROR: Failed to create pipe.");
+            perror("ERROR: Failed to create pipe.");
             free(drones);
+            freeSpace();
             exit(1);
         }
 
@@ -69,6 +62,7 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
             writeInLog("ERROR: The system was not able to create the drone process.");
             perror("ERROR: The system was not able to create the drone process.");
             free(drones);
+            freeSpace();
             exit(1);
         }
 
@@ -76,21 +70,15 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
         // filho para o pai - posições
         drones[i].c2p[0] = c2p[0];
         drones[i].c2p[1] = c2p[1];
-        
-        // pai para filho - sincronização
-        drones[i].p2c[0] = p2c[0];
-        drones[i].p2c[1] = p2c[1];
 
         if (pid == 0) {
             // FILHO: fecha leitura do filho->pai e escrita do pai->filho
             close(c2p[0]);
-            close(p2c[1]);
             executeMovementScript(i);
             exit(0);
         } else {
             // PAI: fecha escrita do filho->pai e leitura do pai->filho
             close(c2p[1]);
-            close(p2c[0]);
         }
     }
 
@@ -122,11 +110,13 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
                      getDroneIdByIndex(i), timestamp, x, y, z);
             writeInLog(logMsg);*/
 
+            drones[i].position.x = x;
+            drones[i].position.y = y;
+            drones[i].position.z = z;
+            drones[i].position.timestamp = timestamp;
+
             if (checkCollision(x, y, z, i, timestamp) == 0) {
-                drones[i].position.x = x;
-                drones[i].position.y = y;
-                drones[i].position.z = z;
-                drones[i].position.timestamp = timestamp;
+                // Se não houver colisão, atualiza a posição do drone na grid
                 space[x][y][z] = i;         
             } else {
                 // se houver colisão, manda o sinal para o drone
@@ -171,7 +161,7 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
     for (int i = 0; i < droneNumber; i++) {
         int status;
         waitpid(drones[i].pid, &status, 0);
-        //printf("INFO: Drone %s has terminated", getDroneIdByIndex(i));
+        //printf("INFO: Drone %s has terminated\n", getDroneIdByIndex(i));
     }
 
     // Verifica se algum drone terminou com estado UNVERIFIED e atualiza para SAFE
@@ -202,7 +192,10 @@ void executeMovementScript(int droneI) {
     sa_sync.sa_flags = 0;
     sigaction(SIGUSR2, &sa_sync, NULL);
 
-    for (long t = 0; t < timesteps; t++) { 
+    for (long t = 0; t < timesteps; t++) {
+        // Zera a flag de sincronização
+        sync_received = 0;
+
         // vai buscar a posição do droneI no tempo t
         Position pos = get_drone_position_by_index_and_timestep(droneI, t);
         int x = pos.x;
@@ -219,9 +212,6 @@ void executeMovementScript(int droneI) {
         //       getDroneIdByIndex(droneI), t, x, y, z);
         fflush(stdout);  // Garante que a saída é impressa imediatamente
         
-        // Zera a flag de sincronização
-        sync_received = 0;
-        
         // Espera pelo sinal SIGUSR2 do pai
         while (!sync_received) {
             pause();
@@ -234,7 +224,6 @@ void executeMovementScript(int droneI) {
     
     // Fecha o pipe antes de terminar o processo
     close(drones[droneI].c2p[1]);
-    close(drones[droneI].p2c[0]);
 }
 
 int checkCollision(int x, int y, int z, int droneId, int timestamp) {
@@ -272,6 +261,7 @@ void handleCollisionSignal() {
     
     // Apenas processa o sinal - não precisa fazer nada aqui
     // A colisão já foi tratada no processo pai
+    //printf("DEBUG: Collision signal received, processing...\n");
     
     sigprocmask(SIG_SETMASK, &old_mask, NULL);
 }
@@ -279,12 +269,13 @@ void handleCollisionSignal() {
 void handleSyncSignal() {
     // Define a flag de sincronização como verdadeira (1)
     sync_received = 1;
+    //printf("DEBUG: Sync signal received, proceeding to next timestep.\n");
 }
 
 void logFinalStatus() {
     // Log status of all drones before freeing resources
     char statusMsg[128];
-    writeInLog("INFO: Final status of drones:");
+    writeInLog("\nINFO: Final status of drones:");
     for (int i = 0; i < droneNumber; i++) {
         const char *statusStr;
         if (drones[i].status == SAFE)
