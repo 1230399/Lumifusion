@@ -1,0 +1,107 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+'hide footbox
+actor "CRM" as CRM
+participant ":ShowsUI" as UI
+participant ":ShowRequestController" as reqCt
+participant ":ShowProposalController" as CTRL
+participant "ShowRequestRepository" as repo
+participant "ShowProposalRepository" as PLAT
+participant "ShowRequestMapper" as reqMapper
+participant "ShowRequestDTO" as reqDTO
+participant "DomainFactory" as factory
+participant "nShowProposal" as proposal
+
+
+
+activate CRM
+
+CRM -> UI : asks to see all ShowRequests
+activate UI
+
+    UI -> reqCt**: create
+
+    UI -> reqCt : getAllShowRequests()
+    activate reqCt
+
+        reqCt -> repo: findAll()
+        activate repo
+
+            repo -> repo : find all showRequests
+            repo --> reqCt : return all showRequests
+            deactivate repo
+
+        reqCt -> reqMapper: toDTOList(showRequestList)
+        activate reqMapper
+
+
+
+            reqMapper -> reqDTO: toDTO(showRequest)
+            activate reqDTO
+
+            reqDTO --> reqMapper : return DTO
+            deactivate reqDTO
+
+        reqMapper --> reqCt : return DTO list
+        deactivate reqMapper
+
+    reqCt --> UI : return DTO list
+    deactivate reqCt
+
+    UI --> CRM : return DTO list
+    deactivate UI
+
+    CRM -> UI : select one ShowRequest and insert proposal data
+    activate UI
+
+        UI -> CTRL**: create
+
+        UI -> CTRL : createShowProposal(showRequestId,templateName,template)
+        activate CTRL
+
+            CTRL -> PLAT: findById(showRequestId)
+            activate PLAT
+
+                PLAT->PLAT: find showRequest
+
+            PLAT --> CTRL: showRequest
+            deactivate PLAT
+
+            CTRL -> factory: createShowProposal(showRequest, showRequest.getNumberOfDrones().numberCount(), showRequest.getSchedule().getDate(), showRequest.getSchedule().getTime(),templateName,template)
+            activate factory
+
+                factory -> proposal**: create
+                activate proposal
+
+                proposal --> factory : showProposal
+                deactivate proposal
+
+            factory --> CTRL : return showProposal
+            deactivate factory
+
+        CTRL -> PLAT: save(showProposal)
+        activate PLAT
+
+            PLAT -> PLAT: save showProposal
+            PLAT --> CTRL : return showProposal
+           deactivate PLAT
+
+        CTRL --> UI : return result
+        deactivate CTRL
+
+    UI --> CRM : return result
+
+
+
+
+
+
+'
+deactivate CRM
+
+@enduml
