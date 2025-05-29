@@ -7,6 +7,7 @@ import domainDTO.CategoryDTO;
 import domainDTO.mapper.CategoryMapper;
 import factory.DomainFactory;
 import repository.FigureCategoryRepository;
+import services.auditLog.ActionHistoryService;
 import utils.NotificationService;
 
 import java.util.List;
@@ -16,6 +17,7 @@ import java.util.List;
  */
 public class FigureCategoryController {
     private final FigureCategoryRepository figureCategoryRepository;
+    private final ActionHistoryService actionHistoryService;
     // private final FigureCatalogueController figController;
 
     /**
@@ -23,6 +25,7 @@ public class FigureCategoryController {
      */
     public FigureCategoryController() {
         figureCategoryRepository = new FigureCategoryRepository();
+        actionHistoryService = new ActionHistoryService();
         //figController = new FigureCatalogueController();
     }
 
@@ -42,6 +45,7 @@ public class FigureCategoryController {
             Category a = DomainFactory.createCategory(description);
             if (a == null) return false;
             figureCategoryRepository.save(a);
+            actionHistoryService.logAction("CREATE", "FIGURE CATEGORY", "Figure Category " + description + " created.");
             return true;
         } catch (Exception e) {
             NotificationService.error(e.getMessage());
@@ -79,6 +83,7 @@ public class FigureCategoryController {
         if (r != null) {
             r.disableCategory();
             figureCategoryRepository.save(r);
+            actionHistoryService.logAction("UPDATE", "FIGURE CATEGORY", "Figure Category " + r.getDesignation().getDesignation() + " deactivated.");
             // List<FigureDTO> toDeactivate = figController.getFiguresByCategory(id);
             // for (FigureDTO figure : toDeactivate) {
             //   figController.decommissionFigure(figure.internID);
@@ -100,6 +105,7 @@ public class FigureCategoryController {
         if (r != null) {
             r.enableCategory();
             figureCategoryRepository.save(r);
+            actionHistoryService.logAction("UPDATE", "FIGURE CATEGORY", "Figure Category " + r.getDesignation().getDesignation() + " activated.");
             //List<FigureDTO> toDeactivate = figController.getFiguresByCategory(id);
             //for (FigureDTO figure : toDeactivate) {
             //   figController.activateFigure(figure.internID);
@@ -150,6 +156,7 @@ public class FigureCategoryController {
             try {
                 r.changeDesignation(new Designation(newDesignation));
                 figureCategoryRepository.save(r);
+                actionHistoryService.logAction("UPDATE", "FIGURE CATEGORY", "Figure Category " + r.getDesignation().getDesignation() + " updated.");
                 return true;
             } catch (Exception e) {
                 NotificationService.error("Error updating category: " + e.getMessage());

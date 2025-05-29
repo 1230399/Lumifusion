@@ -15,6 +15,7 @@ import factory.DomainFactory;
 import repository.CustomerRepository;
 import repository.FigureRepository;
 import repository.ShowRequestRepository;
+import services.auditLog.ActionHistoryService;
 import utils.NotificationService;
 
 import java.time.LocalDate;
@@ -31,11 +32,13 @@ public class ShowRequestController {
     private final CustomerRepository customerRepo;
     private final ShowRequestRepository showReqRepo;
     private final FigureRepository figureRepo;
+    private final ActionHistoryService actionHistoryService;
 
     public ShowRequestController() {
         this.customerRepo = new CustomerRepository();
         this.showReqRepo = new ShowRequestRepository();
         this.figureRepo = new FigureRepository();
+        this.actionHistoryService = new ActionHistoryService();
     }
 
     /**
@@ -70,6 +73,8 @@ public class ShowRequestController {
 
             ShowRequest sR = DomainFactory.createShowRequest(c, numberOfDrones, duration, schedule, time, latitude, longitude, figures, description, hasNewFigure, newFigureDescription, order);
             showReqRepo.save(sR);
+            if (sR != null)
+                actionHistoryService.logAction("CREATE", "SHOW REQUEST", "Show Request (" + sR.getShowRequestIdentifier() + ") created.");
 
             return true;
         } catch (Exception e) {
@@ -140,6 +145,7 @@ public class ShowRequestController {
             }
 
             showReqRepo.save(existing);
+            actionHistoryService.logAction("UPDATE", "SHOW REQUEST", "Show Request (" + existing.getShowRequestIdentifier() + ") updated.");
             return true;
 
         } catch (Exception e) {

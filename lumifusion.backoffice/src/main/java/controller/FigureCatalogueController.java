@@ -10,12 +10,11 @@ import domainDTO.mapper.FigureMapper;
 import factory.DomainFactory;
 import repository.FigureCategoryRepository;
 import repository.FigureRepository;
+import services.auditLog.ActionHistoryService;
 import utils.NotificationService;
 
-import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * Controller for figure catalogue operations.
@@ -23,6 +22,7 @@ import java.util.stream.Collectors;
 public class FigureCatalogueController {
     private final FigureRepository figureRepository;
     private final FigureCategoryRepository figureCategoryRepository;
+    private final ActionHistoryService actionHistoryService;
 
     /**
      * Default constructor initializing the repository.
@@ -30,6 +30,7 @@ public class FigureCatalogueController {
     public FigureCatalogueController() {
         this.figureRepository = new FigureRepository();
         this.figureCategoryRepository = new FigureCategoryRepository();
+        this.actionHistoryService = new ActionHistoryService();
     }
 
     /**
@@ -57,6 +58,7 @@ public class FigureCatalogueController {
             Figure figure = DomainFactory.createFigure(strCatalogCode, strVersion, figureType, strDescription, IntDuration, strDslCode, strDslVersion, listCategory1);
             if (figure == null) return false;
             figureRepository.save(figure);
+            actionHistoryService.logAction("CREATE", "FIGURE", "Figure " + figure.getCatalogCode() + " created.");
             return true;
         } catch (Exception e) {
             NotificationService.error(e.getMessage());
@@ -112,6 +114,7 @@ public class FigureCatalogueController {
         if (figure != null) {
             figure.decommissionFigure();
             figureRepository.save(figure);
+            actionHistoryService.logAction("UPDATE", "FIGURE", "Figure " + figure.getCatalogCode() + " decommissioned.");
             return true;
         } else {
             return false;
@@ -129,6 +132,7 @@ public class FigureCatalogueController {
         if (figure != null) {
             figure.activateFigure();
             figureRepository.save(figure);
+            actionHistoryService.logAction("UPDATE", "FIGURE", "Figure " + figure.getCatalogCode() + " activated.");
             return true;
         } else {
             return false;
@@ -148,58 +152,6 @@ public class FigureCatalogueController {
             }
         }
         return FigureMapper.toDTOList(figureList);
-    }
-
-    /**
-     * Searches for figures by category and/or keyword.
-     *
-     * @param category the category to filter (nullable)
-     * @param keyword  the keyword to search (nullable)
-     * @return list of matching FigureDTO
-     */
-    public List<FigureDTO> searchFigure(Category category, String keyword) {
-        List<Figure> figures = figureRepository.findAll();
-
-        // Normalize keyword: remove accents and convert to lowercase
-        String normalizedKeyword = keyword != null ? normalize(keyword) : null;
-
-        return figures.stream()
-                .filter(fig -> {
-                    boolean matchesCategory = category == null
-                            || (fig.getCategory() != null && fig.getCategory().contains(category));
-
-                    boolean matchesKeyword = true;
-                    if (normalizedKeyword != null && !normalizedKeyword.isBlank()) {
-                        // Verifica se alguma categoria da figura tem nome compatível
-                        boolean categoryNameMatches = fig.getCategory() != null &&
-                                fig.getCategory().stream()
-                                        .map(cat -> normalize(cat.getDesignation().getDesignation()))
-                                        .anyMatch(name -> name.contains(normalizedKeyword));
-
-                        // Verifica se a descrição da figura tem texto compatível
-                        String normalizedDescription = fig.getDescription() != null
-                                ? normalize(fig.getDescription().getText())
-                                : "";
-
-                        matchesKeyword = categoryNameMatches || normalizedDescription.contains(normalizedKeyword);
-                    }
-
-                    return matchesCategory && matchesKeyword;
-                })
-                .map(FigureMapper::toDTO)
-                .collect(Collectors.toList());
-    }
-
-    /**
-     * Helper method to normalize a string (remove accents and convert to lowercase).
-     *
-     * @param input the input string
-     * @return the normalized string
-     */
-    private String normalize(String input) {
-        return Normalizer.normalize(input, Normalizer.Form.NFD)
-                .replaceAll("\\p{M}", "")  // Remove diacritics
-                .toLowerCase();            // Case insensitive
     }
 
     /**
@@ -253,6 +205,7 @@ public class FigureCatalogueController {
 
             // Save the updated figure back to the repository
             figureRepository.save(existingFigure);
+            actionHistoryService.logAction("UPDATE", "FIGURE", "Figure " + existingFigure.getCatalogCode() + " changed.");
             return true;
         } catch (NumberFormatException e) {
             NotificationService.error("Invalid format in one of the numeric fields: " + e.getMessage());

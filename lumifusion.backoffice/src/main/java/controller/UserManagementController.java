@@ -9,15 +9,19 @@ import domainDTO.UserDTO;
 import domainDTO.mapper.UserMapper;
 import factory.DomainFactory;
 import repository.UserRepository;
+import services.auditLog.ActionHistoryService;
 import utils.NotificationService;
 
 import java.util.List;
 
 public class UserManagementController {
     private final UserRepository userRepository;
+    private final ActionHistoryService actionHistoryService;
+
 
     public UserManagementController() {
         this.userRepository = new UserRepository();
+        this.actionHistoryService = new ActionHistoryService();
     }
 
     public List<UserDTO> getAllUsers() {
@@ -45,6 +49,7 @@ public class UserManagementController {
                 }
 
                 userRepository.save(user);
+                actionHistoryService.logAction("CREATE", "SYSTEM USER", "User " + email + " created.");
                 return true;
             }
             return false;

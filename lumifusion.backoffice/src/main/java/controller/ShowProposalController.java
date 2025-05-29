@@ -12,6 +12,7 @@ import repository.DroneModelRepository;
 import repository.FigureRepository;
 import repository.ShowProposalRepository;
 import repository.ShowRequestRepository;
+import services.auditLog.ActionHistoryService;
 import utils.NotificationService;
 
 import java.time.LocalDate;
@@ -25,6 +26,7 @@ public class ShowProposalController {
     public FigureRepository figureRepository;
     public DroneModelRepository droneModelRepository;
     public ShowProposalTemplateController showProposalTemplateController;
+    private final ActionHistoryService actionHistoryService;
 
     public ShowProposalController() {
         showProposalRepository = new ShowProposalRepository();
@@ -32,6 +34,7 @@ public class ShowProposalController {
         figureRepository = new FigureRepository();
         droneModelRepository = new DroneModelRepository();
         showProposalTemplateController = new ShowProposalTemplateController();
+        actionHistoryService = new ActionHistoryService();
     }
 
     public List<ShowProposalDTO> getAllProposals() {
@@ -58,6 +61,7 @@ public class ShowProposalController {
         }
 
         showProposalRepository.save(proposal);
+        actionHistoryService.logAction("CREATE", "SHOW PROPOSAL", "Show Proposal (associated to " + proposal.getShowRequest().getShowRequestIdentifier() + ") created.");
         return true;
     }
 
@@ -67,6 +71,7 @@ public class ShowProposalController {
             ShowProposal proposal = showProposalRepository.findById(showProposalId);
             proposal.updateVideoUrl(url);
             showProposalRepository.save(proposal);
+            actionHistoryService.logAction("UPDATE", "SHOW PROPOSAL", "Show Proposal video (associated to " + proposal.getShowRequest().getShowRequestIdentifier() + ") updated.");
         } catch (Exception e) {
             NotificationService.error("Error updating video URL: " + e.getMessage());
         }

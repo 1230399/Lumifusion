@@ -184,7 +184,7 @@ public class DroneController {
 
             // Update the drone in repository
             droneRepository.update(drone);
-            actionHistoryService.logAction("REMOVE", "DRONE", "Drone " + drone.getSerialNumber() + " removed.");
+            actionHistoryService.logAction("UPDATE", "DRONE", "Drone " + drone.getSerialNumber() + " removed.");
             NotificationService.info("Drone removed from inventory: " + serialNumber);
             return true;
         } catch (Exception e) {
@@ -209,10 +209,7 @@ public class DroneController {
             }
 
             // Get active drones of the specified model
-            List<DroneDTO> activeDrones = DroneMapper.toDTOList(droneRepository.findActiveByModel(droneModel));
-            actionHistoryService.logAction("REQUEST", "DRONE", "Request access to the database to access the list of all drones of a model.");
-
-            return activeDrones;
+            return DroneMapper.toDTOList(droneRepository.findActiveByModel(droneModel));
         } catch (Exception e) {
             NotificationService.error("Error listing drones: " + e.getMessage());
             return List.of();
@@ -235,7 +232,7 @@ public class DroneController {
 
             drone.markAsBroken();
             droneRepository.update(drone);
-            actionHistoryService.logAction("STATUS", "DRONE", "Drone " + drone.getSerialNumber() + " masked as broken.");
+            actionHistoryService.logAction("UPDATE", "DRONE", "Drone " + drone.getSerialNumber() + " masked as broken.");
             NotificationService.info("Drone marked as broken: " + serialNumber);
             return true;
         } catch (Exception e) {
@@ -260,7 +257,7 @@ public class DroneController {
 
             drone.sendToMaintenance();
             droneRepository.update(drone);
-            actionHistoryService.logAction("STATUS", "DRONE", "Drone " + drone.getSerialNumber() + " sent to maintenance.");
+            actionHistoryService.logAction("UPDATE", "DRONE", "Drone " + drone.getSerialNumber() + " sent to maintenance.");
             NotificationService.info("Drone sent to maintenance: " + serialNumber);
             return true;
         } catch (Exception e) {
@@ -290,7 +287,7 @@ public class DroneController {
 
             drone.changeDroneStatus(DroneStatus.ACTIVE);
             droneRepository.update(drone);
-            actionHistoryService.logAction("STATUS", "DRONE", "Drone " + drone.getSerialNumber() + " restored from maintenance.");
+            actionHistoryService.logAction("UPDATE", "DRONE", "Drone " + drone.getSerialNumber() + " restored from maintenance.");
             NotificationService.info("Drone restored from maintenance: " + serialNumber);
             return true;
         } catch (Exception e) {
@@ -305,7 +302,6 @@ public class DroneController {
      * @return list of all drone models
      */
     public List<DroneModelDTO> getAllDroneModels() {
-        actionHistoryService.logAction("REQUEST", "DRONE MODEL", "Request access to the database to access the list of all drone models.");
         return DroneModelMapper.toDTOList(droneModelRepository.findAll());
     }
 
@@ -315,7 +311,6 @@ public class DroneController {
      * @return list of all drones
      */
     public List<DroneDTO> getAllDrones() {
-        actionHistoryService.logAction("REQUEST", "DRONE", "Request access to the database to access the list of all drones.");
         return DroneMapper.toDTOList(droneRepository.findAll());
     }
 
@@ -343,7 +338,6 @@ public class DroneController {
      * @return list of all drone languages
      */
     public List<DroneLanguageDTO> getAllDroneLanguages() {
-        actionHistoryService.logAction("REQUEST", "DRONE LANGUAGES", "Request access to the database to access the list of all drone languages.");
         return DroneLanguageMapper.toDTOList(droneLanguageRepository.findAll());
     }
 
