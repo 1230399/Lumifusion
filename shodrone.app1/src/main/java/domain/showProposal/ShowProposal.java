@@ -48,7 +48,6 @@ public class ShowProposal {
     @Column(nullable = false)
     private Description description;
 
-
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private ProposalStatus status;

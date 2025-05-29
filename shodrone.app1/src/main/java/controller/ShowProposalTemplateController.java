@@ -23,10 +23,6 @@ public class ShowProposalTemplateController {
         return templateRepository.findByLanguageAndStatusOrderByNameAsc(language, TemplateStatus.ACTIVE);
     }
 
-    public void saveTemplate(Document template) {
-        templateRepository.save(template);
-    }
-
     public Optional<Document> findById(Long id) {
         return Optional.ofNullable(templateRepository.findById(id));
     }
@@ -43,7 +39,7 @@ public class ShowProposalTemplateController {
                 language
         );
 
-        saveTemplate(template);
+        templateRepository.save(template);
     }
 
     private String readContentFromFile(String path) {

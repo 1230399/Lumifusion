@@ -11,7 +11,6 @@ public class Video {
     @Column(name = "video_url")
     private String url;
 
-
     public Video() {
     }
 

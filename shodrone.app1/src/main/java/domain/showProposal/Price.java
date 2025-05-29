@@ -1,9 +1,11 @@
 package domain.showProposal;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
 @Embeddable
 public class Price {
+    @Column
     private double price;
 
     public Price() {
