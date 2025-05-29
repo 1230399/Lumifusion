@@ -211,7 +211,7 @@ public class AddShowProposalGUI implements Initializable {
 
         // Apply to all editable fields
         TextField[] fields = {numberOfDronesField, durationField, scheduleTimeField,
-                            longitudeField, latitudeField};
+                longitudeField, latitudeField};
 
         for (TextField field : fields) {
             fade.setNode(field);
@@ -252,8 +252,7 @@ public class AddShowProposalGUI implements Initializable {
                 setFieldsEditable(false);
                 NotificationService.info("Show request changes saved locally.");
 
-                // Update the DTO with new values
-                updateShowRequestDTO();
+
             }
         } else {
             // Enable editing
@@ -262,28 +261,6 @@ public class AddShowProposalGUI implements Initializable {
         }
     }
 
-    private void updateShowRequestDTO() {
-        if (selectedShowRequest != null) {
-            try {
-                selectedShowRequest.numberOfDrones = Integer.parseInt(numberOfDronesField.getText().trim());
-                selectedShowRequest.duration = Integer.parseInt(durationField.getText().trim());
-
-                // Update schedule
-                LocalDate date = scheduleDateField.getValue();
-                String time = scheduleTimeField.getText().trim();
-                if (date != null && !time.isEmpty()) {
-                    selectedShowRequest.schedule = date.toString() + " " + time;
-                }
-
-                selectedShowRequest.latitude = Double.parseDouble(latitudeField.getText().trim());
-                selectedShowRequest.longitude = Double.parseDouble(longitudeField.getText().trim());
-                selectedShowRequest.description = descriptionField.getText().trim();
-
-            } catch (Exception e) {
-                NotificationService.warning("Some fields could not be updated: " + e.getMessage());
-            }
-        }
-    }
 
     @FXML
     private void saveProposalAction(ActionEvent event) {
@@ -295,7 +272,7 @@ public class AddShowProposalGUI implements Initializable {
                 int duration = Integer.parseInt(durationField.getText().trim());
                 LocalDate scheduleDate = scheduleDateField.getValue();
                 LocalTime scheduleTime = scheduleTimeField.getText().isEmpty() ?
-                    null : LocalTime.parse(scheduleTimeField.getText().trim());
+                        null : LocalTime.parse(scheduleTimeField.getText().trim());
                 double latitude = Double.parseDouble(latitudeField.getText().trim());
                 double longitude = Double.parseDouble(longitudeField.getText().trim());
                 double price = Double.parseDouble(priceField.getText().trim());

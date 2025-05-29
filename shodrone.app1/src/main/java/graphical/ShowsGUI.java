@@ -6,6 +6,7 @@ import controller.ShowProposalController;
 import controller.ShowRequestController;
 import domain.users.Role;
 import domainDTO.CustomerDTO;
+import domainDTO.FigureDTO;
 import domainDTO.ShowProposalDTO;
 import domainDTO.ShowRequestDTO;
 import graphical.master.FileLocs;
@@ -24,6 +25,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.util.stream.Collectors;
 
 public class ShowsGUI implements Initializable {
 
@@ -140,18 +142,19 @@ public class ShowsGUI implements Initializable {
 
 
     private void fillProposalDetailLabels(ShowProposalDTO proposal) {
-        ShowRequestDTO showRequest = proposal.requestDTO;
-        if (showRequest != null) {
-            durationLabelProps.setText(showRequest.duration + " min");
-            numberOfDronesLabelProps.setText(String.valueOf(showRequest.numberOfDrones));
-            locationLabelProps.setText(showRequest.getLocation());
-            scheduleLabelProps.setText(showRequest.schedule);
+        if (proposal != null) {
+            durationLabelProps.setText(proposal.duration + " min");
+            numberOfDronesLabelProps.setText(String.valueOf(proposal.numberOfDrones));
+            locationLabelProps.setText(proposal.getLocation());
+            scheduleLabelProps.setText(proposal.getSchedule());
             videoLabelProps.setText(proposal.videoUrl != null ? proposal.videoUrl : "N/A");
             priceLabel.setText(proposal.price + " €");
             repLabelProps.setText(proposal.reportId != null ? (proposal.reportId) : "N/A");
 
-            List<String> figures = showRequest.figures;
-
+            List<FigureDTO> dtos = proposal.figures;
+            List<String> figures = dtos.stream()
+                    .map(figureDTO -> figureDTO.catalogCode)
+                    .collect(Collectors.toList());
             showPropsFiguresListView.setItems(FXCollections.observableArrayList(figures));
         }
     }
@@ -196,11 +199,6 @@ public class ShowsGUI implements Initializable {
 
                     // Search by Show Request ID
                     if (show.showRequestIdentifier.toLowerCase().contains(query)) {
-                        return true;
-                    }
-
-                    // Search by Status
-                    if (show.status.toLowerCase().contains(query)) {
                         return true;
                     }
 

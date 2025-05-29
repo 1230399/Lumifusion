@@ -68,11 +68,11 @@ public class AddVideoGUI implements Initializable {
         // Add listener for real-time validation feedback
         videoField.textProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null && !newValue.trim().isEmpty()) {
-                videoField.setStyle("-fx-border-color: #ffc107; -fx-border-width: 2px;");
-
+                videoField.setStyle("-fx-border-color: #28a745; -fx-border-width: 2px;");
             } else {
                 // Reset to default styling
-                videoField.setStyle("-fx-border-color: #28a745; -fx-border-width: 2px;");
+                videoField.setStyle("-fx-border-color: #ffc107; -fx-border-width: 2px;");
+
             }
         });
 

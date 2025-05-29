@@ -16,7 +16,6 @@ public class ShowRequestDTO {
     public double latitude;
     public List<String> figures;
     public String description;
-    public String status;
     public boolean hasNewFigure;
     public String newFigureDescription;
 
@@ -59,7 +58,6 @@ public class ShowRequestDTO {
         this.latitude = latitude;
         this.figures = figures;
         this.description = description;
-        this.status = status;
         this.hasNewFigure = hasNewFigure;
         this.newFigureDescription = newFigureDescription;
     }

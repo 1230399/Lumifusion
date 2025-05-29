@@ -12,6 +12,7 @@ import domain.valueObjects.Description;
 import domain.valueObjects.Duration;
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -196,6 +197,13 @@ public class ShowProposal {
     }
     public double getPrice() {
         return price.getPrice();
+    }
+    public Duration getDuration() {
+        return duration;
+    }
+
+    public Geolocation getLocation() {
+        return location;
     }
 
     @Override
