@@ -1,0 +1,292 @@
+/* Base Styles */
+.root {
+    -fx-background-color: #f9f9f9;
+}
+
+/* Buttons Base */
+.button {
+    -fx-background-color: rgba(0, 114, 186, 255);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+    -fx-padding: 8px 16px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 2, 0, 0, 1);
+}
+
+.button:hover {
+    -fx-background-color: rgba(0, 95, 155, 255);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 3, 0, 0, 2);
+}
+
+.button:pressed {
+    -fx-background-color: rgba(29, 67, 132, 255);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 1, 0, 0, 1);
+}
+
+/* TextFields Base */
+.text-field {
+    -fx-border-color: rgba(0, 114, 186, 255);
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px 12px;
+    -fx-background-color: white;
+}
+
+.text-field:focused {
+    -fx-border-color: rgba(29, 67, 132, 255);
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 114, 186, 0.3), 5, 0, 0, 0);
+}
+
+/* TextArea Base */
+.text-area {
+    -fx-border-color: rgba(0, 114, 186, 255);
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px 12px;
+    -fx-background-color: white;
+}
+
+.text-area:focused {
+    -fx-border-color: rgba(29, 67, 132, 255);
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 114, 186, 0.3), 5, 0, 0, 0);
+}
+
+/* ComboBox Base */
+.combo-box {
+    -fx-border-color: rgba(0, 114, 186, 255);
+    -fx-background-color: white;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px 12px;
+}
+
+.combo-box:focused {
+    -fx-border-color: rgba(29, 67, 132, 255);
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 114, 186, 0.3), 5, 0, 0, 0);
+}
+
+/* DatePicker */
+.date-picker {
+    -fx-border-color: rgba(0, 114, 186, 255);
+    -fx-background-color: white;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px 12px;
+}
+
+.date-picker:focused {
+    -fx-border-color: rgba(29, 67, 132, 255);
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 114, 186, 0.3), 5, 0, 0, 0);
+}
+
+/* ===== LAYOUT ESPECÍFICO ===== */
+
+/* Header */
+.header-section {
+    -fx-background-color: linear-gradient(to bottom, #ffffff, #f5f5f5);
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 5, 0, 0, 2);
+}
+
+.main-title {
+    -fx-text-fill: #2c3e50;
+    -fx-font-weight: bold;
+}
+
+.sub-title {
+    -fx-text-fill: #7f8c8d;
+    -fx-padding: 5 0 0 0;
+}
+
+/* Cards */
+.card-container {
+    -fx-background-color: white;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 8, 0, 0, 2);
+    -fx-border-color: #e8e9ea;
+    -fx-border-width: 1px;
+}
+
+/* Seções */
+.section-icon {
+    -fx-text-fill: rgba(0, 114, 186, 255);
+}
+
+.section-title {
+    -fx-text-fill: #2c3e50;
+}
+
+.section-subtitle {
+    -fx-text-fill: #7f8c8d;
+    -fx-padding: 2 0 0 0;
+}
+
+.section-separator {
+    -fx-background-color: #e8e9ea;
+}
+
+/* Campos */
+.field-group {
+    -fx-spacing: 8;
+}
+
+.field-label {
+    -fx-text-fill: #34495e;
+    -fx-padding: 0 0 3 0;
+}
+
+.field-display {
+    -fx-text-fill: #2c3e50;
+    -fx-background-color: #f8f9fa;
+    -fx-padding: 10px 12px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-border-color: #dee2e6;
+    -fx-border-width: 1px;
+}
+
+.field-icon {
+    -fx-text-fill: rgba(0, 114, 186, 255);
+}
+
+/* Estados dos Campos */
+.locked-field {
+    -fx-background-color: #f8f9fa !important;
+    -fx-border-color: #dee2e6 !important;
+    -fx-text-fill: #6c757d !important;
+    -fx-opacity: 0.8;
+    -fx-cursor: not-allowed;
+}
+
+.locked-field:hover {
+    -fx-background-color: #f8f9fa !important;
+    -fx-border-color: #dee2e6 !important;
+}
+
+.locked-field:focused {
+    -fx-background-color: #f8f9fa !important;
+    -fx-border-color: #dee2e6 !important;
+    -fx-effect: none !important;
+}
+
+.editable-field {
+    -fx-background-color: white;
+    -fx-border-color: rgba(0, 114, 186, 255);
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 10px 12px;
+    -fx-text-fill: #2c3e50;
+}
+
+.editable-field:focused {
+    -fx-border-color: rgba(29, 67, 132, 255);
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 114, 186, 0.3), 5, 0, 0, 0);
+}
+
+/* Botões Específicos */
+.edit-button {
+    -fx-background-color: #ffc107;
+    -fx-text-fill: #212529;
+    -fx-font-size: 12px;
+    -fx-padding: 6px 12px;
+    -fx-border-radius: 20px;
+    -fx-background-radius: 20px;
+}
+
+.edit-button:hover {
+    -fx-background-color: #e0a800;
+}
+
+.primary-button {
+    -fx-background-color: linear-gradient(to bottom, rgba(0, 114, 186, 255), rgba(0, 95, 155, 255));
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 12px 24px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 4, 0, 0, 2);
+}
+
+.primary-button:hover {
+    -fx-background-color: linear-gradient(to bottom, rgba(0, 95, 155, 255), rgba(29, 67, 132, 255));
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 6, 0, 0, 3);
+}
+
+.secondary-button {
+    -fx-background-color: #6c757d;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 12px 24px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 4, 0, 0, 2);
+}
+
+.secondary-button:hover {
+    -fx-background-color: #545b62;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 6, 0, 0, 3);
+}
+
+/* Container de Ações */
+.action-container {
+    -fx-padding: 20 0 0 0;
+}
+
+/* ScrollPane */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .content {
+    -fx-background-color: transparent;
+}
+
+/* Animações - Transições suaves */
+.card-container:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 12, 0, 0, 4);
+}
+
+/* Responsividade para o ComboBox */
+.combo-box .list-cell {
+    -fx-padding: 8px 12px;
+}
+
+.combo-box .list-view {
+    -fx-max-height: 200px;
+}
+
+/* Estados especiais para campos desabilitados */
+.date-picker:disabled {
+    -fx-background-color: #f8f9fa !important;
+    -fx-border-color: #dee2e6 !important;
+    -fx-text-fill: #6c757d !important;
+    -fx-opacity: 0.8;
+}
+
+.date-picker:disabled .arrow-button {
+    -fx-background-color: #f8f9fa !important;
+    -fx-border-color: #dee2e6 !important;
+}
+
+/* Melhorias visuais para separadores */
+.separator .line {
+    -fx-background-color: #e8e9ea;
+    -fx-border-color: transparent;
+}
