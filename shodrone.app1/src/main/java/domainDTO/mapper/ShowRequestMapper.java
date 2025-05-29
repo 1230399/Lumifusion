@@ -1,6 +1,7 @@
 package domainDTO.mapper;
 
 import domain.costumer.VatNumber;
+import domain.showRequest.Geolocation;
 import domain.showRequest.ShowRequest;
 import domainDTO.ShowRequestDTO;
 
@@ -22,10 +23,10 @@ public abstract class ShowRequestMapper {
 
         Integer drones = Integer.valueOf(sr.getNumberOfDrones().toString());
 
-        double dur = sr.getDuration().getMinutes();
+        int dur = (int) sr.getDuration().getMinutes();
 
         String sched = sr.getSchedule().toString();
-        String loc = sr.getLocation().toString();
+        Geolocation loc = sr.getLocation();
         List<String> figDes = sr.getFigures() != null
                 ? sr.getFigures().stream()
                 .map(f -> f.getCatalogCode().toString()) // ou `.getDescription().getText()`
@@ -47,7 +48,8 @@ public abstract class ShowRequestMapper {
                 drones,
                 dur,
                 sched.toString(),
-                loc.toString(),
+                loc.getLongitude(),
+                loc.getLongitude(),
                 figDes,
                 desc,
                 sr.isHasNewFigure(),

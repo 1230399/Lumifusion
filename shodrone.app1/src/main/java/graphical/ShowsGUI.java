@@ -2,9 +2,11 @@ package graphical;
 
 import controller.CustomerController;
 import controller.ReportToPDF;
+import controller.ShowProposalController;
 import controller.ShowRequestController;
 import domain.users.Role;
 import domainDTO.CustomerDTO;
+import domainDTO.ShowProposalDTO;
 import domainDTO.ShowRequestDTO;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
@@ -75,6 +77,9 @@ public class ShowsGUI implements Initializable {
     private Button edit;
 
     @FXML
+    private Button addVideo;
+
+    @FXML
     private TextField searchBar;
 
     @FXML
@@ -107,11 +112,54 @@ public class ShowsGUI implements Initializable {
         tableShows.setItems(observableShows);
     }
 
+    private void loadShowProposals() {
+        ShowProposalController showProposalController = new ShowProposalController();
+        List<ShowProposalDTO> proposals = showProposalController.getAllProposals();
+        ObservableList<ShowProposalDTO> observableProposals = FXCollections.observableArrayList(proposals);
+
+        idShowPropsColumn.setCellValueFactory(cellData ->
+                new SimpleStringProperty(cellData.getValue().showProposalId.toString()));
+
+        customerShowPropsColumn.setCellValueFactory(cellData -> {
+            Long requestById = cellData.getValue().requestDTO.id;
+            Long customerId = showRequestController.findRequestById(requestById).getCustomer().getInternID();
+            if (customerId != null) {
+                CustomerDTO customer = customerController.findCustomerByID(customerId);
+                if (customer != null) {
+                    return new SimpleStringProperty(customer.name);
+                }
+            }
+            return new SimpleStringProperty("Not found");
+        });
+
+        statusShowPropsColumn.setCellValueFactory(cellData ->
+                new SimpleStringProperty(cellData.getValue().status.toString()));
+
+        tableShowsProps.setItems(observableProposals);
+    }
+
+
+    private void fillProposalDetailLabels(ShowProposalDTO proposal) {
+        ShowRequestDTO showRequest = proposal.requestDTO;
+        if (showRequest != null) {
+            durationLabelProps.setText(showRequest.duration + " min");
+            numberOfDronesLabelProps.setText(String.valueOf(showRequest.numberOfDrones));
+            locationLabelProps.setText(showRequest.getLocation());
+            scheduleLabelProps.setText(showRequest.schedule);
+            videoLabelProps.setText(proposal.videoUrl != null ? proposal.videoUrl : "N/A");
+            priceLabel.setText(proposal.price + " €");
+            repLabelProps.setText(proposal.reportId != null ? (proposal.reportId) : "N/A");
+
+            List<String> figures = showRequest.figures;
+
+            showPropsFiguresListView.setItems(FXCollections.observableArrayList(figures));
+        }
+    }
 
     private void fillDetailLabels(ShowRequestDTO show) {
         durationLabel.setText(show.duration + " min");
         numberOfDronesLabel.setText(String.valueOf(show.numberOfDrones));
-        locationLabel.setText(show.location.toString());
+        locationLabel.setText(show.getLocation());
 
 
         List<String> figCodes = show.figures != null ? show.figures : List.of();
@@ -202,16 +250,16 @@ public class ShowsGUI implements Initializable {
     private Button createProposal;
 
     @FXML
-    private TableView<?> tableShowsProps;
+    private TableView<ShowProposalDTO> tableShowsProps;
 
     @FXML
-    private TableColumn<?, ?> idShowPropsColumn;
+    private TableColumn<ShowProposalDTO, String> idShowPropsColumn;
 
     @FXML
-    private TableColumn<?, ?> customerShowPropsColumn;
+    private TableColumn<ShowProposalDTO, String> customerShowPropsColumn;
 
     @FXML
-    private TableColumn<?, ?> statusShowPropsColumn;
+    private TableColumn<ShowProposalDTO, String> statusShowPropsColumn;
 
     @FXML
     private ListView<String> showPropsFiguresListView;
@@ -232,6 +280,9 @@ public class ShowsGUI implements Initializable {
     private Label videoLabelProps;
 
     @FXML
+    private Label priceLabel;
+
+    @FXML
     private Label repLabelProps;
 
     @FXML
@@ -241,8 +292,17 @@ public class ShowsGUI implements Initializable {
     }
 
     @FXML
-    void createProposalAction(ActionEvent event) {
-        //mudar o status do request para WITH_PROPOSAL automaticamente após criar a proposta
+    void createProposalAction(ActionEvent event) throws IOException {
+        AddShowProposalGUI.setShowRequestDTO(tableShows.getSelectionModel().getSelectedItem());
+        GlobalGUIController.openNewScene(FileLocs.ADD_SHOW_PROPOSAL, "Create New Show Proposal");
+        loadShowProposals();
+    }
+
+    @FXML
+    void addVideoAction(ActionEvent event) throws IOException {
+        AddVideoGUI.setShowRequestDTO(tableShowsProps.getSelectionModel().getSelectedItem());
+        GlobalGUIController.openNewScene(FileLocs.ADD_VIDEO_PROPOSAL, "Add Video Proposal");
+        loadShowProposals();
     }
 
     /*
@@ -408,6 +468,18 @@ public class ShowsGUI implements Initializable {
             }
         });
 
+        tableShowsProps.getSelectionModel().selectedItemProperty().addListener((obs, old, sel) -> {
+            if (sel != null) {
+                fillProposalDetailLabels(sel);
+                edit.setDisable(false);
+                createProposal.setDisable(false);
+            } else {
+                edit.setDisable(true);
+                createProposal.setDisable(true);
+            }
+        });
+
         loadShowRequests();
+        loadShowProposals();
     }
 }

@@ -17,6 +17,8 @@
         <class>domain.droneModel.DroneModel</class>
         <class>domain.droneLanguage.DroneLanguage</class>
         <class>domain.showRequest.ShowRequest</class>
+        <class>domain.showProposal.ShowProposal</class>
+        <class>domain.proposalTemplate.Document</class>
         <class>domain.catalogue.Figure</class>
         <class>services.auditLog.AuditLog</class>
 

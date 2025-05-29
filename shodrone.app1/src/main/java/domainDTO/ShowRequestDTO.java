@@ -10,9 +10,10 @@ public class ShowRequestDTO {
     public String showRequestIdentifier;
     public String customerVatNumber;
     public Integer numberOfDrones;
-    public double duration;
+    public int duration;
     public String schedule;
-    public String location;
+    public double longitude;
+    public double latitude;
     public List<String> figures;
     public String description;
     public String status;
@@ -31,7 +32,7 @@ public class ShowRequestDTO {
      * @param numberOfDrones        number of drones requested
      * @param duration              duration in hours
      * @param schedule              schedule as a date-time string
-     * @param location              location as "lat:..., lon:..."
+     * @param longitude              longitude as "lat:..., lon:..."
      * @param description           description of the show
      * @param hasNewFigure          if a new figure is included
      * @param newFigureDescription  description of the new figure
@@ -40,9 +41,10 @@ public class ShowRequestDTO {
                           String showRequestIdentifier,
                           String customerVatNumber,
                           Integer numberOfDrones,
-                          double duration,
+                          int duration,
                           String schedule,
-                          String location,
+                          double longitude,
+                          double latitude,
                           List<String> figures,
                           String description,
                           boolean hasNewFigure,
@@ -53,11 +55,16 @@ public class ShowRequestDTO {
         this.numberOfDrones = numberOfDrones;
         this.duration = duration;
         this.schedule = schedule;
-        this.location = location;
+        this.longitude =longitude;
+        this.latitude = latitude;
         this.figures = figures;
         this.description = description;
         this.status = status;
         this.hasNewFigure = hasNewFigure;
         this.newFigureDescription = newFigureDescription;
+    }
+
+    public String getLocation() {
+        return "lat: " + latitude + ", lon: " + longitude;
     }
 }

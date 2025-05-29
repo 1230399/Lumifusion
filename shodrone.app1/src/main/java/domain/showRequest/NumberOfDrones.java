@@ -32,6 +32,10 @@ public class NumberOfDrones {
         this.nod = nod;
     }
 
+    public int numberCount() {
+        return nod;
+    }
+
     @Override
     public String toString() {
         return String.valueOf(nod);
@@ -49,4 +53,6 @@ public class NumberOfDrones {
     public int hashCode() {
         return Objects.hash(nod);
     }
+
+
 }

@@ -1,5 +1,6 @@
+/* Base styles from your original CSS */
 .root {
-    -fx-background-color: #f9f9f9; /* Light gray for a softer background */
+    -fx-background-color: #f9f9f9;
 }
 
 /* Buttons */
@@ -10,14 +11,56 @@
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
     -fx-cursor: hand;
+    -fx-padding: 8px 16px;
+    -fx-font-size: 13px;
 }
 
 .button:hover {
-    -fx-background-color: rgba(0, 114, 186, 255);
+    -fx-background-color: rgba(0, 114, 186, 0.9);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
 }
 
 .button:pressed {
     -fx-background-color: rgba(29, 67, 132, 255);
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+/* Primary button styling */
+.primary-button {
+    -fx-min-width: 120px;
+    -fx-pref-width: 120px;
+}
+
+.secondary-button {
+    -fx-background-color: #e0e0e0;
+    -fx-text-fill: #666666;
+    -fx-min-width: 80px;
+    -fx-pref-width: 80px;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #d0d0d0;
+}
+
+.secondary-button:pressed {
+    -fx-background-color: #c0c0c0;
+}
+
+/* Edit button specific styling */
+.edit-button {
+    -fx-background-color: #f8f9fa;
+    -fx-text-fill: rgba(0, 114, 186, 255);
+    -fx-border-color: rgba(0, 114, 186, 255);
+    -fx-border-width: 1px;
+    -fx-padding: 6px 12px;
+    -fx-font-size: 12px;
+    -fx-min-width: 60px;
+}
+
+.edit-button:hover {
+    -fx-background-color: rgba(0, 114, 186, 0.1);
 }
 
 /* TextFields */
@@ -26,20 +69,53 @@
     -fx-border-width: 1px;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
-    -fx-padding: 5px;
+    -fx-padding: 8px;
+    -fx-background-color: white;
+    -fx-font-size: 13px;
 }
 
 .text-field:focused {
     -fx-border-color: rgba(29, 67, 132, 255);
+    -fx-border-width: 2px;
 }
 
-/* Checkboxes */
-.check-box {
-    -fx-text-fill: rgba(0, 114, 186, 255);
+/* Locked fields - visually distinct but readable */
+.locked-field {
+    -fx-border-color: #d0d0d0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px;
+    -fx-background-color: #f8f9fa;
+    -fx-text-fill: #6c757d;
+    -fx-font-size: 13px;
+    -fx-opacity: 0.8;
 }
 
-.check-box:selected {
-    -fx-text-fill: rgba(29, 67, 132, 255);
+.locked-field:focused {
+    -fx-border-color: #d0d0d0;
+    -fx-border-width: 1px;
+}
+
+/* TextAreas */
+.text-area {
+    -fx-border-color: rgba(0, 114, 186, 255);
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px;
+    -fx-background-color: white;
+    -fx-font-size: 13px;
+}
+
+.text-area:focused {
+    -fx-border-color: rgba(29, 67, 132, 255);
+    -fx-border-width: 2px;
+}
+
+.description-area {
+    -fx-min-height: 60px;
+    -fx-pref-height: 60px;
 }
 
 /* ComboBoxes */
@@ -47,46 +123,24 @@
     -fx-border-color: rgba(0, 114, 186, 255);
     -fx-background-color: white;
     -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px;
+    -fx-font-size: 13px;
 }
 
 .combo-box:focused {
     -fx-border-color: rgba(29, 67, 132, 255);
+    -fx-border-width: 2px;
 }
 
-.info-icon {
-    -fx-text-fill: rgb(131, 131, 131);
-    -fx-font-weight: bold;
-    -fx-cursor: hand;
-}
-
-/* TextFields */
-.text-area {
-    -fx-border-color: rgba(0, 114, 186, 255);
-    -fx-border-width: 1px;
-    -fx-border-radius: 5px;
-    -fx-background-radius: 5px;
-    -fx-padding: 5px;
-}
-
-.text-area:focused {
-    -fx-border-color: rgba(29, 67, 132, 255);
-}
-
-/* ChoiceBoxes */
-.choice-box {
-    -fx-border-color: rgba(0, 114, 186, 255);
-    -fx-background-color: white;
-    -fx-border-radius: 5px;
-    -fx-background-radius: 5px;
-    -fx-padding: 3px 8px;
-}
-
-.choice-box:focused {
-    -fx-border-color: rgba(29, 67, 132, 255);
-}
-
+/* CheckBoxes */
 .check-box {
+    -fx-text-fill: rgba(0, 114, 186, 255);
     -fx-background-color: white;
+}
+
+.check-box:selected {
+    -fx-text-fill: rgba(29, 67, 132, 255);
 }
 
 .check-box .box {
@@ -100,4 +154,162 @@
 .check-box:selected .mark {
     -fx-background-color: transparent;
     -fx-shape: "";
+}
+
+/* Choice Boxes */
+.choice-box {
+    -fx-border-color: rgba(0, 114, 186, 255);
+    -fx-background-color: white;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px;
+}
+
+.choice-box:focused {
+    -fx-border-color: rgba(29, 67, 132, 255);
+}
+
+/* Header Section */
+.header-section {
+    -fx-background-color: linear-gradient(to bottom, #ffffff, #f8f9fa);
+    -fx-border-color: #e9ecef;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.main-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #212529;
+    -fx-padding: 0 0 3px 0;
+}
+
+.subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6c757d;
+}
+
+/* Content Scroll */
+.content-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.content-scroll .viewport {
+    -fx-background-color: transparent;
+}
+
+.content-scroll .scroll-bar {
+    -fx-opacity: 0.5;
+}
+
+.content-scroll .scroll-bar:hover {
+    -fx-opacity: 0.8;
+}
+
+/* Cards */
+.card {
+    -fx-background-color: white;
+    -fx-border-color: #e9ecef;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);
+}
+
+.card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 6, 0, 0, 3);
+}
+
+.card-header {
+    -fx-padding: 0 0 10px 0;
+}
+
+.card-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #212529;
+}
+
+.card-separator {
+    -fx-background-color: #e9ecef;
+    -fx-pref-height: 1px;
+    -fx-max-height: 1px;
+    -fx-min-height: 1px;
+}
+
+/* Form Elements */
+.form-grid {
+    -fx-hgap: 15;
+    -fx-vgap: 15;
+}
+
+.field-group {
+    -fx-spacing: 5;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #495057;
+    -fx-padding: 0 0 3px 0;
+}
+
+.field-display {
+    -fx-font-size: 14px;
+    -fx-text-fill: #212529;
+    -fx-padding: 8px 12px;
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #e9ecef;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+/* Button Container */
+.button-container {
+    -fx-padding: 10px 0 0 0;
+}
+
+/* Info Icon */
+.info-icon {
+    -fx-text-fill: rgb(131, 131, 131);
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.info-icon:hover {
+    -fx-text-fill: rgba(0, 114, 186, 255);
+}
+
+/* Animation Classes for smooth transitions */
+.fade-in {
+    -fx-opacity: 0;
+}
+
+.fade-in:hover {
+    -fx-opacity: 1;
+}
+
+/* Responsive adjustments */
+.form-grid .field-group {
+    -fx-min-width: 200px;
+    -fx-pref-width: 250px;
+}
+
+/* Date Picker specific styling */
+.date-picker {
+    -fx-border-color: rgba(0, 114, 186, 255);
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-background-color: white;
+}
+
+.date-picker:focused {
+    -fx-border-color: rgba(29, 67, 132, 255);
+    -fx-border-width: 2px;
+}
+
+.date-picker:disabled {
+    -fx-opacity: 0.8;
 }

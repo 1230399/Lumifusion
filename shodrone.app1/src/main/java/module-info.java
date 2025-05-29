@@ -33,7 +33,9 @@ module shodrone.app1 {
     opens domain.showRequest;
     opens repository.interfaces;
     opens domain.catalogue;
+    opens domain.showProposal;
     opens services.auditLog;
     opens services.droneLanguageValidator;
     opens factory;
+    opens domain.proposalTemplate;
 }

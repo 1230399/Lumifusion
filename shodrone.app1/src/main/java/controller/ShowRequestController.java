@@ -46,8 +46,8 @@ public class ShowRequestController {
      * @param duration             Duration of the show in minutes.
      * @param schedule             Date when the show is scheduled.
      * @param time                 Time when the show is scheduled.
-     * @param latitude             Latitude of the show location.
-     * @param longitude            Longitude of the show location.
+     * @param latitude             Latitude of the show longitude.
+     * @param longitude            Longitude of the show longitude.
      * @param description          Description of the show.
      * @param hasNewFigure         Whether the show includes a new figure.
      * @param newFigureDescription Description of the new figure (if applicable).
@@ -109,12 +109,8 @@ public class ShowRequestController {
 
             existing.editDuration(Duration.fromMinutes((int) dto.duration));
 
-            String[] parts = dto.location
-                    .replace("lat:", "")
-                    .replace("lon:", "")
-                    .split(",");
-            double lat = Double.parseDouble(parts[0].trim());
-            double lon = Double.parseDouble(parts[1].trim());
+            double lat = dto.latitude;
+            double lon = dto.longitude;
             existing.editLocation(new Geolocation(lat, lon));
 
             existing.editDescription(new Description(dto.description));
@@ -150,5 +146,9 @@ public class ShowRequestController {
             NotificationService.error("Error editing Show Request: " + e.getMessage());
             return false;
         }
+    }
+
+    public ShowRequest findRequestById(Long showRequestId) {
+        return showReqRepo.findById(showRequestId);
     }
 }

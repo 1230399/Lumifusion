@@ -203,6 +203,9 @@
                                         <Button fx:id="editProposal" alignment="CENTER" contentDisplay="CENTER"
                                                 mnemonicParsing="false" onAction="#editProposalAction"
                                                 styleClass="toolbar-button" text="Edit"/>
+                                        <Button fx:id="addVideo" alignment="CENTER" contentDisplay="CENTER"
+                                                mnemonicParsing="false" onAction="#addVideoAction"
+                                                styleClass="toolbar-button" text="Video"/>
                                         <TextField fx:id="searchBarProposal" onAction="#searchBarProposalAction"
                                                    prefHeight="25.0" prefWidth="576.0" promptText="Search proposals ">
                                             <font>
@@ -272,9 +275,12 @@
                                                         <Label text="Video:" GridPane.rowIndex="4"/>
                                                         <Label fx:id="videoLabelProps" text="nod"
                                                                GridPane.columnIndex="1" GridPane.rowIndex="4"/>
-                                                        <Label text="Simulation Report:" GridPane.rowIndex="5"/>
+                                                        <Label text="Price:" GridPane.rowIndex="5"/>
+                                                        <Label fx:id="priceLabel" text="nod"
+                                                               GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                                                        <Label text="Simulation Report:" GridPane.rowIndex="6"/>
                                                         <Label fx:id="repLabelProps" text="nod" GridPane.columnIndex="1"
-                                                               GridPane.rowIndex="5"/>
+                                                               GridPane.rowIndex="6"/>
                                                     </children>
                                                     <columnConstraints>
                                                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0"

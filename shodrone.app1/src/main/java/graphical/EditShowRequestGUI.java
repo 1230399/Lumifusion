@@ -187,8 +187,9 @@ public class EditShowRequestGUI {
         if (currentShowRequest == null) currentShowRequest = new ShowRequestDTO();
 
         currentShowRequest.numberOfDrones = Integer.parseInt(numberOfDronesField.getText().trim());
-        currentShowRequest.duration = Double.parseDouble(durationField.getText().trim());
-        currentShowRequest.location = "lat:" + latitudeField.getText().trim() + ", lon:" + longitudeField.getText().trim();
+        currentShowRequest.duration = Integer.parseInt(durationField.getText().trim());
+        currentShowRequest.latitude = Double.parseDouble(latitudeField.getText().trim());
+        currentShowRequest.longitude = Double.parseDouble(longitudeField.getText().trim());
         //currentShowRequest.status = statusComboBox.getValue().name();
 
         LocalDate date = dateField.getValue();
@@ -218,38 +219,36 @@ public class EditShowRequestGUI {
         durationField.setText(String.valueOf(currentShowRequest.duration));
 
         // Localização
-        if (currentShowRequest.location != null && !currentShowRequest.location.isBlank()) {
-            String loc = currentShowRequest.location.trim();
-            String latitude = "";
-            String longitude = "";
+        String loc = currentShowRequest.longitude + "," + currentShowRequest.latitude;
+        String latitude = "";
+        String longitude = "";
 
-            try {
-                // Usa expressão regular para extrair os valores
-                String[] tokens = loc.split(",");
-                for (String token : tokens) {
-                    token = token.trim();
-                    if (token.startsWith("lat:")) {
-                        latitude = token.substring(4).trim();
-                    } else if (token.startsWith("lon:")) {
-                        longitude = token.substring(4).trim();
-                    }
+        try {
+            // Usa expressão regular para extrair os valores
+            String[] tokens = loc.split(",");
+            for (String token : tokens) {
+                token = token.trim();
+                if (token.startsWith("lat:")) {
+                    latitude = token.substring(4).trim();
+                } else if (token.startsWith("lon:")) {
+                    longitude = token.substring(4).trim();
                 }
-
-                // Se não encontrou pelos prefixos, tenta dividir diretamente
-                if (latitude.isEmpty() || longitude.isEmpty()) {
-                    tokens = loc.split(",");
-                    if (tokens.length == 2) {
-                        latitude = tokens[0].trim();
-                        longitude = tokens[1].trim();
-                    }
-                }
-            } catch (Exception e) {
-                System.out.println("Erro ao processar localização: " + loc);
             }
 
-            latitudeField.setText(latitude);
-            longitudeField.setText(longitude);
+            // Se não encontrou pelos prefixos, tenta dividir diretamente
+            if (latitude.isEmpty() || longitude.isEmpty()) {
+                tokens = loc.split(",");
+                if (tokens.length == 2) {
+                    latitude = tokens[0].trim();
+                    longitude = tokens[1].trim();
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Erro ao processar localização: " + loc);
         }
+
+        latitudeField.setText(latitude);
+        longitudeField.setText(longitude);
 
 
         // Data e hora do agendamento
