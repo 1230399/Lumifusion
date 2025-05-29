@@ -71,7 +71,7 @@ Currently, the tests corresponding to each User Story are not yet available.
 
 The project can be executed using your preferred Java IDE by running the main class:
 ``` java
-  shodrone.app1/src/main/java/hello/HelloWorld.java
+  lumifusion.backoffice/src/main/java/hello/HelloWorld.java
 ```
 Alternatively, it can be run through one of the JARs provided as part of the continuous deployment process.
 

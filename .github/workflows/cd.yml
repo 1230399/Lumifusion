@@ -31,7 +31,26 @@ jobs:
         with:
           name: project-jars
           path: |
-            shodrone.app1/target/*.jar
-            shodrone.app2/target/*.jar
+            lumifusion.backoffice/target/*.jar
+            lumifusion.webServer/target/*.jar
             !**/*sources.jar
             !**/*javadoc.jar
+
+  c-compile:
+    name: Build C code - Simulator
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Compile C code
+        run: |
+          cd lumifusion.simulator
+          make all c
+
+      - name: Upload Program
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-c
+          path: |
+            lumifusion.simulator/simulator-service

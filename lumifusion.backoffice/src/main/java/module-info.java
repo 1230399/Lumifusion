@@ -1,4 +1,4 @@
-module shodrone.app1 {
+module lumifusion.backoffice {
     requires javafx.controls;
     requires javafx.fxml;
     requires jakarta.persistence;

@@ -97,8 +97,8 @@ jobs:
         with:
           name: project-jars
           path: |
-            shodrone.app1/target/*.jar
-            shodrone.app2/target/*.jar
+            lumifusion.backoffice/target/*.jar
+            lumifusion.webServer/target/*.jar
             !**/*sources.jar
             !**/*javadoc.jar
 ```

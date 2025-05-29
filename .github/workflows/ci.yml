@@ -28,10 +28,22 @@ jobs:
 
       - name: Test App 1
         run: |
-          cd shodrone.app1
+          cd lumifusion.backoffice
           mvn test
 
       - name: Test App 2
         run: |
-          cd shodrone.app2
+          cd lumifusion.webServer
           mvn test
+
+  c-compile:
+    name: Compile C code in Simulator
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Compile C code
+        run: |
+          cd lumifusion.simulator
+          make all c

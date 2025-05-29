@@ -79,12 +79,12 @@ jobs:
 
       - name: Test App 1
         run: |
-          cd shodrone.app1
+          cd lumifusion.backoffice
           mvn test
 
       - name: Test App 2
         run: |
-          cd shodrone.app2
+          cd lumifusion.webServer
           mvn test
 ```
 The script provide:
