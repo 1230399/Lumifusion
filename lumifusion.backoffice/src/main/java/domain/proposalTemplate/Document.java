@@ -26,20 +26,14 @@ public class Document {
     @Column(nullable = false)
     private String language; // Idioma do template (PT, EN, etc.)
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private TemplateStatus status; // ACTIVE, INACTIVE
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
-    @Column
-    private LocalDateTime updatedAt;
 
     // Construtor padrão
     public Document() {
         this.createdAt = LocalDateTime.now();
-        this.status = TemplateStatus.ACTIVE;
     }
 
     // Construtor com parâmetros
@@ -49,7 +43,6 @@ public class Document {
         this.description = description;
         this.language = language;
         this.createdAt = LocalDateTime.now();
-        this.status = TemplateStatus.ACTIVE;
     }
 
     // Getters e Setters
@@ -74,19 +67,9 @@ public class Document {
         return language;
     }
 
-    public TemplateStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(TemplateStatus status) {
-        this.status = status;
-    }
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
-    public LocalDateTime getUpdatedAt() {
-        return updatedAt;
-    }
 }

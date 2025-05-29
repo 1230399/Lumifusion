@@ -1,11 +1,10 @@
 package controller;
 
 import domain.proposalTemplate.Document;
-import domain.proposalTemplate.TemplateStatus;
+import factory.DomainFactory;
 import repository.ShowProposalTemplateRepository;
 
 import java.util.List;
-import java.util.Optional;
 
 public class ShowProposalTemplateController {
 
@@ -15,16 +14,12 @@ public class ShowProposalTemplateController {
         templateRepository = new ShowProposalTemplateRepository();
     }
 
-    public List<Document> getActiveTemplates() {
-        return templateRepository.findByStatusOrderByNameAsc(TemplateStatus.ACTIVE);
+    public List<Document> getAllTemplates() {
+        return templateRepository.findAll();
     }
 
-    public List<Document> getActiveTemplatesByLanguage(String language) {
-        return templateRepository.findByLanguageAndStatusOrderByNameAsc(language, TemplateStatus.ACTIVE);
-    }
-
-    public Optional<Document> findById(Long id) {
-        return Optional.ofNullable(templateRepository.findById(id));
+    public Document findById(Long id) {
+        return templateRepository.findById(id);
     }
 
     public void loadTemplatesFromFiles(String path, String name, String description, String language) {
@@ -32,7 +27,7 @@ public class ShowProposalTemplateController {
         String templateContent = readContentFromFile(path);
 
 
-        Document template = new Document(
+        Document template = DomainFactory.createTemplate(
                 name,
                 templateContent,
                 description,
@@ -49,4 +44,6 @@ public class ShowProposalTemplateController {
             throw new RuntimeException("Error reading template file: " + path, e);
         }
     }
+
+
 }

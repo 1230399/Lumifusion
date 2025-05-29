@@ -142,10 +142,10 @@ public class ShowsGUI implements Initializable {
     private void fillProposalDetailLabels(ShowProposalDTO proposal) {
         ShowRequestDTO showRequest = proposal.requestDTO;
         if (showRequest != null) {
-            durationLabelProps.setText(showRequest.duration + " min");
-            numberOfDronesLabelProps.setText(String.valueOf(showRequest.numberOfDrones));
-            locationLabelProps.setText(showRequest.getLocation());
-            scheduleLabelProps.setText(showRequest.schedule);
+            durationLabelProps.setText(proposal.duration+ " min");
+            numberOfDronesLabelProps.setText(String.valueOf(proposal.numberOfDrones));
+            locationLabelProps.setText(proposal.getLocation());
+            scheduleLabelProps.setText(proposal.getSchedule());
             videoLabelProps.setText(proposal.videoUrl != null ? proposal.videoUrl : "N/A");
             priceLabel.setText(proposal.price + " €");
             repLabelProps.setText(proposal.reportId != null ? (proposal.reportId) : "N/A");
@@ -199,10 +199,6 @@ public class ShowsGUI implements Initializable {
                         return true;
                     }
 
-                    // Search by Status
-                    if (show.status.toLowerCase().contains(query)) {
-                        return true;
-                    }
 
                     return false;
                 })

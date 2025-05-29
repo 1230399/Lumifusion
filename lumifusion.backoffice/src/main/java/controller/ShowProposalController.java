@@ -40,9 +40,14 @@ public class ShowProposalController {
     }
 
     public boolean createShowProposal(Long showRequestId,
-                                      Document template, int numberDrones, LocalDate date, LocalTime time, int duration, double price, double latitude, double longitude) {
+                                      DocumentDTO templatedto, int numberDrones, LocalDate date, LocalTime time, int duration, double price, double latitude, double longitude) {
 
         ShowRequest showRequest = showRequestRepository.findById(showRequestId);
+        Document template = showProposalTemplateController.findById(templatedto.id);
+
+        if (showRequest == null || template == null) {
+            return false;
+        }
 
         ShowProposal proposal = DomainFactory.createShowProposal(showRequest,
                 numberDrones, date, time, template, duration, price, latitude,
@@ -68,12 +73,6 @@ public class ShowProposalController {
     }
 
     public List<DocumentDTO> getDocumentDTOs() {
-        return ShowProposalTemplateMapper.toDTOList(showProposalTemplateController.getActiveTemplates());
-    }
-
-    public Document getTemplate(DocumentDTO dto) {
-        Optional<Document> d = showProposalTemplateController.findById(dto.id);
-
-        return d.orElse(null);
+        return ShowProposalTemplateMapper.toDTOList(showProposalTemplateController.getAllTemplates());
     }
 }

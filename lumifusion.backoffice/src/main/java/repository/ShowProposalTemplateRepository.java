@@ -1,7 +1,6 @@
 package repository;
 
 import domain.proposalTemplate.Document;
-import domain.proposalTemplate.TemplateStatus;
 import factory.JPAUtil;
 import jakarta.persistence.EntityManager;
 import repository.interfaces.Repository;
@@ -13,32 +12,29 @@ public class ShowProposalTemplateRepository implements Repository<Document, Long
     private final EntityManager entityManager = JPAUtil.getEntityManager();
 
     @Override
-    public List<Document> findByStatusOrderByNameAsc(TemplateStatus status) {
+    public List<Document> findAllOrderByNameAsc() {
         return entityManager.createQuery(
-                        "SELECT d FROM Document d WHERE d.status = :status ORDER BY d.name ASC",
+                        "SELECT d FROM Document d ORDER BY d.name ASC",
                         Document.class)
-                .setParameter("status", status)
                 .getResultList();
     }
 
     @Override
-    public List<Document> findByLanguageAndStatusOrderByNameAsc(String language, TemplateStatus status) {
+    public List<Document> findByLanguageOrderByNameAsc(String language) {
         return entityManager.createQuery(
-                        "SELECT d FROM Document d WHERE d.language = :language AND d.status = :status ORDER BY d.name ASC",
+                        "SELECT d FROM Document d WHERE d.language = :language ORDER BY d.name ASC",
                         Document.class)
                 .setParameter("language", language)
-                .setParameter("status", status)
                 .getResultList();
     }
 
     @Override
-    public Optional<Document> findByNameAndStatus(String name, TemplateStatus status) {
+    public Optional<Document> findByName(String name) {
         try {
             Document document = entityManager.createQuery(
-                            "SELECT d FROM Document d WHERE d.name = :name AND d.status = :status",
+                            "SELECT d FROM Document d WHERE d.name = :name",
                             Document.class)
                     .setParameter("name", name)
-                    .setParameter("status", status)
                     .getSingleResult();
             return Optional.of(document);
         } catch (Exception e) {

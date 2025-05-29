@@ -196,8 +196,6 @@ public class AddShowProposalGUI implements Initializable {
             try {
                 DocumentDTO documentDTO = templateContent.getValue();
 
-                // O QUE É ISTO BRUNO MICAEL? NEM DIGO MAIS NADA
-                Document selectedTemplate = controller.getTemplate(documentDTO);
                 int numberOfDrones = Integer.parseInt(numberOfDronesField.getText().trim());
                 int duration = Integer.parseInt(durationField.getText().trim());
                 LocalDate scheduleDate = scheduleDateField.getValue();
@@ -209,7 +207,7 @@ public class AddShowProposalGUI implements Initializable {
 
                 boolean proposal = controller.createShowProposal(
                         selectedShowRequest.id,
-                        selectedTemplate, numberOfDrones, scheduleDate, scheduleTime,
+                        documentDTO, numberOfDrones, scheduleDate, scheduleTime,
                         duration, price, latitude, longitude
                 );
 

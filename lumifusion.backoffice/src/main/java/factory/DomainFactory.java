@@ -424,4 +424,13 @@ public abstract class DomainFactory {
             return null;
         }
     }
+
+    public static Document createTemplate(String name, String templateContent, String description, String language) {
+        try{
+             return new Document(name, templateContent, description, language);
+        }catch(Exception e){
+            NotificationService.error("Error creating template: " + e.getMessage());
+            return null;
+        }
+    }
 }
