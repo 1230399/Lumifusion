@@ -1,7 +1,7 @@
 package domain.showProposal;
 
 public enum ProposalStatus {
-   /**
+    /**
      * The show request has not been approved.
      */
     NOT_APPROVED,

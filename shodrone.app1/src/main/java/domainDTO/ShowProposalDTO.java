@@ -27,7 +27,7 @@ public class ShowProposalDTO {
     public double price;
     public String reportId;
 
-    public ShowProposalDTO(Long showProposalId, ShowRequestDTO requestDTO, int numberOfDrones,int duration, double longitude, double latitude, LocalDate proposalDate, LocalTime startTime, ProposalStatus status, List<FigureDTO> figureIds, List<DroneModelDTO> droneModelIds, String templateName, String videoUrl, double price, String reportId) {
+    public ShowProposalDTO(Long showProposalId, ShowRequestDTO requestDTO, int numberOfDrones, int duration, double longitude, double latitude, LocalDate proposalDate, LocalTime startTime, ProposalStatus status, List<FigureDTO> figureIds, List<DroneModelDTO> droneModelIds, String templateName, String videoUrl, double price, String reportId) {
         this.showProposalId = showProposalId;
         this.requestDTO = requestDTO;
         this.numberOfDrones = numberOfDrones;

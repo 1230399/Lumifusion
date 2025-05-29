@@ -46,7 +46,7 @@ public abstract class ShowProposalMapper {
         LocalTime time = sr.getSchedule().getTime();
 
 
-        return new ShowProposalDTO(sr.getId(), ShowRequestMapper.toDTO(sr.getShowRequest()), sr.getNumberOfDrones().numberCount(),sr.getDuration().getSeconds() ,sr.getLocation().getLongitude(), sr.getLocation().getLatitude(),date,time, sr.getProposalStatus(), figureDTOs, modelDTOs, sr.getTemplate().getName(),videoUrl ,price, simulationReport );
+        return new ShowProposalDTO(sr.getId(), ShowRequestMapper.toDTO(sr.getShowRequest()), sr.getNumberOfDrones().numberCount(), sr.getDuration().getSeconds(), sr.getLocation().getLongitude(), sr.getLocation().getLatitude(), date, time, sr.getProposalStatus(), figureDTOs, modelDTOs, sr.getTemplate().getName(), videoUrl, price, simulationReport);
 
     }
 

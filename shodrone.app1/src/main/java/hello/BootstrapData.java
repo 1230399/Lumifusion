@@ -63,10 +63,10 @@ public abstract class BootstrapData {
         figureCategoryController.addFigureCategory("Documentary");
     }
 
-    private static void addTemplates(){
-        showProposalTemplateController.loadTemplatesFromFiles("shodrone.proposal/sample_DSL_ShowProposal1.txt","Proposal 1", "First Sample recived from the DSL", "PT");
-        showProposalTemplateController.loadTemplatesFromFiles("shodrone.proposal/sample_DSL_ShowProposal2.txt","Proposal 2", "Second Sample recived from the DSL", "ENG");
-        showProposalTemplateController.loadTemplatesFromFiles("shodrone.proposal/sample_DSL_ShowProposal3.txt","Proposal 3", "Third Sample recived from the DSL", "ENG");
+    private static void addTemplates() {
+        showProposalTemplateController.loadTemplatesFromFiles("shodrone.proposal/sample_DSL_ShowProposal1.txt", "Proposal 1", "First Sample recived from the DSL", "PT");
+        showProposalTemplateController.loadTemplatesFromFiles("shodrone.proposal/sample_DSL_ShowProposal2.txt", "Proposal 2", "Second Sample recived from the DSL", "ENG");
+        showProposalTemplateController.loadTemplatesFromFiles("shodrone.proposal/sample_DSL_ShowProposal3.txt", "Proposal 3", "Third Sample recived from the DSL", "ENG");
     }
 
     protected static void addDroneTypes() {

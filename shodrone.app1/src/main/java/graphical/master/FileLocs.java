@@ -23,8 +23,8 @@ public enum FileLocs {
     EDIT_PHONE("/GUI/editPhone-view.fxml", 455, 189),
     EDIT_MAIL("/GUI/editMail-view.fxml", 455, 189),
     EDIT_CATEGORY("/GUI/editCat-view.fxml", 455, 189),
-    ADD_SHOW_PROPOSAL("/GUI/addShowProposal-view.fxml", 900, 700),
-    ADD_VIDEO_PROPOSAL("/GUI/addVideoProposal-view.fxml", 350, 400),;
+    ADD_SHOW_PROPOSAL("/GUI/addShowProposal-view.fxml", 677, 743),
+    ADD_VIDEO_PROPOSAL("/GUI/addVideoProposal-view.fxml", 455, 189);
 
     private final String path;
     private final int i1;

@@ -1,148 +1,203 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
-
-<BorderPane styleClass="root" stylesheets="@stylesheets/create-styles.css"
-            xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1"
+<?import javafx.scene.text.Font?>
+<BorderPane prefHeight="743.0" prefWidth="677.0" styleClass="root" stylesheets="@stylesheets/create-styles.css"
+            xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="graphical.AddShowProposalGUI">
 
-    <!-- Header Section -->
-    <top>
-        <VBox styleClass="header-section">
-            <padding>
-                <Insets bottom="12" left="25" right="25" top="15"/>
-            </padding>
-            <Label text="Create Show Proposal" styleClass="main-title"/>
-        </VBox>
-    </top>
-
     <center>
-        <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="content-scroll">
-            <VBox spacing="18">
-                <padding>
-                    <Insets bottom="20" left="25" right="25" top="12"/>
-                </padding>
-
-                <!-- Show Request Details Card -->
-                <VBox styleClass="card">
+        <ScrollPane fitToHeight="true" fitToWidth="true">
+            <content>
+                <VBox spacing="18">
                     <padding>
-                        <Insets bottom="18" left="20" right="20" top="18"/>
+                        <Insets bottom="20" left="25" right="25" top="12"/>
                     </padding>
+                    <children>
 
-                    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="card-header">
-                        <Label text="Show Request Details" styleClass="card-title"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Button fx:id="editRequestBtn" onAction="#editRequestAction" text="Edit"
-                                styleClass="edit-button"/>
-                    </HBox>
+                        <!-- Show Request Details Card -->
+                        <VBox>
+                            <padding>
+                                <Insets bottom="18" left="20" right="20" top="18"/>
+                            </padding>
+                            <children>
 
-                    <Separator styleClass="card-separator">
-                        <VBox.margin>
-                            <Insets bottom="12" top="12"/>
-                        </VBox.margin>
-                    </Separator>
+                                <HBox alignment="CENTER_LEFT" spacing="10" styleClass="card-header">
+                                    <children>
+                                        <Label styleClass="card-title" text="Show Request Details">
+                                            <font>
+                                                <Font name="System Bold" size="15.0"/>
+                                            </font>
+                                        </Label>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button fx:id="editRequestBtn" onAction="#editRequestAction"
+                                                styleClass="edit-button" text="Edit"/>
+                                    </children>
+                                </HBox>
 
-                    <GridPane hgap="12" vgap="12" styleClass="form-grid">
-                        <!-- Row 1 -->
-                        <VBox styleClass="field-group" GridPane.columnIndex="0" GridPane.rowIndex="0">
-                            <Label text="Request ID" styleClass="field-label"/>
-                            <Label fx:id="showRequestIdLabel" styleClass="field-display"/>
+                                <Separator styleClass="card-separator">
+                                    <VBox.margin>
+                                        <Insets bottom="12" top="12"/>
+                                    </VBox.margin>
+                                </Separator>
+
+                                <GridPane hgap="12" styleClass="form-grid" vgap="12">
+                                    <children>
+                                        <!-- Row 1 -->
+                                        <VBox styleClass="field-group" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                            <children>
+                                                <Label styleClass="field-label" text="Request ID"/>
+                                                <Label fx:id="showRequestIdLabel" styleClass="field-display"/>
+                                            </children>
+                                        </VBox>
+
+                                        <VBox styleClass="field-group" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                            <children>
+                                                <Label styleClass="field-label" text="Customer"/>
+                                                <Label fx:id="customerLabel" styleClass="field-display"/>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Row 2 -->
+                                        <VBox styleClass="field-group" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                            <children>
+                                                <Label styleClass="field-label" text="Number of Drones"/>
+                                                <TextField fx:id="numberOfDronesField" styleClass="locked-field"/>
+                                            </children>
+                                        </VBox>
+
+                                        <VBox styleClass="field-group" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                            <children>
+                                                <Label styleClass="field-label" text="Duration (minutes)"/>
+                                                <TextField fx:id="durationField" styleClass="locked-field"/>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Row 3 -->
+                                        <VBox styleClass="field-group" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                            <children>
+                                                <Label styleClass="field-label" text="Date"/>
+                                                <DatePicker fx:id="scheduleDateField" editable="false"
+                                                            styleClass="locked-field"/>
+                                            </children>
+                                        </VBox>
+
+                                        <VBox styleClass="field-group" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                            <children>
+                                                <Label styleClass="field-label" text="Time"/>
+                                                <TextField fx:id="scheduleTimeField" promptText="HH:mm"
+                                                           styleClass="locked-field"/>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Row 4 -->
+                                        <VBox styleClass="field-group" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                            <children>
+                                                <Label styleClass="field-label" text="Latitude"/>
+                                                <TextField fx:id="latitudeField" styleClass="locked-field"/>
+                                            </children>
+                                        </VBox>
+
+                                        <VBox styleClass="field-group" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                            <children>
+                                                <Label styleClass="field-label" text="Longitude"/>
+                                                <TextField fx:id="longitudeField" styleClass="locked-field"/>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Description - Full Width -->
+                                        <VBox styleClass="field-group" GridPane.columnSpan="2" GridPane.rowIndex="4">
+                                            <children>
+                                                <Label styleClass="field-label" text="Description"/>
+                                                <TextArea fx:id="descriptionField" prefRowCount="2"
+                                                          styleClass="locked-field description-area"/>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                    <columnConstraints>
+                                        <ColumnConstraints/>
+                                        <ColumnConstraints/>
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints/>
+                                        <RowConstraints/>
+                                        <RowConstraints/>
+                                        <RowConstraints/>
+                                        <RowConstraints/>
+                                    </rowConstraints>
+                                </GridPane>
+                            </children>
                         </VBox>
 
-                        <VBox styleClass="field-group" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                            <Label text="Customer" styleClass="field-label"/>
-                            <Label fx:id="customerLabel" styleClass="field-display"/>
+                        <!-- Proposal Configuration Card -->
+                        <VBox>
+                            <padding>
+                                <Insets bottom="18" left="20" right="20" top="18"/>
+                            </padding>
+                            <children>
+
+                                <Label styleClass="card-title" text="Proposal Configuration">
+                                    <font>
+                                        <Font name="System Bold" size="15.0"/>
+                                    </font>
+                                </Label>
+
+                                <Separator styleClass="card-separator">
+                                    <VBox.margin>
+                                        <Insets bottom="12" top="12"/>
+                                    </VBox.margin>
+                                </Separator>
+
+                                <GridPane hgap="12" vgap="12">
+                                    <children>
+                                        <!-- Price Field -->
+                                        <VBox styleClass="field-group" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                            <children>
+                                                <Label styleClass="field-label" text="Price (€)"/>
+                                                <TextField fx:id="priceField" promptText="Enter price"
+                                                           styleClass="text-field"/>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Template Selection - Full Width -->
+                                        <VBox styleClass="field-group" GridPane.columnSpan="2" GridPane.rowIndex="1">
+                                            <children>
+                                                <Label styleClass="field-label" text="Template Selection"/>
+                                                <ComboBox fx:id="templateContent" maxWidth="Infinity"
+                                                          promptText="Choose a template" styleClass="combo-box"/>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                    <columnConstraints>
+                                        <ColumnConstraints/>
+                                        <ColumnConstraints/>
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints/>
+                                        <RowConstraints/>
+                                    </rowConstraints>
+                                </GridPane>
+                            </children>
                         </VBox>
 
-                        <!-- Row 2 -->
-                        <VBox styleClass="field-group" GridPane.columnIndex="0" GridPane.rowIndex="1">
-                            <Label text="Number of Drones" styleClass="field-label"/>
-                            <TextField fx:id="numberOfDronesField" editable="false" styleClass="locked-field"/>
-                        </VBox>
+                        <!-- Action Buttons -->
+                        <HBox alignment="CENTER" spacing="15">
+                            <padding>
+                                <Insets top="5"/>
+                            </padding>
+                            <children>
 
-                        <VBox styleClass="field-group" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                            <Label text="Duration (minutes)" styleClass="field-label"/>
-                            <TextField fx:id="durationField" editable="false" styleClass="locked-field"/>
-                        </VBox>
-
-                        <!-- Row 3 -->
-                        <VBox styleClass="field-group" GridPane.columnIndex="0" GridPane.rowIndex="2">
-                            <Label text="Date" styleClass="field-label"/>
-                            <DatePicker fx:id="scheduleDateField" disable="true" styleClass="locked-field"/>
-                        </VBox>
-
-                        <VBox styleClass="field-group" GridPane.columnIndex="1" GridPane.rowIndex="2">
-                            <Label text="Time" styleClass="field-label"/>
-                            <TextField fx:id="scheduleTimeField" editable="false" promptText="HH:mm"
-                                     styleClass="locked-field"/>
-                        </VBox>
-
-                        <!-- Row 4 -->
-                        <VBox styleClass="field-group" GridPane.columnIndex="0" GridPane.rowIndex="3">
-                            <Label text="Latitude" styleClass="field-label"/>
-                            <TextField fx:id="latitudeField" editable="false" styleClass="locked-field"/>
-                        </VBox>
-
-                        <VBox styleClass="field-group" GridPane.columnIndex="1" GridPane.rowIndex="3">
-                            <Label text="Longitude" styleClass="field-label"/>
-                            <TextField fx:id="longitudeField" editable="false" styleClass="locked-field"/>
-                        </VBox>
-
-                        <!-- Description - Full Width -->
-                        <VBox styleClass="field-group" GridPane.columnSpan="2" GridPane.rowIndex="4">
-                            <Label text="Description" styleClass="field-label"/>
-                            <TextArea fx:id="descriptionField" editable="false" prefRowCount="2"
-                                    styleClass="locked-field description-area"/>
-                        </VBox>
-                    </GridPane>
+                                <Button fx:id="saveProposalBtn" onAction="#saveProposalAction"
+                                        styleClass="button primary-button" text="Create Proposal"/>
+                                <Button fx:id="cancelBtn" onAction="#cancelAction" styleClass="button secondary-button"
+                                        text="Cancel"/>
+                            </children>
+                        </HBox>
+                    </children>
                 </VBox>
-
-                <!-- Proposal Configuration Card -->
-                <VBox styleClass="card">
-                    <padding>
-                        <Insets bottom="18" left="20" right="20" top="18"/>
-                    </padding>
-
-                    <Label text="Proposal Configuration" styleClass="card-title"/>
-
-                    <Separator styleClass="card-separator">
-                        <VBox.margin>
-                            <Insets bottom="12" top="12"/>
-                        </VBox.margin>
-                    </Separator>
-
-                    <GridPane hgap="12" vgap="12" styleClass="form-grid">
-                        <!-- Price Field -->
-                        <VBox styleClass="field-group" GridPane.columnIndex="0" GridPane.rowIndex="0">
-                            <Label text="Price (€)" styleClass="field-label"/>
-                            <TextField fx:id="priceField" promptText="Enter price"
-                                     styleClass="text-field"/>
-                        </VBox>
-
-                        <!-- Template Selection - Full Width -->
-                        <VBox styleClass="field-group" GridPane.columnSpan="2" GridPane.rowIndex="1">
-                            <Label text="Template Selection" styleClass="field-label"/>
-                            <ComboBox fx:id="templateContent" maxWidth="Infinity"
-                                    promptText="Choose a template" styleClass="combo-box"/>
-                        </VBox>
-                    </GridPane>
-                </VBox>
-
-                <!-- Action Buttons -->
-                <HBox alignment="CENTER" spacing="15" styleClass="button-container">
-                    <padding>
-                        <Insets top="5"/>
-                    </padding>
-
-                    <Button fx:id="saveProposalBtn" onAction="#saveProposalAction"
-                            text="Create Proposal" styleClass="button primary-button"/>
-                    <Button fx:id="cancelBtn" onAction="#cancelAction"
-                            text="Cancel" styleClass="button secondary-button"/>
-                </HBox>
-            </VBox>
+            </content>
         </ScrollPane>
     </center>
 </BorderPane>

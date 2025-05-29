@@ -30,15 +30,15 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
 
     @Override
     public void save(ShowProposal proposal) {
-    try {
-        entityManager.getTransaction().begin();
-        entityManager.merge(proposal);
-        entityManager.getTransaction().commit();
-    } catch (Exception e) {
-        entityManager.getTransaction().rollback();
-        throw e;
+        try {
+            entityManager.getTransaction().begin();
+            entityManager.merge(proposal);
+            entityManager.getTransaction().commit();
+        } catch (Exception e) {
+            entityManager.getTransaction().rollback();
+            throw e;
+        }
     }
-}
 
     @Override
     public List<ShowProposal> findByCustomerId(Long customerId) {
@@ -49,8 +49,8 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
     }
 
     public boolean existsByShowRequest(ShowRequest request) {
-        for (ShowProposal s : findAll()){
-            if (s.getShowRequest().equals(request)){
+        for (ShowProposal s : findAll()) {
+            if (s.getShowRequest().equals(request)) {
                 return true;
             }
         }

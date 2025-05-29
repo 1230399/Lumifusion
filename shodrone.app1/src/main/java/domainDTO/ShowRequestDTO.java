@@ -31,7 +31,7 @@ public class ShowRequestDTO {
      * @param numberOfDrones        number of drones requested
      * @param duration              duration in hours
      * @param schedule              schedule as a date-time string
-     * @param longitude              longitude as "lat:..., lon:..."
+     * @param longitude             longitude as "lat:..., lon:..."
      * @param description           description of the show
      * @param hasNewFigure          if a new figure is included
      * @param newFigureDescription  description of the new figure
@@ -54,7 +54,7 @@ public class ShowRequestDTO {
         this.numberOfDrones = numberOfDrones;
         this.duration = duration;
         this.schedule = schedule;
-        this.longitude =longitude;
+        this.longitude = longitude;
         this.latitude = latitude;
         this.figures = figures;
         this.description = description;

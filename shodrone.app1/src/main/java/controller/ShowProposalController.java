@@ -5,11 +5,13 @@ import domain.showProposal.ShowProposal;
 import domain.showRequest.ShowRequest;
 import domainDTO.DocumentDTO;
 import domainDTO.ShowProposalDTO;
-import domainDTO.ShowRequestDTO;
 import domainDTO.mapper.ShowProposalMapper;
 import domainDTO.mapper.ShowProposalTemplateMapper;
 import factory.DomainFactory;
-import repository.*;
+import repository.DroneModelRepository;
+import repository.FigureRepository;
+import repository.ShowProposalRepository;
+import repository.ShowRequestRepository;
 import utils.NotificationService;
 
 import java.time.LocalDate;
@@ -36,13 +38,14 @@ public class ShowProposalController {
         return ShowProposalMapper.toDTOList(showProposalRepository.findAll());
 
     }
+
     public boolean createShowProposal(Long showRequestId,
                                       Document template, int numberDrones, LocalDate date, LocalTime time, int duration, double price, double latitude, double longitude) {
 
         ShowRequest showRequest = showRequestRepository.findById(showRequestId);
 
         ShowProposal proposal = DomainFactory.createShowProposal(showRequest,
-                numberDrones, date, time, template,duration, price, latitude,
+                numberDrones, date, time, template, duration, price, latitude,
                 longitude);
 
         if (proposal == null) {
@@ -59,7 +62,7 @@ public class ShowProposalController {
             ShowProposal proposal = showProposalRepository.findById(showProposalId);
             proposal.updateVideoUrl(url);
             showProposalRepository.save(proposal);
-        }catch (Exception e){
+        } catch (Exception e) {
             NotificationService.error("Error updating video URL: " + e.getMessage());
         }
     }
@@ -69,7 +72,7 @@ public class ShowProposalController {
     }
 
     public Document getTemplate(DocumentDTO dto) {
-        Optional<Document> d =showProposalTemplateController.findById(dto.id);
+        Optional<Document> d = showProposalTemplateController.findById(dto.id);
 
         return d.orElse(null);
     }

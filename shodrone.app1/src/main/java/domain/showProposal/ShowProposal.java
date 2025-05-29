@@ -12,7 +12,6 @@ import domain.valueObjects.Description;
 import domain.valueObjects.Duration;
 import jakarta.persistence.*;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -92,7 +91,7 @@ public class ShowProposal {
      */
     public ShowProposal(ShowRequest showRequest,
                         NumberOfDrones numberOfDrones,
-                        Schedule schedule,Duration duration, Price price, Geolocation location,
+                        Schedule schedule, Duration duration, Price price, Geolocation location,
                         Document template) {
         if (showRequest == null || numberOfDrones == null || schedule == null || template == null) {
             throw new IllegalArgumentException("Proposal must include request, drones, schedule and template.");
@@ -195,9 +194,11 @@ public class ShowProposal {
     public Document getTemplate() {
         return template;
     }
+
     public double getPrice() {
         return price.getPrice();
     }
+
     public Duration getDuration() {
         return duration;
     }
@@ -217,7 +218,6 @@ public class ShowProposal {
     public int hashCode() {
         return Objects.hash(id, showRequest);
     }
-
 
 
 }

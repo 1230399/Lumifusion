@@ -2,7 +2,6 @@ package domain.showProposal;
 
 import jakarta.persistence.Embeddable;
 
-import java.time.LocalDateTime;
 import java.util.Objects;
 
 /**
@@ -34,6 +33,6 @@ public class SimulationReport {
 
     @Override
     public int hashCode() {
-        return Objects.hash( url);
+        return Objects.hash(url);
     }
 }

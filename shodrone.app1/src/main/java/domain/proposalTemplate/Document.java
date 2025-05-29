@@ -3,7 +3,6 @@ package domain.proposalTemplate;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
-import java.util.Objects;
 
 /**
  * Represents a document template for show proposals.
@@ -42,6 +41,7 @@ public class Document {
         this.createdAt = LocalDateTime.now();
         this.status = TemplateStatus.ACTIVE;
     }
+
     // Construtor com parâmetros
     public Document(String name, String content, String description, String language) {
         this.name = name;
@@ -53,20 +53,40 @@ public class Document {
     }
 
     // Getters e Setters
-    public Long getId() { return id; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getName() { return name; }
+    public String getName() {
+        return name;
+    }
 
-    public String getContent() { return content; }
+    public String getContent() {
+        return content;
+    }
 
 
-    public String getDescription() { return description; }
+    public String getDescription() {
+        return description;
+    }
 
-    public String getLanguage() { return language; }
+    public String getLanguage() {
+        return language;
+    }
 
-    public TemplateStatus getStatus() { return status; }
-    public void setStatus(TemplateStatus status) { this.status = status; }
+    public TemplateStatus getStatus() {
+        return status;
+    }
 
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public LocalDateTime getUpdatedAt() { return updatedAt; }
+    public void setStatus(TemplateStatus status) {
+        this.status = status;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
 }

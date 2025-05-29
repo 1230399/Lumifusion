@@ -8,6 +8,7 @@ public class Price {
 
     public Price() {
     }
+
     public Price(double price) {
         if (price < 0.0) {
             throw new IllegalArgumentException("Price cannot be negative");
@@ -24,6 +25,7 @@ public class Price {
         return "Price" +
                 " = " + price;
     }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -31,6 +33,7 @@ public class Price {
         Price price1 = (Price) o;
         return Double.compare(price1.price, price) == 0;
     }
+
     @Override
     public int hashCode() {
         return Double.hashCode(price);

@@ -9,11 +9,11 @@ import domain.droneLanguage.DroneLanguage;
 import domain.droneModel.*;
 import domain.figureCategory.Category;
 import domain.figureCategory.Designation;
+import domain.proposalTemplate.Document;
 import domain.representative.Position;
 import domain.representative.Representative;
 import domain.showProposal.Price;
 import domain.showProposal.ShowProposal;
-import domain.proposalTemplate.Document;
 import domain.showRequest.*;
 import domain.users.User;
 import domain.valueObjects.*;
@@ -407,16 +407,16 @@ public abstract class DomainFactory {
         }
     }
 
-    public static ShowProposal createShowProposal(ShowRequest showRequest, int numberOfDrones, LocalDate date, LocalTime time, Document template1, int timex,  double euro,double latitude, double longitude ) {
+    public static ShowProposal createShowProposal(ShowRequest showRequest, int numberOfDrones, LocalDate date, LocalTime time, Document template1, int timex, double euro, double latitude, double longitude) {
         try {
             NumberOfDrones numberOfDrone = new NumberOfDrones(numberOfDrones);
-            Schedule schedule = new Schedule(date,time);
+            Schedule schedule = new Schedule(date, time);
             Document template = template1;
             Duration duration = new Duration(timex);
             Price price = new Price(euro);
             Geolocation geolocation = new Geolocation(latitude, longitude);
 
-            return new ShowProposal(showRequest, numberOfDrone, schedule,duration,price,geolocation,template);
+            return new ShowProposal(showRequest, numberOfDrone, schedule, duration, price, geolocation, template);
 
 
         } catch (Exception e) {

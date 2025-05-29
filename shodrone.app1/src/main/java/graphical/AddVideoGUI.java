@@ -2,15 +2,12 @@ package graphical;
 
 import controller.ShowProposalController;
 import domainDTO.ShowProposalDTO;
-import javafx.animation.FadeTransition;
-import javafx.animation.ScaleTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 import utils.NotificationService;
 
 import java.net.URL;
@@ -33,9 +30,6 @@ public class AddVideoGUI implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         controller = new ShowProposalController();
 
-        // Add button animations
-        addButtonAnimations();
-
         // Add real-time validation feedback
         setupValidationFeedback();
 
@@ -44,24 +38,6 @@ public class AddVideoGUI implements Initializable {
 
     public static void setShowRequestDTO(ShowProposalDTO selectedItem) {
         showProposalDTO = selectedItem;
-    }
-
-    private void addButtonAnimations() {
-        addHoverAnimation(saveBtn);
-        addHoverAnimation(cancelBtn);
-    }
-
-    private void addHoverAnimation(Button button) {
-        ScaleTransition scaleIn = new ScaleTransition(Duration.millis(100), button);
-        scaleIn.setToX(1.05);
-        scaleIn.setToY(1.05);
-
-        ScaleTransition scaleOut = new ScaleTransition(Duration.millis(100), button);
-        scaleOut.setToX(1.0);
-        scaleOut.setToY(1.0);
-
-        button.setOnMouseEntered(e -> scaleIn.play());
-        button.setOnMouseExited(e -> scaleOut.play());
     }
 
     private void setupValidationFeedback() {
@@ -111,15 +87,7 @@ public class AddVideoGUI implements Initializable {
 
 
     private void closeWindow() {
-        // Add a subtle fade out animation before closing
-        FadeTransition fadeOut = new FadeTransition(Duration.millis(150));
-        fadeOut.setNode(videoField.getScene().getRoot());
-        fadeOut.setFromValue(1.0);
-        fadeOut.setToValue(0.0);
-        fadeOut.setOnFinished(e -> {
-            Stage stage = (Stage) videoField.getScene().getWindow();
-            stage.close();
-        });
-        fadeOut.play();
+        Stage stage = (Stage) videoField.getScene().getWindow();
+        stage.close();
     }
 }

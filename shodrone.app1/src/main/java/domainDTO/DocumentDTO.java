@@ -15,8 +15,8 @@ public class DocumentDTO {
         this.description = template.getDescription();
         this.language = template.getLanguage();
         this.preview = template.getContent().length() > 100
-            ? template.getContent().substring(0, 100) + "..."
-            : template.getContent();
+                ? template.getContent().substring(0, 100) + "..."
+                : template.getContent();
     }
 
 }

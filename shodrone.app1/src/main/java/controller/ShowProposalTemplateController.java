@@ -11,7 +11,7 @@ public class ShowProposalTemplateController {
 
     private final ShowProposalTemplateRepository templateRepository;
 
-    public ShowProposalTemplateController(){
+    public ShowProposalTemplateController() {
         templateRepository = new ShowProposalTemplateRepository();
     }
 
@@ -31,16 +31,16 @@ public class ShowProposalTemplateController {
         return Optional.ofNullable(templateRepository.findById(id));
     }
 
-    public void loadTemplatesFromFiles(String path,String name, String description, String language) {
+    public void loadTemplatesFromFiles(String path, String name, String description, String language) {
 
         String templateContent = readContentFromFile(path);
 
 
         Document template = new Document(
-            name,
-            templateContent,
-            description,
-            language
+                name,
+                templateContent,
+                description,
+                language
         );
 
         saveTemplate(template);

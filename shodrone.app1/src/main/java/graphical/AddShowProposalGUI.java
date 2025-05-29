@@ -4,8 +4,6 @@ import controller.ShowProposalController;
 import domain.proposalTemplate.Document;
 import domainDTO.DocumentDTO;
 import domainDTO.ShowRequestDTO;
-import javafx.animation.FadeTransition;
-import javafx.animation.ScaleTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -13,7 +11,6 @@ import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.Callback;
-import javafx.util.Duration;
 import utils.NotificationService;
 
 import java.net.URL;
@@ -74,9 +71,6 @@ public class AddShowProposalGUI implements Initializable {
         if (selectedShowRequest != null) {
             populateShowRequestInfo();
         }
-
-        // Add smooth animations to buttons
-        addButtonAnimations();
     }
 
     private void setupTemplateComboBox() {
@@ -165,108 +159,44 @@ public class AddShowProposalGUI implements Initializable {
 
     private void setFieldsEditable(boolean editable) {
         // Update field states
-        numberOfDronesField.setEditable(editable);
-        durationField.setEditable(editable);
+        numberOfDronesField.setDisable(!editable);
+        durationField.setDisable(!editable);
         scheduleDateField.setDisable(!editable);
-        scheduleTimeField.setEditable(editable);
-        longitudeField.setEditable(editable);
-        latitudeField.setEditable(editable);
-        descriptionField.setEditable(editable);
-
-        // Update visual styling
-        String styleClass = editable ? "text-field" : "locked-field";
-        numberOfDronesField.getStyleClass().clear();
-        numberOfDronesField.getStyleClass().add(styleClass);
-        durationField.getStyleClass().clear();
-        durationField.getStyleClass().add(styleClass);
-        scheduleTimeField.getStyleClass().clear();
-        scheduleTimeField.getStyleClass().add(styleClass);
-        longitudeField.getStyleClass().clear();
-        longitudeField.getStyleClass().add(styleClass);
-        latitudeField.getStyleClass().clear();
-        latitudeField.getStyleClass().add(styleClass);
-        descriptionField.getStyleClass().clear();
-        descriptionField.getStyleClass().add(styleClass);
-
-        // Update DatePicker styling
-        if (!editable) {
-            scheduleDateField.getStyleClass().add("locked-field");
-        } else {
-            scheduleDateField.getStyleClass().remove("locked-field");
-        }
-
-        // Update button text and state
-        editRequestBtn.setText(editable ? "Save" : "Edit");
-        isEditingRequest = editable;
-
-        // Add smooth transition effect
-        addFieldTransition(editable);
-    }
-
-    private void addFieldTransition(boolean editable) {
-        // Create a subtle fade transition for visual feedback
-        FadeTransition fade = new FadeTransition(Duration.millis(200));
-        fade.setFromValue(editable ? 0.7 : 1.0);
-        fade.setToValue(editable ? 1.0 : 0.8);
-
-        // Apply to all editable fields
-        TextField[] fields = {numberOfDronesField, durationField, scheduleTimeField,
-                longitudeField, latitudeField};
-
-        for (TextField field : fields) {
-            fade.setNode(field);
-            fade.play();
-        }
-
-        fade.setNode(descriptionField);
-        fade.play();
-        fade.setNode(scheduleDateField);
-        fade.play();
-    }
-
-    private void addButtonAnimations() {
-        // Add hover animations to main buttons
-        addHoverAnimation(saveProposalBtn);
-        addHoverAnimation(cancelBtn);
-        addHoverAnimation(editRequestBtn);
-    }
-
-    private void addHoverAnimation(Button button) {
-        ScaleTransition scaleIn = new ScaleTransition(Duration.millis(100), button);
-        scaleIn.setToX(1.05);
-        scaleIn.setToY(1.05);
-
-        ScaleTransition scaleOut = new ScaleTransition(Duration.millis(100), button);
-        scaleOut.setToX(1.0);
-        scaleOut.setToY(1.0);
-
-        button.setOnMouseEntered(e -> scaleIn.play());
-        button.setOnMouseExited(e -> scaleOut.play());
+        scheduleTimeField.setDisable(!editable);
+        longitudeField.setDisable(!editable);
+        latitudeField.setDisable(!editable);
+        descriptionField.setDisable(!editable);
     }
 
     @FXML
     private void editRequestAction(ActionEvent event) {
-        if (isEditingRequest) {
-            // Save changes
-            if (validateRequestFields()) {
-                setFieldsEditable(false);
-                NotificationService.info("Show request changes saved locally.");
-
-
-            }
-        } else {
-            // Enable editing
+        if (!isEditingRequest) {
+            // Entrar no modo de edição
+            isEditingRequest = true;
+            editRequestBtn.setText("Save");
             setFieldsEditable(true);
-            NotificationService.info("Edit mode enabled. Modify the fields as needed.");
+            //NotificationService.info("Edit mode enabled. Modify the fields as needed.");
+        } else {
+            // Tentar salvar e sair do modo de edição
+            if (validateRequestFields()) {
+                isEditingRequest = false;
+                editRequestBtn.setText("Edit");
+                setFieldsEditable(false);
+                NotificationService.info("Request changes saved locally.");
+            } else {
+                // Opcional: manter em modo de edição caso a validação falhe
+                NotificationService.warning("Please correct the highlighted fields.");
+            }
         }
     }
-
 
     @FXML
     private void saveProposalAction(ActionEvent event) {
         if (validateForm()) {
             try {
                 DocumentDTO documentDTO = templateContent.getValue();
+
+                // O QUE É ISTO BRUNO MICAEL? NEM DIGO MAIS NADA
                 Document selectedTemplate = controller.getTemplate(documentDTO);
                 int numberOfDrones = Integer.parseInt(numberOfDronesField.getText().trim());
                 int duration = Integer.parseInt(durationField.getText().trim());
@@ -413,15 +343,7 @@ public class AddShowProposalGUI implements Initializable {
     }
 
     private void closeWindow() {
-        // Add a subtle fade out animation before closing
-        FadeTransition fadeOut = new FadeTransition(Duration.millis(200));
-        fadeOut.setNode(showRequestIdLabel.getScene().getRoot());
-        fadeOut.setFromValue(1.0);
-        fadeOut.setToValue(0.0);
-        fadeOut.setOnFinished(e -> {
-            Stage stage = (Stage) showRequestIdLabel.getScene().getWindow();
-            stage.close();
-        });
-        fadeOut.play();
+        Stage stage = (Stage) showRequestIdLabel.getScene().getWindow();
+        stage.close();
     }
 }
