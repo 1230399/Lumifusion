@@ -1,12 +1,8 @@
 name: Continuous Deployment
 
 on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-  release:
-    types: [ created ]
+  schedule:
+    - cron: '0 5 * * *'  # Executa todos os dias às 5h da manhã UTC
 
 jobs:
   build:
