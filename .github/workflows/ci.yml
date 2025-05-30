@@ -28,11 +28,13 @@ jobs:
 
       - name: Test App 1
         run: |
+          mvn clean install
           cd lumifusion.backoffice
           mvn test
 
       - name: Test App 2
         run: |
+          mvn clean install
           cd lumifusion.webServer
           mvn test
 

@@ -12,7 +12,7 @@
     <artifactId>backoffice</artifactId>
     <packaging>jar</packaging>
 
-    <name>lumifusion.backoffice</name>
+    <name>backoffice</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

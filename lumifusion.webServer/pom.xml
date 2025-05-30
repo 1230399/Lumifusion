@@ -9,10 +9,10 @@
         <version>0.1.0</version>
     </parent>
 
-    <artifactId>lumifusion.webServer</artifactId>
+    <artifactId>webServer</artifactId>
     <packaging>jar</packaging>
 
-    <name>jobs4u.app2</name>
+    <name>lumifusion.webServer</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

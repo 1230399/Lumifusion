@@ -32,7 +32,7 @@
         <dependency>
             <version>0.1.0</version>
             <groupId>lapr4</groupId>
-            <artifactId>lumifusion.webServer</artifactId>
+            <artifactId>webServer</artifactId>
         </dependency>
     </dependencies>
 
