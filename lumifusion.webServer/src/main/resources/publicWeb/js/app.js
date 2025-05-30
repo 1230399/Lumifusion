@@ -67,9 +67,10 @@ function fetchDataAndLoad() {
             return response.json();
         })
         .then(data => {
-            shows = data.shows;
-            proposals = data.proposals;
-            inboxMessages = data.inbox;
+            shows = Array.isArray(data.shows) ? data.shows : [];
+            proposals = Array.isArray(data.proposals) ? data.proposals : [];
+            inboxMessages = Array.isArray(data.inbox) ? data.inbox : [];
+
             loadCalendar();
             loadProposals();
             loadInbox();

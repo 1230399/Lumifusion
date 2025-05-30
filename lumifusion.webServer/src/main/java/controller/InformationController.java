@@ -12,6 +12,7 @@ import services.JsonGenerator;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -39,7 +40,7 @@ public class InformationController implements HttpHandler {
     }
 
     private List<Show> getShows() {
-        List<Show> shows = Arrays.asList(
+        /*List<Show> shows = Arrays.asList(
                 new Show("05/25/2025", "São Paulo"),
                 new Show("05/30/2025", "Rio de Janeiro"),
                 new Show("06/10/2025", "Curitiba"),
@@ -47,17 +48,18 @@ public class InformationController implements HttpHandler {
                 new Show("07/05/2025", "Porto Alegre"),
                 new Show("07/15/2025", "Salvador")
         );
-        return shows;
+
+         */
+        return new ArrayList<>();
     }
 
     private List<Proposal> getProposals() {
         ShowProposalRepository repository = new repository.ShowProposalRepository();
-        //System.out.println(repository.findByCustomerId(LoginController.getCID()).get(0).getShowRequest().getShowRequestIdentifier().toString());
         return ProposalMapper.toList(repository.findByCustomerId(LoginController.getCID()));
     }
 
     private List<InboxMessage> getInbox() {
-        List<InboxMessage> inbox = Arrays.asList(
+        /*List<InboxMessage> inbox = Arrays.asList(
                 new InboxMessage("Welcome! Your account has been activated.",
                         "Welcome to the platform. Your account is now active and you can start managing your shows and proposals."),
                 new InboxMessage("Your show in Curitiba is confirmed for June 10th.",
@@ -69,6 +71,8 @@ public class InformationController implements HttpHandler {
                 new InboxMessage("Weekly Summary",
                         "You had 2 confirmed shows and 3 new proposals this week. Keep the momentum going!")
         );
-        return inbox;
+
+         */
+        return new ArrayList<>();
     }
 }

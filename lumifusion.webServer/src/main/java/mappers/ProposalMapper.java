@@ -3,6 +3,7 @@ package mappers;
 import domain.showProposal.ShowProposal;
 import objects.Proposal;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -14,7 +15,7 @@ public class ProposalMapper {
 
     public static List<Proposal> toList(List<ShowProposal> proposal) {
         if (proposal == null) {
-            return null;
+            return new ArrayList<>();
         }
 
         return proposal.stream()

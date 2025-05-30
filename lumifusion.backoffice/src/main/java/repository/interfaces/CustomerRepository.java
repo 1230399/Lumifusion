@@ -24,7 +24,19 @@ public interface CustomerRepository {
      */
     Customer findByVatNumber(String vatNumber);
 
+    /**
+     * Finds the Representative by its email.
+     *
+     * @param email the email
+     * @return the Representative or null if not found
+     */
     Representative findRepresentativeByEmail(String email);
 
+    /**
+     * Finds the associated customer by the RepresentativeID
+     *
+     * @param rId the ID
+     * @return the Customer or null if not found
+     */
     Customer getAssociatedCustomer(Long rId);
 }
