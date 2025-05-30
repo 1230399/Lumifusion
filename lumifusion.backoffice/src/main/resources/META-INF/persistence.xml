@@ -25,7 +25,7 @@
         <properties>
             <!-- Configuração do H2 -->
             <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
-            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:./db/lumifusionDB"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:./db/lumifusionDB;AUTO_SERVER=TRUE"/>
             <property name="jakarta.persistence.jdbc.user" value="sa"/>
             <property name="jakarta.persistence.jdbc.password" value=""/>
 
@@ -34,8 +34,8 @@
             <property name="hibernate.show_sql" value="false"/>
             <property name="hibernate.format_sql" value="true"/>
             <property name="hibernate.hbm2ddl.auto" value="create"/>
-            <!--OU SE SE QUISER GUARDAR OS DETALHES A CADA INICIALIZAÇÃO-->
-            <!--<property name="hibernate.hbm2ddl.auto" value="update"/>-->
+            <!--OU SE SE QUISER GUARDAR OS DETALHES A CADA INICIALIZAÇÃO - NECESSÁRIO PARA O DESENVOLVIMENTO DO WEBSERVER -->
+            <!--property name="hibernate.hbm2ddl.auto" value="update"/-->
         </properties>
     </persistence-unit>
 </persistence>

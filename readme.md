@@ -75,6 +75,14 @@ The project can be executed using your preferred Java IDE by running the main cl
 ```
 Alternatively, it can be run through one of the JARs provided as part of the continuous deployment process.
 
+To run the server web application that provides the customer and representative view:
+
+``` java
+  lumifusion.webApp/src/main/java/hello2/HelloWorld.java
+```
+
+This will start the web server. By default, the application will be accessible at [http://localhost:8080](http://localhost:8080).
+
 *The execution profiles for the other modules have not yet been defined. As development progresses, detailed instructions and configurations for running these modules will be established and documented accordingly.*
 
 ## 6. How to Install/Deploy into Another Machine (or Virtual Machine)

@@ -1,0 +1,79 @@
+package controller;
+
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpHandler;
+import domain.users.Role;
+import domain.valueObjects.Email;
+import utils.UnauthorizedException;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+
+public class LoginController implements HttpHandler {
+
+    @Override
+    public void handle(HttpExchange exchange) throws IOException {
+        if (!exchange.getRequestMethod().equalsIgnoreCase("POST")) {
+            exchange.sendResponseHeaders(405, -1); // Method Not Allowed
+            return;
+        }
+
+        InputStream is = exchange.getRequestBody();
+        String body = new String(is.readAllBytes(), StandardCharsets.UTF_8);
+
+        String username = extractValue(body, "username");
+        String password = extractValue(body, "password");
+
+        //System.out.println("Request body: " + body);
+
+        AuthController authController = new AuthController();
+        boolean isValid = false;
+        if (authController.login(new Email(username), password)) {
+            try {
+                for (Role a : authController.getCurrentUser().getRoles()) {
+                    if (a.equals(Role.CUSTOMER) || a.equals(Role.ADMIN)) {
+                        isValid = true;
+                        break;
+                    }
+                }
+            } catch (UnauthorizedException e) {
+                e.printStackTrace();
+            }
+        }
+
+        //boolean isValid = "admin@shodrone.com".equals(username) && "AdminPass123!".equals(password);
+
+        if (isValid) {
+            String success = "{\"status\":\"ok\"}";
+            byte[] response = success.getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().set("Content-Type", "application/json");
+            exchange.sendResponseHeaders(200, response.length);
+            OutputStream os = exchange.getResponseBody();
+            os.write(response);
+            os.close();
+        } else {
+            authController.logout();
+            String fail = "{\"status\":\"unauthorized\"}";
+            byte[] response = fail.getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().set("Content-Type", "application/json");
+            exchange.sendResponseHeaders(401, response.length);
+            OutputStream os = exchange.getResponseBody();
+            os.write(response);
+            os.close();
+        }
+    }
+
+    private String extractValue(String json, String key) {
+        String search = "\"" + key + "\":\"";
+        int start = json.indexOf(search);
+        if (start == -1) return null;
+
+        start += search.length();
+        int end = json.indexOf("\"", start);
+        if (end == -1) return null;
+
+        return json.substring(start, end);
+    }
+}

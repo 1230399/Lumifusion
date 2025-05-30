@@ -3,10 +3,13 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Show Schedule</title>
+    <title>LUMIFUSION</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png"/>
     <link rel="stylesheet" href="css/styles.css"/>
 </head>
 <body>
+<!-- Visual Alert -->
+<div id="visualAlert" class="visual-alert hidden"></div>
 <!-- Header -->
 <header>
     <div class="logo">
@@ -41,9 +44,13 @@
 <div id="loginModal" class="modal">
     <div class="modal-content login-modal-content">
         <h2>Login</h2>
-        <input type="text" id="username" placeholder="Username" autocomplete="username"/>
+        <input type="text" id="username" placeholder="E-Mail" autocomplete="username"/>
         <input type="password" id="password" placeholder="Password" autocomplete="current-password"/>
-        <button onclick="login()">Sign in</button>
+        <button id="loginBtn" onclick="login()">
+            <span id="loginBtnText">Sign in</span>
+            <span id="loginBtnSpinner" class="spinner hidden"
+                  style="margin:0 auto;display:inline-block;vertical-align:middle;width:22px;height:22px;border-width:3px;"></span>
+        </button>
     </div>
 </div>
 

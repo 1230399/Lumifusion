@@ -1,54 +1,85 @@
-// Simulated data
-const shows = [
-    {date: '05/25/2025', city: 'São Paulo'},
-    {date: '05/30/2025', city: 'Rio de Janeiro'},
-    {date: '06/10/2025', city: 'Curitiba'}
-];
-
-let proposals = [
-    {
-        id: 1,
-        title: 'Show in Curitiba',
-        details: {
-            location: 'Curitiba',
-            date: '06/10/2025',
-            payment: '$5000',
-            notes: 'Main stage, rider included'
-        }
-    },
-    {
-        id: 2,
-        title: 'Show in BH',
-        details: {
-            location: 'Belo Horizonte',
-            date: '06/15/2025',
-            payment: '$7000',
-            notes: 'Private event, sound included'
-        }
-    }
-];
-
-let currentProposal = null;
+let shows = [];
+let proposals = [];
+let inboxMessages = [];
 let loggedUser = null;
 
-// Login
+function showVisualAlert(message, type = "error") {
+    const alertDiv = document.getElementById('visualAlert');
+    alertDiv.textContent = message;
+    alertDiv.className = 'visual-alert';
+    if (type === "success") alertDiv.classList.add('success');
+    if (type === "warning") alertDiv.classList.add('warning');
+    alertDiv.classList.remove('hidden');
+    setTimeout(() => {
+        alertDiv.classList.add('hidden');
+    }, 2600);
+}
+
 function login() {
     const user = document.getElementById('username').value.trim();
     const pass = document.getElementById('password').value;
-    if (user && pass && user === 'admin' && pass === '1234') {
-        loggedUser = user;
-        document.getElementById('loginModal').classList.add('hidden');
-        document.getElementById('mainContent').classList.remove('hidden');
-        document.getElementById('profileName').textContent = `${user}`;
-        loadCalendar();
-        loadProposals();
-        loadInbox();
-    } else {
-        alert('Incorrect username or password!');
+
+    if (!user || !pass) {
+        showVisualAlert("Please enter both username and password.", "warning");
+        return;
     }
+
+    // Show spinner inside button and hide text
+    const btn = document.getElementById('loginBtn');
+    btn.disabled = true;
+    document.getElementById('loginBtnText').classList.add('hidden');
+    document.getElementById('loginBtnSpinner').classList.remove('hidden');
+
+    fetch('/api/login', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({username: user, password: pass})
+    })
+        .then(response => {
+            if (!response.ok) throw new Error("Invalid login");
+            return response.json();
+        })
+        .then(data => {
+            loggedUser = user;
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('mainContent').classList.remove('hidden');
+            document.getElementById('profileName').textContent = `${user}`;
+            fetchDataAndLoad();
+        })
+        .catch(error => {
+            showVisualAlert("Access denied. Please check your credentials.", "error");
+            console.error("Login error:", error);
+        })
+        .finally(() => {
+            // Hide spinner and show text again
+            document.getElementById('loginBtnSpinner').classList.add('hidden');
+            document.getElementById('loginBtnText').classList.remove('hidden');
+            btn.disabled = false;
+        });
 }
 
-// Load calendar
+function fetchDataAndLoad() {
+    fetch('/api/data')
+        .then(response => {
+            if (!response.ok) throw new Error('Error in server answer.');
+            return response.json();
+        })
+        .then(data => {
+            shows = data.shows;
+            proposals = data.proposals;
+            inboxMessages = data.inbox;
+            loadCalendar();
+            loadProposals();
+            loadInbox();
+        })
+        .catch(error => {
+            console.error('Error loading data:', error);
+            showVisualAlert("Error loading data", "error");
+        });
+}
+
 function loadCalendar() {
     const calendar = document.getElementById('calendarContent');
     if (!shows.length) {
@@ -60,7 +91,6 @@ function loadCalendar() {
     ).join('');
 }
 
-// Load proposals
 function loadProposals() {
     const list = document.getElementById('proposalList');
     if (!proposals.length) {
@@ -72,7 +102,6 @@ function loadProposals() {
     ).join('');
 }
 
-// Load inbox
 function loadInbox() {
     const list = document.getElementById('inboxList');
     if (!inboxMessages.length) {
@@ -84,19 +113,17 @@ function loadInbox() {
     ).join('');
 }
 
-// Open proposal modal
 function showProposal(id) {
     const proposal = proposals.find(p => p.id === id);
     if (!proposal) return;
     currentProposal = proposal;
-    // Formatted details
     const d = proposal.details;
     document.getElementById('proposalDetails').innerHTML = `
-    <strong>Location:</strong> ${d.location}<br>
-    <strong>Date:</strong> ${d.date}<br>
-    <strong>Payment:</strong> ${d.payment}<br>
-    <strong>Notes:</strong> ${d.notes}
-  `;
+        <strong>Location:</strong> ${d.location}<br>
+        <strong>Date:</strong> ${d.date}<br>
+        <strong>Payment:</strong> ${d.payment}<br>
+        <strong>Notes:</strong> ${d.notes}
+    `;
     document.getElementById('proposalModal').classList.remove('hidden');
     document.getElementById('rejectionArea').style.display = 'none';
     document.getElementById('rejectionReason').value = '';
@@ -104,21 +131,18 @@ function showProposal(id) {
     document.getElementById('rejectionButtons').classList.add('hidden');
 }
 
-// Close proposal modal
 function closeProposalModal() {
     document.getElementById('proposalModal').classList.add('hidden');
 }
 
-// Accept proposal
 function acceptProposal() {
     if (!currentProposal) return;
-    alert(`Proposal accepted: ${currentProposal.title}`);
+    showVisualAlert(`Proposal accepted: ${currentProposal.title}`, "success");
     proposals = proposals.filter(p => p.id !== currentProposal.id);
     loadProposals();
     closeProposalModal();
 }
 
-// Show rejection area
 function showRejectionArea() {
     document.getElementById('rejectionArea').style.display = '';
     document.getElementById('proposalModalButtons').classList.add('hidden');
@@ -126,7 +150,6 @@ function showRejectionArea() {
     document.getElementById('rejectionReason').focus();
 }
 
-// Cancel rejection
 function hideRejectionArea() {
     document.getElementById('rejectionArea').style.display = 'none';
     document.getElementById('proposalModalButtons').classList.remove('hidden');
@@ -134,44 +157,18 @@ function hideRejectionArea() {
     document.getElementById('rejectionReason').value = '';
 }
 
-// Confirm rejection
 function confirmRejection() {
     const reason = document.getElementById('rejectionReason').value.trim();
     if (!reason) {
-        alert('Please provide a reason for rejection.');
+        showVisualAlert('Please provide a reason for rejection.', "warning");
         return;
     }
-    alert(`Proposal rejected: ${currentProposal.title}\nReason: ${reason}`);
+    showVisualAlert(`Proposal rejected: ${currentProposal.title}\nReason: ${reason}`);
     proposals = proposals.filter(p => p.id !== currentProposal.id);
     loadProposals();
     closeProposalModal();
 }
 
-// Test inbox messages
-const inboxMessages = [
-    {
-        subject: "Welcome! Your account has been activated.",
-        body: "Welcome to the platform. Your account is now active and you can start managing your shows and proposals."
-    },
-    {
-        subject: "Your show in Curitiba is confirmed for June 10th.",
-        body: "Congratulations! Your show in Curitiba is confirmed for June 10th, 2025. Please check your calendar for details."
-    },
-    {
-        subject: "Payment for the Rio de Janeiro event is pending.",
-        body: "Reminder: The payment for your event in Rio de Janeiro scheduled for May 30th, 2025 is still pending. Please complete the payment to confirm."
-    },
-    {
-        subject: "Youfbvdxbfh.",
-        body: "Congratulations! Your show in Curitiba is confirmed for June 10th, 2025. Please check your calendar for details."
-    },
-    {
-        subject: "Paymbfsfbfgb Janefbgfgbnding.",
-        body: "Reminder: The payment for your event in Rio de Janeiro scheduled for May 30th, 2025 is still pending. Please complete the payment to confirm."
-    }
-];
-
-// Show message modal
 function showMessageModal(idx) {
     const msg = inboxMessages[idx];
     if (!msg) return;
@@ -180,12 +177,10 @@ function showMessageModal(idx) {
     document.getElementById('messageModal').classList.remove('hidden');
 }
 
-// Close message modal
 function closeMessageModal() {
     document.getElementById('messageModal').classList.add('hidden');
 }
 
-// Login with Enter
 document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('username').addEventListener('keydown', function (e) {
         if (e.key === 'Enter') login();
@@ -193,11 +188,9 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('password').addEventListener('keydown', function (e) {
         if (e.key === 'Enter') login();
     });
-    // Close proposal modal when clicking outside content
     document.getElementById('proposalModal').addEventListener('mousedown', function (e) {
         if (e.target === this) closeProposalModal();
     });
-    // Prevent login modal submit if not logged in
     document.getElementById('loginModal').addEventListener('mousedown', function (e) {
         if (e.target === this) e.preventDefault();
     });
