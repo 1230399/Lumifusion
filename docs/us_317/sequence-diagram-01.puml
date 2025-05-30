@@ -1,0 +1,48 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+autonumber
+
+actor "CRM Collaborator" as USER
+participant ":UI" as UI
+participant ":ShowProposalController" as CTRL
+participant ":ShowProposalRepository" as REPO
+participant "ShowProposal" as PROPOSAL
+
+activate USER
+    USER -> UI : select show proposal
+    activate UI
+
+        UI -> CTRL : markProposalAsAccepted(proposalId)
+        activate CTRL
+
+            CTRL -> REPO : findById(proposalId)
+            activate REPO
+            REPO --> CTRL : ShowProposal
+            deactivate REPO
+
+            CTRL -> PROPOSAL : markAsAccepted()
+            activate PROPOSAL
+            alt already accepted or rejected
+                PROPOSAL --> CTRL : error ("Invalid status transition")
+                deactivate PROPOSAL
+
+                CTRL --> UI : showError()
+            else status updated
+                PROPOSAL --> CTRL : status = ACCEPTED
+                deactivate PROPOSAL
+
+                CTRL -> REPO : save(ShowProposal)
+                activate REPO
+                REPO --> CTRL : success
+                deactivate REPO
+
+                CTRL --> UI : showSuccess()
+            end
+
+        deactivate CTRL
+    UI --> USER : display result
+    deactivate UI
+deactivate USER
+@enduml

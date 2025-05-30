@@ -1,0 +1,71 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+package UI {
+    class MarkProposalAsAcceptedUI {
+        + displayProposals()
+        + selectProposal(id: Long)
+        + confirmAcceptance()
+        + showSuccess()
+        + showError()
+    }
+}
+
+package Controller {
+    class ShowProposalController {
+        - proposalRepo: ShowProposalRepository
+        + getPendingProposals(): List<ShowProposalDTO>
+        + markAsAccepted(id: Long): void
+    }
+}
+
+package repository {
+    interface _ShowProposalRepository {
+        + save(ShowProposal): void
+        + findById(Long): ShowProposal
+        + findPending(): List<ShowProposal>
+    }
+
+    class ShowProposalRepository {
+        + save(ShowProposal): void
+        + findById(Long): ShowProposal
+        + findPending(): List<ShowProposal>
+        + findAll(): List<ShowProposal>
+    }
+
+    interface Repository<T, ID> {
+        + findById(ID): T
+        + findAll(): List<T>
+        + save(T): void
+        + update(T): void
+    }
+}
+
+package domain.proposal {
+    class ShowProposal {
+        - id: Long
+        - status: ProposalStatus
+        + markAsAccepted(): void
+        + isPending(): boolean
+        + getStatus(): ProposalStatus
+    }
+
+    class ProposalStatus {
+        + PENDING
+        + ACCEPTED
+        + REJECTED
+    }
+}
+
+MarkProposalAsAcceptedUI ..> ShowProposalController
+ShowProposalController ..> ShowProposalRepository
+
+ShowProposalRepository ..> _ShowProposalRepository
+ShowProposalRepository ..> Repository
+
+ShowProposalController --> ShowProposal
+ShowProposal --> ProposalStatus
+
+@enduml
