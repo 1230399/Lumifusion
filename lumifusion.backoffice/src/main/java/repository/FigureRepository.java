@@ -143,20 +143,6 @@ public class FigureRepository implements Repository<Figure, Long>, repository.in
     }
 
     /**
-     * Finds figures by customer ID.
-     *
-     * @param customerId the customer ID
-     * @return list of figures for the customer
-     */
-    @Override
-    public List<Figure> findByCustomerId(Long customerId) {
-        TypedQuery<Figure> query = entityManager.createQuery(
-                "SELECT f FROM Figure f WHERE f.customer.internID = :customerId", Figure.class);
-        query.setParameter("customerId", customerId);
-        return query.getResultList();
-    }
-
-    /**
      * Finds all public figures.
      *
      * @return list of public figures

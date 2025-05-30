@@ -23,11 +23,4 @@ public interface CustomerRepository {
      * @return the Customer or null if not found
      */
     Customer findByVatNumber(String vatNumber);
-
-    /**
-     * Same as save() method but to update customer.
-     *
-     * @param c the customer to update
-     */
-    void update(Customer c);
 }

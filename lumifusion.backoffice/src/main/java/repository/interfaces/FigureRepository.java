@@ -43,14 +43,6 @@ public interface FigureRepository {
     List<Figure> findByType(FigureType type);
 
     /**
-     * Finds figures by customer ID.
-     *
-     * @param customerId the customer ID
-     * @return list of figures for the customer
-     */
-    List<Figure> findByCustomerId(Long customerId);
-
-    /**
      * Finds all public figures.
      *
      * @return list of public figures

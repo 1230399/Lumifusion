@@ -10,7 +10,6 @@
     <modules>
         <module>lumifusion.backoffice</module>
         <module>lumifusion.webServer</module>
-        <module>lumifusion.util.ci</module>
     </modules>
     <version>0.1.0</version>
 

@@ -87,7 +87,7 @@ public class CustomerController {
             if (c == null) return false;
             if (r == null) return false;
             if (!c.addRepresentative(r)) return false;
-            customerRepository.update(c);
+            customerRepository.save(c);
             if (!userManagementController.createUser(password, email, firstName, lastName, phoneNumber, List.of(Role.CUSTOMER)))
                 return false;
             actionHistoryService.logAction("UPDATE", "REPRESENTATIVE", "Representative " + firstName + " " + email + " created. Customer associated: " + c.getVatNumber().getVat() + ".");
@@ -234,12 +234,8 @@ public class CustomerController {
      * @return the customer ID, or null if not found
      */
     public Long findCustomerByVat(String vatNumber) {
-        for (Customer ct : customerRepository.findAll()) {
-            if (ct.getVatNumber().getVat().equals(vatNumber)) {
-                return ct.getInternID();
-            }
-        }
-        return null;
+        Customer customer = customerRepository.findByVatNumber(vatNumber);
+        return customer.getInternID();
     }
 
     /**
@@ -249,12 +245,7 @@ public class CustomerController {
      * @return the CustomerDTO, or null if not found
      */
     public CustomerDTO findCustomerByID(Long id) {
-        for (Customer ct : customerRepository.findAll()) {
-            if (ct.getInternID() == id) {
-                return CustomerMapper.toDTO(ct);
-            }
-        }
-        return null;
+        return CustomerMapper.toDTO(customerRepository.findById(id));
     }
 
     /**
@@ -275,7 +266,7 @@ public class CustomerController {
         }
         try {
             c.removeCustomer(StatusCostumer.DELETED);
-            customerRepository.update(c);
+            customerRepository.save(c);
             actionHistoryService.logAction("UPDATE", "CUSTOMER", "Disabled customer " + c.getName() + ".");
         } catch (Exception e) {
             NotificationService.error(e.getMessage());
