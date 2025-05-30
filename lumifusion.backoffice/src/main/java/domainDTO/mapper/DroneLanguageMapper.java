@@ -18,7 +18,6 @@ public abstract class DroneLanguageMapper {
                 language.getVersion(),
                 language.getPluginCode()
         );
-
     }
 
     public static List<DroneLanguageDTO> toDTOList(List<DroneLanguage> languages) {

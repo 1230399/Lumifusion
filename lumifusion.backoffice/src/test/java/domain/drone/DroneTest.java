@@ -28,7 +28,7 @@ class DroneTest {
                 "Good drone",
                 t,
                 new DroneType("Quadcopter", "Something"),
-                new DroneLanguage("EN", "2")
+                new DroneLanguage("EN", "2", "code", "code")
         );
 
     }
@@ -98,7 +98,7 @@ class DroneTest {
                 "New description",
                 t,
                 new DroneType("Hexacopter", "coisa"),
-                new DroneLanguage("PT", "qualquer cpia")
+                new DroneLanguage("PT", "qualquer cpia", "code", "code")
         );
         drone.changeDroneModel(newModel);
         assertEquals(newModel, drone.getDroneModel());

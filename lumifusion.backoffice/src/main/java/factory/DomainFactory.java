@@ -267,11 +267,13 @@ public abstract class DomainFactory {
     /**
      * Creates a DroneLanguage entity.
      *
-     * @param language the language name
-     * @param version  the version
+     * @param language    the language name
+     * @param version     the version
+     * @param plugin      the code
+     * @param grammarName the grammar name
      * @return the DroneLanguage or null if error
      */
-    public static DroneLanguage createDroneLanguage(String language, String version, String plugin) {
+    public static DroneLanguage createDroneLanguage(String language, String version, String plugin, String grammarName) {
         try {
             if (language == null || language.trim().isEmpty()) {
                 NotificationService.error("Language name cannot be empty");
@@ -282,8 +284,7 @@ public abstract class DomainFactory {
                 NotificationService.error("Language version cannot be empty");
                 return null;
             }
-
-            return new DroneLanguage(language, version, plugin);
+            return new DroneLanguage(language, version, plugin, grammarName);
         } catch (Exception e) {
             NotificationService.error("Error creating drone language: " + e.getMessage());
             return null;

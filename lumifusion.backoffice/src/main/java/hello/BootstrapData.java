@@ -6,12 +6,10 @@ import domain.catalogue.FigureType;
 import domain.costumer.Customer;
 import domain.costumer.StatusCostumer;
 import domain.costumer.TypeCostumer;
-import domain.droneLanguage.DroneLanguage;
 import domain.users.Role;
 import domainDTO.CategoryDTO;
 import domainDTO.CustomerDTO;
 import domainDTO.mapper.CategoryMapper;
-import factory.DomainFactory;
 import repository.CustomerRepository;
 import repository.FigureCategoryRepository;
 import repository.FigureRepository;
@@ -79,85 +77,12 @@ public abstract class BootstrapData {
     }
 
     protected static void addDroneLanguage() {
-        String grammar = "grammar DroneOne;\n" +
-                "\n" +
-                "// Parser Rules - handles specification document format\n" +
-                "program: item* EOF;\n" +
-                "\n" +
-                "item:\n" +
-                "    codeStatement\n" +
-                "    | specificationLine\n" +
-                "    ;\n" +
-                "\n" +
-                "codeStatement: variableDeclaration | instruction;\n" +
-                "\n" +
-                "// Handle any line that's not a code statement (documentation, headers, etc.)\n" +
-                "specificationLine: ~('Position' | 'Vector' | 'LinearVelocity' | 'AngularVelocity' | 'Distance' | 'Time' | 'takeOff' | 'land' | 'move' | 'movePath' | 'hoover' | 'lightsOn' | 'lightsOff' | 'blink') TEXT_CONTENT? NEWLINE?;\n" +
-                "\n" +
-                "variableDeclaration: type IDENTIFIER '=' expression ';';\n" +
-                "\n" +
-                "type: 'Position' | 'Vector' | 'LinearVelocity' | 'AngularVelocity' | 'Distance' | 'Time';\n" +
-                "\n" +
-                "expression:\n" +
-                "    position                                    # PositionExpr\n" +
-                "    | vector                                    # VectorExpr\n" +
-                "    | number                                    # NumberExpr\n" +
-                "    | positionArray                             # PositionArrayExpr\n" +
-                "    | expression '-' expression                 # SubtractionExpr\n" +
-                "    | expression '/' expression                 # DivisionExpr\n" +
-                "    | expression '*' expression                 # MultiplicationExpr\n" +
-                "    | expression '+' expression                 # AdditionExpr\n" +
-                "    | IDENTIFIER                                # IdentifierExpr\n" +
-                "    | 'PI'                                      # PiExpr\n" +
-                "    | '(' expression ')'                        # ParenthesesExpr\n" +
-                "    ;\n" +
-                "\n" +
-                "position: '(' number ',' number ',' number ')';\n" +
-                "\n" +
-                "vector: '(' number ',' number ',' number ')';\n" +
-                "\n" +
-                "positionArray: '(' position (',' position)* ')';\n" +
-                "\n" +
-                "number: FLOAT | INTEGER;\n" +
-                "\n" +
-                "instruction:\n" +
-                "    'takeOff' '(' (expression | placeholder) ',' (expression | placeholder) ')' ';'                    # TakeOffInstr\n" +
-                "    | 'land' '(' (expression | placeholder) ')' ';'                                                    # LandInstr\n" +
-                "    | 'move' '(' (expression | placeholder) ',' (expression | placeholder) ')' ';'                     # Move2ParamInstr\n" +
-                "    | 'move' '(' (expression | placeholder) ',' (expression | placeholder) ',' (expression | placeholder) ')' ';'      # Move3ParamInstr\n" +
-                "    | 'movePath' '(' (expression | placeholder) ',' (expression | placeholder) ')' ';'                 # MovePathInstr\n" +
-                "    | 'hoover' '(' (expression | placeholder) ')' ';'                                                  # HooverInstr\n" +
-                "    | 'lightsOn' '(' ')' ';'                                                                           # LightsOnInstr\n" +
-                "    | 'lightsOff' '(' ')' ';'                                                                          # LightsOffInstr\n" +
-                "    | 'blink' '(' (expression | placeholder) ')' ';'                                                   # BlinkInstr\n" +
-                "    ;\n" +
-                "\n" +
-                "placeholder: '<' PLACEHOLDER_TEXT '>';\n" +
-                "\n" +
-                "// Lexer Rules\n" +
-                "FLOAT: [0-9]+ '.' [0-9]+;\n" +
-                "INTEGER: [0-9]+;\n" +
-                "IDENTIFIER: [a-zA-Z][a-zA-Z0-9]*;\n" +
-                "PLACEHOLDER_TEXT: [a-zA-Z0-9_ ]+;\n" +
-                "TEXT_CONTENT: ~[\\r\\n]+;\n" +
-                "NEWLINE: [\\r\\n]+;\n" +
-                "\n" +
-                "// Whitespace (preserve structure)\n" +
-                "WS: [ \\t]+ -> skip;";
-
-        DroneLanguage droneLanguage1 = DomainFactory.createDroneLanguage("Python", "1.0", grammar);
-        DroneLanguage droneLanguage2 = DomainFactory.createDroneLanguage("Java", "1.0", grammar);
-        DroneLanguage droneLanguage3 = DomainFactory.createDroneLanguage("C++", "1.0", grammar);
-        DroneLanguage droneLanguage4 = DomainFactory.createDroneLanguage("JavaScript", "1.0", grammar);
-        DroneLanguage droneLanguage5 = DomainFactory.createDroneLanguage("C#", "1.0", grammar);
-        DroneLanguage droneLanguage6 = DomainFactory.createDroneLanguage("PHP", "1.0", grammar);
-
-        droneController.addDroneLanguage(droneLanguage1);
-        droneController.addDroneLanguage(droneLanguage2);
-        droneController.addDroneLanguage(droneLanguage3);
-        droneController.addDroneLanguage(droneLanguage4);
-        droneController.addDroneLanguage(droneLanguage5);
-        droneController.addDroneLanguage(droneLanguage6);
+        droneController.addDroneLanguage("Python", "1.0", "testPluginGrammarFiles/DronePython.g4");
+        droneController.addDroneLanguage("Java", "1.0", "testPluginGrammarFiles/DroneJava.g4");
+        droneController.addDroneLanguage("C++", "1.0", "testPluginGrammarFiles/DroneCpp.g4");
+        droneController.addDroneLanguage("JavaScript", "1.0", "testPluginGrammarFiles/DroneJS.g4");
+        droneController.addDroneLanguage("C#", "1.0", "testPluginGrammarFiles/DroneCSharp.g4");
+        droneController.addDroneLanguage("PHP", "1.0", "testPluginGrammarFiles/DronePHP.g4");
     }
 
     protected static void addDroneModel() {

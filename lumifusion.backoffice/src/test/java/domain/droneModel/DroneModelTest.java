@@ -25,7 +25,7 @@ class DroneModelTest {
                 "Good drone",
                 t,
                 new DroneType("Quadcopter", "Something"),
-                new DroneLanguage("EN", "2")
+                new DroneLanguage("EN", "2", "code", "code")
         );
     }
 
@@ -83,7 +83,7 @@ class DroneModelTest {
                 new ModelName("Other"),
                 "Another",
                 dummyModel.getWindTolerance(),
-                dummyModel.getDroneType(), new DroneLanguage("PT", "12.2")
+                dummyModel.getDroneType(), new DroneLanguage("PT", "12.2", "code", "code")
         );
 
         var field = DroneModel.class.getDeclaredField("id");
@@ -106,7 +106,7 @@ class DroneModelTest {
                 new ModelName("Other"),
                 "Another",
                 dummyModel.getWindTolerance(),
-                dummyModel.getDroneType(), new DroneLanguage("PT", "12.2")
+                dummyModel.getDroneType(), new DroneLanguage("PT", "12.2", "code", "code")
         );
 
         var field = DroneModel.class.getDeclaredField("id");
@@ -127,7 +127,7 @@ class DroneModelTest {
         levels.add(new WindToleranceLevel(4.0, 0.3));
         WindTolerance windTolerance = new WindTolerance(levels);
         DroneType droneType = new DroneType("Quadcopter", "Four-rotor drone");
-        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0");
+        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0", "code", "code");
 
         // Act
         DroneModel droneModel = new DroneModel(name, description, windTolerance, droneType, droneLanguage);
@@ -148,7 +148,7 @@ class DroneModelTest {
         levels.add(new WindToleranceLevel(5.0, 0.5));
         WindTolerance windTolerance = new WindTolerance(levels);
         DroneType droneType = new DroneType("Quadcopter", "Four-rotor drone");
-        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0");
+        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0", "code", "code");
 
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
@@ -169,7 +169,7 @@ class DroneModelTest {
         levels.add(new WindToleranceLevel(5.0, 0.5));
         WindTolerance windTolerance = new WindTolerance(levels);
         DroneType droneType = new DroneType("Quadcopter", "Four-rotor drone");
-        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0");
+        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0", "code", "code");
 
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
@@ -190,7 +190,7 @@ class DroneModelTest {
         levels.add(new WindToleranceLevel(5.0, 0.5));
         WindTolerance windTolerance = new WindTolerance(levels);
         DroneType droneType = new DroneType("Quadcopter", "Four-rotor drone");
-        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0");
+        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0", "code", "code");
 
         // Act & Assert
         IllegalArgumentException exception = assertThrows(

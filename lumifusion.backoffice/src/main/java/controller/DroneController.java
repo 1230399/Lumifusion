@@ -22,6 +22,7 @@ import repository.DroneModelRepository;
 import repository.DroneRepository;
 import repository.DroneTypeRepository;
 import services.auditLog.ActionHistoryService;
+import utils.FileReader;
 import utils.NotificationService;
 
 import java.time.LocalDate;
@@ -315,16 +316,18 @@ public class DroneController {
     }
 
     /**
-     * Adds a drone language to the repository.
+     * Loads a drone language grammar from a .g4 file and adds it to the repository.
      *
-     * @param droneLanguage the drone language to add
+     * @param language   the name of the programming language (e.g., "Python", "Java")
+     * @param version    the version of the drone language (e.g., "1.0")
+     * @param pluginFile the file path to the ANTLR grammar (.g4 file) representing the drone language
      */
-    public void addDroneLanguage(DroneLanguage droneLanguage) {
+
+    public void addDroneLanguage(String language, String version, String pluginFile) {
         try {
-            if (droneLanguage == null) {
-                NotificationService.error("Drone language cannot be null");
-                return;
-            }
+            String pluginCode = FileReader.readG4File(pluginFile);
+            String grammarName = FileReader.readGrammarName(pluginFile);
+            DroneLanguage droneLanguage = DomainFactory.createDroneLanguage(language, version, pluginCode, grammarName);
             actionHistoryService.logAction("CREATE", "DRONE LANGUAGE", "Drone language added " + droneLanguage.getLanguageName() + ".");
             droneLanguageRepository.save(droneLanguage);
         } catch (Exception e) {

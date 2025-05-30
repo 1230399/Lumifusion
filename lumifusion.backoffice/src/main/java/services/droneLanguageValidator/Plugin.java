@@ -29,7 +29,6 @@ public class Plugin implements DroneLanguagePlugin {
     private final String grammarFilePath;
     private final Class<?> parserClass;
     private final Class<?> lexerClass;
-    private final String baseName;
     private final File outputDir;
 
     /**
@@ -49,7 +48,7 @@ public class Plugin implements DroneLanguagePlugin {
         compileGeneratedSources();
 
         // 3. Load compiled lexer and parser classes
-        this.baseName = getGrammarName(grammarFilePath);
+        String baseName = getGrammarName(grammarFilePath);
         this.lexerClass = loadClass(baseName + "Lexer");
         this.parserClass = loadClass(baseName + "Parser");
     }

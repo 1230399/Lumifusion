@@ -8,39 +8,39 @@ class DroneLanguageTest {
 
     @Test
     void ensure_CreatesValidDroneLanguage() {
-        DroneLanguage language = new DroneLanguage("Java", "1.0");
+        DroneLanguage language = new DroneLanguage("Java", "1.0", "code", "code");
         assertEquals("Java", language.getLanguageName());
         assertEquals("1.0", language.getVersion());
     }
 
     @Test
     void ensure_ThrowsExceptionIfNameIsEmpty() {
-        assertThrows(IllegalArgumentException.class, () -> new DroneLanguage("", "1.0"));
+        assertThrows(IllegalArgumentException.class, () -> new DroneLanguage("", "1.0", "code", "code"));
     }
 
     @Test
     void ensure_ThrowsExceptionIfVersionIsEmpty() {
-        assertThrows(IllegalArgumentException.class, () -> new DroneLanguage("Python", ""));
+        assertThrows(IllegalArgumentException.class, () -> new DroneLanguage("Python", "", "code", "code"));
     }
 
     @Test
     void ensure_EqualsIfSameLanguageAndVersion() {
-        DroneLanguage lang1 = new DroneLanguage("Python", "3.9");
-        DroneLanguage lang2 = new DroneLanguage("Python", "3.9");
+        DroneLanguage lang1 = new DroneLanguage("Python", "3.9", "code", "code");
+        DroneLanguage lang2 = new DroneLanguage("Python", "3.9", "code", "code");
         assertEquals(lang1, lang2);
     }
 
     @Test
     void ensure_HashCodeIsEqualForSameLanguageAndVersion() {
-        DroneLanguage lang1 = new DroneLanguage("Python", "3.9");
-        DroneLanguage lang2 = new DroneLanguage("Python", "3.9");
+        DroneLanguage lang1 = new DroneLanguage("Python", "3.9", "code", "code");
+        DroneLanguage lang2 = new DroneLanguage("Python", "3.9", "code", "code");
         assertEquals(lang1.hashCode(), lang2.hashCode());
     }
 
     @Test
     void ensure_NotEqualsIfDifferentLanguageOrVersion() {
-        DroneLanguage lang1 = new DroneLanguage("Python", "3.9");
-        DroneLanguage lang2 = new DroneLanguage("Python", "3.8");
+        DroneLanguage lang1 = new DroneLanguage("Python", "3.9", "code", "code");
+        DroneLanguage lang2 = new DroneLanguage("Python", "3.8", "code", "code");
         assertNotEquals(lang1, lang2);
     }
 }
