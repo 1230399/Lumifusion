@@ -1,0 +1,61 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+autonumber
+
+actor "CRM Collaborator" as USER
+participant ":UI" as UI
+participant ":ShowProposalController" as CTRL
+participant ":DroneInventoryRepository" as INVENTORY_REPO
+participant "DomainFactory" as FACTORY
+participant ":ShowProposalRepository" as REPO
+participant "ShowProposal" as PROPOSAL
+
+activate USER
+    USER -> UI : insert proposal data\n(description, schedule, location,\nduration, droneAssignments)
+    activate UI
+
+        UI -> CTRL : configureDroneAssignments(customerId, description, schedule,\nlocation, duration, droneAssignments)
+        activate CTRL
+
+            CTRL -> INVENTORY_REPO : getActiveDroneInventory()
+            activate INVENTORY_REPO
+            INVENTORY_REPO --> CTRL : Map<DroneModel, Integer>
+            deactivate INVENTORY_REPO
+
+            CTRL -> FACTORY : createShowProposal(customerId, description, schedule,\nlocation, duration, droneAssignments)
+            activate FACTORY
+
+                FACTORY -> PROPOSAL : instantiate
+                activate PROPOSAL
+                PROPOSAL --> FACTORY : ShowProposal instance
+                deactivate PROPOSAL
+
+            FACTORY --> CTRL : ShowProposal
+            deactivate FACTORY
+
+            CTRL -> PROPOSAL : validateAgainstInventory(Map<DroneModel, Integer>)
+            activate PROPOSAL
+            alt valid assignment
+                PROPOSAL --> CTRL : valid
+                deactivate PROPOSAL
+
+                CTRL -> REPO : save(ShowProposal)
+                activate REPO
+                REPO --> CTRL : success
+                deactivate REPO
+
+                CTRL --> UI : success
+            else invalid assignment
+                PROPOSAL --> CTRL : error ("Insufficient drones in inventory")
+                deactivate PROPOSAL
+
+                CTRL --> UI : error
+            end
+
+        deactivate CTRL
+    UI --> USER : show result
+    deactivate UI
+deactivate USER
+@enduml

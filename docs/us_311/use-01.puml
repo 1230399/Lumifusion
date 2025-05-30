@@ -1,0 +1,143 @@
+@startuml
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 12
+hide circle
+skinparam linetype ortho
+skinparam padding 9
+skinparam ranksep 70
+skinparam nodesep 50
+left to right direction
+
+skinparam package {
+    BackgroundColor #ADD8E6
+    BorderColor #ADD8E6
+}
+
+
+package _ShowProposal_ <<Rectangle>> {
+    entity ShowProposal <<Entity>> <<Root>> {
+        +createProposal()
+        +simulate(): SimulationReport
+        +getSimulationReport(): SimulationReport
+        +getVideo(): Video
+        +getStatus(): StatusProposal
+        +getSchedule(): Schedule
+        +getNumberOfDrones(): NumberOfDrones
+        +getShowRequest(): ShowRequest
+    }
+    entity StatusProposal <<Entity>> {
+    }
+    entity Approved {
+    }
+    entity NotApproved {
+    }
+    entity SimulationApproved {
+    }
+    entity SimulationFailed {
+    }
+    entity NotSimulated {
+    }
+    entity Video <<Value object>> {
+    }
+    entity SimulationReport <<Value object>> {
+    }
+}
+
+package _Drone_ <<Rectangle>> {
+
+    entity Drone <<Entity>> <<Root>> {
+        +markAsBroken(): void
+        +sendToMaintenance(): void
+        +getSerialNumber(): SerialNumber
+        +getDroneStatus(): DroneStatus
+        +getDroneModel(): DroneModel
+    }
+
+    entity acquisitionDate <<Value object>> {
+    }
+    entity removalDate <<Value object>> {
+    }
+    entity maintenanceDate <<Value object>> {
+    }
+
+    entity SerialNumber <<Entity>> {
+    }
+    entity RemovalReason <<Entity>> {
+    }
+    entity DroneStatus <<Entity>> {
+    }
+    entity Removed {
+    }
+    entity Active {
+    }
+    entity Broken {
+    }
+    entity Maintenance {
+    }
+}
+
+' Agrupamento DroneModel
+package _DroneModel_ <<Rectangle>> {
+    entity DroneModel <<Entity>> <<Root>> {
+        +create(): void
+        +assignLanguage(DroneLanguage dl): void
+    }
+    entity ModelName <<Entity>> {
+    }
+    entity description <<value object>> {
+    }
+
+    entity DroneType <<Entity>> {
+    }
+    entity WindTolerance <<Entity>> {
+    }
+    entity WindToleranceLevel <<Entity>> {
+    }
+}
+
+entity NumberOfDrones <<Value object>> {
+}
+
+Drone --> SerialNumber
+Drone --> DroneStatus
+Drone --> RemovalReason
+
+
+Drone --> "1..*"acquisitionDate
+Drone --> "*"removalDate
+Drone --> "*"maintenanceDate
+
+
+
+DroneStatus --> Removed
+DroneStatus --> Active
+DroneStatus --> Broken
+DroneStatus --> Maintenance
+
+
+DroneModel --> ModelName
+DroneModel --> description
+DroneModel --* DroneType
+DroneModel "1" <-- Drone
+
+DroneModel -> WindTolerance
+WindTolerance -> WindToleranceLevel
+
+ShowProposal --> StatusProposal
+ShowProposal ---> "1" NumberOfDrones
+ShowProposal --> Video
+ShowProposal --> SimulationReport
+ShowProposal ---> "1..*" DroneModel
+' Document createProposal()
+
+
+StatusProposal --> Approved
+StatusProposal --> NotApproved
+StatusProposal --> SimulationApproved
+StatusProposal --> SimulationFailed
+StatusProposal --> NotSimulated
+
+
+
+@enduml

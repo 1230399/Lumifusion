@@ -1,0 +1,65 @@
+@startuml
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 12
+hide circle
+skinparam linetype ortho
+skinparam padding 9
+skinparam ranksep 70
+skinparam nodesep 50
+left to right direction
+
+skinparam package {
+    BackgroundColor #ADD8E6
+    BorderColor #ADD8E6
+}
+
+
+package _ShowProposal_ <<Rectangle>> {
+    entity ShowProposal <<Entity>> <<Root>> {
+        +createProposal()
+        +simulate(): SimulationReport
+        +getSimulationReport(): SimulationReport
+        +getVideo(): Video
+        +getStatus(): StatusProposal
+        +getSchedule(): Schedule
+        +getNumberOfDrones(): NumberOfDrones
+        +getShowRequest(): ShowRequest
+    }
+    entity StatusProposal <<Entity>> {
+    }
+    entity Approved {
+    }
+    entity NotApproved {
+    }
+    entity SimulationApproved {
+    }
+    entity SimulationFailed {
+    }
+    entity NotSimulated {
+    }
+    entity Video <<Value object>> {
+    }
+    entity SimulationReport <<Value object>> {
+    }
+}
+
+
+
+
+
+
+ShowProposal --> StatusProposal
+ShowProposal --> Video
+ShowProposal --> SimulationReport
+
+
+StatusProposal --> Approved
+StatusProposal --> NotApproved
+StatusProposal --> SimulationApproved
+StatusProposal --> SimulationFailed
+StatusProposal --> NotSimulated
+
+
+
+@enduml

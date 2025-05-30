@@ -1,0 +1,95 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+package UI {
+    class CreateShowProposalUI {
+        + displayForm()
+        + requestData()
+        + showSuccess()
+        + showError()
+    }
+}
+
+package Controller {
+    class ShowProposalController {
+        - droneInventoryRepo: DroneRepository
+        - proposalRepo: ShowProposalRepository
+        + configureDroneAssignments( ... ): boolean
+        + getAllProposals(): List<ShowProposalDTO>
+    }
+}
+
+package repository {
+    interface _DroneInventoryRepository {
+        + findAllActive(): List<DroneModel>
+        + findActiveQuantityByModel(String): int
+    }
+
+    class DroneRepository {
+        + findAll(): List<DroneModel>
+        + findAllActive(): List<DroneModel>
+        + findActiveQuantityByModel(String): int
+    }
+
+    interface _ShowProposalRepository {
+        + save(ShowProposal): void
+        + findById(Long): ShowProposal
+    }
+
+    class ShowProposalRepository {
+        + save(ShowProposal)
+        + findById(Long): ShowProposal
+        + findAll(): List<ShowProposal>
+    }
+
+    interface Repository<T, ID> {
+        + findById(ID): T
+        + findAll(): List<T>
+        + save(T): void
+        + update(T): void
+    }
+}
+
+package domain.proposal {
+    class ShowProposal {
+        - id: Long
+        - description: Description
+        - schedule: Schedule
+        - location: Geolocation
+        - duration: Duration
+        - droneAssignments: List<DroneAssignment>
+        + addDroneAssignment(model: DroneModel, quantity: int)
+        + validateAgainstInventory(inventory: Map<DroneModel, int>): boolean
+    }
+
+    class DroneAssignment {
+        - model: DroneModel
+        - quantity: int
+        + DroneAssignment(model: DroneModel, quantity: int)
+    }
+
+    class DroneModel {
+        - modelId: String
+        - name: String
+        + getModelId(): String
+        + getName(): String
+    }
+}
+
+CreateShowProposalUI ..> ShowProposalController
+ShowProposalController ..> DroneRepository
+ShowProposalController ..> ShowProposalRepository
+
+DroneRepository ..> _DroneInventoryRepository
+ShowProposalRepository ..> _ShowProposalRepository
+DroneRepository ..> Repository
+ShowProposalRepository ..> Repository
+
+DroneRepository --> ShowProposal
+ShowProposal --> DroneAssignment
+DroneAssignment --> DroneModel
+
+
+@enduml
