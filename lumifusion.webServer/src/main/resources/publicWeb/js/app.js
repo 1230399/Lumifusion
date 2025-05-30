@@ -117,12 +117,12 @@ function showProposal(id) {
     const proposal = proposals.find(p => p.id === id);
     if (!proposal) return;
     currentProposal = proposal;
-    const d = proposal.details;
+
     document.getElementById('proposalDetails').innerHTML = `
-        <strong>Location:</strong> ${d.location}<br>
-        <strong>Date:</strong> ${d.date}<br>
-        <strong>Payment:</strong> ${d.payment}<br>
-        <strong>Notes:</strong> ${d.notes}
+        <strong>Location:</strong> ${proposal.location}<br>
+        <strong>Date:</strong> ${proposal.date}<br>
+        <strong>Payment:</strong> ${proposal.payment} €<br>
+        <strong>Duration:</strong> ${proposal.notes} min
     `;
     document.getElementById('proposalModal').classList.remove('hidden');
     document.getElementById('rejectionArea').style.display = 'none';

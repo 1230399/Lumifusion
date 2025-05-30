@@ -107,4 +107,51 @@ public class CustomerRepository implements Repository<Customer, Long>, repositor
             return null;
         }
     }
+
+    @Override
+    public Representative findRepresentativeByEmail(String email) {
+        try {
+            entityManager.getTransaction().begin();
+            Representative rep = entityManager.createQuery(
+                            "SELECT r FROM Representative r WHERE LOWER(r.email.email) = :email",
+                            Representative.class)
+                    .setParameter("email", email.toLowerCase())
+                    .getSingleResult();
+            entityManager.getTransaction().commit();
+            return rep;
+        } catch (NoResultException e) {
+            NotificationService.error("No representative found with email: " + email);
+            return null;
+        } catch (Exception e) {
+            if (entityManager.getTransaction().isActive()) {
+                entityManager.getTransaction().rollback();
+            }
+            NotificationService.error("Error fetching representative by email: " + e.getMessage());
+            return null;
+        }
+    }
+
+    @Override
+    public Customer getAssociatedCustomer(Long rId) {
+        try {
+            entityManager.getTransaction().begin();
+            Customer customer = entityManager.createQuery(
+                            "SELECT c FROM Customer c JOIN c.representatives r WHERE r.internID = :rId",
+                            Customer.class)
+                    .setParameter("rId", rId)
+                    .getSingleResult();
+            entityManager.getTransaction().commit();
+            return customer;
+        } catch (NoResultException e) {
+            NotificationService.error("No customer found for representative ID: " + rId);
+            return null;
+        } catch (Exception e) {
+            if (entityManager.getTransaction().isActive()) {
+                entityManager.getTransaction().rollback();
+            }
+            NotificationService.error("Error fetching customer for representative ID: " + rId + " — " + e.getMessage());
+            return null;
+        }
+    }
+
 }

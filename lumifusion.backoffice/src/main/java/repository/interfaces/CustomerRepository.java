@@ -23,4 +23,8 @@ public interface CustomerRepository {
      * @return the Customer or null if not found
      */
     Customer findByVatNumber(String vatNumber);
+
+    Representative findRepresentativeByEmail(String email);
+
+    Customer getAssociatedCustomer(Long rId);
 }

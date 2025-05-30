@@ -2,9 +2,10 @@ package controller;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
+import domain.representative.Representative;
 import domain.users.Role;
 import domain.valueObjects.Email;
-import utils.UnauthorizedException;
+import repository.interfaces.CustomerRepository;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -12,6 +13,8 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
 public class LoginController implements HttpHandler {
+    private static Long userId;
+    private static Long customerId;
 
     @Override
     public void handle(HttpExchange exchange) throws IOException {
@@ -32,13 +35,22 @@ public class LoginController implements HttpHandler {
         boolean isValid = false;
         if (authController.login(new Email(username), password)) {
             try {
+                CustomerRepository customerRepository = new repository.CustomerRepository();
+                Representative x = customerRepository.findRepresentativeByEmail(authController.getCurrentUser().getEmail().getEmail());
+
+                userId = x.getInternID();
+                customerId = customerRepository.getAssociatedCustomer(x.getInternID()).getInternID();
+
+                //System.out.println("Customer ID: " + customerId);
+                //System.out.println("User ID: " + userId);
+
                 for (Role a : authController.getCurrentUser().getRoles()) {
-                    if (a.equals(Role.CUSTOMER) || a.equals(Role.ADMIN)) {
+                    if (a.equals(Role.CUSTOMER)) {
                         isValid = true;
                         break;
                     }
                 }
-            } catch (UnauthorizedException e) {
+            } catch (Exception e) {
                 e.printStackTrace();
             }
         }
@@ -55,6 +67,8 @@ public class LoginController implements HttpHandler {
             os.close();
         } else {
             authController.logout();
+            customerId = null;
+            userId = null;
             String fail = "{\"status\":\"unauthorized\"}";
             byte[] response = fail.getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().set("Content-Type", "application/json");
@@ -63,6 +77,14 @@ public class LoginController implements HttpHandler {
             os.write(response);
             os.close();
         }
+    }
+
+    public static Long getUID() {
+        return userId;
+    }
+
+    public static Long getCID() {
+        return customerId;
     }
 
     private String extractValue(String json, String key) {
