@@ -142,7 +142,7 @@ public class ShowsGUI implements Initializable {
     private void fillProposalDetailLabels(ShowProposalDTO proposal) {
         ShowRequestDTO showRequest = proposal.requestDTO;
         if (showRequest != null) {
-            durationLabelProps.setText(proposal.duration+ " min");
+            durationLabelProps.setText(proposal.duration + " min");
             numberOfDronesLabelProps.setText(String.valueOf(proposal.numberOfDrones));
             locationLabelProps.setText(proposal.getLocation());
             scheduleLabelProps.setText(proposal.getSchedule());

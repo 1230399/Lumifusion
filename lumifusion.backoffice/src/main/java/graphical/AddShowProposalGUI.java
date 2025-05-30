@@ -1,7 +1,6 @@
 package graphical;
 
 import controller.ShowProposalController;
-import domain.proposalTemplate.Document;
 import domainDTO.DocumentDTO;
 import domainDTO.ShowRequestDTO;
 import javafx.event.ActionEvent;

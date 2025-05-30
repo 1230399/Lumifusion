@@ -15,7 +15,8 @@ public abstract class DroneLanguageMapper {
         return new DroneLanguageDTO(
                 language.getId(),
                 language.getLanguageName(),
-                language.getVersion()
+                language.getVersion(),
+                language.getPluginCode()
         );
 
     }

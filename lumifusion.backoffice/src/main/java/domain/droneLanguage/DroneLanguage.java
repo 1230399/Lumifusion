@@ -18,6 +18,9 @@ public class DroneLanguage {
     @Column(nullable = false)
     private String version;
 
+    @Column(nullable = false, columnDefinition = "LONGTEXT")
+    private String pluginCode;
+
 
     /**
      * Constructs a DroneLanguage with name and version.
@@ -25,15 +28,19 @@ public class DroneLanguage {
      * @param languageName the language name
      * @param version      the version
      */
-    public DroneLanguage(String languageName, String version) {
+    public DroneLanguage(String languageName, String version, String pluginCode) {
         if (languageName == null || languageName.trim().isEmpty()) {
             throw new IllegalArgumentException("Language name cannot be empty");
         }
         if (version == null || version.trim().isEmpty()) {
             throw new IllegalArgumentException("Version cannot be empty");
         }
+        if (pluginCode == null || pluginCode.trim().isEmpty()) {
+            throw new IllegalArgumentException("Plugin code cannot be empty");
+        }
         this.languageName = languageName;
         this.version = version;
+        this.pluginCode = pluginCode;
     }
 
     /**
@@ -69,6 +76,15 @@ public class DroneLanguage {
      */
     public String getVersion() {
         return version;
+    }
+
+    /**
+     * Gets the g4 grammar string.
+     *
+     * @return the version
+     */
+    public String getPluginCode() {
+        return pluginCode;
     }
 
 

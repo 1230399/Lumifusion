@@ -3,6 +3,7 @@ package graphical;
 import controller.DroneController;
 import domain.users.Role;
 import domainDTO.DroneDTO;
+import domainDTO.DroneLanguageDTO;
 import domainDTO.DroneModelDTO;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
@@ -102,6 +103,7 @@ public class DroneGUI {
         if (query.isEmpty()) {
             loadDroneModels();
             loadDrones();
+            loadLanguages();
             return;
         }
 
@@ -120,6 +122,7 @@ public class DroneGUI {
         // Load initial data
         loadDroneModels();
         loadDrones();
+        loadLanguages();
     }
 
     @FXML
@@ -128,6 +131,7 @@ public class DroneGUI {
         // Load initial data
         loadDroneModels();
         loadDrones();
+        loadLanguages();
     }
 
     @FXML
@@ -136,6 +140,7 @@ public class DroneGUI {
         if (query.isEmpty()) {
             loadDroneModels();
             loadDrones();
+            loadLanguages();
             return;
         }
 
@@ -172,6 +177,7 @@ public class DroneGUI {
                 // Load initial data
                 loadDroneModels();
                 loadDrones();
+                loadLanguages();
             }
         }
     }
@@ -193,6 +199,7 @@ public class DroneGUI {
             // Load initial data
             loadDroneModels();
             loadDrones();
+            loadLanguages();
         }
     }
 
@@ -213,6 +220,7 @@ public class DroneGUI {
             // Load initial data
             loadDroneModels();
             loadDrones();
+            loadLanguages();
         }
     }
 
@@ -232,7 +240,37 @@ public class DroneGUI {
             }
             loadDroneModels();
             loadDrones();
+            loadLanguages();
         }
+    }
+
+    /*
+    PARA AS LINGUAGENS
+    */
+
+    @FXML
+    private Button addLangBtn;
+
+    @FXML
+    private TextArea validatorPluginTextArea;
+
+    @FXML
+    private TableColumn<DroneLanguageDTO, String> langVersColumn;
+
+    @FXML
+    private TableColumn<DroneLanguageDTO, String> langdesignColumn;
+
+    @FXML
+    private TableView<DroneLanguageDTO> languagesTable;
+
+    @FXML
+    void addLangAction(ActionEvent event) {
+
+    }
+
+    private void loadLanguagePluginForDrone(DroneLanguageDTO newVal) {
+        validatorPluginTextArea.clear();
+        validatorPluginTextArea.setText(newVal.pluginCode);
     }
 
     @FXML
@@ -331,6 +369,9 @@ public class DroneGUI {
                 new SimpleStringProperty(data.getValue().removalDate != null ?
                         data.getValue().removalDate.toString() : ""));
 
+        langdesignColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().languageName));
+        langVersColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().version));
+
         // Set up selection listeners
         droneModelsTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             boolean selected = newVal != null;
@@ -378,6 +419,17 @@ public class DroneGUI {
             }
         });
 
+        // Set up selection listeners
+        languagesTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            boolean selected = newVal != null;
+
+            if (selected) {
+                loadLanguagePluginForDrone(newVal);
+            } else {
+                dronesTable.getItems().clear();
+            }
+        });
+
         // Initialize button states
         removeDroneBtn.setDisable(true);
         maintenanceBtn.setDisable(true);
@@ -387,6 +439,7 @@ public class DroneGUI {
         // Load initial data
         loadDroneModels();
         loadDrones();
+        loadLanguages();
     }
 
     private void loadDroneModels() {
@@ -401,6 +454,13 @@ public class DroneGUI {
         List<DroneDTO> drones = controller.getAllDrones();
         dronesTable.getItems().clear();
         dronesTable.getItems().setAll(drones);
+    }
+
+    private void loadLanguages() {
+        DroneController controller = new DroneController();
+        List<DroneLanguageDTO> langs = controller.getAllDroneLanguages();
+        languagesTable.getItems().clear();
+        languagesTable.getItems().setAll(langs);
     }
 
     private void loadDronesForModel(DroneModelDTO model) {

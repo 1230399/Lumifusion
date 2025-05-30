@@ -18,7 +18,6 @@ import utils.NotificationService;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
-import java.util.Optional;
 
 public class ShowProposalController {
     public ShowProposalRepository showProposalRepository;

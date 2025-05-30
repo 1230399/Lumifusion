@@ -1,7 +1,6 @@
 package controller;
 
 import domain.proposalTemplate.Document;
-import factory.DomainFactory;
 import repository.ShowProposalTemplateRepository;
 import services.auditLog.ActionHistoryService;
 

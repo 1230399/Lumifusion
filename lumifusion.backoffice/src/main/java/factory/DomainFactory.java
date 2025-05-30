@@ -271,7 +271,7 @@ public abstract class DomainFactory {
      * @param version  the version
      * @return the DroneLanguage or null if error
      */
-    public static DroneLanguage createDroneLanguage(String language, String version) {
+    public static DroneLanguage createDroneLanguage(String language, String version, String plugin) {
         try {
             if (language == null || language.trim().isEmpty()) {
                 NotificationService.error("Language name cannot be empty");
@@ -283,7 +283,7 @@ public abstract class DomainFactory {
                 return null;
             }
 
-            return new DroneLanguage(language, version);
+            return new DroneLanguage(language, version, plugin);
         } catch (Exception e) {
             NotificationService.error("Error creating drone language: " + e.getMessage());
             return null;
@@ -426,9 +426,9 @@ public abstract class DomainFactory {
     }
 
     public static Document createTemplate(String name, String templateContent, String description, String language) {
-        try{
-             return new Document(name, templateContent, description, language);
-        }catch(Exception e){
+        try {
+            return new Document(name, templateContent, description, language);
+        } catch (Exception e) {
             NotificationService.error("Error creating template: " + e.getMessage());
             return null;
         }
