@@ -264,8 +264,11 @@ public class DroneGUI {
     private TableView<DroneLanguageDTO> languagesTable;
 
     @FXML
-    void addLangAction(ActionEvent event) {
-
+    void addLangAction(ActionEvent event) throws IOException {
+        GlobalGUIController.openNewScene(FileLocs.ADD_DRONE_LANGUAGE, "Add New Drone Language");
+        loadDroneModels();
+        loadDrones();
+        loadLanguages();
     }
 
     private void loadLanguagePluginForDrone(DroneLanguageDTO newVal) {

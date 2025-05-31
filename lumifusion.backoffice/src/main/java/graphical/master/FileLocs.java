@@ -24,7 +24,8 @@ public enum FileLocs {
     EDIT_MAIL("/GUI/editMail-view.fxml", 455, 189),
     EDIT_CATEGORY("/GUI/editCat-view.fxml", 455, 189),
     ADD_SHOW_PROPOSAL("/GUI/addShowProposal-view.fxml", 677, 743),
-    ADD_VIDEO_PROPOSAL("/GUI/addVideoProposal-view.fxml", 455, 189);
+    ADD_VIDEO_PROPOSAL("/GUI/addVideoProposal-view.fxml", 455, 189),
+    ADD_DRONE_LANGUAGE("/GUI/addLanguage-view.fxml", 503, 281);
 
     private final String path;
     private final int i1;

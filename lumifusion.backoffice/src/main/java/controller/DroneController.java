@@ -323,15 +323,20 @@ public class DroneController {
      * @param pluginFile the file path to the ANTLR grammar (.g4 file) representing the drone language
      */
 
-    public void addDroneLanguage(String language, String version, String pluginFile) {
+    public boolean addDroneLanguage(String language, String version, String pluginFile) {
         try {
+            if (pluginFile == null) {
+                throw new IllegalArgumentException("Plugin file is null.");
+            }
             String pluginCode = FileReader.readG4File(pluginFile);
             String grammarName = FileReader.readGrammarName(pluginFile);
             DroneLanguage droneLanguage = DomainFactory.createDroneLanguage(language, version, pluginCode, grammarName);
             actionHistoryService.logAction("CREATE", "DRONE LANGUAGE", "Drone language added " + droneLanguage.getLanguageName() + ".");
             droneLanguageRepository.save(droneLanguage);
+            return true;
         } catch (Exception e) {
             NotificationService.error("Error adding drone language: " + e.getMessage());
+            return false;
         }
     }
 
