@@ -409,7 +409,7 @@ public abstract class DomainFactory {
         }
     }
 
-    public static ShowProposal createShowProposal(ShowRequest showRequest, int numberOfDrones, LocalDate date, LocalTime time, Document template1, int timex, double euro, double latitude, double longitude) {
+    public static ShowProposal createShowProposal(ShowRequest showRequest, int numberOfDrones, LocalDate date, LocalTime time, Document template1, int timex, double euro, double latitude, double longitude, List<Figure> figures) {
         try {
             NumberOfDrones numberOfDrone = new NumberOfDrones(numberOfDrones);
             Schedule schedule = new Schedule(date, time);
@@ -418,7 +418,7 @@ public abstract class DomainFactory {
             Price price = new Price(euro);
             Geolocation geolocation = new Geolocation(latitude, longitude);
 
-            return new ShowProposal(showRequest, numberOfDrone, schedule, duration, price, geolocation, template);
+            return new ShowProposal(showRequest, numberOfDrone, schedule, duration, price, geolocation, template, figures);
 
 
         } catch (Exception e) {

@@ -1,7 +1,5 @@
 package mappers;
 
-import domainDTO.DroneModelDTO;
-import domainDTO.FigureDTO;
 import domainDTO.ShowProposalDTO;
 import objects.Proposal;
 
@@ -34,8 +32,8 @@ public class ProposalMapper {
                 video,
                 report,
                 proposal.numberOfDrones,
-                figuresDescriptions,
-                droneModelDescriptions
+                droneModelDescriptions,
+                figuresDescriptions
         );
     }
 
