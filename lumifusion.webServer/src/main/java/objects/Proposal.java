@@ -1,5 +1,7 @@
 package objects;
 
+import java.util.List;
+
 public class Proposal {
     public int id;
     public String pID;
@@ -10,8 +12,11 @@ public class Proposal {
     public double duration;
     public String video;
     public String report;
+    public String numberDrones;
+    public List<String> dronesModels;
+    public List<String> figures;
 
-    public Proposal(int id, String pID, String title, String location, String date, double payment, double duration, String video, String report) {
+    public Proposal(int id, String pID, String title, String location, String date, double payment, double duration, String video, String report, int nod, List<String> drones, List<String> figures) {
         this.id = id;
         this.pID = pID;
         this.title = title;
@@ -21,5 +26,8 @@ public class Proposal {
         this.duration = duration;
         this.video = video;
         this.report = report;
+        this.numberDrones=String.valueOf(nod);
+        this.dronesModels=drones;
+        this.figures=figures;
     }
 }

@@ -124,6 +124,9 @@ function showProposal(id) {
         <strong>Proposal ID:</strong> ${proposal.pID}<br>
         <strong>Title:</strong> ${proposal.title}<br>
         <strong>Location:</strong> ${proposal.location}<br>
+        <strong>Number of used drones:</strong> ${proposal.numberDrones}<br>
+        <strong>Models:</strong> ${proposal.dronesModels.join('; ')}<br>
+        <strong>Figures:</strong> ${proposal.figures.join('; ')}<br>
         <strong>Date:</strong> ${proposal.date}<br>
         <strong>Payment:</strong> ${proposal.payment} €<br>
         <strong>Duration:</strong> ${proposal.duration} min<br>

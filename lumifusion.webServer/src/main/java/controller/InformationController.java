@@ -29,7 +29,6 @@ public class InformationController implements HttpHandler {
         List<InboxMessage> inbox = getInbox();
         List<Proposal> proposals = getProposals();
 
-
         String jsonResponse = JsonGenerator.generateJson(shows, proposals, inbox);
 
         byte[] responseBytes = jsonResponse.getBytes(StandardCharsets.UTF_8);
@@ -41,13 +40,13 @@ public class InformationController implements HttpHandler {
     }
 
     private List<Show> getShows() {
-        ShowProposalRepository repository = new repository.ShowProposalRepository();
-        return ShowMapper.toList(repository.findByCustomerIdInProduction(LoginController.getCID()));
+        ShowProposalController controller = new ShowProposalController();
+        return ShowMapper.toList(controller.getClientShowsAccepted(LoginController.getCID()));
     }
 
     private List<Proposal> getProposals() {
-        ShowProposalRepository repository2 = new repository.ShowProposalRepository();
-        return ProposalMapper.toList(repository2.findByCustomerIdAndWaitingForAnswer(LoginController.getCID()));
+        ShowProposalController controller = new ShowProposalController();
+        return ProposalMapper.toList(controller.getClientShowsWaitingForAnswer(LoginController.getCID()));
     }
 
     private List<InboxMessage> getInbox() {

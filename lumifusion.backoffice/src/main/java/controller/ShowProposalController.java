@@ -79,4 +79,12 @@ public class ShowProposalController {
     public List<DocumentDTO> getDocumentDTOs() {
         return ShowProposalTemplateMapper.toDTOList(showProposalTemplateController.getAllTemplates());
     }
+
+    public List<ShowProposalDTO> getClientShowsAccepted(Long cID) {
+        return ShowProposalMapper.toDTOList(showProposalRepository.findByCustomerIdInProduction(cID));
+    }
+
+    public List<ShowProposalDTO> getClientShowsWaitingForAnswer(Long cID) {
+        return ShowProposalMapper.toDTOList(showProposalRepository.findByCustomerIdAndWaitingForAnswer(cID));
+    }
 }

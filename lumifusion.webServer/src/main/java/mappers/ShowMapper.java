@@ -1,6 +1,6 @@
 package mappers;
 
-import domain.showProposal.ShowProposal;
+import domainDTO.ShowProposalDTO;
 import objects.Show;
 
 import java.util.ArrayList;
@@ -8,11 +8,11 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class ShowMapper {
-    public static Show mapShow(ShowProposal proposal) {
-        return new Show(proposal.getSchedule().getDate().toString(), proposal.getShowRequest().getDescription().getText());
+    public static Show mapShow(ShowProposalDTO proposal) {
+        return new Show(proposal.proposalDate.toString() + " at " + proposal.startTime.toString(), proposal.requestDTO.description);
     }
 
-    public static List<Show> toList(List<ShowProposal> proposal) {
+    public static List<Show> toList(List<ShowProposalDTO> proposal) {
         if (proposal == null) {
             return new ArrayList<>();
         }
