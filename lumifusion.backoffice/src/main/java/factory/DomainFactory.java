@@ -284,7 +284,8 @@ public abstract class DomainFactory {
                 NotificationService.error("Language version cannot be empty");
                 return null;
             }
-            return new DroneLanguage(language, version, plugin, grammarName);
+            G4File g4File = new G4File(grammarName, plugin);
+            return new DroneLanguage(language, version, g4File);
         } catch (Exception e) {
             NotificationService.error("Error creating drone language: " + e.getMessage());
             return null;

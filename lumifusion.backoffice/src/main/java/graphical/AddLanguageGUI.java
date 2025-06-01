@@ -49,8 +49,6 @@ public class AddLanguageGUI {
             boolean created = controller.addDroneLanguage(designation, versionField1Text, selectedG4FilePath);
             if (created) {
                 closeWindow();
-            } else {
-                NotificationService.info("Failed to create drone language.");
             }
 
         } catch (Exception e) {

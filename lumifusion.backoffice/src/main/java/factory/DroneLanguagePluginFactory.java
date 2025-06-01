@@ -24,9 +24,9 @@ public class DroneLanguagePluginFactory {
             Files.createDirectories(testDir);
         }
 
-        String grammarContent = language.getPluginCode();
+        String grammarContent = language.getPluginCode().getCode();
 
-        String fileName = language.getGrammarName() + ".g4";
+        String fileName = language.getPluginCode().getGrammarName() + ".g4";
         Path g4Path = testDir.resolve(fileName);
 
         try (FileWriter writer = new FileWriter(g4Path.toFile())) {

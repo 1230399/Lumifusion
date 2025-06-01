@@ -32,8 +32,8 @@ public abstract class BootstrapData {
     public static void initialize() {
         addCostumsAdnReps();
         addUsers();
-        addDroneTypes();
         addDroneLanguage();
+        addDroneTypes();
         addDroneModel();
         addDrones();
         addCategories();

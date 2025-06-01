@@ -3,6 +3,7 @@ package domain.droneModel;
 import domain.drone.Drone;
 import domain.drone.SerialNumber;
 import domain.droneLanguage.DroneLanguage;
+import domain.valueObjects.G4File;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -25,7 +26,7 @@ class DroneModelTest {
                 "Good drone",
                 t,
                 new DroneType("Quadcopter", "Something"),
-                new DroneLanguage("EN", "2", "code", "code")
+                new DroneLanguage("EN", "2", new G4File())
         );
     }
 
@@ -83,7 +84,7 @@ class DroneModelTest {
                 new ModelName("Other"),
                 "Another",
                 dummyModel.getWindTolerance(),
-                dummyModel.getDroneType(), new DroneLanguage("PT", "12.2", "code", "code")
+                dummyModel.getDroneType(), new DroneLanguage("PT", "12.2", new G4File())
         );
 
         var field = DroneModel.class.getDeclaredField("id");
@@ -106,7 +107,7 @@ class DroneModelTest {
                 new ModelName("Other"),
                 "Another",
                 dummyModel.getWindTolerance(),
-                dummyModel.getDroneType(), new DroneLanguage("PT", "12.2", "code", "code")
+                dummyModel.getDroneType(), new DroneLanguage("PT", "12.2", new G4File())
         );
 
         var field = DroneModel.class.getDeclaredField("id");
@@ -127,7 +128,7 @@ class DroneModelTest {
         levels.add(new WindToleranceLevel(4.0, 0.3));
         WindTolerance windTolerance = new WindTolerance(levels);
         DroneType droneType = new DroneType("Quadcopter", "Four-rotor drone");
-        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0", "code", "code");
+        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0", new G4File());
 
         // Act
         DroneModel droneModel = new DroneModel(name, description, windTolerance, droneType, droneLanguage);
@@ -148,7 +149,7 @@ class DroneModelTest {
         levels.add(new WindToleranceLevel(5.0, 0.5));
         WindTolerance windTolerance = new WindTolerance(levels);
         DroneType droneType = new DroneType("Quadcopter", "Four-rotor drone");
-        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0", "code", "code");
+        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0", new G4File());
 
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
@@ -169,7 +170,7 @@ class DroneModelTest {
         levels.add(new WindToleranceLevel(5.0, 0.5));
         WindTolerance windTolerance = new WindTolerance(levels);
         DroneType droneType = new DroneType("Quadcopter", "Four-rotor drone");
-        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0", "code", "code");
+        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0", new G4File());
 
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
@@ -190,7 +191,7 @@ class DroneModelTest {
         levels.add(new WindToleranceLevel(5.0, 0.5));
         WindTolerance windTolerance = new WindTolerance(levels);
         DroneType droneType = new DroneType("Quadcopter", "Four-rotor drone");
-        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0", "code", "code");
+        DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0", new G4File());
 
         // Act & Assert
         IllegalArgumentException exception = assertThrows(

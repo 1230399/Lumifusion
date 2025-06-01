@@ -2,6 +2,7 @@ package domain.drone;
 
 import domain.droneLanguage.DroneLanguage;
 import domain.droneModel.*;
+import domain.valueObjects.G4File;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -28,7 +29,7 @@ class DroneTest {
                 "Good drone",
                 t,
                 new DroneType("Quadcopter", "Something"),
-                new DroneLanguage("EN", "2", "code", "code")
+                new DroneLanguage("EN", "2", new G4File())
         );
 
     }
@@ -98,7 +99,7 @@ class DroneTest {
                 "New description",
                 t,
                 new DroneType("Hexacopter", "coisa"),
-                new DroneLanguage("PT", "qualquer cpia", "code", "code")
+                new DroneLanguage("PT", "qualquer cpia", new G4File())
         );
         drone.changeDroneModel(newModel);
         assertEquals(newModel, drone.getDroneModel());
