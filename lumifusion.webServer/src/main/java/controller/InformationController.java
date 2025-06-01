@@ -7,7 +7,6 @@ import mappers.ShowMapper;
 import objects.InboxMessage;
 import objects.Proposal;
 import objects.Show;
-import repository.interfaces.ShowProposalRepository;
 import services.JsonGenerator;
 
 import java.io.IOException;

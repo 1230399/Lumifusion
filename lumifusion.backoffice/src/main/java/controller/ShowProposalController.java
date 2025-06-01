@@ -1,5 +1,6 @@
 package controller;
 
+import domain.catalogue.Figure;
 import domain.proposalTemplate.Document;
 import domain.showProposal.ShowProposal;
 import domain.showRequest.ShowRequest;
@@ -46,6 +47,7 @@ public class ShowProposalController {
 
         ShowRequest showRequest = showRequestRepository.findById(showRequestId);
         Document template = showProposalTemplateController.findById(templatedto.id);
+        List<Figure> figures = showRequest.getFigures();
 
         if (showRequest == null || template == null) {
             return false;
@@ -53,7 +55,7 @@ public class ShowProposalController {
 
         ShowProposal proposal = DomainFactory.createShowProposal(showRequest,
                 numberDrones, date, time, template, duration, price, latitude,
-                longitude);
+                longitude, figures);
 
         if (proposal == null) {
             return false;

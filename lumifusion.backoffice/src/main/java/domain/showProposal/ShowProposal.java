@@ -91,7 +91,7 @@ public class ShowProposal {
     public ShowProposal(ShowRequest showRequest,
                         NumberOfDrones numberOfDrones,
                         Schedule schedule, Duration duration, Price price, Geolocation location,
-                        Document template) {
+                        Document template, List<Figure> figuresFromRequest) {
         if (showRequest == null || numberOfDrones == null || schedule == null || template == null) {
             throw new IllegalArgumentException("Proposal must include request, drones, schedule and template.");
         }
@@ -107,10 +107,9 @@ public class ShowProposal {
         this.video = new Video();
         this.price = price;
         this.status = ProposalStatus.NOT_SIMULATED;
-        this.figures = new ArrayList<>();
+        this.figures = new ArrayList<>(figuresFromRequest);
+        ;
         this.droneModels = new ArrayList<>();
-
-
     }
 
     public void addFigure(Figure figure) {

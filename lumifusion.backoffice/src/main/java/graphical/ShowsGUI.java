@@ -150,7 +150,9 @@ public class ShowsGUI implements Initializable {
             priceLabel.setText(proposal.price + " €");
             repLabelProps.setText(proposal.reportId != null ? (proposal.reportId) : "N/A");
 
-            List<String> figures = showRequest.figures;
+            List<String> figures = proposal.figures.stream()
+                    .map(figure -> figure.catalogCode + ": " + figure.description)
+                    .toList();
 
             showPropsFiguresListView.setItems(FXCollections.observableArrayList(figures));
         }

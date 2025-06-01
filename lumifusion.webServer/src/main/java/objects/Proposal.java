@@ -26,8 +26,8 @@ public class Proposal {
         this.duration = duration;
         this.video = video;
         this.report = report;
-        this.numberDrones=String.valueOf(nod);
-        this.dronesModels=drones;
-        this.figures=figures;
+        this.numberDrones = String.valueOf(nod);
+        this.dronesModels = drones;
+        this.figures = figures;
     }
 }
