@@ -33,9 +33,9 @@
             <property name="hibernate.dialect" value="org.hibernate.dialect.H2Dialect"/>
             <property name="hibernate.show_sql" value="false"/>
             <property name="hibernate.format_sql" value="true"/>
-            <property name="hibernate.hbm2ddl.auto" value="create"/>
+            <!--property name="hibernate.hbm2ddl.auto" value="create"/-->
             <!--OU SE SE QUISER GUARDAR OS DETALHES A CADA INICIALIZAÇÃO - NECESSÁRIO PARA O DESENVOLVIMENTO DO WEBSERVER -->
-            <!--property name="hibernate.hbm2ddl.auto" value="update"/-->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
         </properties>
     </persistence-unit>
 </persistence>

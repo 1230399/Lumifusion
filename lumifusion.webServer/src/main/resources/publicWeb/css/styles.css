@@ -539,3 +539,52 @@ body::-webkit-scrollbar-thumb {
     background: #ffcc00;
     color: #1d1d1f;
 }
+
+.calendar-list, #calendarContent {
+    max-height: 340px;
+    overflow-y: auto;
+    min-height: 120px;
+}
+
+#proposalList {
+    max-height: 340px;
+    overflow-y: auto;
+    min-height: 120px;
+}
+
+.inbox-list, #inboxList {
+    max-height: 340px;
+    overflow-y: auto;
+    min-height: 120px;
+}
+
+/* Truncar texto longo em listas */
+.calendar-item,
+#proposalList li,
+.inbox-item {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    display: block;
+}
+
+/* Permitir quebra de linha controlada em detalhes/modais */
+#proposalDetails,
+#messageContent {
+    word-break: break-word;
+    white-space: pre-line;
+    margin-bottom: 0em;
+    line-height: 0.8;
+}
+
+#proposalDetails br {
+    line-height: 0.2;
+    margin: 0;
+}
+
+#proposalDetails strong {
+    margin-bottom: 0.1em;
+    display: inline;
+    font-weight: 600;
+}

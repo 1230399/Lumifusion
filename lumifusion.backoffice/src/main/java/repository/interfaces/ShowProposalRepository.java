@@ -18,5 +18,20 @@ public interface ShowProposalRepository {
      */
     List<ShowProposal> findByCustomerId(Long customerId);
 
+    /**
+     * Retrieves a list of {@link ShowProposal} instances associated with a specific customer and waiting for approval.
+     *
+     * @param customerId the ID of the customer whose show requests are to be retrieved
+     * @return a list of {@link ShowProposal} objects linked to the specified customer
+     */
+    List<ShowProposal> findByCustomerIdAndWaitingForAnswer(Long customerId);
+
+    /**
+     * Retrieves a list of {@link ShowProposal} instances associated with a specific customer and fully approved.
+     *
+     * @param customerId the ID of the customer whose show requests are to be retrieved
+     * @return a list of {@link ShowProposal} objects linked to the specified customer
+     */
+    List<ShowProposal> findByCustomerIdInProduction(Long customerId);
 
 }

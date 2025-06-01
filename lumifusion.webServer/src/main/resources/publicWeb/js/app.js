@@ -2,6 +2,7 @@ let shows = [];
 let proposals = [];
 let inboxMessages = [];
 let loggedUser = null;
+let currentProposal = null;
 
 function showVisualAlert(message, type = "error") {
     const alertDiv = document.getElementById('visualAlert');
@@ -88,7 +89,7 @@ function loadCalendar() {
         return;
     }
     calendar.innerHTML = shows.map(s =>
-        `<div class="calendar-item">${s.date} - ${s.city}</div>`
+        `<div class="calendar-item" title="${s.city}">(${s.date}) ${s.city}</div>`
     ).join('');
 }
 
@@ -99,7 +100,7 @@ function loadProposals() {
         return;
     }
     list.innerHTML = proposals.map(p =>
-        `<li onclick="showProposal(${p.id})">${p.title}</li>`
+        `<li onclick="showProposal(${p.id})" title="${p.title}">${p.title}</li>`
     ).join('');
 }
 
@@ -110,7 +111,7 @@ function loadInbox() {
         return;
     }
     list.innerHTML = inboxMessages.map((msg, idx) =>
-        `<li class="inbox-item" onclick="showMessageModal(${idx})">${msg.subject}</li>`
+        `<li class="inbox-item" onclick="showMessageModal(${idx})" title="${msg.subject}">${msg.subject}</li>`
     ).join('');
 }
 
@@ -120,10 +121,14 @@ function showProposal(id) {
     currentProposal = proposal;
 
     document.getElementById('proposalDetails').innerHTML = `
+        <strong>Proposal ID:</strong> ${proposal.pID}<br>
+        <strong>Title:</strong> ${proposal.title}<br>
         <strong>Location:</strong> ${proposal.location}<br>
         <strong>Date:</strong> ${proposal.date}<br>
         <strong>Payment:</strong> ${proposal.payment} €<br>
-        <strong>Duration:</strong> ${proposal.notes} min
+        <strong>Duration:</strong> ${proposal.duration} min<br>
+        <strong>Video:</strong> ${proposal.video ? `<a href="${proposal.video}" target="_blank">View Video</a>` : 'N/A'}<br>
+        <strong>Report:</strong> ${proposal.report ? `<a href="${proposal.report}" target="_blank">View Report</a>` : 'N/A'}
     `;
     document.getElementById('proposalModal').classList.remove('hidden');
     document.getElementById('rejectionArea').style.display = 'none';

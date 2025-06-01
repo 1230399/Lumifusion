@@ -1,7 +1,7 @@
 package repository;
 
+import domain.showProposal.ProposalStatus;
 import domain.showProposal.ShowProposal;
-import domain.showRequest.ShowRequest;
 import factory.JPAUtil;
 import jakarta.persistence.EntityManager;
 import repository.interfaces.Repository;
@@ -48,12 +48,27 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
                 .getResultList();
     }
 
-    public boolean existsByShowRequest(ShowRequest request) {
-        for (ShowProposal s : findAll()) {
-            if (s.getShowRequest().equals(request)) {
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public List<ShowProposal> findByCustomerIdAndWaitingForAnswer(Long customerId) {
+        String jpql = "SELECT sp FROM ShowProposal sp " +
+                "WHERE sp.showRequest.customer.id = :customerId " +
+                "AND sp.status = :status";
+
+        return entityManager.createQuery(jpql, ShowProposal.class)
+                .setParameter("customerId", customerId)
+                .setParameter("status", ProposalStatus.SIMULATION_APPROVED)
+                .getResultList();
+    }
+
+    @Override
+    public List<ShowProposal> findByCustomerIdInProduction(Long customerId) {
+        String jpql = "SELECT sp FROM ShowProposal sp " +
+                "WHERE sp.showRequest.customer.id = :customerId " +
+                "AND sp.status = :status";
+
+        return entityManager.createQuery(jpql, ShowProposal.class)
+                .setParameter("customerId", customerId)
+                .setParameter("status", ProposalStatus.APPROVED)
+                .getResultList();
     }
 }
