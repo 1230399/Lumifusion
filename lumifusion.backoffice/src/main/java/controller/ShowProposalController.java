@@ -20,6 +20,11 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 
+/**
+ * Controller class responsible for managing Show Proposals.
+ * It provides functionalities to create, retrieve, and update show proposals,
+ * and interacts with repositories, mappers, and utility services.
+ */
 public class ShowProposalController {
     public ShowProposalRepository showProposalRepository;
     public ShowRequestRepository showRequestRepository;
@@ -28,6 +33,9 @@ public class ShowProposalController {
     public ShowProposalTemplateController showProposalTemplateController;
     private final ActionHistoryService actionHistoryService;
 
+    /**
+     * Constructs a new ShowProposalController and initializes all required repositories and services.
+     */
     public ShowProposalController() {
         showProposalRepository = new ShowProposalRepository();
         showRequestRepository = new ShowRequestRepository();
@@ -37,55 +45,111 @@ public class ShowProposalController {
         actionHistoryService = new ActionHistoryService();
     }
 
+    /**
+     * Retrieves all existing show proposals in the system.
+     *
+     * @return a list of {@link ShowProposalDTO} objects
+     */
     public List<ShowProposalDTO> getAllProposals() {
         return ShowProposalMapper.toDTOList(showProposalRepository.findAll());
-
     }
 
+    /**
+     * Creates a new show proposal based on the given request and template data.
+     *
+     * @param showRequestId the ID of the existing show request
+     * @param templatedto   the DTO of the document template to be used
+     * @param numberDrones  the number of drones to be used in the show
+     * @param date          the scheduled date of the show
+     * @param time          the scheduled time of the show
+     * @param duration      the duration of the show in minutes
+     * @param price         the price of the show in euros
+     * @param latitude      the latitude coordinate of the show location
+     * @param longitude     the longitude coordinate of the show location
+     * @return {@code true} if the proposal was successfully created and saved, {@code false} otherwise
+     */
     public boolean createShowProposal(Long showRequestId,
-                                      DocumentDTO templatedto, int numberDrones, LocalDate date, LocalTime time, int duration, double price, double latitude, double longitude) {
+                                      DocumentDTO templatedto,
+                                      int numberDrones,
+                                      LocalDate date,
+                                      LocalTime time,
+                                      int duration,
+                                      double price,
+                                      double latitude,
+                                      double longitude) {
 
         ShowRequest showRequest = showRequestRepository.findById(showRequestId);
         Document template = showProposalTemplateController.findById(templatedto.id);
-        List<Figure> figures = showRequest.getFigures();
+        List<Figure> figures = showRequest != null ? showRequest.getFigures() : null;
 
         if (showRequest == null || template == null) {
             return false;
         }
 
-        ShowProposal proposal = DomainFactory.createShowProposal(showRequest,
-                numberDrones, date, time, template, duration, price, latitude,
-                longitude, figures);
+        ShowProposal proposal = DomainFactory.createShowProposal(
+                showRequest, numberDrones, date, time,
+                template, duration, price, latitude, longitude, figures
+        );
 
         if (proposal == null) {
             return false;
         }
 
         showProposalRepository.save(proposal);
-        actionHistoryService.logAction("CREATE", "SHOW PROPOSAL", "Show Proposal (associated to " + proposal.getShowRequest().getShowRequestIdentifier() + ") created.");
+        actionHistoryService.logAction(
+                "CREATE",
+                "SHOW PROPOSAL",
+                "Show Proposal (associated to " + proposal.getShowRequest().getShowRequestIdentifier() + ") created."
+        );
         return true;
     }
 
-
+    /**
+     * Updates the video URL associated with a given show proposal.
+     *
+     * @param url            the new video URL
+     * @param showProposalId the ID of the show proposal to update
+     */
     public void updateVideoUrl(String url, Long showProposalId) {
         try {
             ShowProposal proposal = showProposalRepository.findById(showProposalId);
             proposal.updateVideoUrl(url);
             showProposalRepository.save(proposal);
-            actionHistoryService.logAction("UPDATE", "SHOW PROPOSAL", "Show Proposal video (associated to " + proposal.getShowRequest().getShowRequestIdentifier() + ") updated.");
+            actionHistoryService.logAction(
+                    "UPDATE",
+                    "SHOW PROPOSAL",
+                    "Show Proposal video (associated to " + proposal.getShowRequest().getShowRequestIdentifier() + ") updated."
+            );
         } catch (Exception e) {
             NotificationService.error("Error updating video URL: " + e.getMessage());
         }
     }
 
+    /**
+     * Retrieves all available document templates as DTOs.
+     *
+     * @return a list of {@link DocumentDTO} objects
+     */
     public List<DocumentDTO> getDocumentDTOs() {
         return ShowProposalTemplateMapper.toDTOList(showProposalTemplateController.getAllTemplates());
     }
 
+    /**
+     * Retrieves all accepted show proposals for a given customer ID.
+     *
+     * @param cID the customer ID
+     * @return a list of {@link ShowProposalDTO} objects representing accepted proposals
+     */
     public List<ShowProposalDTO> getClientShowsAccepted(Long cID) {
         return ShowProposalMapper.toDTOList(showProposalRepository.findByCustomerIdInProduction(cID));
     }
 
+    /**
+     * Retrieves all show proposals awaiting a response for a given customer ID.
+     *
+     * @param cID the customer ID
+     * @return a list of {@link ShowProposalDTO} objects representing pending proposals
+     */
     public List<ShowProposalDTO> getClientShowsWaitingForAnswer(Long cID) {
         return ShowProposalMapper.toDTOList(showProposalRepository.findByCustomerIdAndWaitingForAnswer(cID));
     }

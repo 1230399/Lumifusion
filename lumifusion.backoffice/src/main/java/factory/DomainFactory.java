@@ -409,6 +409,22 @@ public abstract class DomainFactory {
         }
     }
 
+    /**
+     * Creates a {@link ShowProposal} object using the provided data.
+     * Wraps the construction logic and handles exceptions by logging errors and returning {@code null} if any issue occurs.
+     *
+     * @param showRequest     the {@link ShowRequest} object containing basic request details
+     * @param numberOfDrones  the number of drones to be used in the show
+     * @param date            the date of the scheduled show
+     * @param time            the time of the scheduled show
+     * @param template1       the {@link Document} template associated with the proposal
+     * @param timex           the duration of the show in minutes
+     * @param euro            the price in euros
+     * @param latitude        the latitude coordinate of the show's location
+     * @param longitude       the longitude coordinate of the show's location
+     * @param figures         the list of {@link Figure} objects to be used in the show
+     * @return a fully constructed {@link ShowProposal} object, or {@code null} if an error occurred during creation
+     */
     public static ShowProposal createShowProposal(ShowRequest showRequest, int numberOfDrones, LocalDate date, LocalTime time, Document template1, int timex, double euro, double latitude, double longitude, List<Figure> figures) {
         try {
             NumberOfDrones numberOfDrone = new NumberOfDrones(numberOfDrones);
@@ -420,13 +436,22 @@ public abstract class DomainFactory {
 
             return new ShowProposal(showRequest, numberOfDrone, schedule, duration, price, geolocation, template, figures);
 
-
         } catch (Exception e) {
             NotificationService.error("Error creating show proposal: " + e.getMessage());
             return null;
         }
     }
 
+    /**
+     * Creates a {@link Document} template object with the specified content and metadata.
+     * Logs an error and returns {@code null} if template creation fails.
+     *
+     * @param name             the name of the template
+     * @param templateContent  the raw content of the template
+     * @param description      a brief description of the template's purpose
+     * @param language         the language used in the template
+     * @return a {@link Document} object, or {@code null} if an error occurred during creation
+     */
     public static Document createTemplate(String name, String templateContent, String description, String language) {
         try {
             return new Document(name, templateContent, description, language);
