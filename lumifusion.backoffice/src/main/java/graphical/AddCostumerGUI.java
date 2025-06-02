@@ -1,16 +1,13 @@
 package graphical;
 
 import controller.CustomerController;
-import domain.costumer.*;
-import domain.valueObjects.Email;
-import domain.valueObjects.Password;
-import domain.valueObjects.PhoneNumber;
+import domain.costumer.Country;
+import domain.costumer.StatusCostumer;
+import domain.costumer.TypeCostumer;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
-import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import utils.NotificationService;
 
@@ -19,10 +16,6 @@ import java.util.Arrays;
 import java.util.ResourceBundle;
 
 public class AddCostumerGUI implements Initializable {
-
-    private static final Border ERROR_BORDER = new Border(
-            new BorderStroke(Color.RED, BorderStrokeStyle.SOLID, new CornerRadii(3), new BorderWidths(2)));
-    private static final Border DEFAULT_BORDER = null;
 
     private final CustomerController controller = new CustomerController();
 
@@ -47,7 +40,6 @@ public class AddCostumerGUI implements Initializable {
                 Arrays.stream(Country.CountryEnum.values()).map(Enum::name).toList()));
 
         setupTooltips();
-        setupValidationListeners();
     }
 
     private void setupTooltips() {
@@ -73,157 +65,8 @@ public class AddCostumerGUI implements Initializable {
         }
     }
 
-    private void setupValidationListeners() {
-        vatField.textProperty().addListener((obs, oldVal, newVal) -> validateVatField());
-        costFirstNameField.textProperty().addListener((obs, oldVal, newVal) -> validateNameField(costFirstNameField));
-        costLastNameField.textProperty().addListener((obs, oldVal, newVal) -> validateNameField(costLastNameField));
-        repFirstNameField.textProperty().addListener((obs, oldVal, newVal) -> validateNameField(repFirstNameField));
-        repLastNameField.textProperty().addListener((obs, oldVal, newVal) -> validateNameField(repLastNameField));
-        repEmailField.textProperty().addListener((obs, oldVal, newVal) -> validateEmailField());
-        zipCodeField.textProperty().addListener((obs, oldVal, newVal) -> validateZipCodeField());
-        phoneField.textProperty().addListener((obs, oldVal, newVal) -> validatePhoneField(phoneField));
-        repPhoneField.textProperty().addListener((obs, oldVal, newVal) -> validatePhoneField(repPhoneField));
-        passwordFieldRep.textProperty().addListener((obs, oldVal, newVal) -> validatePasswordField());
-    }
-
-    private boolean validateNameField(TextField field) {
-        String text = field.getText().trim();
-        if (text.length() < 2 || !text.matches("[a-zA-Z]+")) {
-            field.setBorder(ERROR_BORDER);
-            return false;
-        }
-        field.setBorder(DEFAULT_BORDER);
-        return true;
-    }
-
-    private boolean validateEmailField() {
-        try {
-            new Email(repEmailField.getText().trim(), false);
-            repEmailField.setBorder(DEFAULT_BORDER);
-            return true;
-        } catch (Exception e) {
-            repEmailField.setBorder(ERROR_BORDER);
-            return false;
-        }
-    }
-
-    private boolean validateZipCodeField() {
-        try {
-            new ZipCode(zipCodeField.getText().trim());
-            zipCodeField.setBorder(DEFAULT_BORDER);
-            return true;
-        } catch (Exception e) {
-            zipCodeField.setBorder(ERROR_BORDER);
-            return false;
-        }
-    }
-
-    private boolean validatePhoneField(TextField field) {
-        try {
-            if (field.getText().isBlank()) {
-                field.setBorder(DEFAULT_BORDER);
-                return true;
-            }
-            new PhoneNumber(field.getText().trim());
-            field.setBorder(DEFAULT_BORDER);
-            return true;
-        } catch (Exception e) {
-            field.setBorder(ERROR_BORDER);
-            return false;
-        }
-    }
-
-    private boolean validatePasswordField() {
-        String pwd = passwordFieldRep.getText();
-        boolean valid = Password.isValid(pwd);
-        passwordFieldRep.setBorder(valid ? DEFAULT_BORDER : ERROR_BORDER);
-        return valid;
-    }
-
-    private boolean validateComboBox(ComboBox<String> box) {
-        if (box.getValue() == null) {
-            box.setBorder(ERROR_BORDER);
-            return true;
-        }
-        box.setBorder(DEFAULT_BORDER);
-        return false;
-    }
-
-    private boolean validateVatField() {
-        try {
-            new VatNumber(vatField.getText().trim());
-            vatField.setBorder(DEFAULT_BORDER);
-            return true;
-        } catch (Exception e) {
-            vatField.setBorder(ERROR_BORDER);
-            return false;
-        }
-    }
-
-    private boolean validateAllFields() {
-        StringBuilder errors = new StringBuilder();
-        boolean valid = true;
-
-        if (!validateNameField(costFirstNameField)) {
-            errors.append("- Invalid customer first name\n");
-            valid = false;
-        }
-        if (!validateNameField(costLastNameField)) {
-            errors.append("- Invalid customer last name\n");
-            valid = false;
-        }
-        if (!validateNameField(repFirstNameField)) {
-            errors.append("- Invalid representative first name\n");
-            valid = false;
-        }
-        if (!validateNameField(repLastNameField)) {
-            errors.append("- Invalid representative last name\n");
-            valid = false;
-        }
-        if (!validateEmailField()) {
-            errors.append("- Invalid representative email\n");
-            valid = false;
-        }
-        if (!validatePhoneField(phoneField)) {
-            errors.append("- Invalid customer phone number\n");
-            valid = false;
-        }
-        if (!validatePhoneField(repPhoneField)) {
-            errors.append("- Invalid representative phone number\n");
-            valid = false;
-        }
-        if (!validateZipCodeField()) {
-            errors.append("- Invalid ZIP code\n");
-            valid = false;
-        }
-        if (!validatePasswordField()) {
-            errors.append("- Invalid password\n");
-            valid = false;
-        }
-        if (validateComboBox(typeComboBox)) {
-            errors.append("- Customer type not selected\n");
-            valid = false;
-        }
-        if (validateComboBox(countryField)) {
-            errors.append("- Country not selected\n");
-            valid = false;
-        }
-        if (!validateVatField()) {
-            errors.append("- Invalid VAT number\n");
-            valid = false;
-        }
-
-        if (!valid) {
-            NotificationService.error("Fix the following:\n" + errors);
-        }
-
-        return valid;
-    }
-
     @FXML
     private void handleSaveAction() {
-        if (!validateAllFields()) return;
-
         try {
             TypeCostumer type = TypeCostumer.valueOf(typeComboBox.getValue());
             StatusCostumer status = StatusCostumer.CREATED;

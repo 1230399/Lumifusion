@@ -1,10 +1,6 @@
 package graphical;
 
 import controller.CustomerController;
-import domain.valueObjects.Email;
-import domain.valueObjects.Name;
-import domain.valueObjects.Password;
-import domain.valueObjects.PhoneNumber;
 import domainDTO.CustomerDTO;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -30,7 +26,6 @@ public class AddRepresentativeGUI implements Initializable {
 
     private static final Border ERROR_BORDER = new Border(
             new BorderStroke(Color.RED, BorderStrokeStyle.SOLID, new CornerRadii(3), new BorderWidths(2)));
-    private static final Border DEFAULT_BORDER = null;
 
     @FXML
     private TextField repFirstNameField;
@@ -69,7 +64,6 @@ public class AddRepresentativeGUI implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         setupTooltips();
-        setupValidationListeners();
     }
 
     private void setupTooltips() {
@@ -96,81 +90,6 @@ public class AddRepresentativeGUI implements Initializable {
         }
     }
 
-    private void setupValidationListeners() {
-        repFirstNameField.textProperty().addListener((obs, oldVal, newVal) -> validateNameField());
-        repLastNameField.textProperty().addListener((obs, oldVal, newVal) -> validateSurnameField());
-        repEmailField.textProperty().addListener((obs, oldVal, newVal) -> validateEmailField());
-        repPhoneField.textProperty().addListener((obs, oldVal, newVal) -> validatePhoneField());
-        passwordFieldRep.textProperty().addListener((obs, oldVal, newVal) -> validatePasswordField());
-    }
-
-    private boolean validateNameField() {
-        try {
-            String name = repFirstNameField.getText().trim();
-            if (name.isEmpty()) throw new IllegalArgumentException();
-            new Name(name, "Placeholder");
-            repFirstNameField.setBorder(DEFAULT_BORDER);
-            return true;
-        } catch (Exception e) {
-            repFirstNameField.setBorder(ERROR_BORDER);
-            return false;
-        }
-    }
-
-    private boolean validateSurnameField() {
-        try {
-            String surname = repLastNameField.getText().trim();
-            if (surname.isEmpty()) throw new IllegalArgumentException();
-            new Name("Placeholder", surname);
-            repLastNameField.setBorder(DEFAULT_BORDER);
-            return true;
-        } catch (Exception e) {
-            repLastNameField.setBorder(ERROR_BORDER);
-            return false;
-        }
-    }
-
-    private boolean validateEmailField() {
-        try {
-            String email = repEmailField.getText().trim();
-            if (email.isEmpty()) throw new IllegalArgumentException();
-            new Email(email, false);
-            repEmailField.setBorder(DEFAULT_BORDER);
-            return true;
-        } catch (Exception e) {
-            repEmailField.setBorder(ERROR_BORDER);
-            return false;
-        }
-    }
-
-    private boolean validatePhoneField() {
-        try {
-            String phone = repPhoneField.getText().trim();
-            if (phone.isEmpty()) {
-                repPhoneField.setBorder(DEFAULT_BORDER);
-                return true;
-            }
-            new PhoneNumber(phone);
-            repPhoneField.setBorder(DEFAULT_BORDER);
-            return true;
-        } catch (Exception e) {
-            repPhoneField.setBorder(ERROR_BORDER);
-            return false;
-        }
-    }
-
-    private boolean validatePasswordField() {
-        try {
-            String password = passwordFieldRep.getText();
-            boolean valid = Password.isValid(password);
-            passwordFieldRep.setBorder(valid ? DEFAULT_BORDER : ERROR_BORDER);
-            return valid;
-        } catch (Exception e) {
-            passwordFieldRep.setBorder(ERROR_BORDER);
-            return false;
-        }
-    }
-
     @FXML
     private void handleCancelAction() {
         ((Stage) repFirstNameField.getScene().getWindow()).close();
@@ -178,19 +97,6 @@ public class AddRepresentativeGUI implements Initializable {
 
     @FXML
     private void handleSaveAction() {
-        StringBuilder errors = new StringBuilder();
-
-        if (!validateNameField()) errors.append("- Invalid name\n");
-        if (!validateSurnameField()) errors.append("- Invalid surname\n");
-        if (!validateEmailField()) errors.append("- Invalid email\n");
-        if (!validatePhoneField()) errors.append("- Invalid phone\n");
-        if (!validatePasswordField()) errors.append("- Invalid password\n");
-
-        if (!errors.isEmpty()) {
-            NotificationService.info("Fix the following:\n" + errors);
-            return;
-        }
-
         try {
             // Verificar se customer foi definido e mostrar mensagem de erro se não foi
             if (customer == null) {
@@ -219,6 +125,7 @@ public class AddRepresentativeGUI implements Initializable {
 
             if (success) {
                 NotificationService.info("Representative created successfully.");
+                closeWindow();
             } else {
                 // Fornecer uma mensagem mais detalhada
                 NotificationService.error("Failed to create representative. Please check customer information and try again.");
@@ -226,10 +133,9 @@ public class AddRepresentativeGUI implements Initializable {
         } catch (Exception e) {
             // Melhorar o feedback de erro mostrando a mensagem exata
             NotificationService.error("Error: " + e.getMessage());
+            closeWindow();
             // Adicionar log para debug
             //e.printStackTrace();
-        } finally {
-            closeWindow();
         }
     }
 

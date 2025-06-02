@@ -7,8 +7,6 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
-import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import utils.NotificationService;
 
@@ -19,11 +17,6 @@ import java.util.ResourceBundle;
 import java.util.stream.Collectors;
 
 public class AddDroneGUI implements Initializable {
-
-    private static final Border ERROR_BORDER = new Border(
-            new BorderStroke(Color.RED, BorderStrokeStyle.SOLID, new CornerRadii(3), new BorderWidths(2)));
-    private static final Border DEFAULT_BORDER = null;
-
     private final DroneController controller = new DroneController();
     private List<DroneModelDTO> droneModels;
 
@@ -50,7 +43,6 @@ public class AddDroneGUI implements Initializable {
         loadDroneModels();
 
         setupTooltips();
-        setupValidationListeners();
         setupModelSelectionListener();
     }
 
@@ -76,10 +68,6 @@ public class AddDroneGUI implements Initializable {
         } else {
             Tooltip.install(fallback, tooltip);
         }
-    }
-
-    private void setupValidationListeners() {
-        serialNumberField.textProperty().addListener((obs, oldVal, newVal) -> validateSerialNumber());
     }
 
     private void setupModelSelectionListener() {
@@ -123,50 +111,8 @@ public class AddDroneGUI implements Initializable {
         tolerancesListView.getItems().clear();
     }
 
-    private boolean validateSerialNumber() {
-        String serialNumber = serialNumberField.getText().trim();
-        if (serialNumber.isEmpty() || !serialNumber.matches("\\d{8,12}")) {
-            serialNumberField.setBorder(ERROR_BORDER);
-            return false;
-        }
-        serialNumberField.setBorder(DEFAULT_BORDER);
-        return true;
-    }
-
-    private boolean validateModelSelection() {
-        if (droneModelComboBox.getValue() == null) {
-            droneModelComboBox.setBorder(ERROR_BORDER);
-            return false;
-        }
-        droneModelComboBox.setBorder(DEFAULT_BORDER);
-        return true;
-    }
-
-    private boolean validateAllFields() {
-        StringBuilder errors = new StringBuilder();
-        boolean valid = true;
-
-        if (!validateModelSelection()) {
-            errors.append("- Drone model not selected\n");
-            valid = false;
-        }
-
-        if (!validateSerialNumber()) {
-            errors.append("- Invalid serial number\n");
-            valid = false;
-        }
-
-        if (!valid) {
-            NotificationService.error("Fix the following:\n" + errors);
-        }
-
-        return valid;
-    }
-
     @FXML
     private void handleSaveAction() {
-        if (!validateAllFields()) return;
-
         try {
             String modelName = droneModelComboBox.getValue();
             String serialNumber = serialNumberField.getText().trim();

@@ -58,8 +58,8 @@
                                GridPane.rowIndex="6"/>
                         <Label text="Show time:" textAlignment="RIGHT" wrapText="true" GridPane.columnIndex="0"
                                GridPane.rowIndex="6"/>
-                        <Label alignment="CENTER_LEFT" text="Figure Sequence:" textAlignment="RIGHT" wrapText="true"
-                               GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+                        <Label alignment="CENTER_LEFT" text="Figures from catalogue:" textAlignment="RIGHT"
+                               wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
 
                         <HBox alignment="CENTER_LEFT" prefHeight="200.0" spacing="15" GridPane.columnIndex="1"
                               GridPane.rowIndex="7">

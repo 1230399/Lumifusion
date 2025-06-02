@@ -12,19 +12,12 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 
 import java.io.IOException;
 
 public class LoginGUI {
-
-    private static final Border ERROR_BORDER = new Border(
-            new BorderStroke(Color.RED, BorderStrokeStyle.SOLID, new CornerRadii(3), new BorderWidths(2)));
-    private static final Border DEFAULT_BORDER = null;
-
     @FXML
     private TextField usernameField;
 
@@ -36,7 +29,6 @@ public class LoginGUI {
 
     @FXML
     private CheckBox showPasswordCheckBox;
-
 
     @FXML
     public void initialize() {
@@ -77,14 +69,12 @@ public class LoginGUI {
 
     @FXML
     void handleLoginButtonAction(ActionEvent event) throws IOException {
-        resetErrorIndicators();
-
         String emailInput = usernameField.getText().trim();
         String passwordInput = passwordField.getText();
 
         try {
             if (emailInput.isEmpty() || passwordInput.isEmpty()) {
-                NotificationService.error("Email and Password are required");
+                NotificationService.error("Email and Password are required.");
                 return;
             }
 
@@ -92,8 +82,7 @@ public class LoginGUI {
             try {
                 email = new Email(emailInput, false);
             } catch (IllegalArgumentException e) {
-                usernameField.setBorder(ERROR_BORDER);
-                NotificationService.error("Invalid email format");
+                NotificationService.error("Invalid email format.");
                 return;
             }
 
@@ -104,15 +93,11 @@ public class LoginGUI {
             } else {
                 // Check if email exists
                 if (GlobalGUIController.getAuthController().emailExists(email)) {
-                    usernameField.setBorder(ERROR_BORDER);
-                    NotificationService.error("Email not found");
+                    NotificationService.error("Email not found.");
                 } else if ((!GlobalGUIController.getAuthController().isActive(email))) {
-                    usernameField.setBorder(ERROR_BORDER);
-                    passwordField.setBorder(ERROR_BORDER);
-                    NotificationService.error("User is not active");
+                    NotificationService.error("User is not active. Please contact the administrator.");
                 } else {
-                    passwordField.setBorder(ERROR_BORDER);
-                    NotificationService.error("Incorrect password");
+                    NotificationService.error("Incorrect password.");
                 }
             }
 
@@ -121,12 +106,6 @@ public class LoginGUI {
             e.printStackTrace();
         }
     }
-
-    private void resetErrorIndicators() {
-        usernameField.setBorder(DEFAULT_BORDER);
-        passwordField.setBorder(DEFAULT_BORDER);
-    }
-
 
     private void redirectToRoleMenu() throws IOException, UnauthorizedException {
         User user = GlobalGUIController.getAuthController().getCurrentUser();

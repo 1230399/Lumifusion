@@ -8,7 +8,6 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import repository.DroneTypeRepository;
 import utils.NotificationService;
 
 import java.net.URL;
@@ -21,7 +20,6 @@ public class AddDroneModelGUI implements Initializable {
     private static final Border DEFAULT_BORDER = null;
 
     private final DroneController controller = new DroneController();
-    private final DroneTypeRepository droneTypeRepository = new DroneTypeRepository();
     private final List<ToleranceEntry> toleranceEntries = new ArrayList<>();
 
     @FXML
@@ -38,11 +36,10 @@ public class AddDroneModelGUI implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         // Load drone types
-        List<String> droneTypes = droneTypeRepository.findAllNames();
+        List<String> droneTypes = controller.getAllTypes();
         droneTypeComboBox.setItems(FXCollections.observableArrayList(droneTypes));
         languageComboBox.setItems(FXCollections.observableArrayList(controller.getDroneLanguagesNames()));
         setupTooltips();
-        setupValidationListeners();
 
         // Add initial tolerance row
         handleAddTolerance();
@@ -72,40 +69,6 @@ public class AddDroneModelGUI implements Initializable {
         } else {
             Tooltip.install(fallback, tooltip);
         }
-    }
-
-    private void setupValidationListeners() {
-        modelNameField.textProperty().addListener((obs, oldVal, newVal) -> validateNameField());
-        droneTypeComboBox.valueProperty().addListener((obs, oldVal, newVal) -> validateComboBox());
-        languageComboBox.valueProperty().addListener((obs, oldVal, newVal) -> validateComboBox());
-        for (ToleranceEntry entry : toleranceEntries) {
-            entry.windSpeedField.textProperty().addListener((obs, oldVal, newVal) -> validateToleranceEntries());
-            entry.maxAltitudeField.textProperty().addListener((obs, oldVal, newVal) -> validateToleranceEntries());
-        }
-    }
-
-    private boolean validateNameField() {
-        String text = modelNameField.getText().trim();
-        if (text.length() < 3 || !text.matches("[a-zA-Z0-9\\s-]+")) {
-            modelNameField.setBorder(ERROR_BORDER);
-            return false;
-        }
-        modelNameField.setBorder(DEFAULT_BORDER);
-        return true;
-    }
-
-    private boolean validateComboBox() {
-        if (droneTypeComboBox.getValue() == null) {
-            droneTypeComboBox.setBorder(ERROR_BORDER);
-            return false;
-        }
-        if (languageComboBox.getValue() == null) {
-            languageComboBox.setBorder(ERROR_BORDER);
-            return false;
-        }
-        languageComboBox.setBorder(DEFAULT_BORDER);
-        droneTypeComboBox.setBorder(DEFAULT_BORDER);
-        return true;
     }
 
     private boolean validateToleranceEntries() {
@@ -184,36 +147,8 @@ public class AddDroneModelGUI implements Initializable {
         }
     }
 
-    private boolean validateAllFields() {
-        StringBuilder errors = new StringBuilder();
-        boolean valid = true;
-
-        if (!validateNameField()) {
-            errors.append("- Invalid model name\n");
-            valid = false;
-        }
-
-        if (!validateComboBox()) {
-            errors.append("- Drone type not selected\n");
-            valid = false;
-        }
-
-        if (!validateToleranceEntries()) {
-            errors.append("- Invalid wind tolerance entries\n");
-            valid = false;
-        }
-
-        if (!valid) {
-            NotificationService.error("Fix the following:\n" + errors);
-        }
-
-        return valid;
-    }
-
     @FXML
     private void handleSaveAction() {
-        if (!validateAllFields()) return;
-
         try {
             String modelName = modelNameField.getText().trim();
             String description = descriptionField.getText().trim();
@@ -269,7 +204,7 @@ public class AddDroneModelGUI implements Initializable {
     }
 
     // Helper class to manage wind tolerance entries
-    private class ToleranceEntry {
+    private static class ToleranceEntry {
         TextField windSpeedField;
         TextField maxAltitudeField;
         Button removeButton;

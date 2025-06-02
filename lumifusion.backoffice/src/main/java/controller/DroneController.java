@@ -359,4 +359,13 @@ public class DroneController {
                 .map(DroneLanguage::getLanguageName)
                 .collect(Collectors.toList());
     }
+
+    /**
+     * Gets the names of all drone types.
+     *
+     * @return list of drone types names
+     */
+    public List<String> getAllTypes() {
+        return droneTypeRepository.findAllNames();
+    }
 }

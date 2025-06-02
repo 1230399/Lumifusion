@@ -54,7 +54,7 @@ public class UserManagementController {
             }
             return false;
         } catch (Exception e) {
-            System.err.println("Error creating user: " + e.getMessage());
+            NotificationService.error("Error creating user: " + e.getMessage());
             return false;
         }
 

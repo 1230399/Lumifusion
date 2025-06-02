@@ -2,10 +2,6 @@ package graphical;
 
 import controller.UserManagementController;
 import domain.users.Role;
-import domain.valueObjects.Email;
-import domain.valueObjects.Name;
-import domain.valueObjects.Password;
-import domain.valueObjects.PhoneNumber;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -71,9 +67,6 @@ public class AddUserGUI implements Initializable {
 
         // Configure tooltips for fields
         setupTooltips();
-
-        // Add listeners for real-time validation
-        setupValidationListeners();
     }
 
     private void setupTooltips() {
@@ -152,124 +145,6 @@ public class AddUserGUI implements Initializable {
         }
     }
 
-    private void setupValidationListeners() {
-        // Validate name field
-        nameField.textProperty().addListener((observable, oldValue, newValue) -> {
-            validateNameField();
-        });
-
-        // Validate surname field
-        surnameField.textProperty().addListener((observable, oldValue, newValue) -> {
-            validateSurnameField();
-        });
-
-        // Validate email field
-        emailField.textProperty().addListener((observable, oldValue, newValue) -> {
-            validateEmailField();
-        });
-
-        // Validate phone field
-        phoneField.textProperty().addListener((observable, oldValue, newValue) -> {
-            validatePhoneField();
-        });
-
-        // Validate password field
-        passwordField.textProperty().addListener((observable, oldValue, newValue) -> {
-            validatePasswordField();
-        });
-    }
-
-    private boolean validateNameField() {
-        try {
-            String firstName = nameField.getText().trim();
-            if (firstName.isEmpty()) {
-                nameField.setBorder(ERROR_BORDER);
-                return false;
-            }
-
-            new Name(firstName, "Placeholder");
-            nameField.setBorder(DEFAULT_BORDER);
-            return true;
-        } catch (IllegalArgumentException e) {
-            nameField.setBorder(ERROR_BORDER);
-            return false;
-        }
-    }
-
-    private boolean validateSurnameField() {
-        try {
-            String lastName = surnameField.getText().trim();
-            if (lastName.isEmpty()) {
-                surnameField.setBorder(ERROR_BORDER);
-                return false;
-            }
-
-            new Name("Placeholder", lastName);
-            surnameField.setBorder(DEFAULT_BORDER);
-            return true;
-        } catch (IllegalArgumentException e) {
-            surnameField.setBorder(ERROR_BORDER);
-            return false;
-        }
-    }
-
-    private boolean validateEmailField() {
-        try {
-            String email = emailField.getText().trim();
-            if (email.isEmpty()) {
-                emailField.setBorder(ERROR_BORDER);
-                return false;
-            }
-
-            new Email(email, true);
-            emailField.setBorder(DEFAULT_BORDER);
-            return true;
-        } catch (IllegalArgumentException e) {
-            emailField.setBorder(ERROR_BORDER);
-            return false;
-        }
-    }
-
-    private boolean validatePhoneField() {
-        try {
-            String phone = phoneField.getText().trim();
-            if (phone.isEmpty()) {
-                phoneField.setBorder(DEFAULT_BORDER);
-                return true;
-            }
-
-            new PhoneNumber(phone);
-            phoneField.setBorder(DEFAULT_BORDER);
-            return true;
-        } catch (IllegalArgumentException e) {
-            phoneField.setBorder(ERROR_BORDER);
-            return false;
-        }
-    }
-
-    private boolean validatePasswordField() {
-        try {
-            String password = passwordField.getText();
-            if (password.isEmpty()) {
-                passwordField.setBorder(ERROR_BORDER);
-                return false;
-            }
-
-            boolean isValid = Password.isValid(password);
-            passwordField.setBorder(isValid ? DEFAULT_BORDER : ERROR_BORDER);
-            return isValid;
-        } catch (Exception e) {
-            passwordField.setBorder(ERROR_BORDER);
-            return false;
-        }
-    }
-
-    private boolean validateRole() {
-        boolean isValid = roleComboBox.getValue() != null;
-        roleComboBox.setBorder(isValid ? DEFAULT_BORDER : ERROR_BORDER);
-        return isValid;
-    }
-
     @FXML
     private void handleCancelAction() {
         Stage stage = (Stage) nameField.getScene().getWindow();
@@ -279,45 +154,6 @@ public class AddUserGUI implements Initializable {
     @FXML
     private void handleSaveUserAction() {
         try {
-            boolean allValid = true;
-            StringBuilder errorMessages = new StringBuilder();
-
-            if (!validateNameField()) {
-                allValid = false;
-                errorMessages.append("- Invalid name\n");
-            }
-
-            if (!validateSurnameField()) {
-                allValid = false;
-                errorMessages.append("- Invalid surname\n");
-            }
-
-            if (!validateEmailField()) {
-                allValid = false;
-                errorMessages.append("- Invalid email\n");
-            }
-
-            if (!validatePhoneField()) {
-                allValid = false;
-                errorMessages.append("- Invalid phone\n");
-            }
-
-            if (!validatePasswordField()) {
-                allValid = false;
-                errorMessages.append("- Invalid password\n");
-            }
-
-            if (!validateRole()) {
-                allValid = false;
-                errorMessages.append("- Role not selected\n");
-            }
-
-            if (!allValid) {
-                String message = "Please correct the following errors:\n" + errorMessages.toString();
-                NotificationService.info(message);
-                return;
-            }
-
             String name = nameField.getText().trim();
             String surname = surnameField.getText().trim();
             String email = emailField.getText().trim();
@@ -332,9 +168,6 @@ public class AddUserGUI implements Initializable {
             if (success) {
                 NotificationService.info("User created successfully");
                 closeWindow();
-            } else {
-
-                NotificationService.info("Failed to create user");
             }
 
         } catch (Exception e) {
