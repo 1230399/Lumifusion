@@ -8,14 +8,14 @@ public enum FileLocs {
     DRONES("/GUI/main-drone-view.fxml", 1202, 727),
     AUDIT("/GUI/main-audit-view.fxml", 1202, 727),
     USERS("/GUI/main-users-view.fxml", 1202, 727),
-    ADD_COSTUMER("/GUI/addCustomer-view.fxml", 400, 700),
+    ADD_COSTUMER("/GUI/addCustomer-view.fxml", 452, 701),
     ADD_USER("/GUI/addUser-view.fxml", 400, 300),
-    ADD_REP("/GUI/addRep-view.fxml", 417, 474),
-    ADD_DRONE("/GUI/addDrone-view.fxml", 794, 388),
-    ADD_MODEL("/GUI/addDroneModel-view.fxml", 430, 630),
+    ADD_REP("/GUI/addRep-view.fxml", 417, 361),
+    ADD_DRONE("/GUI/addDrone-view.fxml", 794, 441),
+    ADD_MODEL("/GUI/addDroneModel-view.fxml", 471, 358),
     SHOW("/GUI/main-shows-view.fxml", 1202, 727),
-    ADD_SHOW_REQUEST("/GUI/addShowRequest-view.fxml", 931, 810),
-    EDIT_SHOW_REQUEST("/GUI/editShowRequest-view.fxml", 1016, 744),
+    ADD_SHOW_REQUEST("/GUI/addShowRequest-view.fxml", 931, 684),
+    EDIT_SHOW_REQUEST("/GUI/editShowRequest-view.fxml", 1016, 659),
     FIGURE("/GUI/main-figure-view.fxml", 1202, 727),
     ADD_CATEGORY("/GUI/addCategory-view.fxml", 430, 189),
     ADD_FIGURE("/GUI/addFigure-view.fxml", 417, 628),
@@ -23,9 +23,10 @@ public enum FileLocs {
     EDIT_PHONE("/GUI/editPhone-view.fxml", 455, 189),
     EDIT_MAIL("/GUI/editMail-view.fxml", 455, 189),
     EDIT_CATEGORY("/GUI/editCat-view.fxml", 455, 189),
-    ADD_SHOW_PROPOSAL("/GUI/addShowProposal-view.fxml", 926, 827),
+    ADD_SHOW_PROPOSAL("/GUI/addShowProposal-view.fxml", 639, 711),
     ADD_VIDEO_PROPOSAL("/GUI/addVideoProposal-view.fxml", 455, 189),
-    ADD_DRONE_LANGUAGE("/GUI/addLanguage-view.fxml", 503, 281);
+    ADD_DRONE_LANGUAGE("/GUI/addLanguage-view.fxml", 503, 281),
+    ADD_FIGURE_PROPOSAL("/GUI/addFigureProposal-view.fxml", 455, 189);
 
     private final String path;
     private final int i1;

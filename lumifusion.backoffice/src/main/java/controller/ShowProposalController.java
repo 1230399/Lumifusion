@@ -2,6 +2,7 @@ package controller;
 
 import domain.catalogue.Figure;
 import domain.proposalTemplate.Document;
+import domain.showProposal.ProposalStatus;
 import domain.showProposal.ShowProposal;
 import domain.showRequest.ShowRequest;
 import domainDTO.DocumentDTO;
@@ -76,19 +77,18 @@ public class ShowProposalController {
                                       int duration,
                                       double price,
                                       double latitude,
-                                      double longitude, List<Long> figuresIds) {
+                                      double longitude) {
 
         ShowRequest showRequest = showRequestRepository.findById(showRequestId);
         Document template = showProposalTemplateController.findById(templatedto.id);
-        List<Figure> figures = figureRepository.findByMultipleIds(figuresIds);
 
-        if (showRequest == null || template == null || figures.isEmpty()) {
+        if (showRequest == null || template == null) {
             return false;
         }
 
         ShowProposal proposal = DomainFactory.createShowProposal(
                 showRequest, numberDrones, date, time,
-                template, duration, price, latitude, longitude, figures
+                template, duration, price, latitude, longitude
         );
 
         if (proposal == null) {
@@ -159,6 +159,7 @@ public class ShowProposalController {
             Figure toAdd = figureRepository.findById(figureId);
             ShowProposal proposal = showProposalRepository.findById(showProposalId);
             proposal.addFigure(toAdd);
+            proposal.changeStatus(ProposalStatus.NOT_SIMULATED);
             showProposalRepository.save(proposal);
             actionHistoryService.logAction(
                     "UPDATE",

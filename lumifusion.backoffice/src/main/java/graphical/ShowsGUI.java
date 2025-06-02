@@ -250,6 +250,9 @@ public class ShowsGUI implements Initializable {
     private Button createProposal;
 
     @FXML
+    private Button addFigureProps;
+
+    @FXML
     private TableView<ShowProposalDTO> tableShowsProps;
 
     @FXML
@@ -284,6 +287,15 @@ public class ShowsGUI implements Initializable {
 
     @FXML
     private Label repLabelProps;
+
+    @FXML
+    void addFigureAction(ActionEvent event) throws IOException {
+        AddFigureProposalGUI.setProposalDto(tableShowsProps.getSelectionModel().getSelectedItem());
+        GlobalGUIController.openNewScene(FileLocs.ADD_FIGURE_PROPOSAL, "Add new figure to proposal " + tableShowsProps.getSelectionModel().getSelectedItem().showProposalId);
+        loadShowProposals();
+        showPropsFiguresListView.getItems().clear();
+        tableShowsProps.getSelectionModel().clearSelection();
+    }
 
     @FXML
     void simulateProposalAction(ActionEvent event) {
@@ -446,6 +458,7 @@ public class ShowsGUI implements Initializable {
         createProposal.setDisable(true);
         editProposal.setDisable(true);
         addVideo.setDisable(true);
+        addFigureProps.setDisable(true);
 
         showFiguresListView.setCellFactory(lv -> new ListCell<>() {
             @Override
@@ -475,9 +488,11 @@ public class ShowsGUI implements Initializable {
                 fillProposalDetailLabels(sel);
                 editProposal.setDisable(false);
                 addVideo.setDisable(false);
+                addFigureProps.setDisable(false);
             } else {
                 editProposal.setDisable(true);
                 addVideo.setDisable(true);
+                addFigureProps.setDisable(true);
             }
         });
 

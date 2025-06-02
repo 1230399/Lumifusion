@@ -49,7 +49,14 @@ public interface FigureRepository {
      *
      * @return list of public figures
      */
-    List<Figure> findPublicFigures();
+    List<Figure> findActivePublicFigures();
+
+    /**
+     * Finds all active figures.
+     *
+     * @return list of public figures
+     */
+    List<Figure> findActiveFigures();
 
     /**
      * Finds all the figures with a given category.

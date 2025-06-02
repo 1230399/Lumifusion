@@ -3,11 +3,7 @@ package graphical;
 import controller.FigureCatalogueController;
 import controller.ShowProposalController;
 import domainDTO.DocumentDTO;
-import domainDTO.FigureDTO;
 import domainDTO.ShowRequestDTO;
-import javafx.beans.property.ReadOnlyStringWrapper;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -55,29 +51,10 @@ public class AddShowProposalGUI implements Initializable {
     @FXML
     private Button cancelBtn;
 
-    @FXML
-    private TableView<FigureDTO> selectedFiguresTable;
-    @FXML
-    private Button removeFigureButton;
-    @FXML
-    private TableColumn<FigureDTO, String> codeSelectedColumn;
-    @FXML
-    private TableColumn<FigureDTO, String> codeAvailableColumn;
-    @FXML
-    private TableColumn<FigureDTO, String> descAvailableColumn;
-    @FXML
-    private TableView<FigureDTO> availableFiguresTable;
-    @FXML
-    private TableColumn<FigureDTO, String> descSelectedColumn;
-    @FXML
-    private Button addFigureButton;
-
     // Data
     private static ShowRequestDTO selectedShowRequest;
     private ShowProposalController controller;
     private boolean isEditingRequest = false;
-    private ObservableList<FigureDTO> availableFigures = FXCollections.observableArrayList();
-    private ObservableList<FigureDTO> selectedFigures = FXCollections.observableArrayList();
     private FigureCatalogueController figureCatalogueController;
 
     public static void setShowRequestDTO(ShowRequestDTO showRequest) {
@@ -93,40 +70,8 @@ public class AddShowProposalGUI implements Initializable {
         setupTemplateComboBox();
         loadTemplates();
 
-        codeAvailableColumn.setCellValueFactory(cd ->
-                new ReadOnlyStringWrapper(cd.getValue().catalogCode));
-        descAvailableColumn.setCellValueFactory(cd ->
-                new ReadOnlyStringWrapper(cd.getValue().description));
-
-        codeSelectedColumn.setCellValueFactory(cd ->
-                new ReadOnlyStringWrapper(cd.getValue().catalogCode));
-        descSelectedColumn.setCellValueFactory(cd ->
-                new ReadOnlyStringWrapper(cd.getValue().description));
-
-        availableFiguresTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
-        selectedFiguresTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
-
-        loadAvailableFigures();
-
-        availableFiguresTable.setItems(availableFigures);
-        selectedFiguresTable.setItems(selectedFigures);
-
         if (selectedShowRequest != null) {
             populateShowRequestInfo();
-        }
-    }
-
-    private void loadAvailableFigures() {
-        try {
-            if (selectedShowRequest != null && selectedShowRequest.figures != null) {
-                List<FigureDTO> list1 = figureCatalogueController.getFiguresByCode(selectedShowRequest.figures);
-                selectedFigures.setAll(list1);
-
-                List<FigureDTO> allFigures = figureCatalogueController.activePublicFigures();
-                availableFigures.setAll(allFigures);
-            }
-        } catch (Exception e) {
-            NotificationService.error("Failed loading the figures: " + e.getMessage());
         }
     }
 
@@ -261,14 +206,11 @@ public class AddShowProposalGUI implements Initializable {
                 double latitude = Double.parseDouble(latitudeField.getText().trim());
                 double longitude = Double.parseDouble(longitudeField.getText().trim());
                 double price = Double.parseDouble(priceField.getText().trim());
-                List<Long> figures = selectedFigures.stream()
-                        .map(figure -> figure.internID)
-                        .toList();
 
                 boolean proposal = controller.createShowProposal(
                         selectedShowRequest.id,
                         documentDTO, numberOfDrones, scheduleDate, scheduleTime,
-                        duration, price, latitude, longitude, figures
+                        duration, price, latitude, longitude
                 );
 
                 if (!proposal) {
@@ -284,24 +226,6 @@ public class AddShowProposalGUI implements Initializable {
                 e.printStackTrace();
             }
         }
-    }
-
-    @FXML
-    private void addFigureAction(ActionEvent event) {
-        var sel = availableFiguresTable.getSelectionModel().getSelectedItems();
-        for (FigureDTO f : sel) {
-            if (!selectedFigures.get(selectedFigures.size() - 1).catalogCode.equals(f.catalogCode)) {
-                selectedFigures.add(f);
-            } else {
-                NotificationService.warning("You can't add two consecutive equal figures.");
-            }
-        }
-    }
-
-    @FXML
-    private void removeFigureAction(ActionEvent event) {
-        var sel = selectedFiguresTable.getSelectionModel().getSelectedItems();
-        selectedFigures.removeAll(sel);
     }
 
     @FXML

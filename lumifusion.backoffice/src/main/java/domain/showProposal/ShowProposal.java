@@ -91,7 +91,7 @@ public class ShowProposal {
     public ShowProposal(ShowRequest showRequest,
                         NumberOfDrones numberOfDrones,
                         Schedule schedule, Duration duration, Price price, Geolocation location,
-                        Document template, List<Figure> figuresFromRequest) {
+                        Document template) {
         if (showRequest == null || numberOfDrones == null || schedule == null || template == null) {
             throw new IllegalArgumentException("Proposal must include request, drones, schedule and template.");
         }
@@ -107,7 +107,7 @@ public class ShowProposal {
         this.video = new Video();
         this.price = price;
         this.status = ProposalStatus.NOT_SIMULATED;
-        this.figures = new ArrayList<>(figuresFromRequest);
+        this.figures = new ArrayList<>();
         this.droneModels = new ArrayList<>();
     }
 
@@ -132,10 +132,18 @@ public class ShowProposal {
      */
     public void addFigure(Figure figure) {
         if (figure == null) throw new IllegalArgumentException("Figure cannot be null.");
-        if (!figures.isEmpty() && figures.get(figures.size() - 1).equals(figure)) {
+        if (!figures.isEmpty() && figures.get(figures.size() - 1).getInternID() == figure.getInternID()) {
             throw new IllegalArgumentException("Cannot repeat same figure in consecutive positions.");
         }
         figures.add(figure);
+    }
+
+    public void changeStatus(ProposalStatus newStatus) {
+        if (newStatus == null) throw new IllegalArgumentException("Status cannot be null.");
+        if (ProposalStatus.NOT_SIMULATED == newStatus) {
+            simulationReport = null;
+        }
+        status = newStatus;
     }
 
     public void updateVideoUrl(String videoUrl) {

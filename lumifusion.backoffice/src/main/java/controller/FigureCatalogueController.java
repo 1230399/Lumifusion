@@ -140,18 +140,21 @@ public class FigureCatalogueController {
     }
 
     /**
-     * Verifies if the customer is enabled.
+     * Function that gets all the active public figures.
      *
-     * @return boolean of status Customer
+     * @return List of figures
      */
     public List<FigureDTO> activePublicFigures() {
-        List<Figure> figureList = new ArrayList<>();
-        for (Figure figure : figureRepository.findAll()) {
-            if (figure.getStatus() == Status.ACTIVATED && figure.getType() == FigureType.PUBLIC) {
-                figureList.add(figure);
-            }
-        }
-        return FigureMapper.toDTOList(figureList);
+        return FigureMapper.toDTOList(figureRepository.findActivePublicFigures());
+    }
+
+    /**
+     * Function that gets all the active figures.
+     *
+     * @return List of figures
+     */
+    public List<FigureDTO> activeFigures() {
+        return FigureMapper.toDTOList(figureRepository.findActiveFigures());
     }
 
     /**

@@ -145,14 +145,26 @@ public class FigureRepository implements Repository<Figure, Long>, repository.in
     }
 
     /**
-     * Finds all public figures.
+     * Finds all public figures activated.
      *
      * @return list of public figures
      */
     @Override
-    public List<Figure> findPublicFigures() {
+    public List<Figure> findActivePublicFigures() {
         return entityManager.createQuery(
-                        "SELECT f FROM Figure f WHERE f.type = domain.catalogue.FigureType.PUBLIC", Figure.class)
+                        "SELECT f FROM Figure f WHERE f.type = domain.catalogue.FigureType.PUBLIC AND f.status = domain.catalogue.Status.ACTIVATED", Figure.class)
+                .getResultList();
+    }
+
+    /**
+     * Finds all activated figures.
+     *
+     * @return list of active figures
+     */
+    @Override
+    public List<Figure> findActiveFigures() {
+        return entityManager.createQuery(
+                        "SELECT f FROM Figure f WHERE f.status = domain.catalogue.Status.ACTIVATED", Figure.class)
                 .getResultList();
     }
 

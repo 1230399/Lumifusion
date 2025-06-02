@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
-<BorderPane prefHeight="827.0" prefWidth="926.0" styleClass="root" stylesheets="@stylesheets/create-styles.css"
+<BorderPane prefHeight="711.0" prefWidth="639.0" styleClass="root" stylesheets="@stylesheets/create-styles.css"
             xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="graphical.AddShowProposalGUI">
 
@@ -162,53 +162,13 @@
                                         <VBox styleClass="field-group" GridPane.columnSpan="2" GridPane.rowIndex="1">
                                             <children>
                                                 <Label styleClass="field-label" text="Template Selection"/>
-                                                <ComboBox fx:id="templateContent" maxWidth="Infinity"
-                                                          promptText="Choose a template" styleClass="combo-box"/>
-                                            </children>
-                                        </VBox>
-                                        <VBox GridPane.rowIndex="2">
-                                            <children>
-                                                <Label alignment="CENTER_LEFT" text="Figure Sequence"
-                                                       textAlignment="RIGHT" wrapText="true"/>
-                                                <HBox alignment="CENTER_LEFT" spacing="15">
-                                                    <children>
-                                                        <TableView fx:id="availableFiguresTable" prefWidth="369.0"
-                                                                   HBox.hgrow="ALWAYS">
-                                                            <columns>
-                                                                <TableColumn fx:id="codeAvailableColumn"
-                                                                             prefWidth="112.0" resizable="false"
-                                                                             text="Code"/>
-                                                                <TableColumn fx:id="descAvailableColumn"
-                                                                             minWidth="257.0" prefWidth="257.0"
-                                                                             resizable="false" text="Description"/>
-                                                            </columns>
-                                                        </TableView>
-                                                        <VBox alignment="CENTER" spacing="10" HBox.hgrow="ALWAYS">
-                                                            <children>
-                                                                <Button fx:id="addFigureButton"
-                                                                        onAction="#addFigureAction" text="Add →"/>
-                                                                <Button fx:id="removeFigureButton"
-                                                                        onAction="#removeFigureAction" text="← Remove"/>
-                                                            </children>
-                                                        </VBox>
-                                                        <TableView fx:id="selectedFiguresTable" prefWidth="369.0"
-                                                                   HBox.hgrow="ALWAYS">
-                                                            <columns>
-                                                                <TableColumn fx:id="codeSelectedColumn"
-                                                                             prefWidth="112.0" resizable="false"
-                                                                             text="Code"/>
-                                                                <TableColumn fx:id="descSelectedColumn" minWidth="257.0"
-                                                                             prefWidth="257.0" resizable="false"
-                                                                             text="Description"/>
-                                                            </columns>
-                                                        </TableView>
-                                                    </children>
-                                                </HBox>
+                                                <ComboBox fx:id="templateContent" promptText="Choose a template"
+                                                          styleClass="combo-box"/>
                                             </children>
                                         </VBox>
                                     </children>
                                     <columnConstraints>
-                                        <ColumnConstraints fillWidth="false" hgrow="NEVER"/>
+                                        <ColumnConstraints fillWidth="false" hgrow="ALWAYS"/>
                                         <ColumnConstraints/>
                                     </columnConstraints>
                                     <rowConstraints>

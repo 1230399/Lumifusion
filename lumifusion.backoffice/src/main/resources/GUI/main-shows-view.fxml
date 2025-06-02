@@ -135,7 +135,7 @@
                                         </TableView>
                                         <VBox HBox.hgrow="ALWAYS">
                                             <children>
-                                                <Label text="Figure Sequence">
+                                                <Label text="Requested Figures from Catalogue">
                                                     <font>
                                                         <Font name="System Bold" size="20.0"/>
                                                     </font>
@@ -203,6 +203,9 @@
                                         <Button fx:id="editProposal" alignment="CENTER" contentDisplay="CENTER"
                                                 mnemonicParsing="false" onAction="#editProposalAction"
                                                 styleClass="toolbar-button" text="Edit"/>
+                                        <Button fx:id="addFigureProps" alignment="CENTER" contentDisplay="CENTER"
+                                                mnemonicParsing="false" onAction="#addFigureAction"
+                                                styleClass="toolbar-button" text="Add figure"/>
                                         <Button fx:id="addVideo" alignment="CENTER" contentDisplay="CENTER"
                                                 mnemonicParsing="false" onAction="#addVideoAction"
                                                 styleClass="toolbar-button" text="Video"/>
@@ -276,8 +279,8 @@
                                                         <Label fx:id="videoLabelProps" text="nod"
                                                                GridPane.columnIndex="1" GridPane.rowIndex="4"/>
                                                         <Label text="Price:" GridPane.rowIndex="5"/>
-                                                        <Label fx:id="priceLabel" text="nod"
-                                                               GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                                                        <Label fx:id="priceLabel" text="nod" GridPane.columnIndex="1"
+                                                               GridPane.rowIndex="5"/>
                                                         <Label text="Simulation Report:" GridPane.rowIndex="6"/>
                                                         <Label fx:id="repLabelProps" text="nod" GridPane.columnIndex="1"
                                                                GridPane.rowIndex="6"/>

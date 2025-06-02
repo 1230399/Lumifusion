@@ -3,15 +3,15 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<BorderPane prefHeight="810.0" prefWidth="931.0" styleClass="root" stylesheets="@stylesheets/create-styles.css"
+<BorderPane prefHeight="684.0" prefWidth="931.0" styleClass="root" stylesheets="@stylesheets/create-styles.css"
             xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="graphical.CreateShowRequestGUI">
     <center>
-        <ScrollPane fitToHeight="true" fitToWidth="true" BorderPane.alignment="CENTER">
+        <ScrollPane fitToWidth="true" BorderPane.alignment="CENTER">
             <content>
-                <GridPane alignment="CENTER" hgap="10" prefWidth="600.0" vgap="10">
+                <GridPane alignment="TOP_CENTER" hgap="5.0" vgap="10.0">
                     <padding>
-                        <Insets bottom="20" left="20" right="20" top="20"/>
+                        <Insets bottom="20.0" left="25.0" right="25.0" top="12.0"/>
                     </padding>
                     <children>
                         <TextField fx:id="numberOfDronesLabel" promptText="Number of drones"
@@ -19,12 +19,8 @@
 
                         <Label fx:id="numberOfDronesLabelHelper" styleClass="info-icon" text="?"
                                GridPane.columnIndex="2" GridPane.rowIndex="0"/>
-                        <Label text="Number of drones:" textAlignment="RIGHT" wrapText="true" GridPane.columnIndex="0"
+                        <Label text="Number of Drones" textAlignment="RIGHT" wrapText="true" GridPane.columnIndex="0"
                                GridPane.rowIndex="0"/>
-
-
-                        <!-- Duração -->
-                        <Label text="Duration (min):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
                         <TextField fx:id="durationLabel" promptText="Duration" styleClass="text-field-custom"
                                    GridPane.columnIndex="1" GridPane.rowIndex="1"/>
 
@@ -32,10 +28,6 @@
                                GridPane.rowIndex="1"/>
                         <Label text="Duration (min):" textAlignment="RIGHT" wrapText="true" GridPane.columnIndex="0"
                                GridPane.rowIndex="1"/>
-
-
-                        <!-- Localização -->
-                        <Label text="Latitude:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
                         <TextField fx:id="latitudeLabel" promptText="Latitude" styleClass="text-field-custom"
                                    GridPane.columnIndex="1" GridPane.rowIndex="2"/>
 
@@ -43,9 +35,6 @@
                                GridPane.rowIndex="2"/>
                         <Label text="Latitude:" textAlignment="RIGHT" wrapText="true" GridPane.columnIndex="0"
                                GridPane.rowIndex="2"/>
-
-
-                        <Label text="Longitude:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
                         <TextField fx:id="longitudeLabel" promptText="Longitude" styleClass="text-field-custom"
                                    GridPane.columnIndex="1" GridPane.rowIndex="3"/>
 
@@ -53,10 +42,6 @@
                                GridPane.rowIndex="3"/>
                         <Label text="Longitude:" textAlignment="RIGHT" wrapText="true" GridPane.columnIndex="0"
                                GridPane.rowIndex="3"/>
-
-
-                        <!-- Cliente -->
-                        <Label text="Client:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
                         <ComboBox fx:id="comboCustomer" promptText="Select a client" styleClass="text-field-custom"
                                   GridPane.columnIndex="1" GridPane.rowIndex="4"/>
 
@@ -64,16 +49,9 @@
                                GridPane.rowIndex="4"/>
                         <Label text="Client:" textAlignment="RIGHT" wrapText="true" GridPane.columnIndex="0"
                                GridPane.rowIndex="4"/>
-
-
-                        <!-- Data e hora -->
-                        <Label text="Show date:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
                         <DatePicker fx:id="dateField" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
                         <Label text="Show date:" textAlignment="RIGHT" wrapText="true" GridPane.columnIndex="0"
                                GridPane.rowIndex="5"/>
-
-
-                        <Label text="Show time:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
                         <TextField fx:id="timeField" promptText="HH:mm" styleClass="text-field-custom"
                                    GridPane.columnIndex="1" GridPane.rowIndex="6"/>
                         <Label fx:id="showTimeLabelHelp" styleClass="info-icon" text="?" GridPane.columnIndex="2"
@@ -133,8 +111,8 @@
                         <Label fx:id="newFigureLabelHelper" styleClass="info-icon" text="?" GridPane.columnIndex="2"
                                GridPane.rowIndex="9"/>
 
-                        <Label text="Description Of New Figures:" wrapText="true" GridPane.columnIndex="0"
-                               GridPane.rowIndex="13"/>
+                        <Label text="Description Of New Figures:" textAlignment="RIGHT" wrapText="true"
+                               GridPane.columnIndex="0" GridPane.rowIndex="13"/>
                         <TextArea fx:id="newFigureDescriptionField" prefRowCount="3" promptText="Describe the figures"
                                   GridPane.columnIndex="1" GridPane.rowIndex="13"/>
 

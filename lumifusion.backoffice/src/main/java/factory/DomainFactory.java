@@ -422,10 +422,9 @@ public abstract class DomainFactory {
      * @param euro           the price in euros
      * @param latitude       the latitude coordinate of the show's location
      * @param longitude      the longitude coordinate of the show's location
-     * @param figures        the list of {@link Figure} objects to be used in the show
      * @return a fully constructed {@link ShowProposal} object, or {@code null} if an error occurred during creation
      */
-    public static ShowProposal createShowProposal(ShowRequest showRequest, int numberOfDrones, LocalDate date, LocalTime time, Document template1, int timex, double euro, double latitude, double longitude, List<Figure> figures) {
+    public static ShowProposal createShowProposal(ShowRequest showRequest, int numberOfDrones, LocalDate date, LocalTime time, Document template1, int timex, double euro, double latitude, double longitude) {
         try {
             NumberOfDrones numberOfDrone = new NumberOfDrones(numberOfDrones);
             Schedule schedule = new Schedule(date, time);
@@ -434,7 +433,7 @@ public abstract class DomainFactory {
             Price price = new Price(euro);
             Geolocation geolocation = new Geolocation(latitude, longitude);
 
-            return new ShowProposal(showRequest, numberOfDrone, schedule, duration, price, geolocation, template, figures);
+            return new ShowProposal(showRequest, numberOfDrone, schedule, duration, price, geolocation, template);
 
         } catch (Exception e) {
             NotificationService.error("Error creating show proposal: " + e.getMessage());
