@@ -1,11 +1,9 @@
 package graphical;
 
-import controller.CustomerController;
-import controller.ReportToPDF;
-import controller.ShowProposalController;
-import controller.ShowRequestController;
+import controller.*;
 import domain.users.Role;
 import domainDTO.CustomerDTO;
+import domainDTO.FigureDTO;
 import domainDTO.ShowProposalDTO;
 import domainDTO.ShowRequestDTO;
 import graphical.master.FileLocs;
@@ -24,6 +22,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.util.stream.Collectors;
 
 public class ShowsGUI implements Initializable {
 
@@ -87,6 +86,7 @@ public class ShowsGUI implements Initializable {
 
     private final ShowRequestController showRequestController = new ShowRequestController();
     private final CustomerController customerController = new CustomerController();
+    private final FigureCatalogueController figuresController = new FigureCatalogueController();
 
     private void loadShowRequests() {
         ShowRequestController showRequestController1 = new ShowRequestController();
@@ -163,9 +163,11 @@ public class ShowsGUI implements Initializable {
         numberOfDronesLabel.setText(String.valueOf(show.numberOfDrones));
         locationLabel.setText(show.getLocation());
 
-
-        List<String> figCodes = show.figures != null ? show.figures : List.of();
-        showFiguresListView.setItems(FXCollections.observableArrayList(figCodes));
+        List<FigureDTO> dtos = figuresController.getFiguresByCode(show.figures);
+        List<String> figureDescriptions = dtos.stream()
+                .map(dto -> dto.catalogCode + ": " + dto.description)
+                .collect(Collectors.toList());
+        showFiguresListView.setItems(FXCollections.observableArrayList(figureDescriptions));
     }
 
 
@@ -442,6 +444,8 @@ public class ShowsGUI implements Initializable {
         }
         edit.setDisable(true);
         createProposal.setDisable(true);
+        editProposal.setDisable(true);
+        addVideo.setDisable(true);
 
         showFiguresListView.setCellFactory(lv -> new ListCell<>() {
             @Override
@@ -469,11 +473,11 @@ public class ShowsGUI implements Initializable {
         tableShowsProps.getSelectionModel().selectedItemProperty().addListener((obs, old, sel) -> {
             if (sel != null) {
                 fillProposalDetailLabels(sel);
-                edit.setDisable(false);
-                createProposal.setDisable(false);
+                editProposal.setDisable(false);
+                addVideo.setDisable(false);
             } else {
-                edit.setDisable(true);
-                createProposal.setDisable(true);
+                editProposal.setDisable(true);
+                addVideo.setDisable(true);
             }
         });
 

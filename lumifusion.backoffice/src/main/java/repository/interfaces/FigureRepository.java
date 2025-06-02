@@ -19,6 +19,8 @@ public interface FigureRepository {
      */
     Optional<Figure> findByCatalogCode(String catalogCode);
 
+    Figure findByCode(String code);
+
     /**
      * Deletes a figure by its catalog code.
      *
@@ -55,4 +57,12 @@ public interface FigureRepository {
      * @return list of figures
      */
     List<Figure> getFiguresByCategory(Category category);
+
+    /**
+     * Finds multiple Figures by its ID.
+     *
+     * @param multipleIds the Figures IDs
+     * @return the Figure or null if not found
+     */
+    List<Figure> findByMultipleIds(List<Long> multipleIds);
 }

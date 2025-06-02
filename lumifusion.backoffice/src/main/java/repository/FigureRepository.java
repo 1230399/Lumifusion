@@ -9,6 +9,7 @@ import jakarta.persistence.TypedQuery;
 import repository.interfaces.Repository;
 import utils.NotificationService;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -64,6 +65,7 @@ public class FigureRepository implements Repository<Figure, Long>, repository.in
      * @param code the catalog code string
      * @return the Figure or null if not found
      */
+    @Override
     public Figure findByCode(String code) {
         try {
             // Query all figures and filter manually instead of using direct path
@@ -166,5 +168,20 @@ public class FigureRepository implements Repository<Figure, Long>, repository.in
                         "SELECT f FROM Figure f WHERE :category MEMBER OF f.category", Figure.class)
                 .setParameter("category", category)
                 .getResultList();
+    }
+
+    /**
+     * Finds multiple Figures by its ID.
+     *
+     * @param multipleIds the Figures IDs
+     * @return the Figure or null if not found
+     */
+    @Override
+    public List<Figure> findByMultipleIds(List<Long> multipleIds) {
+        List<Figure> figures = new ArrayList<>();
+        for (Long id : multipleIds) {
+            figures.add(findById(id));
+        }
+        return figures;
     }
 }

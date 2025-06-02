@@ -76,13 +76,13 @@ public class ShowProposalController {
                                       int duration,
                                       double price,
                                       double latitude,
-                                      double longitude) {
+                                      double longitude, List<Long> figuresIds) {
 
         ShowRequest showRequest = showRequestRepository.findById(showRequestId);
         Document template = showProposalTemplateController.findById(templatedto.id);
-        List<Figure> figures = showRequest != null ? showRequest.getFigures() : null;
+        List<Figure> figures = figureRepository.findByMultipleIds(figuresIds);
 
-        if (showRequest == null || template == null) {
+        if (showRequest == null || template == null || figures.isEmpty()) {
             return false;
         }
 
@@ -152,5 +152,23 @@ public class ShowProposalController {
      */
     public List<ShowProposalDTO> getClientShowsWaitingForAnswer(Long cID) {
         return ShowProposalMapper.toDTOList(showProposalRepository.findByCustomerIdAndWaitingForAnswer(cID));
+    }
+
+    public boolean addFigure(Long figureId, Long showProposalId) {
+        try {
+            Figure toAdd = figureRepository.findById(figureId);
+            ShowProposal proposal = showProposalRepository.findById(showProposalId);
+            proposal.addFigure(toAdd);
+            showProposalRepository.save(proposal);
+            actionHistoryService.logAction(
+                    "UPDATE",
+                    "SHOW PROPOSAL",
+                    "Show Proposal figure sequence (associated to " + proposal.getShowRequest().getShowRequestIdentifier() + ") updated."
+            );
+            return true;
+        } catch (Exception e) {
+            NotificationService.error("Error adding figure: " + e.getMessage());
+            return false;
+        }
     }
 }

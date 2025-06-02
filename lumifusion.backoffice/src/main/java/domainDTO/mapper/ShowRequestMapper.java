@@ -29,7 +29,7 @@ public abstract class ShowRequestMapper {
         Geolocation loc = sr.getLocation();
         List<String> figDes = sr.getFigures() != null
                 ? sr.getFigures().stream()
-                .map(f -> f.getCatalogCode().toString() + ": " + f.getDescription()) // ou `.getDescription().getText()`
+                .map(f -> f.getCatalogCode().toString()) // ou `.getDescription().getText()`
                 .collect(Collectors.toList())
                 : null;
 

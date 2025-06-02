@@ -108,10 +108,28 @@ public class ShowProposal {
         this.price = price;
         this.status = ProposalStatus.NOT_SIMULATED;
         this.figures = new ArrayList<>(figuresFromRequest);
-        ;
         this.droneModels = new ArrayList<>();
     }
 
+    public void addDroneModel(DroneModel model) {
+        if (model == null) throw new IllegalArgumentException("Drone model cannot be null.");
+        this.droneModels.add(model);
+    }
+
+    /**
+     * Adds a {@link Figure} to the list of figures.
+     * <p>
+     * This method enforces two validation rules:
+     * <ul>
+     *   <li>The provided figure must not be {@code null}.</li>
+     *   <li>The figure must not be equal to the last figure in the list,
+     *       preventing consecutive repetitions.</li>
+     * </ul>
+     *
+     * @param figure the {@code Figure} to add
+     * @throws IllegalArgumentException if the figure is {@code null} or if it is equal
+     *                                  to the last figure in the list
+     */
     public void addFigure(Figure figure) {
         if (figure == null) throw new IllegalArgumentException("Figure cannot be null.");
         if (!figures.isEmpty() && figures.get(figures.size() - 1).equals(figure)) {
@@ -120,9 +138,8 @@ public class ShowProposal {
         figures.add(figure);
     }
 
-    public void addDroneModel(DroneModel model) {
-        if (model == null) throw new IllegalArgumentException("Drone model cannot be null.");
-        this.droneModels.add(model);
+    public void updateVideoUrl(String videoUrl) {
+        this.video = new Video(videoUrl);
     }
 
     public void assignVideo(Video video) {
@@ -179,10 +196,6 @@ public class ShowProposal {
 
     public Video getVideo() {
         return video;
-    }
-
-    public void updateVideoUrl(String videoUrl) {
-        this.video = new Video(videoUrl);
     }
 
     public SimulationReport getSimulationReport() {
