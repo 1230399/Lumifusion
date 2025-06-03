@@ -9,9 +9,11 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import utils.NotificationService;
 
+import java.io.File;
 import java.util.List;
 
 public class AddFigureGUI {
@@ -23,10 +25,10 @@ public class AddFigureGUI {
     private ComboBox<FigureType> typeComboBox;
 
     @FXML
-    private TextField dslCodeLabel;
+    private TextField durationLabel;
 
     @FXML
-    private TextField durationLabel;
+    private TextField pathField;
 
     @FXML
     private TextField versionField;
@@ -41,8 +43,6 @@ public class AddFigureGUI {
     @FXML
     private Label versionLabel;
     @FXML
-    private Label styleLabel;
-    @FXML
     private Label typeLabel;
     @FXML
     private Label categoryLabel;
@@ -54,6 +54,8 @@ public class AddFigureGUI {
     private Label dslCodeLabelHelper;
     @FXML
     private Label durationLabelHelper;
+
+    private String txtFileSelected;
 
 
     private final FigureCategoryController categoryController = new FigureCategoryController();
@@ -91,7 +93,6 @@ public class AddFigureGUI {
         installTooltip(descriptionLabelHelp, descriptionLabel, new Tooltip("Insert the description of the figure"));
         installTooltip(categoryLabel, categoriesListView, new Tooltip("Select the category of the figure\nYou can select multiple categories by pressing Ctrl + clicking"));
         installTooltip(dslVersionLabelHelper, dslVersionLabel, new Tooltip("Insert the DSL version of the figure"));
-        installTooltip(dslCodeLabelHelper, dslCodeLabel, new Tooltip("Insert the DSL code of the figure"));
         installTooltip(durationLabelHelper, durationLabel, new Tooltip("Insert the duration of the figure in seconds (i.e. 10, 20, 30, etc.) \nThe duration cannot exceed 24 hours (86400 seconds)"));
     }
 
@@ -111,8 +112,27 @@ public class AddFigureGUI {
         closeWindow();
     }
 
+    @FXML
+    void handleOpenAction(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Select TXT description DSL file");
+
+        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("DSL Files (*.txt)", "*.txt");
+        fileChooser.getExtensionFilters().add(extFilter);
+
+        File selectedFile = fileChooser.showOpenDialog(new Stage());
+
+        if (selectedFile != null) {
+            String filePath = selectedFile.getAbsolutePath();
+            this.txtFileSelected = filePath;
+            pathField.setText(filePath);
+        } else {
+            NotificationService.warning("No file selected.");
+        }
+    }
+
     private void closeWindow() {
-        ((Stage) dslCodeLabel.getScene().getWindow()).close();
+        ((Stage) dslVersionLabel.getScene().getWindow()).close();
     }
 
     @FXML
@@ -120,7 +140,7 @@ public class AddFigureGUI {
         try {
             // Recupera os valores da interface
             String strDslVersion = dslVersionLabel.getText();
-            String strDslCode = dslCodeLabel.getText();
+            String strDslCode = txtFileSelected;
             String strVersion = versionField.getText();
             String strDescription = descriptionLabel.getText();
             FigureType figureType = typeComboBox.getValue();

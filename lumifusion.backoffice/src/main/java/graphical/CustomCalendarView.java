@@ -58,7 +58,7 @@ public class CustomCalendarView extends VBox {
         }
 
         // Adiciona os dias da semana
-        String[] dayNames = {"Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"};
+        String[] dayNames = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
         for (int i = 0; i < 7; i++) {
             Label dayNameLabel = new Label(dayNames[i]);
             dayNameLabel.setFont(Font.font("System", FontWeight.BOLD, 14));

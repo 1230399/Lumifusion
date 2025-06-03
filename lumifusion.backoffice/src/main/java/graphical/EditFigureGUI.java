@@ -10,9 +10,11 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import utils.NotificationService;
 
+import java.io.File;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -20,12 +22,26 @@ public class EditFigureGUI {
 
     @FXML
     private TextField dslVersionLabel;
+    @FXML
+    private Label typeHelpLabel;
+    @FXML
+    private Label descriptionLabelHelp;
+    @FXML
+    private Label catehelp;
+    @FXML
+    private Label codehelp;
+    @FXML
+    private Label versionhelp;
+    @FXML
+    private Label durationhelp;
+
+
+
+    @FXML
+    private TextField pathField;
 
     @FXML
     private ComboBox<FigureType> typeComboBox;
-
-    @FXML
-    private TextField dslCodeLabel;
 
     @FXML
     private TextField durationLabel;
@@ -43,9 +59,11 @@ public class EditFigureGUI {
     private FigureCatalogueController catalogueController = new FigureCatalogueController();
 
     private static FigureDTO figure = null;
+    private String txtFileSelected;
 
     @FXML
     private void initialize() {
+        setupTooltips();
         // Populate ComboBoxes with enums
         typeComboBox.setItems(FXCollections.observableArrayList(FigureType.values()));
 
@@ -75,7 +93,7 @@ public class EditFigureGUI {
 
     private void populateFields() {
         dslVersionLabel.setText(figure.dslVersion);
-        dslCodeLabel.setText(figure.dslCode);
+        pathField.setText(figure.dslCode != null ? "Selected file not available" : "Null");
         versionField.setText(figure.version);
         descriptionLabel.setText(figure.description);
         typeComboBox.setValue(FigureType.valueOf(figure.type));
@@ -101,7 +119,45 @@ public class EditFigureGUI {
     }
 
     private void closeWindow() {
-        ((Stage) dslCodeLabel.getScene().getWindow()).close();
+        ((Stage) descriptionLabel.getScene().getWindow()).close();
+    }
+
+    private void setupTooltips() {
+        installTooltip(versionhelp, versionField, new Tooltip("Insert the version of the figure"));
+        installTooltip(typeHelpLabel, typeComboBox, new Tooltip("Select the figure type from the available options"));
+        installTooltip(versionhelp, descriptionLabel, new Tooltip("Insert the description of the figure"));
+        installTooltip(catehelp, categoriesListView, new Tooltip("Select the category of the figure\nYou can select multiple categories by pressing Ctrl + clicking"));
+        installTooltip(versionhelp, dslVersionLabel, new Tooltip("Insert the DSL version of the figure"));
+        installTooltip(durationhelp, durationLabel, new Tooltip("Insert the duration of the figure in seconds (i.e. 10, 20, 30, etc.) \nThe duration cannot exceed 24 hours (86400 seconds)"));
+    }
+
+    private void installTooltip(Label label, Control fallback, Tooltip tooltip) {
+        tooltip.setStyle("-fx-font-size: 12px;");
+        tooltip.setShowDelay(javafx.util.Duration.millis(300));
+        if (label != null) {
+            Tooltip.install(label, tooltip);
+        } else {
+            Tooltip.install(fallback, tooltip);
+        }
+    }
+
+    @FXML
+    private void handleOpenAction(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Select TXT description DSL file");
+
+        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("DSL Files (*.txt)", "*.txt");
+        fileChooser.getExtensionFilters().add(extFilter);
+
+        File selectedFile = fileChooser.showOpenDialog(new Stage());
+
+        if (selectedFile != null) {
+            String filePath = selectedFile.getAbsolutePath();
+            this.txtFileSelected = filePath;
+            pathField.setText(filePath);
+        } else {
+            NotificationService.warning("No file selected.");
+        }
     }
 
     @FXML
@@ -113,7 +169,7 @@ public class EditFigureGUI {
             String strType = typeComboBox.getValue().name();
             String strDescription = descriptionLabel.getText();
             String strDuration = durationLabel.getText();
-            String strDslCode = dslCodeLabel.getText();
+            String strDslCode = txtFileSelected;
             String strDslVersion = dslVersionLabel.getText();
 
             // Collect selected categories
