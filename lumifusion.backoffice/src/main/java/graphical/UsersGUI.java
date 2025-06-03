@@ -303,14 +303,11 @@ public class UsersGUI implements Initializable {
 
     @FXML
     void calendarAction(ActionEvent event) {
-        /*
         try {
             GlobalGUIController.changeScene(FileLocs.CALENDAR);
         } catch (IOException e) {
             NotificationService.error(e.getMessage());
         }
-
-         */
     }
 
     @FXML

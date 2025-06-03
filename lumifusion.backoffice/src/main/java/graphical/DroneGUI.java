@@ -333,7 +333,11 @@ public class DroneGUI {
 
     @FXML
     void calendarAction(ActionEvent event) {
-        // Implement calendar screen navigation when available
+        try {
+            GlobalGUIController.changeScene(FileLocs.CALENDAR);
+        } catch (IOException e) {
+            NotificationService.error(e.getMessage());
+        }
     }
 
     @FXML

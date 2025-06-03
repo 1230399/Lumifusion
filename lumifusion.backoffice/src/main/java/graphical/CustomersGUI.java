@@ -236,13 +236,11 @@ public class CustomersGUI {
 
     @FXML
     void calendarAction(ActionEvent event) {
-        /*
         try {
-            GlobalGUIController.changeScene(FileLocs.CUSTOMERS);
+            GlobalGUIController.changeScene(FileLocs.CALENDAR);
         } catch (IOException e) {
             NotificationService.error(e.getMessage());
         }
-         */
     }
 
     @FXML

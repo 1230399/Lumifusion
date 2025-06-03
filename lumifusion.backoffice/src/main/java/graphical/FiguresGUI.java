@@ -183,8 +183,7 @@ public class FiguresGUI implements Initializable {
 
     @FXML
     void simulateAction(ActionEvent event) {
-        //AINDA NAO FEITO
-        ReportToPDF.generateReport("simulate-figure-" + System.currentTimeMillis() + ".pdf");
+        //VALIDAR SINTAXE DA FIGURA COM PLUGIN
     }
 
     @FXML
@@ -331,14 +330,11 @@ public class FiguresGUI implements Initializable {
 
     @FXML
     void calendarAction(ActionEvent event) {
-        /*
         try {
             GlobalGUIController.changeScene(FileLocs.CALENDAR);
         } catch (IOException e) {
             NotificationService.error(e.getMessage());
         }
-
-         */
     }
 
     @FXML

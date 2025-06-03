@@ -5,13 +5,16 @@ import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 
 import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
 
-public class MainMenuGUI {
+public class MainMenuGUI implements Initializable {
     @FXML
     private Button droneBtn;
 
@@ -91,13 +94,11 @@ public class MainMenuGUI {
 
     @FXML
     void calendarAction(ActionEvent event) {
-        /*
         try {
-            GlobalGUIController.changeScene(FileLocs.CUSTOMERS);
+            GlobalGUIController.changeScene(FileLocs.CALENDAR);
         } catch (IOException e) {
             NotificationService.error(e.getMessage());
         }
-         */
     }
 
     @FXML
@@ -109,7 +110,8 @@ public class MainMenuGUI {
         }
     }
 
-    public void initialize() {
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
         try {
             disableByRole();
         } catch (UnauthorizedException e) {

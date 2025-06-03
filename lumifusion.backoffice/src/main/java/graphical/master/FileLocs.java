@@ -3,6 +3,7 @@ package graphical.master;
 public enum FileLocs {
     LOGIN("/GUI/login-view.fxml", 373, 472),
     MAIN("/GUI/main-menu-view.fxml", 1202, 727),
+    CALENDAR("/GUI/main-calendar-view.fxml", 1202, 727),
     AUTH("/GUI/authenticate-operation-view.fxml", 515, 307),
     CUSTOMERS("/GUI/main-costumers-view.fxml", 1202, 727),
     DRONES("/GUI/main-drone-view.fxml", 1202, 727),
@@ -26,7 +27,8 @@ public enum FileLocs {
     ADD_SHOW_PROPOSAL("/GUI/addShowProposal-view.fxml", 639, 711),
     ADD_VIDEO_PROPOSAL("/GUI/addVideoProposal-view.fxml", 455, 189),
     ADD_DRONE_LANGUAGE("/GUI/addLanguage-view.fxml", 503, 281),
-    ADD_FIGURE_PROPOSAL("/GUI/addFigureProposal-view.fxml", 455, 189);
+    ADD_FIGURE_PROPOSAL("/GUI/addFigureProposal-view.fxml", 455, 189),
+    ADD_MODEL_PROPOSAL("/GUI/addDroneModelProposal-view.fxml", 500, 452);
 
     private final String path;
     private final int i1;
