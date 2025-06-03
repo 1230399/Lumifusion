@@ -109,7 +109,7 @@ public class FiguresGUI implements Initializable {
 
     @FXML
     private Button disableCategory;
-    
+
     @FXML
     private Button simulatebtn;
 

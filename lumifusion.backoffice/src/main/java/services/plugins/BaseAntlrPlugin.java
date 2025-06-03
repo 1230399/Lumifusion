@@ -1,4 +1,4 @@
-package services.plugin;
+package services.plugins;
 
 import org.antlr.v4.Tool;
 import org.antlr.v4.runtime.*;
@@ -34,7 +34,7 @@ public abstract class BaseAntlrPlugin {
      * Construtor base que inicializa a gramática ANTLR.
      *
      * @param grammarFilePath caminho para o arquivo de gramática (.g4)
-     * @param tempDirPrefix prefixo para o diretório temporário
+     * @param tempDirPrefix   prefixo para o diretório temporário
      * @throws Exception se a geração, compilação ou carregamento falhar
      */
     protected BaseAntlrPlugin(String grammarFilePath, String tempDirPrefix) throws Exception {

@@ -10,7 +10,6 @@ import domain.users.Role;
 import domainDTO.CategoryDTO;
 import domainDTO.CustomerDTO;
 import domainDTO.mapper.CategoryMapper;
-import factory.PluginFactory;
 import repository.CustomerRepository;
 import repository.FigureCategoryRepository;
 import repository.FigureRepository;

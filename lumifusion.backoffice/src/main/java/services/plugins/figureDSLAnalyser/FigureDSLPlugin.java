@@ -1,4 +1,4 @@
-package services.plugin.figureDSLAnalyser;
+package services.plugins.figureDSLAnalyser;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
@@ -26,11 +26,11 @@ public interface FigureDSLPlugin {
     boolean analyze(String figureDSLCode);
 
     /**
-         * Retrieves a list of all drones defined in the given Figure DSL code.
-         *
-         * @param figureDslCode the DSL code containing drone definitions
-         * @return a list of drone identifiers or names from the DSL code
-         */
+     * Retrieves a list of all drones defined in the given Figure DSL code.
+     *
+     * @param figureDslCode the DSL code containing drone definitions
+     * @return a list of drone identifiers or names from the DSL code
+     */
     List<String> getAllDrones(String figureDslCode) throws InvocationTargetException, IllegalAccessException, NoSuchMethodException;
 
     String getVersionNumber(String figureDslCode) throws InvocationTargetException, NoSuchMethodException, IllegalAccessException;

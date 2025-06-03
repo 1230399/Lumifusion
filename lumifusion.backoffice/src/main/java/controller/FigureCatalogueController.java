@@ -12,7 +12,7 @@ import factory.PluginFactory;
 import repository.FigureCategoryRepository;
 import repository.FigureRepository;
 import services.auditLog.ActionHistoryService;
-import services.plugin.figureDSLAnalyser.FigureDSLPlugin;
+import services.plugins.figureDSLAnalyser.FigureDSLPlugin;
 import utils.FileReader;
 import utils.NotificationService;
 
@@ -202,7 +202,6 @@ public class FigureCatalogueController {
                 }
             }
 
-
             if (strDslCodeFile != null) {
 
                 FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin();
@@ -244,7 +243,6 @@ public class FigureCatalogueController {
         Category a = figureCategoryRepository.findById(id);
         return FigureMapper.toDTOList(figureRepository.getFiguresByCategory(a));
     }
-
 
     public boolean analyzeFigureDescription(String figureCode) {
         try {

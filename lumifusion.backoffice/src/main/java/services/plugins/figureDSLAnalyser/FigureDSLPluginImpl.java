@@ -1,13 +1,12 @@
-package services.plugin.figureDSLAnalyser;
+package services.plugins.figureDSLAnalyser;
 
 import org.antlr.v4.runtime.tree.ParseTree;
-import services.plugin.BaseAntlrPlugin;
+import services.plugins.BaseAntlrPlugin;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
-
 
 public class FigureDSLPluginImpl extends BaseAntlrPlugin implements FigureDSLPlugin {
 
@@ -31,12 +30,10 @@ public class FigureDSLPluginImpl extends BaseAntlrPlugin implements FigureDSLPlu
     public List<String> getAllDrones(String figureDslCode) throws InvocationTargetException, IllegalAccessException, NoSuchMethodException {
         List<String> droneTypes = new ArrayList<>();
 
-
         ParseTree tree = analyzeAndGetTree(figureDslCode);
         if (tree != null) {
             findDroneTypeDeclarations(tree, droneTypes);
         }
-
 
         return droneTypes;
     }
@@ -49,7 +46,6 @@ public class FigureDSLPluginImpl extends BaseAntlrPlugin implements FigureDSLPlu
         }
         return null;
     }
-
 
     private void findDroneTypeDeclarations(ParseTree tree, List<String> droneTypes) throws InvocationTargetException, IllegalAccessException, NoSuchMethodException {
         if (tree.getClass().getSimpleName().equals("DroneTypeDeclarationContext")) {

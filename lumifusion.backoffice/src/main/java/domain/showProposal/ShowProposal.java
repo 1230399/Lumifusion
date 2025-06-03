@@ -27,7 +27,7 @@ public class ShowProposal {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne(optional = false)
+    @ManyToOne(optional = false)
     private ShowRequest showRequest;
 
     @ManyToOne(optional = false)
@@ -53,15 +53,9 @@ public class ShowProposal {
     private ProposalStatus status;
 
     @ManyToMany
-    @JoinTable(name = "showproposal_figures",
-            joinColumns = @JoinColumn(name = "showproposal_id"),
-            inverseJoinColumns = @JoinColumn(name = "figure_id"))
     private List<Figure> figures;
 
     @ManyToMany
-    @JoinTable(name = "showproposal_dronemodels",
-            joinColumns = @JoinColumn(name = "showproposal_id"),
-            inverseJoinColumns = @JoinColumn(name = "dronemodel_id"))
     private List<DroneModel> droneModels;
 
     @Embedded
@@ -72,7 +66,6 @@ public class ShowProposal {
 
     // Referência ao template escolhido
     @ManyToOne(optional = false)
-    @JoinColumn(name = "template_id")
     private Document template;
 
     @Column

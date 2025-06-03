@@ -2,9 +2,10 @@ package factory;
 
 import controller.FigureCatalogueController;
 import domain.droneLanguage.DroneLanguage;
-import services.plugin.droneLanguageValidator.DroneLanguagePlugin;
-import services.plugin.droneLanguageValidator.Plugin;
-import services.plugin.figureDSLAnalyser.FigureDSLPluginImpl;
+import services.plugins.droneLanguageValidator.DroneLanguagePlugin;
+import services.plugins.droneLanguageValidator.DroneLanguagePluginImpl;
+import services.plugins.figureDSLAnalyser.FigureDSLPlugin;
+import services.plugins.figureDSLAnalyser.FigureDSLPluginImpl;
 import utils.NotificationService;
 
 import java.io.FileWriter;
@@ -39,11 +40,10 @@ public class PluginFactory {
             writer.write(grammarContent);
         }
 
-        return new Plugin(g4Path.toString());
+        return new DroneLanguagePluginImpl(g4Path.toString());
     }
 
-
-    public static FigureDSLPluginImpl loadFigureDSLPlugin() throws Exception {
+    public static FigureDSLPlugin loadFigureDSLPlugin() throws Exception {
         try {
             String g4 = "lumifusion.dsl/figure/DSL.g4";
 

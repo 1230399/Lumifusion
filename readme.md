@@ -118,3 +118,11 @@ To generate plantuml diagrams for documentation execute the script:
     ./generate-plantuml-diagrams.sh
 ```
 
+
+
+
+
+---
+<p align="center" style="margin:0; padding:0;">
+  <img src="docs/other/despicable-me-gru.gif" alt="Almost Done ehehe" style="display:block; width:100vw; max-width:100%; margin:0; padding:0;"/>
+</p>

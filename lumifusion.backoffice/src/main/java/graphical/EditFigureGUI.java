@@ -34,7 +34,6 @@ public class EditFigureGUI {
     private Label durationhelp;
 
 
-
     @FXML
     private TextField pathField;
 
