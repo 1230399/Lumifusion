@@ -121,7 +121,7 @@
                                 </ToolBar>
                                 <HBox VBox.vgrow="ALWAYS">
                                     <children>
-                                        <TableView fx:id="tableShows" prefHeight="616.0" prefWidth="616.0">
+                                        <TableView fx:id="tableShows" prefWidth="616.0">
                                             <columns>
                                                 <TableColumn fx:id="idShowColumn" editable="false" minWidth="-Infinity"
                                                              prefWidth="134.0" resizable="false" text="ID"/>
@@ -129,7 +129,7 @@
                                                              minWidth="-Infinity" prefWidth="173.0" resizable="false"
                                                              text="Schedule"/>
                                                 <TableColumn fx:id="customerShowColumn" editable="false"
-                                                             minWidth="-Infinity" prefWidth="295.0" resizable="false"
+                                                             minWidth="-Infinity" prefWidth="291.0" resizable="false"
                                                              text="Customer"/>
                                             </columns>
                                         </TableView>
@@ -234,7 +234,7 @@
                                                              minWidth="-Infinity" prefWidth="173.0" resizable="false"
                                                              text="Status"/>
                                                 <TableColumn fx:id="customerShowPropsColumn" editable="false"
-                                                             minWidth="-Infinity" prefWidth="295.0" resizable="false"
+                                                             minWidth="-Infinity" prefWidth="291.0" resizable="false"
                                                              text="Customer"/>
                                             </columns>
                                         </TableView>

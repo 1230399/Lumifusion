@@ -17,6 +17,7 @@ import domain.showProposal.ShowProposal;
 import domain.showRequest.*;
 import domain.users.User;
 import domain.valueObjects.*;
+import utils.MecanograficCodeGenerator;
 import utils.NotificationService;
 
 import java.time.LocalDate;
@@ -396,7 +397,8 @@ public abstract class DomainFactory {
 
             Description newDescriptionObj = newFigureDescription != null && !newFigureDescription.isBlank() ? new Description(newFigureDescription) : null;
 
-            ShowRequestIdentifier i = ShowRequestIdentifier.generateCustomIdentifier(order, schedule.getYear());
+            ShowRequestIdentifier i = new ShowRequestIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(order, LocalDate.now().getYear(), "SR"));
+            //ShowRequestIdentifier i = ShowRequestIdentifier.generateCustomIdentifier(order, schedule.getYear());
 
             return new ShowRequest(
                     i, customer, numberOfDrone, durationObj, scheduleObj, geolocationObj, figures,

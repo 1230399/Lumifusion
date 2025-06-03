@@ -203,12 +203,13 @@
                                         <Insets bottom="10.0" left="10.0" right="10.0"/>
                                     </VBox.margin>
                                 </HBox>
-                                <TableView fx:id="categoryTable">
+                                <TableView fx:id="categoryTable" VBox.vgrow="ALWAYS">
                                     <columns>
-                                        <TableColumn fx:id="statusCategoryColumn" editable="false" prefWidth="75.0"
+                                        <TableColumn fx:id="statusCategoryColumn" editable="false"
+                                                     maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="75.0"
                                                      text="Status"/>
-                                        <TableColumn fx:id="categoryDesignationColumn" prefWidth="277.0"
-                                                     text="Designation"/>
+                                        <TableColumn fx:id="categoryDesignationColumn" maxWidth="1.7976931348623157E308"
+                                                     minWidth="-1.0" prefWidth="275.0" text="Designation"/>
                                     </columns>
                                 </TableView>
                             </children>

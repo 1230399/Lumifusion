@@ -12,7 +12,7 @@ import java.util.logging.Logger;
 /**
  * Utility service for displaying notifications and logging messages.
  */
-public class NotificationService {
+public abstract class NotificationService {
     private static final Logger LOGGER = Logger.getLogger(NotificationService.class.getName());
     private static boolean testMode = false; // Flag para modo de teste
 

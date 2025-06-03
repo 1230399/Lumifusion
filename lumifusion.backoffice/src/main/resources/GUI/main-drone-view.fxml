@@ -138,7 +138,7 @@
                                                              maxWidth="1.7976931348623157E308" minWidth="-Infinity"
                                                              prefWidth="200.0" resizable="false" text="Serial Number"/>
                                                 <TableColumn fx:id="droneModelColumn" maxWidth="1.7976931348623157E308"
-                                                             minWidth="-Infinity" prefWidth="300.0" resizable="false"
+                                                             minWidth="-Infinity" prefWidth="258.0" resizable="false"
                                                              text="Model"/>
                                                 <TableColumn fx:id="droneStatusColumn" maxWidth="1.7976931348623157E308"
                                                              minWidth="-Infinity" prefWidth="150.0" resizable="false"
@@ -147,7 +147,7 @@
                                                              maxWidth="1.7976931348623157E308" minWidth="-Infinity"
                                                              prefWidth="350.0" resizable="false" text="Removal Reason"/>
                                                 <TableColumn fx:id="removalDateColumn" maxWidth="1.7976931348623157E308"
-                                                             minWidth="-Infinity" prefWidth="199.0" resizable="false"
+                                                             minWidth="-Infinity" prefWidth="208.0" resizable="false"
                                                              text="Removal Date"/>
                                             </columns>
                                         </TableView>
@@ -183,7 +183,7 @@
                                                              prefWidth="400.0" resizable="false" text="Model Name"/>
                                                 <TableColumn fx:id="modelDescriptionColumn" editable="false"
                                                              maxWidth="1.7976931348623157E308" minWidth="-Infinity"
-                                                             prefWidth="545.0" resizable="false" text="Description"/>
+                                                             prefWidth="519.0" resizable="false" text="Description"/>
                                                 <TableColumn fx:id="modelTypeColumn" editable="false"
                                                              maxWidth="1.7976931348623157E308" minWidth="-Infinity"
                                                              prefWidth="248.0" resizable="false" text="Drone Type"/>

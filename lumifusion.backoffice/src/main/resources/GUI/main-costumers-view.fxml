@@ -125,7 +125,7 @@
                                 <TableColumn fx:id="typeColumn" editable="false" maxWidth="1.7976931348623157E308"
                                              minWidth="-Infinity" prefWidth="110.0" resizable="false" text="Type"/>
                                 <TableColumn fx:id="vatColumn" editable="false" maxWidth="1.7976931348623157E308"
-                                             minWidth="-Infinity" prefWidth="177.0" resizable="false"
+                                             minWidth="-Infinity" prefWidth="172.0" resizable="false"
                                              text="VAT Number"/>
                                 <TableColumn fx:id="addressColumn" editable="false" maxWidth="1.7976931348623157E308"
                                              minWidth="-Infinity" prefWidth="356.0" resizable="false" text="Address"/>
@@ -167,7 +167,7 @@
                                 <TableColumn fx:id="statusColumnReps" maxWidth="1.7976931348623157E308"
                                              minWidth="-Infinity" prefWidth="67.0" resizable="false" text="Status"/>
                                 <TableColumn fx:id="nameColumnReps" maxWidth="1.7976931348623157E308"
-                                             minWidth="-Infinity" prefWidth="445.0" resizable="false" text="Name"/>
+                                             minWidth="-Infinity" prefWidth="440.0" resizable="false" text="Name"/>
                                 <TableColumn fx:id="positionColumnReps" maxWidth="1.7976931348623157E308"
                                              minWidth="-Infinity" prefWidth="170.0" resizable="false" text="Position"/>
                                 <TableColumn fx:id="phoneColumnReps" maxWidth="1.7976931348623157E308"

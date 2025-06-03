@@ -14,6 +14,7 @@ import repository.FigureRepository;
 import services.auditLog.ActionHistoryService;
 import services.plugins.figureDSLAnalyser.FigureDSLPlugin;
 import utils.FileReader;
+import utils.MecanograficCodeGenerator;
 import utils.NotificationService;
 
 import java.util.ArrayList;
@@ -54,8 +55,9 @@ public class FigureCatalogueController {
                 listCategory1.add(figureCategoryRepository.findById(categoryDTO.internID));
             }
 
-            long figureCount = figureRepository.findAll().size();
-            String strCatalogCode = String.format("FG-%08d", figureCount + 1);
+            int figureCount = figureRepository.findAll().size() + 1;
+            String strCatalogCode = MecanograficCodeGenerator.generateUpcomingMecanograficCode(figureCount, "FG");
+            //String strCatalogCode = String.format("FG-%08d", figureCount + 1);
             String fullFile = FileReader.readCompleteFile(strDslCode);
             FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin();
 

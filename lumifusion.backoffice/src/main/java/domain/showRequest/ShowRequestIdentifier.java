@@ -28,7 +28,7 @@ public class ShowRequestIdentifier {
      *
      * @param id the identifier string
      */
-    private ShowRequestIdentifier(String id) {
+    public ShowRequestIdentifier(String id) {
         this.id = id;
     }
 
