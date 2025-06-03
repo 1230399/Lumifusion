@@ -22,7 +22,7 @@ class FileReaderTest {
     void readGrammar() {
         String grammarN = null;
         try {
-            grammarN = FileReader.readG4File("../testPluginGrammarFiles/DroneJS.g4");
+            grammarN = FileReader.readCompleteFile("../testPluginGrammarFiles/DroneJS.g4");
         } catch (Exception e) {
             e.printStackTrace();
         }

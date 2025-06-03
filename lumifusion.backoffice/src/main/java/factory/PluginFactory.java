@@ -1,15 +1,21 @@
 package factory;
 
+import controller.FigureCatalogueController;
 import domain.droneLanguage.DroneLanguage;
-import services.droneLanguageValidator.DroneLanguagePlugin;
-import services.droneLanguageValidator.Plugin;
+import services.plugin.droneLanguageValidator.DroneLanguagePlugin;
+import services.plugin.droneLanguageValidator.Plugin;
+import services.plugin.figureDSLAnalyser.FigureDSLPluginImpl;
+import utils.NotificationService;
 
 import java.io.FileWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-public class DroneLanguagePluginFactory {
+public class PluginFactory {
+    private static FigureCatalogueController controller = new FigureCatalogueController();
+
+
     /**
      * Loads a DroneLanguagePlugin from a given .g4 grammar file path.
      * The grammar file is copied to a dedicated project folder to avoid dependency on the original file.
@@ -18,7 +24,7 @@ public class DroneLanguagePluginFactory {
      * @return an instance of DroneLanguagePlugin
      * @throws Exception if copying or plugin loading fails
      */
-    public static DroneLanguagePlugin loadPlugin(DroneLanguage language) throws Exception {
+    public static DroneLanguagePlugin loadDroneLanguagePlugin(DroneLanguage language) throws Exception {
         Path testDir = Paths.get("testPluginGrammarFiles");
         if (!Files.exists(testDir)) {
             Files.createDirectories(testDir);
@@ -35,4 +41,18 @@ public class DroneLanguagePluginFactory {
 
         return new Plugin(g4Path.toString());
     }
+
+
+    public static FigureDSLPluginImpl loadFigureDSLPlugin() throws Exception {
+        try {
+            String g4 = "lumifusion.dsl/figure/DSL.g4";
+
+            return new FigureDSLPluginImpl(g4);
+        } catch (Exception e) {
+            NotificationService.error("Error loading figure DSL plugin: " + e.getMessage());
+            return null;
+        }
+    }
+
+
 }

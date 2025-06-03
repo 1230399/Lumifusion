@@ -108,7 +108,7 @@
                         </TextField>
                         <Button fx:id="search" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false"
                                 onAction="#searchBarAction" styleClass="toolbar-button" text="Search"/>
-                        <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false"
+                        <Button fx:id="simulatebtn" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false"
                                 onAction="#simulateAction" styleClass="toolbar-button" text="Validate"/>
                     </items>
                 </ToolBar>

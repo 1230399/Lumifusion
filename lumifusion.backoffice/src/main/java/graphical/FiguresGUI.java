@@ -2,7 +2,6 @@ package graphical;
 
 import controller.FigureCatalogueController;
 import controller.FigureCategoryController;
-import controller.ReportToPDF;
 import domain.users.Role;
 import domainDTO.CategoryDTO;
 import domainDTO.FigureDTO;
@@ -110,6 +109,9 @@ public class FiguresGUI implements Initializable {
 
     @FXML
     private Button disableCategory;
+    
+    @FXML
+    private Button simulatebtn;
 
 
     @FXML
@@ -403,6 +405,7 @@ public class FiguresGUI implements Initializable {
             setupCategoryTable();
             editFigure.setDisable(true);
             removeFigure.setDisable(true);
+            simulatebtn.setDisable(true);
 
             // Configurar colunas da tabela
             codeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().catalogCode.toString()));
@@ -425,10 +428,14 @@ public class FiguresGUI implements Initializable {
                     updateDurationLabel(newSelection);
                     editFigure.setDisable(false);
                     removeFigure.setDisable(false);
+                    simulatebtn.setDisable(false);
+
                 } else {
                     clearDurationLabel();
                     editFigure.setDisable(true);
                     removeFigure.setDisable(true);
+                    simulatebtn.setDisable(true);
+
                 }
             });
 

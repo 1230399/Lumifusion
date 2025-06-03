@@ -16,7 +16,7 @@ public abstract class FileReader {
      * @return the textual content of the specified file
      * @throws IOException if an I/O error occurs reading from the file or a malformed path is provided
      */
-    public static String readG4File(String filePath) throws IOException {
+    public static String readCompleteFile(String filePath) throws IOException {
         return Files.readString(Paths.get(filePath));
     }
 

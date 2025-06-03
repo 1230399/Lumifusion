@@ -10,6 +10,7 @@ import domain.users.Role;
 import domainDTO.CategoryDTO;
 import domainDTO.CustomerDTO;
 import domainDTO.mapper.CategoryMapper;
+import factory.PluginFactory;
 import repository.CustomerRepository;
 import repository.FigureCategoryRepository;
 import repository.FigureRepository;
@@ -30,6 +31,7 @@ public abstract class BootstrapData {
     private static ShowProposalTemplateController showProposalTemplateController = new ShowProposalTemplateController();
 
     public static void initialize() {
+        addTemplates();
         addCostumsAdnReps();
         addUsers();
         addDroneLanguage();
@@ -39,7 +41,6 @@ public abstract class BootstrapData {
         addCategories();
         addFigures();
         addShowRequests();
-        addTemplates();
     }
 
     private static void addCategories() {
@@ -61,7 +62,7 @@ public abstract class BootstrapData {
         figureCategoryController.addFigureCategory("Documentary");
     }
 
-    private static void addTemplates() {
+    public static void addTemplates() {
         showProposalTemplateController.loadTemplatesFromFiles("lumifusion.proposal/sample_DSL_ShowProposal1.txt", "Proposal 1", "First Sample recived from the DSL", "PT");
         showProposalTemplateController.loadTemplatesFromFiles("lumifusion.proposal/sample_DSL_ShowProposal2.txt", "Proposal 2", "Second Sample recived from the DSL", "ENG");
         showProposalTemplateController.loadTemplatesFromFiles("lumifusion.proposal/sample_DSL_ShowProposal3.txt", "Proposal 3", "Third Sample recived from the DSL", "ENG");

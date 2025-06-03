@@ -1,4 +1,4 @@
-package services.droneLanguageValidator;
+package services.plugin.droneLanguageValidator;
 
 /**
  * Interface for plugins that analyze and validate drone programs

@@ -8,9 +8,11 @@ import domainDTO.CategoryDTO;
 import domainDTO.FigureDTO;
 import domainDTO.mapper.FigureMapper;
 import factory.DomainFactory;
+import factory.PluginFactory;
 import repository.FigureCategoryRepository;
 import repository.FigureRepository;
 import services.auditLog.ActionHistoryService;
+import services.plugin.figureDSLAnalyser.FigureDSLPlugin;
 import utils.FileReader;
 import utils.NotificationService;
 
@@ -54,10 +56,10 @@ public class FigureCatalogueController {
 
             long figureCount = figureRepository.findAll().size();
             String strCatalogCode = String.format("FG-%08d", figureCount + 1);
-            String fullFile = FileReader.readG4File(strDslCode);
+            String fullFile = FileReader.readCompleteFile(strDslCode);
+            FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin();
 
-            // ir buscar ao plugin
-            String versionDSL = "1";
+            String versionDSL = plugin.getVersionNumber(fullFile);
 
             Figure figure = DomainFactory.createFigure(strCatalogCode, strVersion, figureType, strDescription, IntDuration, fullFile, versionDSL, listCategory1);
             if (figure == null) return false;
@@ -169,11 +171,11 @@ public class FigureCatalogueController {
      * @param strType         the updated type as a string
      * @param strDescription  the updated description
      * @param strDuration     the updated duration as a string
-     * @param strDslCode      the updated DSL code
+     * @param strDslCodeFile  the updated DSL code
      * @param listCategoryIDs the updated list of category IDs as strings
      * @return true if the update was successful, false otherwise
      */
-    public boolean updateFigure(Long idString, String strVersion, String strType, String strDescription, String strDuration, String strDslCode, List<String> listCategoryIDs) {
+    public boolean updateFigure(Long idString, String strVersion, String strType, String strDescription, String strDuration, String strDslCodeFile, List<String> listCategoryIDs) {
         try {
             // Parse the ID and find the existing figure
             Figure existingFigure = figureRepository.findById(idString);
@@ -200,16 +202,21 @@ public class FigureCatalogueController {
                 }
             }
 
-            // ir buscar ao plugin
-            String strDslVersion = "1";
+
+            if (strDslCodeFile != null) {
+
+                FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin();
+                String dsl = FileReader.readCompleteFile(strDslCodeFile);
+                String strDslVersion = plugin.getVersionNumber(dsl);
+                existingFigure.changeDSLVersion(new DSLVersion(strDslVersion));
+                existingFigure.changeDSLCode(new DSLCode(dsl));
+            }
 
             // Update the fields of the existing figure
             existingFigure.changeVersion(new Version(strVersion));
             existingFigure.changeType(figureType);
             existingFigure.changeDescription(new Description(strDescription));
             existingFigure.changeDuration(new Duration((int) intDuration));
-            existingFigure.changeDSLCode(new DSLCode(strDslCode));
-            existingFigure.changeDSLVersion(new DSLVersion(strDslVersion));
             existingFigure.changeCategories(categories);
 
             // Save the updated figure back to the repository
@@ -237,4 +244,18 @@ public class FigureCatalogueController {
         Category a = figureCategoryRepository.findById(id);
         return FigureMapper.toDTOList(figureRepository.getFiguresByCategory(a));
     }
+
+
+    public boolean analyzeFigureDescription(String figureCode) {
+        try {
+            boolean flag = false;
+            FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin();
+            flag = (plugin.analyze(figureCode) && plugin.validate(figureCode));
+            return flag;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
 }

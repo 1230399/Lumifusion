@@ -328,7 +328,7 @@ public class DroneController {
             if (pluginFile == null) {
                 throw new IllegalArgumentException("Plugin file is null.");
             }
-            String pluginCode = FileReader.readG4File(pluginFile);
+            String pluginCode = FileReader.readCompleteFile(pluginFile);
             String grammarName = FileReader.readGrammarName(pluginFile);
             DroneLanguage droneLanguage = DomainFactory.createDroneLanguage(language, version, pluginCode, grammarName);
             actionHistoryService.logAction("CREATE", "DRONE LANGUAGE", "Drone language added " + droneLanguage.getLanguageName() + ".");

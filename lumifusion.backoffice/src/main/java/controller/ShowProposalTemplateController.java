@@ -1,8 +1,11 @@
 package controller;
 
 import domain.proposalTemplate.Document;
+import factory.DomainFactory;
 import repository.ShowProposalTemplateRepository;
 import services.auditLog.ActionHistoryService;
+import utils.FileReader;
+import utils.NotificationService;
 
 import java.util.List;
 
@@ -26,26 +29,20 @@ public class ShowProposalTemplateController {
     }
 
     public void loadTemplatesFromFiles(String path, String name, String description, String language) {
-        String templateContent = readContentFromFile(path);
-
-
-        Document template = new Document(
-                name,
-                templateContent,
-                description,
-                language
-        );
-        actionHistoryService.logAction("CREATE", "SHOW PROPOSAL TEMPLATE", "Proposal template " + name + " saved.");
-        templateRepository.save(template);
-    }
-
-    private String readContentFromFile(String path) {
         try {
-            return new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(path)));
-        } catch (java.io.IOException e) {
-            throw new RuntimeException("Error reading template file: " + path, e);
+            String templateContent = FileReader.readCompleteFile(path);
+
+            Document template = DomainFactory.createTemplate(
+                    name,
+                    templateContent,
+                    description,
+                    language
+            );
+            actionHistoryService.logAction("CREATE", "SHOW PROPOSAL TEMPLATE", "Proposal template " + name + " saved.");
+            templateRepository.save(template);
+        } catch (Exception e) {
+            NotificationService.error("Error loading templates: " + e.getMessage());
         }
     }
-
 
 }
