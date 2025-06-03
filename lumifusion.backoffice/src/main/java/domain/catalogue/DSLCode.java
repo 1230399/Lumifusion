@@ -10,7 +10,7 @@ import java.util.Objects;
  */
 @Embeddable
 public class DSLCode {
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "LONGTEXT")
     private final String code;
 
     /**

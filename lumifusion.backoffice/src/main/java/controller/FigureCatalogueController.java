@@ -11,6 +11,7 @@ import factory.DomainFactory;
 import repository.FigureCategoryRepository;
 import repository.FigureRepository;
 import services.auditLog.ActionHistoryService;
+import utils.FileReader;
 import utils.NotificationService;
 
 import java.util.ArrayList;
@@ -41,11 +42,10 @@ public class FigureCatalogueController {
      * @param strDescription the description
      * @param IntDuration    the duration in seconds
      * @param strDslCode     the DSL code
-     * @param strDslVersion  the DSL version
      * @param listCategory   the list of categories
      * @return true if created successfully, false otherwise
      */
-    public boolean createFigure(String strVersion, FigureType figureType, String strDescription, int IntDuration, String strDslCode, String strDslVersion, List<CategoryDTO> listCategory) {
+    public boolean createFigure(String strVersion, FigureType figureType, String strDescription, int IntDuration, String strDslCode, List<CategoryDTO> listCategory) {
         try {
             List<Category> listCategory1 = new ArrayList<>();
             for (CategoryDTO categoryDTO : listCategory) {
@@ -54,8 +54,12 @@ public class FigureCatalogueController {
 
             long figureCount = figureRepository.findAll().size();
             String strCatalogCode = String.format("FG-%08d", figureCount + 1);
+            String fullFile = FileReader.readG4File(strDslCode);
 
-            Figure figure = DomainFactory.createFigure(strCatalogCode, strVersion, figureType, strDescription, IntDuration, strDslCode, strDslVersion, listCategory1);
+            // ir buscar ao plugin
+            String versionDSL = "1";
+
+            Figure figure = DomainFactory.createFigure(strCatalogCode, strVersion, figureType, strDescription, IntDuration, fullFile, versionDSL, listCategory1);
             if (figure == null) return false;
             figureRepository.save(figure);
             actionHistoryService.logAction("CREATE", "FIGURE", "Figure " + figure.getCatalogCode() + " created.");
@@ -166,11 +170,10 @@ public class FigureCatalogueController {
      * @param strDescription  the updated description
      * @param strDuration     the updated duration as a string
      * @param strDslCode      the updated DSL code
-     * @param strDslVersion   the updated DSL version
      * @param listCategoryIDs the updated list of category IDs as strings
      * @return true if the update was successful, false otherwise
      */
-    public boolean updateFigure(Long idString, String strVersion, String strType, String strDescription, String strDuration, String strDslCode, String strDslVersion, List<String> listCategoryIDs) {
+    public boolean updateFigure(Long idString, String strVersion, String strType, String strDescription, String strDuration, String strDslCode, List<String> listCategoryIDs) {
         try {
             // Parse the ID and find the existing figure
             Figure existingFigure = figureRepository.findById(idString);
@@ -196,6 +199,9 @@ public class FigureCatalogueController {
                     NotificationService.warning("Category with ID " + categoryID + " not found.");
                 }
             }
+
+            // ir buscar ao plugin
+            String strDslVersion = "1";
 
             // Update the fields of the existing figure
             existingFigure.changeVersion(new Version(strVersion));

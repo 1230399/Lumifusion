@@ -21,8 +21,6 @@ import java.util.stream.Collectors;
 public class EditFigureGUI {
 
     @FXML
-    private TextField dslVersionLabel;
-    @FXML
     private Label typeHelpLabel;
     @FXML
     private Label descriptionLabelHelp;
@@ -92,7 +90,6 @@ public class EditFigureGUI {
     }
 
     private void populateFields() {
-        dslVersionLabel.setText(figure.dslVersion);
         pathField.setText(figure.dslCode != null ? "Selected file not available" : "Null");
         versionField.setText(figure.version);
         descriptionLabel.setText(figure.description);
@@ -127,7 +124,6 @@ public class EditFigureGUI {
         installTooltip(typeHelpLabel, typeComboBox, new Tooltip("Select the figure type from the available options"));
         installTooltip(versionhelp, descriptionLabel, new Tooltip("Insert the description of the figure"));
         installTooltip(catehelp, categoriesListView, new Tooltip("Select the category of the figure\nYou can select multiple categories by pressing Ctrl + clicking"));
-        installTooltip(versionhelp, dslVersionLabel, new Tooltip("Insert the DSL version of the figure"));
         installTooltip(durationhelp, durationLabel, new Tooltip("Insert the duration of the figure in seconds (i.e. 10, 20, 30, etc.) \nThe duration cannot exceed 24 hours (86400 seconds)"));
     }
 
@@ -170,7 +166,6 @@ public class EditFigureGUI {
             String strDescription = descriptionLabel.getText();
             String strDuration = durationLabel.getText();
             String strDslCode = txtFileSelected;
-            String strDslVersion = dslVersionLabel.getText();
 
             // Collect selected categories
             List<String> listCategoryIDs = categoriesListView.getSelectionModel().getSelectedItems()
@@ -186,7 +181,6 @@ public class EditFigureGUI {
                     strDescription,
                     strDuration,
                     strDslCode,
-                    strDslVersion,
                     listCategoryIDs
             );
 

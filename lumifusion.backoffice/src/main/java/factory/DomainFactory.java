@@ -324,7 +324,7 @@ public abstract class DomainFactory {
      * @param figureType     the type
      * @param strDescription the description
      * @param IntDuration    the duration in seconds
-     * @param strDslCode     the DSL code
+     * @param strDslCode     the DSL code file
      * @param strDslVersion  the DSL version
      * @param listCategory   the list of categories
      * @return the Figure or null if error

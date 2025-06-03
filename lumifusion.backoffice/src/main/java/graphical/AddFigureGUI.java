@@ -19,9 +19,6 @@ import java.util.List;
 public class AddFigureGUI {
 
     @FXML
-    private TextField dslVersionLabel;
-
-    @FXML
     private ComboBox<FigureType> typeComboBox;
 
     @FXML
@@ -48,8 +45,6 @@ public class AddFigureGUI {
     private Label categoryLabel;
     @FXML
     private Label descriptionLabelHelp;
-    @FXML
-    private Label dslVersionLabelHelper;
     @FXML
     private Label dslCodeLabelHelper;
     @FXML
@@ -92,7 +87,6 @@ public class AddFigureGUI {
         installTooltip(typeLabel, typeComboBox, new Tooltip("Select the figure type from the available options"));
         installTooltip(descriptionLabelHelp, descriptionLabel, new Tooltip("Insert the description of the figure"));
         installTooltip(categoryLabel, categoriesListView, new Tooltip("Select the category of the figure\nYou can select multiple categories by pressing Ctrl + clicking"));
-        installTooltip(dslVersionLabelHelper, dslVersionLabel, new Tooltip("Insert the DSL version of the figure"));
         installTooltip(durationLabelHelper, durationLabel, new Tooltip("Insert the duration of the figure in seconds (i.e. 10, 20, 30, etc.) \nThe duration cannot exceed 24 hours (86400 seconds)"));
     }
 
@@ -132,14 +126,13 @@ public class AddFigureGUI {
     }
 
     private void closeWindow() {
-        ((Stage) dslVersionLabel.getScene().getWindow()).close();
+        ((Stage) categoryLabel.getScene().getWindow()).close();
     }
 
     @FXML
     void handleSaveAction(ActionEvent event) {
         try {
             // Recupera os valores da interface
-            String strDslVersion = dslVersionLabel.getText();
             String strDslCode = txtFileSelected;
             String strVersion = versionField.getText();
             String strDescription = descriptionLabel.getText();
@@ -148,7 +141,7 @@ public class AddFigureGUI {
             int duration = Integer.parseInt(durationLabel.getText());
 
             // Validação básica
-            if (strDslVersion.isBlank() || strDslCode.isBlank() || strVersion.isBlank() || strDescription.isBlank()
+            if (strDslCode.isBlank() || strVersion.isBlank() || strDescription.isBlank()
                     || figureType == null || selectedCategories.isEmpty()) {
                 NotificationService.error("All fields must be filled.");
                 return;
@@ -157,7 +150,7 @@ public class AddFigureGUI {
             // Chama o controlador para salvar a figura
             FigureCatalogueController controller = new FigureCatalogueController();
             boolean success = controller.createFigure(
-                    strVersion, figureType, strDescription, duration, strDslCode, strVersion, selectedCategories);
+                    strVersion, figureType, strDescription, duration, strDslCode, selectedCategories);
 
             if (success) {
                 NotificationService.info("Figure created successfully.");

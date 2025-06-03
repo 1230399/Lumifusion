@@ -29,14 +29,11 @@
 
                 <Label text="DSL Code:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
 
-                <Label text="DSL Version:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
-                <TextField fx:id="dslVersionLabel" promptText="DSL Version" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-
-                <Label text="Duration:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
-                <TextField fx:id="durationLabel" promptText="Duration" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                <Label text="Duration:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                <TextField fx:id="durationLabel" promptText="Duration" styleClass="text-field-custom" GridPane.columnIndex="1" GridPane.rowIndex="5" />
 
                 <!-- Buttons -->
-                <HBox alignment="CENTER_RIGHT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="10">
+                <HBox alignment="CENTER_RIGHT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="9">
                     <children>
                         <Button onAction="#handleCancelAction" styleClass="button-custom" text="Cancel" />
                         <Button onAction="#handleSaveAction" styleClass="button-custom" text="Save" />
@@ -50,8 +47,7 @@
                 <Label fx:id="descriptionLabelHelp" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                 <Label fx:id="categoryLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="3" />
                 <Label fx:id="dslCodeLabelHelper" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="4" />
-                <Label fx:id="dslVersionLabelHelper" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="5" />
-                <Label fx:id="durationLabelHelper" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="6" />
+                <Label fx:id="durationLabelHelper" styleClass="info-icon" text="?" GridPane.columnIndex="2" GridPane.rowIndex="5" />
 
 
                 <ComboBox fx:id="typeComboBox" promptText="Select Type" GridPane.columnIndex="1" GridPane.rowIndex="1" />
@@ -83,7 +79,6 @@
                 <ColumnConstraints />
             </columnConstraints>
             <rowConstraints>
-                <RowConstraints />
                 <RowConstraints />
                 <RowConstraints />
                 <RowConstraints />

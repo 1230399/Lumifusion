@@ -430,8 +430,7 @@ public abstract class BootstrapData {
                 FigureType.EXCLUSIVE,
                 "Graduation photo of the class of 2025.",
                 45,
-                "DSL001",
-                "1",
+                "lumifusion.dsl/figure/sample_DSL_figure_1.txt",
                 categories1);
 
         // Figura PUBLIC (sem cliente)
@@ -440,8 +439,7 @@ public abstract class BootstrapData {
                 FigureType.PUBLIC,
                 "Panoramic view of mountain ranges at sunrise.",
                 30,
-                "DSL002",
-                "1",
+                "lumifusion.dsl/figure/sample_DSL_figure_2.txt",
                 categories2);
 
         catalogueController.createFigure(
@@ -449,8 +447,7 @@ public abstract class BootstrapData {
                 FigureType.PUBLIC,
                 "Colorful fireworks display during a birthday celebration.",
                 25,
-                "DSL010",
-                "1",
+                "lumifusion.dsl/figure/sample_DSL_figure_1.txt",
                 categories3);
 
         catalogueController.createFigure(
@@ -458,8 +455,7 @@ public abstract class BootstrapData {
                 FigureType.PUBLIC,
                 "Aerial shot of a famous landmark from the travel series.",
                 35,
-                "DSL011",
-                "1",
+                "lumifusion.dsl/figure/sample_DSL_figure_1.txt",
                 categories1);
 
         catalogueController.createFigure(
@@ -467,8 +463,7 @@ public abstract class BootstrapData {
                 FigureType.PUBLIC,
                 "Sunset over a serene lake with reflections of trees.",
                 40,
-                "DSL012",
-                "1",
+                "lumifusion.dsl/figure/sample_DSL_figure_1.txt",
                 categories2);
 
         catalogueController.createFigure(
@@ -476,8 +471,7 @@ public abstract class BootstrapData {
                 FigureType.PUBLIC,
                 "Exciting drone formation replicating a soccer ball in motion.",
                 50,
-                "DSL013",
-                "1",
+                "lumifusion.dsl/figure/sample_DSL_figure_1.txt",
                 categories3);
 
         if (customers.size() > 1) {
@@ -488,8 +482,7 @@ public abstract class BootstrapData {
                     FigureType.EXCLUSIVE,
                     "Group birthday celebration with balloons and cake.",
                     60,
-                    "DSL003",
-                    "2",
+                    "lumifusion.dsl/figure/sample_DSL_figure_1.txt",
                     categories3);
         }
     }
