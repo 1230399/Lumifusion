@@ -1,6 +1,8 @@
 package controller;
 
 import domain.catalogue.Figure;
+import domain.drone.Drone;
+import domain.droneModel.DroneModel;
 import domain.proposalTemplate.Document;
 import domain.showProposal.ProposalStatus;
 import domain.showProposal.ShowProposal;
@@ -10,10 +12,7 @@ import domainDTO.ShowProposalDTO;
 import domainDTO.mapper.ShowProposalMapper;
 import domainDTO.mapper.ShowProposalTemplateMapper;
 import factory.DomainFactory;
-import repository.DroneModelRepository;
-import repository.FigureRepository;
-import repository.ShowProposalRepository;
-import repository.ShowRequestRepository;
+import repository.*;
 import services.auditLog.ActionHistoryService;
 import utils.NotificationService;
 
@@ -31,6 +30,7 @@ public class ShowProposalController {
     public ShowRequestRepository showRequestRepository;
     public FigureRepository figureRepository;
     public DroneModelRepository droneModelRepository;
+    public DroneRepository droneRepository;
     public ShowProposalTemplateController showProposalTemplateController;
     private final ActionHistoryService actionHistoryService;
 
@@ -42,6 +42,7 @@ public class ShowProposalController {
         showRequestRepository = new ShowRequestRepository();
         figureRepository = new FigureRepository();
         droneModelRepository = new DroneModelRepository();
+        droneRepository = new DroneRepository();
         showProposalTemplateController = new ShowProposalTemplateController();
         actionHistoryService = new ActionHistoryService();
     }
@@ -171,6 +172,57 @@ public class ShowProposalController {
             return true;
         } catch (Exception e) {
             NotificationService.error("Error adding figure: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean configureDroneModels(Long proposalId, List<Long> droneModelIds, List<Integer> quantities) {
+        if (droneModelIds == null || quantities == null || droneModelIds.size() != quantities.size()) {
+            NotificationService.error("Drone model list and quantities do not match.");
+            return false;
+        }
+
+        ShowProposal proposal = showProposalRepository.findById(proposalId);
+        if (proposal == null) {
+            NotificationService.error("Show Proposal not found (ID: " + proposalId + ").");
+            return false;
+        }
+
+        try {
+            for (int i = 0; i < droneModelIds.size(); i++) {
+                Long modelId = droneModelIds.get(i);
+                Integer requestedQty = quantities.get(i);
+
+                if (modelId == null || requestedQty == null || requestedQty <= 0) {
+                    NotificationService.error("Model or quantity invalid for " + i + ".");
+                    return false;
+                }
+
+                DroneModel model = droneModelRepository.findById(modelId);
+
+                int availableActive = droneRepository.findActiveByModel(model).size();
+                if (requestedQty > availableActive) {
+                    NotificationService.error(
+                            String.format("The solicited quantity (%d) for the model '%s' excedes the active stock(%d).",
+                                    requestedQty, model.getName(), availableActive));
+                    return false;
+                }
+
+                proposal.addDroneModel(model, requestedQty);
+            }
+
+            proposal.changeStatus(ProposalStatus.NOT_SIMULATED);
+
+            showProposalRepository.save(proposal);
+            actionHistoryService.logAction(
+                    "UPDATE",
+                    "SHOW PROPOSAL",
+                    "Show Proposal drones models added successfully (ID: " + proposal.getShowRequest().getShowRequestIdentifier() + ")."
+            );
+            return true;
+
+        } catch (Exception e) {
+            NotificationService.error("Error adding the drone models" + e.getMessage());
             return false;
         }
     }

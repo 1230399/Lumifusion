@@ -158,10 +158,25 @@ public abstract class BootstrapData {
         Long id4 = droneController.getAllDroneModels().get(3).getId();
 
 
-        boolean succes1 = droneController.addDroneToInventory(id1, "AZSXD12300");
-        boolean succes2 = droneController.addDroneToInventory(id2, "AZSXD12312");
-        boolean succes3 = droneController.addDroneToInventory(id3, "AZSXD12334");
-        boolean succes4 = droneController.addDroneToInventory(id4, "SZXD1230011");
+        // HeliX112 drones
+        droneController.addDroneToInventory(id1, "AZSXD12300");
+        droneController.addDroneToInventory(id1, "AZSXD12301");
+        droneController.addDroneToInventory(id1, "AZSXD12302");
+
+        // QuadPro500 drones
+        droneController.addDroneToInventory(id2, "AZSXD12312");
+        droneController.addDroneToInventory(id2, "AZSXD12313");
+        droneController.addDroneToInventory(id2, "AZSXD12314");
+
+        // WingMaster200 drones
+        droneController.addDroneToInventory(id3, "AZSXD12334");
+        droneController.addDroneToInventory(id3, "AZSXD12335");
+        droneController.addDroneToInventory(id3, "AZSXD12336");
+
+        // OctaForce800 drones
+        droneController.addDroneToInventory(id4, "SZXD1230011");
+        droneController.addDroneToInventory(id4, "SZXD1230012");
+        droneController.addDroneToInventory(id4, "SZXD1230013");
     }
 
     protected static void addUsers() {

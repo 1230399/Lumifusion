@@ -59,19 +59,19 @@ class ShowProposalTest {
         ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
 
         // Assert
-        assertNotNull(proposal);
         assertEquals(showRequest, proposal.getShowRequest());
         assertEquals(customer, proposal.getShowRequest().getCustomer());
         assertEquals(numberOfDrones, proposal.getNumberOfDrones());
         assertEquals(schedule, proposal.getSchedule());
         assertEquals(duration, proposal.getDuration());
-        assertEquals(price.getPrice(), proposal.getPrice());
         assertEquals(location, proposal.getLocation());
+        assertEquals(description, proposal.getShowRequest().getDescription());
         assertEquals(template, proposal.getTemplate());
+        assertEquals(price.getPrice(), proposal.getPrice());
         assertEquals(ProposalStatus.NOT_SIMULATED, proposal.getProposalStatus());
-        assertTrue(proposal.getFigures().isEmpty());
-        assertTrue(proposal.getDroneModels().isEmpty());
         assertNotNull(proposal.getVideo());
+        assertTrue(proposal.getFigures().isEmpty());
+        assertTrue(proposal.getDroneModelQuantities().isEmpty());
     }
 
     @Test
@@ -120,16 +120,14 @@ class ShowProposalTest {
 
     @Test
     void ensureNullDroneModelThrowsIllegalArgumentException() {
-        // Arrange
+
         ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
 
-        // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> proposal.addDroneModel(null)
+                () -> proposal.addDroneModel(null, 5) // null model
         );
-
-        assertTrue(exception.getMessage().contains("Drone model cannot be null"));
+        assertTrue(exception.getMessage().contains("Model cannot be null"));
     }
 
     @Test

@@ -12,10 +12,7 @@ import domain.valueObjects.Description;
 import domain.valueObjects.Duration;
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 
 /**
@@ -55,8 +52,9 @@ public class ShowProposal {
     @ManyToMany
     private List<Figure> figures;
 
-    @ManyToMany
-    private List<DroneModel> droneModels;
+    @OneToMany(mappedBy = "showProposal", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<DroneModelQuantity> droneModelQuantities = new ArrayList<>();
+
 
     @Embedded
     private Video video;
@@ -101,13 +99,39 @@ public class ShowProposal {
         this.price = price;
         this.status = ProposalStatus.NOT_SIMULATED;
         this.figures = new ArrayList<>();
-        this.droneModels = new ArrayList<>();
+        this.droneModelQuantities = new ArrayList<>();
     }
 
-    public void addDroneModel(DroneModel model) {
-        if (model == null) throw new IllegalArgumentException("Drone model cannot be null.");
-        this.droneModels.add(model);
+
+    public Map<DroneModel, Integer> getDroneModelQuantityMap() {
+        Map<DroneModel, Integer> map = new HashMap<>();
+        for (DroneModelQuantity entry : droneModelQuantities) {
+            map.put(entry.getDroneModel(), entry.getQuantity());
+        }
+        return Collections.unmodifiableMap(map);
     }
+
+
+    public void addDroneModel(DroneModel model, int quantity) {
+        if (model == null || quantity <= 0) {
+            throw new IllegalArgumentException("Model cannot be null and quantity must be > 0.");
+        }
+
+        for (DroneModelQuantity entry : droneModelQuantities) {
+            if (entry.getDroneModel().equals(model)) {
+                entry.setQuantity(quantity);
+                return;
+            }
+        }
+
+        droneModelQuantities.add(new DroneModelQuantity(model, quantity, this));
+    }
+
+
+    public List<DroneModelQuantity> getDroneModelQuantities() {
+        return Collections.unmodifiableList(droneModelQuantities);
+    }
+
 
     /**
      * Adds a {@link Figure} to the list of figures.
@@ -189,10 +213,6 @@ public class ShowProposal {
 
     public List<Figure> getFigures() {
         return Collections.unmodifiableList(figures);
-    }
-
-    public List<DroneModel> getDroneModels() {
-        return Collections.unmodifiableList(droneModels);
     }
 
     public Video getVideo() {

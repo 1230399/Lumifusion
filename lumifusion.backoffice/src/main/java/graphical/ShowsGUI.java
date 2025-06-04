@@ -65,7 +65,6 @@ public class ShowsGUI implements Initializable {
     @FXML
     private Label durationLabel;
 
-
     @FXML
     private Label numberOfDronesLabel;
 
@@ -83,6 +82,57 @@ public class ShowsGUI implements Initializable {
 
     @FXML
     private Button figBtn;
+
+    @FXML
+    private TableView<ShowProposalDTO> tableShowsProps;
+
+    @FXML
+    private TableColumn<ShowProposalDTO, String> idShowPropsColumn;
+
+    @FXML
+    private TableColumn<ShowProposalDTO, String> customerShowPropsColumn;
+
+    @FXML
+    private TableColumn<ShowProposalDTO, String> statusShowPropsColumn;
+
+    @FXML
+    private ListView<String> showPropsFiguresListView;
+
+    @FXML
+    private Label numberOfDronesLabelProps;
+
+    @FXML
+    private Label durationLabelProps;
+
+    @FXML
+    private Label locationLabelProps;
+
+    @FXML
+    private Label scheduleLabelProps;
+
+    @FXML
+    private Label videoLabelProps;
+
+    @FXML
+    private Label priceLabel;
+
+    @FXML
+    private Label repLabelProps;
+
+    @FXML
+    private Button addModelProposalBtn;
+
+    @FXML
+    private Button editProposal;
+
+    @FXML
+    private Button searchProposal;
+
+    @FXML
+    private Button createProposal;
+
+    @FXML
+    private Button addFigureProps;
 
     private final ShowRequestController showRequestController = new ShowRequestController();
     private final CustomerController customerController = new CustomerController();
@@ -138,7 +188,6 @@ public class ShowsGUI implements Initializable {
         tableShowsProps.setItems(observableProposals);
     }
 
-
     private void fillProposalDetailLabels(ShowProposalDTO proposal) {
         ShowRequestDTO showRequest = proposal.requestDTO;
         if (showRequest != null) {
@@ -169,7 +218,6 @@ public class ShowsGUI implements Initializable {
                 .collect(Collectors.toList());
         showFiguresListView.setItems(FXCollections.observableArrayList(figureDescriptions));
     }
-
 
     @FXML
     void createNewRequestAction(ActionEvent event) throws IOException {
@@ -203,7 +251,6 @@ public class ShowsGUI implements Initializable {
                         return true;
                     }
 
-
                     return false;
                 })
                 .toList();
@@ -226,68 +273,6 @@ public class ShowsGUI implements Initializable {
         loadShowRequests();
     }
 
-    /*
-    TO PROPOSAL...
-     */
-    @FXML
-    private TextField searchBarProposal;
-
-    @FXML
-    void searchBarProposalAction(ActionEvent event) {
-    }
-
-    @FXML
-    void editProposalAction(ActionEvent event) {
-    }
-
-    @FXML
-    private Button editProposal;
-
-    @FXML
-    private Button searchProposal;
-
-    @FXML
-    private Button createProposal;
-
-    @FXML
-    private Button addFigureProps;
-
-    @FXML
-    private TableView<ShowProposalDTO> tableShowsProps;
-
-    @FXML
-    private TableColumn<ShowProposalDTO, String> idShowPropsColumn;
-
-    @FXML
-    private TableColumn<ShowProposalDTO, String> customerShowPropsColumn;
-
-    @FXML
-    private TableColumn<ShowProposalDTO, String> statusShowPropsColumn;
-
-    @FXML
-    private ListView<String> showPropsFiguresListView;
-
-    @FXML
-    private Label numberOfDronesLabelProps;
-
-    @FXML
-    private Label durationLabelProps;
-
-    @FXML
-    private Label locationLabelProps;
-
-    @FXML
-    private Label scheduleLabelProps;
-
-    @FXML
-    private Label videoLabelProps;
-
-    @FXML
-    private Label priceLabel;
-
-    @FXML
-    private Label repLabelProps;
-
     @FXML
     void addFigureAction(ActionEvent event) throws IOException {
         AddFigureProposalGUI.setProposalDto(tableShowsProps.getSelectionModel().getSelectedItem());
@@ -296,6 +281,26 @@ public class ShowsGUI implements Initializable {
         showPropsFiguresListView.getItems().clear();
         tableShowsProps.getSelectionModel().clearSelection();
     }
+
+    @FXML
+    void addModelAction(ActionEvent event) throws IOException {
+        ShowProposalDTO sel = tableShowsProps.getSelectionModel().getSelectedItem();
+        if (sel == null) {
+            NotificationService.warning("Selecione primeiro uma proposta antes de clicar em Add Model.");
+            return;
+        }
+        // Passa a DTO selecionada para a próxima GUI, igual ao addFigureAction
+        AddDroneModelProposalGUI.setProposalDto(sel);
+        GlobalGUIController.openNewScene(
+                FileLocs.ADD_MODEL_PROPOSAL,
+                "Add Drone Model to proposal " + sel.showProposalId
+        );
+        // Recarrega a lista de propostas e limpa seleção
+        loadShowProposals();
+        tableShowsProps.getSelectionModel().clearSelection();
+    }
+
+
 
     @FXML
     void simulateProposalAction(ActionEvent event) {
@@ -317,9 +322,17 @@ public class ShowsGUI implements Initializable {
         loadShowProposals();
     }
 
-    /*
-    UNDEFINED
-    */
+    @FXML
+    void searchBarProposalAction(ActionEvent event) {
+    }
+
+    @FXML
+    void editProposalAction(ActionEvent event) {
+    }
+
+    @FXML
+    void removeProposalAction(ActionEvent event) {
+    }
 
     @FXML
     void logoutAction(ActionEvent event) {
@@ -402,11 +415,11 @@ public class ShowsGUI implements Initializable {
         droneBtn.setDisable(true);
         userBtn.setDisable(true);
         auditBtn.setDisable(true);
+        addModelProposalBtn.setDisable(true);
 
         for (Role role : GlobalGUIController.getAuthController().getCurrentUser().getRoles()) {
             switch (role) {
                 case ADMIN -> {
-                    // ADMIN tem acesso total, ativa tudo
                     costumBtn.setDisable(false);
                     figBtn.setDisable(false);
                     showBtn.setDisable(false);
@@ -414,28 +427,29 @@ public class ShowsGUI implements Initializable {
                     droneBtn.setDisable(false);
                     userBtn.setDisable(false);
                     auditBtn.setDisable(false);
+                    addModelProposalBtn.setDisable(false);
                 }
                 case CRM_MANAGER -> {
                     costumBtn.setDisable(false);
                     figBtn.setDisable(false);
                     showBtn.setDisable(false);
-                    // calendarBtn e droneBtn não são ativados
+                    addModelProposalBtn.setDisable(false);
                 }
                 case CRM_COLLABORATOR -> {
                     costumBtn.setDisable(false);
                     figBtn.setDisable(false);
                     showBtn.setDisable(false);
-                    // droneBtn e userBtn continuam desativados
+                    addModelProposalBtn.setDisable(false);
                 }
                 case SHOW_DESIGNER -> {
                     showBtn.setDisable(false);
                     calendarBtn.setDisable(false);
-                    // outros permanecem como estavam
+                    addModelProposalBtn.setDisable(false);
                 }
                 case DRONE_TECH -> {
                     droneBtn.setDisable(false);
                     calendarBtn.setDisable(false);
-                    // outros permanecem como estavam
+                    addModelProposalBtn.setDisable(false);
                 }
                 case CUSTOMER -> {
                     calendarBtn.setDisable(false);
@@ -456,6 +470,7 @@ public class ShowsGUI implements Initializable {
         editProposal.setDisable(true);
         addVideo.setDisable(true);
         addFigureProps.setDisable(true);
+        addModelProposalBtn.setDisable(true);
 
         showFiguresListView.setCellFactory(lv -> new ListCell<>() {
             @Override
@@ -486,10 +501,12 @@ public class ShowsGUI implements Initializable {
                 editProposal.setDisable(false);
                 addVideo.setDisable(false);
                 addFigureProps.setDisable(false);
+                addModelProposalBtn.setDisable(false);
             } else {
                 editProposal.setDisable(true);
                 addVideo.setDisable(true);
                 addFigureProps.setDisable(true);
+                addModelProposalBtn.setDisable(true);
             }
         });
 

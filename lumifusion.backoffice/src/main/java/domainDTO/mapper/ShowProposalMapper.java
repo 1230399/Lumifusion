@@ -9,7 +9,9 @@ import domainDTO.ShowProposalDTO;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public abstract class ShowProposalMapper {
@@ -22,8 +24,16 @@ public abstract class ShowProposalMapper {
         List<Figure> figures = sr.getFigures();
         List<FigureDTO> figureDTOs = figures.stream().map(FigureMapper::toDTO).toList();
 
-        List<DroneModel> models = sr.getDroneModels();
-        List<DroneModelDTO> modelDTOs = models.stream().map(DroneModelMapper::toDTO).toList();
+        Map<DroneModel, Integer> droneModelMap = sr.getDroneModelQuantityMap();
+
+        List<DroneModelDTO> modelDTOs = new ArrayList<>();
+        List<Integer> droneQuantities = new ArrayList<>();
+
+        for (Map.Entry<DroneModel, Integer> entry : droneModelMap.entrySet()) {
+            modelDTOs.add(DroneModelMapper.toDTO(entry.getKey()));
+            droneQuantities.add(entry.getValue());
+        }
+
 
         double price = sr.getPrice();
 
@@ -46,7 +56,24 @@ public abstract class ShowProposalMapper {
         LocalTime time = sr.getSchedule().getTime();
 
 
-        return new ShowProposalDTO(sr.getId(), ShowRequestMapper.toDTO(sr.getShowRequest()), sr.getNumberOfDrones().numberCount(), sr.getDuration().getSeconds(), sr.getLocation().getLongitude(), sr.getLocation().getLatitude(), date, time, sr.getProposalStatus(), figureDTOs, modelDTOs, sr.getTemplate().getName(), videoUrl, price, simulationReport);
+        return new ShowProposalDTO(
+                sr.getId(),
+                ShowRequestMapper.toDTO(sr.getShowRequest()),
+                sr.getNumberOfDrones().numberCount(),
+                sr.getDuration().getSeconds(),
+                sr.getLocation().getLongitude(),
+                sr.getLocation().getLatitude(),
+                date,
+                time,
+                sr.getProposalStatus(),
+                figureDTOs,
+                modelDTOs,
+                droneQuantities,
+                sr.getTemplate().getName(),
+                videoUrl,
+                price,
+                simulationReport
+        );
 
     }
 
@@ -56,3 +83,4 @@ public abstract class ShowProposalMapper {
 
 
 }
+
