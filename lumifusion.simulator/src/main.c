@@ -25,6 +25,7 @@ int main(int argc, char *argv[]) {
         return 1;
     }
     int gridSize = get_max_coordinate_from_csv(csvFile);
+    printf("Grid size: %d\n", gridSize);
     if (gridSize <= 0) {
         writeInLog("ERROR: the CSV file is empty or invalid!");
         return 1;

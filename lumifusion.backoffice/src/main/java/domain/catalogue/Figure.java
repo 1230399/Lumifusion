@@ -62,7 +62,6 @@ public class Figure {
             this.dslVersion = dslVersion;
             this.category = category;
             status = Status.ACTIVATED;
-
         } else if (type == FigureType.PUBLIC) {
             this.catalogCode = catalogCode;
             this.version = version;

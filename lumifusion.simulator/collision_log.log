@@ -1,46 +1,31 @@
 INFO: Global Information:
-- Total number of drones: 30
+- Total number of drones: 6
 - Threshold: 30
-- Grid size: 82*82*82
-- Simulation date and time: 2025-05-27 22:26:44
+- Grid size: 401*401*401
+- Simulation date and time: 2025-06-04 17:25:22
 INFO: 3D matrix successfully allocated.
 INFO: Drones successfully allocated.
-COLLISION: Drone papa collided with Drone delta at position (5, 17, 10). Timestamp: 10.
-COLLISION: Drone alpha2 collided with Drone mike at position (40, 13, 16). Timestamp: 10.
+COLLISION: Drone bravo collided with Drone alpha at position (10, 20, 5). Timestamp: 0.
+COLLISION: Drone delta collided with Drone alpha at position (10, 20, 5). Timestamp: 0.
+COLLISION: Drone echo collided with Drone charlie at position (12, 18, 7). Timestamp: 0.
+COLLISION: Drone foxtrot collided with Drone alpha at position (10, 20, 5). Timestamp: 0.
+COLLISION: Drone echo collided with Drone alpha at position (11, 21, 6). Timestamp: 1.
+COLLISION: Drone echo collided with Drone alpha at position (12, 22, 7). Timestamp: 2.
+COLLISION: Drone foxtrot collided with Drone bravo at position (17, 27, 12). Timestamp: 2.
+COLLISION: Drone echo collided with Drone alpha at position (13, 23, 8). Timestamp: 3.
+COLLISION: Drone foxtrot collided with Drone alpha at position (13, 23, 8). Timestamp: 3.
+COLLISION: Drone echo collided with Drone alpha at position (14, 0, 9). Timestamp: 4.
+COLLISION: Drone foxtrot collided with Drone bravo at position (19, 29, 14). Timestamp: 4.
 
 INFO: Final status of drones:
-- Drone alpha is SAFE.
-- Drone bravo is SAFE.
-- Drone charlie is SAFE.
+- Drone alpha is WARNING.
+- Drone bravo is WARNING.
+- Drone charlie is WARNING.
 - Drone delta is WARNING.
-- Drone echo is SAFE.
-- Drone foxtrot is SAFE.
-- Drone golf is SAFE.
-- Drone hotel is SAFE.
-- Drone india is SAFE.
-- Drone juliet is SAFE.
-- Drone kilo is SAFE.
-- Drone lima is SAFE.
-- Drone mike is WARNING.
-- Drone november is SAFE.
-- Drone oscar is SAFE.
-- Drone papa is WARNING.
-- Drone quebec is SAFE.
-- Drone romeo is SAFE.
-- Drone sierra is SAFE.
-- Drone tango is SAFE.
-- Drone uniform is SAFE.
-- Drone victor is SAFE.
-- Drone whiskey is SAFE.
-- Drone xray is SAFE.
-- Drone yankee is SAFE.
-- Drone zulu is SAFE.
-- Drone alpha2 is WARNING.
-- Drone bravo2 is SAFE.
-- Drone charlie2 is SAFE.
-- Drone delta2 is SAFE.
+- Drone echo is WARNING.
+- Drone foxtrot is WARNING.
 
 INFO: Drones successfully freed.
 INFO: 3D matrix successfully freed.
 INFO: Simulation Completed Successfully!
-SIMULATION-RESULT: Passed with 2 collisions.
+SIMULATION-RESULT: Passed with 11 collisions.

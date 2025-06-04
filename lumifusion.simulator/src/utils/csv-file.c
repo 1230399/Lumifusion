@@ -35,7 +35,7 @@ int get_max_coordinate_from_csv(const char *filename) {
     if (!file) return -1;
 
     char line[1024];
-    int max_x = 0, max_y = 0, max_z = 0;
+    int max_coord = 0;
 
     if (!fgets(line, sizeof(line), file)) {
         fclose(file);
@@ -47,20 +47,17 @@ int get_max_coordinate_from_csv(const char *filename) {
         while ((token = strtok(NULL, ";")) != NULL) {
             int x, y, z;
             if (sscanf(token, "(%d,%d,%d)", &x, &y, &z) == 3) {
-                if (x > max_x) max_x = x;
-                if (y > max_y) max_y = y;
-                if (z > max_z) max_z = z;
+                if (abs(x) > max_coord) max_coord = abs(x);
+                if (abs(y) > max_coord) max_coord = abs(y);
+                if (abs(z) > max_coord) max_coord = abs(z);
             }
         }
     }
     fclose(file);
 
-    int max = max_x;
-    if (max_y > max) max = max_y;
-    if (max_z > max) max = max_z;
     fileN = filename;
-    //printf("Max coordinates: %d\n", max+1);
-    return max+1;
+    //printf("Max coordinate (abs): %d\n", max_coord);
+    return (max_coord*2)+1;
 }
 
 int get_max_timesteps_from_csv(const char *filename) {
