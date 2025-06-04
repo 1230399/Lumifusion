@@ -22,6 +22,8 @@
         <class>domain.catalogue.Figure</class>
         <class>services.auditLog.AuditLog</class>
         <class>domain.maintenance.MaintenanceType</class>
+        <class>domain.showProposal.DroneModelQuantity</class>
+        <class>domain.showProposal.DroneTypeModel</class>
 
         <properties>
             <!-- Configuração do H2 -->

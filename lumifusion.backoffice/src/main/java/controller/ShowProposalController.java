@@ -1,14 +1,15 @@
 package controller;
 
 import domain.catalogue.Figure;
-import domain.drone.Drone;
 import domain.droneModel.DroneModel;
 import domain.proposalTemplate.Document;
 import domain.showProposal.ProposalStatus;
 import domain.showProposal.ShowProposal;
 import domain.showRequest.ShowRequest;
 import domainDTO.DocumentDTO;
+import domainDTO.DroneModelDTO;
 import domainDTO.ShowProposalDTO;
+import domainDTO.mapper.DroneModelMapper;
 import domainDTO.mapper.ShowProposalMapper;
 import domainDTO.mapper.ShowProposalTemplateMapper;
 import factory.DomainFactory;
@@ -18,7 +19,9 @@ import utils.NotificationService;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Controller class responsible for managing Show Proposals.
@@ -157,11 +160,27 @@ public class ShowProposalController {
         return ShowProposalMapper.toDTOList(showProposalRepository.findByCustomerIdAndWaitingForAnswer(cID));
     }
 
-    public boolean addFigure(Long figureId, Long showProposalId) {
+    /**
+     * Adds a new figure to the proposal.
+     *
+     * @param figureId       the figure ID
+     * @param showProposalId the show proposal
+     * @param association    the type model association
+     * @return a boolean flag
+     */
+    public boolean addFigure(Long figureId, Long showProposalId, Map<Long, List<String>> association) {
         try {
             Figure toAdd = figureRepository.findById(figureId);
             ShowProposal proposal = showProposalRepository.findById(showProposalId);
-            proposal.addFigure(toAdd);
+
+            Map<DroneModel, List<String>> asso = new HashMap<>();
+            for (Long key : association.keySet()) {
+                droneModelRepository.findById(key);
+                List<String> values = association.get(key);
+                asso.put(droneModelRepository.findById(key), values);
+            }
+
+            proposal.addFigure(toAdd, DomainFactory.createDroneTypeModel(asso));
             proposal.changeStatus(ProposalStatus.NOT_SIMULATED);
             showProposalRepository.save(proposal);
             actionHistoryService.logAction(
@@ -174,6 +193,16 @@ public class ShowProposalController {
             NotificationService.error("Error adding figure: " + e.getMessage());
             return false;
         }
+    }
+
+    /**
+     * Retrieves all show drones models
+     *
+     * @param sID the show ID
+     * @return a list of {@link DroneModelDTO} objects
+     */
+    public List<DroneModelDTO> getDroneModelDTOs(Long sID) {
+        return DroneModelMapper.toDTOList(showProposalRepository.findById(sID).getDroneModels());
     }
 
     public boolean configureDroneModels(Long proposalId, List<Long> droneModelIds, List<Integer> quantities) {
@@ -207,7 +236,7 @@ public class ShowProposalController {
                 Long modelId = droneModelIds.get(i);
                 Integer requestedQty = quantities.get(i);
 
-                if (modelId == null || requestedQty == null || requestedQty <= 0) {
+                if (modelId == null || requestedQty == null || requestedQty < 0) {
                     NotificationService.error("Model or quantity invalid for " + i + ".");
                     return false;
                 }
@@ -240,5 +269,4 @@ public class ShowProposalController {
             return false;
         }
     }
-
 }

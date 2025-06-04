@@ -16,10 +16,9 @@ public class ProposalMapper {
                 .map(figure -> figure.description) // atributo público
                 .toList();
 
-        List<String> droneModelDescriptions = proposal.droneModelDTOS.stream()
-                .map(drone -> drone.modelName) // também atributo público
+        List<String> droneModelDescriptions = proposal.modelQuantities.entrySet().stream()
+                .map(entry -> entry.getKey().modelName)
                 .toList();
-
 
         return new Proposal(
                 generatedId,

@@ -9,7 +9,7 @@ import domainDTO.ShowProposalDTO;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -25,18 +25,20 @@ public abstract class ShowProposalMapper {
         List<FigureDTO> figureDTOs = figures.stream().map(FigureMapper::toDTO).toList();
 
         Map<DroneModel, Integer> droneModelMap = sr.getDroneModelQuantityMap();
-
-        List<DroneModelDTO> modelDTOs = new ArrayList<>();
-        List<Integer> droneQuantities = new ArrayList<>();
+        Map<DroneModelDTO, Integer> a = new HashMap<>();
 
         for (Map.Entry<DroneModel, Integer> entry : droneModelMap.entrySet()) {
-            modelDTOs.add(DroneModelMapper.toDTO(entry.getKey()));
-            droneQuantities.add(entry.getValue());
+            a.put(DroneModelMapper.toDTO(entry.getKey()), entry.getValue());
         }
 
+        Map<DroneModel, List<String>> typeModel = sr.getTypeModelMap();
+        Map<DroneModelDTO, List<String>> b = new HashMap<>();
+
+        for (Map.Entry<DroneModel, List<String>> entry : typeModel.entrySet()) {
+            b.put(DroneModelMapper.toDTO(entry.getKey()), entry.getValue());
+        }
 
         double price = sr.getPrice();
-
 
         String videoUrl;
         if (sr.getVideo() != null) {
@@ -67,8 +69,8 @@ public abstract class ShowProposalMapper {
                 time,
                 sr.getProposalStatus(),
                 figureDTOs,
-                modelDTOs,
-                droneQuantities,
+                a,
+                b,
                 sr.getTemplate().getName(),
                 videoUrl,
                 price,
@@ -80,7 +82,5 @@ public abstract class ShowProposalMapper {
     public static List<ShowProposalDTO> toDTOList(List<ShowProposal> srs) {
         return srs.stream().map(ShowProposalMapper::toDTO).collect(Collectors.toList());
     }
-
-
 }
 

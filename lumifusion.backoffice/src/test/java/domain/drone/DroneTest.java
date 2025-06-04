@@ -3,6 +3,7 @@ package domain.drone;
 import domain.droneLanguage.DroneLanguage;
 import domain.droneModel.*;
 import domain.maintenance.MaintenanceType;
+import domain.valueObjects.Description;
 import domain.valueObjects.G4File;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -27,7 +28,7 @@ class DroneTest {
         WindTolerance t = new WindTolerance(levels);
         dummyModel = new DroneModel(
                 new ModelName("Model X"),
-                "Good drone",
+                new Description("Good drone"),
                 t,
                 new DroneType("Quadcopter", "Something"),
                 new DroneLanguage("EN", "2", new G4File())
@@ -97,7 +98,7 @@ class DroneTest {
         WindTolerance t = new WindTolerance(levels);
         DroneModel newModel = new DroneModel(
                 new ModelName("Model Y"),
-                "New description",
+                new Description("New description"),
                 t,
                 new DroneType("Hexacopter", "coisa"),
                 new DroneLanguage("PT", "qualquer cpia", new G4File())

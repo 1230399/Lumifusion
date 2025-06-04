@@ -7,7 +7,6 @@ import domainDTO.ShowProposalDTO;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -16,6 +15,8 @@ import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 import utils.NotificationService;
+
+import java.util.Map;
 
 
 public class AddDroneModelProposalGUI {
@@ -93,14 +94,10 @@ public class AddDroneModelProposalGUI {
 
         resultsTable.setItems(selectedItems);
 
-        if (showProposal != null && showProposal.droneModelDTOS != null && showProposal.droneQuantities != null) {
-            int sizeModels = showProposal.droneModelDTOS.size();
-            int sizeQuantities = showProposal.droneQuantities.size();
-            // Garante que listas tenham mesmo tamanho
-            int limit = Math.min(sizeModels, sizeQuantities);
-            for (int i = 0; i < limit; i++) {
-                DroneModelDTO dto = showProposal.droneModelDTOS.get(i);
-                int qty = showProposal.droneQuantities.get(i);
+        if (showProposal != null && showProposal.modelQuantities != null) {
+            for (Map.Entry<DroneModelDTO, Integer> entry : showProposal.modelQuantities.entrySet()) {
+                DroneModelDTO dto = entry.getKey();
+                int qty = entry.getValue();
                 if (dto != null && qty > 0) {
                     selectedItems.add(new ModelQuantityItem(dto, qty));
                 }
@@ -125,7 +122,7 @@ public class AddDroneModelProposalGUI {
         int qty;
         try {
             qty = Integer.parseInt(qtyText);
-            if (qty <= 0) throw new NumberFormatException();
+            if (qty < 0) throw new NumberFormatException();
         } catch (NumberFormatException ex) {
             NotificationService.error("Invalid quantity. Please enter a valid number.");
             return;

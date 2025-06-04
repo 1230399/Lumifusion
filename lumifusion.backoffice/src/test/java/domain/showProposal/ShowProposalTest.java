@@ -2,6 +2,8 @@ package domain.showProposal;
 
 import domain.catalogue.*;
 import domain.costumer.*;
+import domain.droneLanguage.DroneLanguage;
+import domain.droneModel.*;
 import domain.figureCategory.Category;
 import domain.proposalTemplate.Document;
 import domain.showRequest.*;
@@ -12,6 +14,7 @@ import utils.MecanograficCodeGenerator;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -27,6 +30,7 @@ class ShowProposalTest {
     private Geolocation location;
     private Document template;
     private Description description;
+    private DroneModel droneModel;
 
     @BeforeEach
     void setUp() {
@@ -49,6 +53,17 @@ class ShowProposalTest {
         price = new Price(1000.0);
         location = new Geolocation(40.7128, -74.0060); // New York coordinates
         template = new Document("template.pdf", "PDF Template", "desc", "EN");
+
+        ModelName modelName = new ModelName("DJI Mini");
+        Description droneDescription = new Description("Compact drone");
+        List<WindToleranceLevel> windToleranceLevels = new ArrayList<>();
+        windToleranceLevels.add(new WindToleranceLevel(249.0, 40.9));
+        WindTolerance windTolerance = new WindTolerance(windToleranceLevels);
+        DroneType droneType = new DroneType("name", "desc"); // Assuming this enum exists
+        DroneLanguage droneLanguage = new DroneLanguage("G4", "3.2", new G4File()); // Assuming this enum exists
+
+        // Create a sample DroneModel for testing
+        droneModel = new DroneModel(modelName, droneDescription, windTolerance, droneType, droneLanguage);
 
         showRequest = new ShowRequest(id, customer, numberOfDrones, duration, schedule, location, null, description, false, null);
     }
@@ -146,8 +161,12 @@ class ShowProposalTest {
         List<Category> categories = java.util.Collections.emptyList();
         Figure figure = new Figure(catalogCode, version, type, desc, dur, dslCode, dslVersion, categories);
 
+        // Create DroneTypeModel list
+        List<DroneTypeModel> droneTypeModels = new ArrayList<>();
+        droneTypeModels.add(new DroneTypeModel(droneModel, "LED"));
+
         // Act
-        proposal.addFigure(figure);
+        proposal.addFigure(figure, droneTypeModels);
 
         // Assert
         assertEquals(1, proposal.getFigures().size());
@@ -158,14 +177,66 @@ class ShowProposalTest {
     void ensureNullFigureThrowsIllegalArgumentException() {
         // Arrange
         ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+        List<DroneTypeModel> droneTypeModels = new ArrayList<>();
+        droneTypeModels.add(new DroneTypeModel(droneModel, "LED"));
 
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> proposal.addFigure(null)
+                () -> proposal.addFigure(null, droneTypeModels)
         );
 
         assertTrue(exception.getMessage().contains("Figure cannot be null"));
+    }
+
+    @Test
+    void ensureNullDroneTypeModelListThrowsIllegalArgumentException() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Criação correta da Figure
+        CatalogCode catalogCode = new CatalogCode("FG-00000001");
+        Version version = new Version("1.0");
+        FigureType type = FigureType.PUBLIC;
+        Description desc = new Description("Basic circle formation");
+        Duration dur = new Duration(10);
+        DSLCode dslCode = new DSLCode("code");
+        DSLVersion dslVersion = new DSLVersion("1.0");
+        List<Category> categories = java.util.Collections.emptyList();
+        Figure figure = new Figure(catalogCode, version, type, desc, dur, dslCode, dslVersion, categories);
+
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> proposal.addFigure(figure, null)
+        );
+
+        assertTrue(exception.getMessage().contains("DroneTypeModel cannot be null"));
+    }
+
+    @Test
+    void ensureEmptyDroneTypeModelListThrowsIllegalArgumentException() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Criação correta da Figure
+        CatalogCode catalogCode = new CatalogCode("FG-00000001");
+        Version version = new Version("1.0");
+        FigureType type = FigureType.PUBLIC;
+        Description desc = new Description("Basic circle formation");
+        Duration dur = new Duration(10);
+        DSLCode dslCode = new DSLCode("code");
+        DSLVersion dslVersion = new DSLVersion("1.0");
+        List<Category> categories = java.util.Collections.emptyList();
+        Figure figure = new Figure(catalogCode, version, type, desc, dur, dslCode, dslVersion, categories);
+
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> proposal.addFigure(figure, new ArrayList<>())
+        );
+
+        assertTrue(exception.getMessage().contains("DroneTypeModel cannot be null"));
     }
 
     @Test
@@ -184,12 +255,16 @@ class ShowProposalTest {
         List<Category> categories = java.util.Collections.emptyList();
         Figure figure = new Figure(catalogCode, version, type, desc, dur, dslCode, dslVersion, categories);
 
-        proposal.addFigure(figure);
+        // Create DroneTypeModel list
+        List<DroneTypeModel> droneTypeModels = new ArrayList<>();
+        droneTypeModels.add(new DroneTypeModel(droneModel, "LED"));
+
+        proposal.addFigure(figure, droneTypeModels);
 
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> proposal.addFigure(figure)
+                () -> proposal.addFigure(figure, droneTypeModels)
         );
 
         assertTrue(exception.getMessage().contains("Cannot repeat same figure in consecutive positions"));
@@ -222,9 +297,16 @@ class ShowProposalTest {
                 java.util.Collections.emptyList()
         );
 
+        // Create DroneTypeModel lists
+        List<DroneTypeModel> droneTypeModels1 = new ArrayList<>();
+        droneTypeModels1.add(new DroneTypeModel(droneModel, "LED"));
+
+        List<DroneTypeModel> droneTypeModels2 = new ArrayList<>();
+        droneTypeModels2.add(new DroneTypeModel(droneModel, "Camera"));
+
         // Act
-        proposal.addFigure(figure1);
-        proposal.addFigure(figure2);
+        proposal.addFigure(figure1, droneTypeModels1);
+        proposal.addFigure(figure2, droneTypeModels2);
 
         // Assert
         assertEquals(2, proposal.getFigures().size());
@@ -259,10 +341,20 @@ class ShowProposalTest {
                 java.util.Collections.emptyList()
         );
 
+        // Create DroneTypeModel lists
+        List<DroneTypeModel> droneTypeModels1 = new ArrayList<>();
+        droneTypeModels1.add(new DroneTypeModel(droneModel, "LED"));
+
+        List<DroneTypeModel> droneTypeModels2 = new ArrayList<>();
+        droneTypeModels2.add(new DroneTypeModel(droneModel, "Camera"));
+
+        List<DroneTypeModel> droneTypeModels3 = new ArrayList<>();
+        droneTypeModels3.add(new DroneTypeModel(droneModel, "Speaker"));
+
         // Act
-        proposal.addFigure(figure1);
-        proposal.addFigure(figure2);
-        proposal.addFigure(figure1); // Same as first, but not consecutive
+        proposal.addFigure(figure1, droneTypeModels1);
+        proposal.addFigure(figure2, droneTypeModels2);
+        proposal.addFigure(figure1, droneTypeModels3); // Same as first, but not consecutive
 
         // Assert
         assertEquals(3, proposal.getFigures().size());
@@ -416,7 +508,11 @@ class ShowProposalTest {
                 new DSLVersion("1.0"),
                 java.util.Collections.emptyList()
         );
-        proposal.addFigure(figure);
+
+        List<DroneTypeModel> droneTypeModels = new ArrayList<>();
+        droneTypeModels.add(new DroneTypeModel(droneModel, "LED"));
+
+        proposal.addFigure(figure, droneTypeModels);
 
         // Act
         List<Figure> figures = proposal.getFigures();

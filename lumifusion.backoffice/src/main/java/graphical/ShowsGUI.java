@@ -301,7 +301,6 @@ public class ShowsGUI implements Initializable {
     }
 
 
-
     @FXML
     void simulateProposalAction(ActionEvent event) {
         //AINDA NÃO FEITO
@@ -472,6 +471,7 @@ public class ShowsGUI implements Initializable {
         addFigureProps.setDisable(true);
         addModelProposalBtn.setDisable(true);
 
+
         showFiguresListView.setCellFactory(lv -> new ListCell<>() {
             @Override
             protected void updateItem(String code, boolean empty) {
@@ -500,7 +500,7 @@ public class ShowsGUI implements Initializable {
                 fillProposalDetailLabels(sel);
                 editProposal.setDisable(false);
                 addVideo.setDisable(false);
-                addFigureProps.setDisable(false);
+                addFigureProps.setDisable(new ShowProposalController().getDroneModelDTOs(sel.showProposalId).isEmpty());
                 addModelProposalBtn.setDisable(false);
             } else {
                 editProposal.setDisable(true);

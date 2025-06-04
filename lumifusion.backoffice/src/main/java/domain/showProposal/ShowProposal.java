@@ -52,9 +52,11 @@ public class ShowProposal {
     @ManyToMany
     private List<Figure> figures;
 
-    @OneToMany(mappedBy = "showProposal", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<DroneModelQuantity> droneModelQuantities = new ArrayList<>();
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<DroneModelQuantity> droneModelQuantities;
 
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<DroneTypeModel> droneTypeModels;
 
     @Embedded
     private Video video;
@@ -100,8 +102,8 @@ public class ShowProposal {
         this.status = ProposalStatus.NOT_SIMULATED;
         this.figures = new ArrayList<>();
         this.droneModelQuantities = new ArrayList<>();
+        this.droneTypeModels = new ArrayList<>();
     }
-
 
     public Map<DroneModel, Integer> getDroneModelQuantityMap() {
         Map<DroneModel, Integer> map = new HashMap<>();
@@ -111,6 +113,17 @@ public class ShowProposal {
         return Collections.unmodifiableMap(map);
     }
 
+    public Map<DroneModel, List<String>> getTypeModelMap() {
+        Map<DroneModel, List<String>> map = new HashMap<>();
+        for (DroneTypeModel entry : droneTypeModels) {
+            if (map.containsKey(entry.getDroneModel())) {
+                map.get(entry.getDroneModel()).add(entry.getType());
+            } else {
+                map.put(entry.getDroneModel(), new ArrayList<>(Collections.singletonList(entry.getType())));
+            }
+        }
+        return Collections.unmodifiableMap(map);
+    }
 
     public void addDroneModel(DroneModel model, int quantity) {
         if (model == null || quantity <= 0) {
@@ -124,7 +137,7 @@ public class ShowProposal {
             }
         }
 
-        droneModelQuantities.add(new DroneModelQuantity(model, quantity, this));
+        droneModelQuantities.add(new DroneModelQuantity(model, quantity));
     }
 
 
@@ -147,11 +160,15 @@ public class ShowProposal {
      * @throws IllegalArgumentException if the figure is {@code null} or if it is equal
      *                                  to the last figure in the list
      */
-    public void addFigure(Figure figure) {
+    public void addFigure(Figure figure, List<DroneTypeModel> droneTM) {
         if (figure == null) throw new IllegalArgumentException("Figure cannot be null.");
         if (!figures.isEmpty() && Objects.equals(figures.get(figures.size() - 1).getCatalogCode().getCcode(), figure.getCatalogCode().getCcode())) {
             throw new IllegalArgumentException("Cannot repeat same figure in consecutive positions.");
         }
+        if (droneTM == null || droneTM.isEmpty()) {
+            throw new IllegalArgumentException("DroneTypeModel cannot be null.");
+        }
+        droneTypeModels.addAll(droneTM);
         figures.add(figure);
     }
 
@@ -161,6 +178,14 @@ public class ShowProposal {
             simulationReport = null;
         }
         status = newStatus;
+    }
+
+    public List<DroneModel> getDroneModels() {
+        List<DroneModel> list = new ArrayList<>();
+        for (DroneModelQuantity entry : droneModelQuantities) {
+            list.add(entry.getDroneModel());
+        }
+        return list;
     }
 
     public void updateVideoUrl(String videoUrl) {
@@ -250,6 +275,4 @@ public class ShowProposal {
     public int hashCode() {
         return Objects.hash(id, showRequest);
     }
-
-
 }

@@ -258,4 +258,18 @@ public class FigureCatalogueController {
         }
     }
 
+    /**
+     * Finds all types of drones of a given figure.
+     *
+     * @return list of Strings
+     */
+    public List<String> getAllFigureDroneTypes(Long fID) {
+        try {
+            FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin();
+            return plugin.getAllDrones(figureRepository.findById(fID).getDslCode().getCode());
+        } catch (Exception e) {
+            NotificationService.error("Error processing DSL: " + e.getMessage());
+            return null;
+        }
+    }
 }

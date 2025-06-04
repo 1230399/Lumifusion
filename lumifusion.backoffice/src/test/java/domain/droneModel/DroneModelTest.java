@@ -3,6 +3,7 @@ package domain.droneModel;
 import domain.drone.Drone;
 import domain.drone.SerialNumber;
 import domain.droneLanguage.DroneLanguage;
+import domain.valueObjects.Description;
 import domain.valueObjects.G4File;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -23,7 +24,7 @@ class DroneModelTest {
         WindTolerance t = new WindTolerance(levels);
         dummyModel = new DroneModel(
                 new ModelName("Model X"),
-                "Good drone",
+                new Description("Good drone"),
                 t,
                 new DroneType("Quadcopter", "Something"),
                 new DroneLanguage("EN", "2", new G4File())
@@ -37,7 +38,7 @@ class DroneModelTest {
 
     @Test
     void enxureGetDescriptionReturnsCorrectValue() {
-        assertEquals("Good drone", dummyModel.getDescription());
+        assertEquals("Good drone", dummyModel.getDescription().getText());
     }
 
     @Test
@@ -82,7 +83,7 @@ class DroneModelTest {
     void enxureEqualsTrueWhenSameId() throws Exception {
         DroneModel model2 = new DroneModel(
                 new ModelName("Other"),
-                "Another",
+                new Description("Another"),
                 dummyModel.getWindTolerance(),
                 dummyModel.getDroneType(), new DroneLanguage("PT", "12.2", new G4File())
         );
@@ -105,7 +106,7 @@ class DroneModelTest {
     void enxureEqualsFalseWhenIdDiffers() throws Exception {
         DroneModel other = new DroneModel(
                 new ModelName("Other"),
-                "Another",
+                new Description("Another"),
                 dummyModel.getWindTolerance(),
                 dummyModel.getDroneType(), new DroneLanguage("PT", "12.2", new G4File())
         );
@@ -131,7 +132,7 @@ class DroneModelTest {
         DroneLanguage droneLanguage = new DroneLanguage("DronePython", "1.0", new G4File());
 
         // Act
-        DroneModel droneModel = new DroneModel(name, description, windTolerance, droneType, droneLanguage);
+        DroneModel droneModel = new DroneModel(name, new Description(description), windTolerance, droneType, droneLanguage);
 
         // Assert
         assertEquals("Mavic Air", droneModel.getName().getName());
@@ -154,7 +155,7 @@ class DroneModelTest {
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new DroneModel(name, description, windTolerance, droneType, droneLanguage)
+                () -> new DroneModel(name, new Description(description), windTolerance, droneType, droneLanguage)
         );
 
         assertEquals("Name cannot be null or empty.", exception.getMessage());
@@ -175,10 +176,10 @@ class DroneModelTest {
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new DroneModel(name, description, windTolerance, droneType, droneLanguage)
+                () -> new DroneModel(name, new Description(description), windTolerance, droneType, droneLanguage)
         );
 
-        assertEquals("Description cannot be null or empty.", exception.getMessage());
+        assertEquals("Description cannot be null or empty", exception.getMessage());
     }
 
     // Throws IllegalArgumentException when description is empty
@@ -196,10 +197,10 @@ class DroneModelTest {
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new DroneModel(name, description, windTolerance, droneType, droneLanguage)
+                () -> new DroneModel(name, new Description(description), windTolerance, droneType, droneLanguage)
         );
 
-        assertEquals("Description cannot be null or empty.", exception.getMessage());
+        assertEquals("Description cannot be null or empty", exception.getMessage());
     }
 
 }

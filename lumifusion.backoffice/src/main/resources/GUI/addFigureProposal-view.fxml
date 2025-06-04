@@ -3,39 +3,103 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<BorderPane prefHeight="452.0" prefWidth="500.0" styleClass="root" stylesheets="@stylesheets/create-styles.css"
+<?import javafx.scene.text.Font?>
+<BorderPane prefHeight="600.0" prefWidth="700.0" styleClass="root" stylesheets="@stylesheets/create-styles.css"
             xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="graphical.AddFigureProposalGUI">
     <center>
-        <GridPane alignment="CENTER" hgap="10" vgap="10">
+        <VBox spacing="20">
             <padding>
                 <Insets bottom="20" left="20" right="20" top="20"/>
             </padding>
             <children>
-                <!-- Drone Model Info -->
-                <Label text="Select a Figure:" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                <Label fx:id="figureTooltip" styleClass="info-icon" text="?" GridPane.columnIndex="2"
-                       GridPane.rowIndex="0"/>
+                <!-- Figure Selection -->
+                <GridPane hgap="10" vgap="10">
+                    <children>
+                        <Label text="Select a Figure:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <ComboBox fx:id="figureComboBox" prefWidth="593.0" GridPane.columnIndex="1"
+                                  GridPane.rowIndex="0"/>
+                        <Label fx:id="figureTooltip" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                               GridPane.rowIndex="0"/>
+                    </children>
+                    <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" minWidth="100.0"/>
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="300.0"/>
+                        <ColumnConstraints minWidth="20.0"/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints/>
+                    </rowConstraints>
+                </GridPane>
+
+                <!-- Associations Section -->
+                <VBox fx:id="associationSection" spacing="15" visible="false">
+                    <children>
+                        <Separator/>
+                        <Label text="Drone Type - Drone Model Associations:">
+                            <font>
+                                <Font name="System Bold" size="15.0"/>
+                            </font>
+                        </Label>
+
+                        <!-- Available Drone Types -->
+                        <VBox spacing="10">
+                            <children>
+                                <Label text="Available Drone Types:"/>
+                                <ListView fx:id="droneTypesListView" maxHeight="120.0" prefHeight="120.0"/>
+                            </children>
+                        </VBox>
+
+                        <!-- Association Controls -->
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <children>
+                                <Label fx:id="selectedDroneTypeLabel" style="-fx-font-weight: bold;"
+                                       text="Select one of the types"/>
+                                <VBox spacing="5"/>
+                                <Label fx:id="selectedDroneTypeLabel1" style="-fx-font-weight: bold;" text="⟶"/>
+                                <VBox alignment="TOP_CENTER" spacing="5">
+                                    <children>
+                                        <ComboBox fx:id="droneModelComboBox" prefWidth="200.0"
+                                                  promptText="Select a model"/>
+                                    </children>
+                                </VBox>
+                                <Button fx:id="addAssociationButton" disable="true" onAction="#handleAddAssociation"
+                                        styleClass="button-custom" text="Add"/>
+                            </children>
+                        </HBox>
+
+                        <!-- Current Associations -->
+                        <VBox spacing="10">
+                            <children>
+                                <Label text="Current Associations:">
+                                    <font>
+                                        <Font name="System Bold" size="15.0"/>
+                                    </font>
+                                </Label>
+                                <TableView fx:id="associationsTableView" maxHeight="150.0" prefHeight="150.0">
+                                    <columns>
+                                        <TableColumn fx:id="droneModelColumn" editable="false" prefWidth="200.0"
+                                                     text="Drone Model"/>
+                                        <TableColumn fx:id="droneTypesColumn" editable="false" prefWidth="300.0"
+                                                     text="Associated Drone Types"/>
+                                        <TableColumn fx:id="actionsColumn" editable="false" prefWidth="158.0"
+                                                     text="Actions"/>
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
 
                 <!-- Buttons -->
-                <HBox alignment="CENTER_RIGHT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <HBox alignment="CENTER" spacing="10">
                     <children>
                         <Button onAction="#handleCancelAction" styleClass="button-custom" text="Cancel"/>
-                        <Button onAction="#handleSaveAction" styleClass="button-custom" text="Save"/>
+                        <Button fx:id="saveButton" disable="true" onAction="#handleSaveAction"
+                                styleClass="button-custom" text="Save"/>
                     </children>
                 </HBox>
-                <ComboBox fx:id="figureComboBox" prefWidth="321.0" GridPane.columnIndex="1"/>
             </children>
-
-            <columnConstraints>
-                <ColumnConstraints halignment="RIGHT" minWidth="100.0"/>
-                <ColumnConstraints hgrow="ALWAYS" minWidth="250.0"/>
-                <ColumnConstraints minWidth="20.0"/>
-            </columnConstraints>
-            <rowConstraints>
-                <RowConstraints/>
-                <RowConstraints/>
-            </rowConstraints>
-        </GridPane>
+        </VBox>
     </center>
 </BorderPane>

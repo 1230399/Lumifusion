@@ -28,7 +28,7 @@ public abstract class DroneModelMapper {
         return new DroneModelDTO(
                 droneModel.getId(),
                 droneModel.getName().getName(),
-                droneModel.getDescription(),
+                droneModel.getDescription().getText(),
                 droneModel.getWindTolerance(),
                 droneModel.getWindTolerance().getMaxSafeWindSpeed(),
                 (int) activeDroneCount,

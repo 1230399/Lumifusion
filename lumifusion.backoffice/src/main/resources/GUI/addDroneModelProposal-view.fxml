@@ -34,7 +34,8 @@
                     <columns>
                         <TableColumn fx:id="modelColumn" editable="false" maxWidth="1.7976931348623157E308"
                                      minWidth="-1.0" prefWidth="230.0" text="Model"/>
-                        <TableColumn fx:id="quantityColumn" editable="false" prefWidth="90.0" text="Quantity"/>
+                        <TableColumn fx:id="quantityColumn" editable="false" minWidth="-1.0" prefWidth="87.0"
+                                     text="Quantity"/>
                     </columns>
                 </TableView>
                 <HBox alignment="CENTER_RIGHT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="2">

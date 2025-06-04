@@ -6,6 +6,7 @@ import domain.showProposal.ProposalStatus;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Map;
 
 /**
  * DTO for transporting data to create a ShowProposal.
@@ -21,8 +22,8 @@ public class ShowProposalDTO {
     public LocalDate proposalDate;
     public LocalTime startTime;
     public ProposalStatus status;
-    public List<DroneModelDTO> droneModelDTOS;
-    public List<Integer> droneQuantities;
+    public Map<DroneModelDTO, Integer> modelQuantities;
+    public Map<DroneModelDTO, List<String>> typeModelAssociation;
     public String templateName;
     public String videoUrl;
     public double price;
@@ -30,8 +31,7 @@ public class ShowProposalDTO {
 
     public ShowProposalDTO(Long showProposalId, ShowRequestDTO requestDTO, int numberOfDrones, int duration,
                            double longitude, double latitude, LocalDate proposalDate, LocalTime startTime,
-                           ProposalStatus status, List<FigureDTO> figureIds, List<DroneModelDTO> droneModelIds,
-                           List<Integer> droneQuantities, String templateName, String videoUrl,
+                           ProposalStatus status, List<FigureDTO> figureIds, Map<DroneModelDTO, Integer> modelQuantity, Map<DroneModelDTO, List<String>> typeModel, String templateName, String videoUrl,
                            double price, String reportId) {
         this.showProposalId = showProposalId;
         this.requestDTO = requestDTO;
@@ -43,8 +43,8 @@ public class ShowProposalDTO {
         this.startTime = startTime;
         this.status = status;
         this.figures = figureIds;
-        this.droneModelDTOS = droneModelIds;
-        this.droneQuantities = droneQuantities;
+        this.modelQuantities = modelQuantity;
+        this.typeModelAssociation = typeModel;
         this.templateName = templateName;
         this.videoUrl = videoUrl;
         this.price = price;

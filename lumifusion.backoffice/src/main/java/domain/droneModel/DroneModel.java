@@ -2,6 +2,7 @@ package domain.droneModel;
 
 import domain.drone.Drone;
 import domain.droneLanguage.DroneLanguage;
+import domain.valueObjects.Description;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -21,7 +22,7 @@ public class DroneModel {
     private ModelName name;
 
     @Column(nullable = false)
-    private String description;
+    private Description description;
 
     @Embedded
     private WindTolerance windTolerance;
@@ -46,11 +47,11 @@ public class DroneModel {
      * @param droneType     Type of drone
      * @param droneLanguage Drone language
      */
-    public DroneModel(ModelName name, String description, WindTolerance windTolerance, DroneType droneType, DroneLanguage droneLanguage) {
+    public DroneModel(ModelName name, Description description, WindTolerance windTolerance, DroneType droneType, DroneLanguage droneLanguage) {
         if (name == null) {
             throw new IllegalArgumentException("Name cannot be null or empty.");
         }
-        if (description == null || description.isEmpty()) {
+        if (description == null) {
             throw new IllegalArgumentException("Description cannot be null or empty.");
         }
         if (windTolerance == null || windTolerance.getLevels() == null || windTolerance.getLevels().isEmpty()) {
@@ -115,7 +116,7 @@ public class DroneModel {
     }
 
 
-    public String getDescription() {
+    public Description getDescription() {
         return description;
     }
 
