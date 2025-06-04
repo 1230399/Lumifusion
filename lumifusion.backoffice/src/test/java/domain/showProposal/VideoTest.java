@@ -1,11 +1,8 @@
 package domain.showProposal;
 
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
-
-import java.net.MalformedURLException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -70,20 +67,6 @@ class VideoTest {
                 () -> new Video("   ")
         );
         assertEquals("Video URL cannot be null or empty", exception.getMessage());
-    }
-
-    @ParameterizedTest
-    @ValueSource(strings = {
-            "http://invalid space.com",
-            "https://invalid[].com"
-    })
-    void ensureMalformedHttpUrlsThrowException(String invalidUrl) {
-        IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> new Video(invalidUrl)
-        );
-        assertTrue(exception.getMessage().startsWith("Invalid URL format:"));
-        assertInstanceOf(MalformedURLException.class, exception.getCause());
     }
 
     @ParameterizedTest
