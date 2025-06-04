@@ -27,22 +27,13 @@ public class ShowRequestIdentifier {
      * Private constructor used internally.
      *
      * @param id the identifier string
+     * @throws IllegalArgumentException if the identifier contains spaces
      */
     public ShowRequestIdentifier(String id) {
+        if (id != null && id.contains(" ")) {
+            throw new IllegalArgumentException("Show request identifier cannot contain spaces: " + id);
+        }
         this.id = id;
-    }
-
-
-    /**
-     * Factory method to generate a custom-formatted identifier.
-     *
-     * @param orderNumber the sequential order number
-     * @param year        the year of the request
-     * @return a new {@code ShowRequestIdentifier} in the format "SR: 001/2025"
-     */
-    public static ShowRequestIdentifier generateCustomIdentifier(int orderNumber, int year) {
-        String formatted = String.format("SR: %03d/%d", orderNumber, year);
-        return new ShowRequestIdentifier(formatted);
     }
 
     /**

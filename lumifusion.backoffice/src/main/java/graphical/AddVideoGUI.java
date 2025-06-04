@@ -25,36 +25,15 @@ public class AddVideoGUI implements Initializable {
     private static ShowProposalDTO showProposalDTO;
     private static ShowProposalController controller;
 
-
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         controller = new ShowProposalController();
-
-        // Add real-time validation feedback
-        setupValidationFeedback();
-
-        videoField.requestFocus();
     }
 
     public static void setShowRequestDTO(ShowProposalDTO selectedItem) {
         showProposalDTO = selectedItem;
     }
 
-    private void setupValidationFeedback() {
-        // Add listener for real-time validation feedback
-        videoField.textProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue != null && !newValue.trim().isEmpty()) {
-                videoField.setStyle("-fx-border-color: #28a745; -fx-border-width: 2px;");
-            } else {
-                // Reset to default styling
-                videoField.setStyle("-fx-border-color: #ffc107; -fx-border-width: 2px;");
-
-            }
-        });
-
-        // Handle Enter key press to save
-        videoField.setOnAction(e -> handleSaveAction(null));
-    }
 
     @FXML
     public void handleCancelAction(ActionEvent actionEvent) {
@@ -73,18 +52,15 @@ public class AddVideoGUI implements Initializable {
 
         url = url.trim();
 
-
         try {
-            controller.updateVideoUrl(url, showProposalDTO.showProposalId);
-            NotificationService.info("Video URL updated successfully.");
-
-            closeWindow();
-
+            if (controller.updateVideoUrl(url, showProposalDTO.showProposalId)) {
+                NotificationService.info("Video URL updated successfully.");
+                closeWindow();
+            }
         } catch (Exception e) {
             NotificationService.error("An error occurred while saving: " + e.getMessage());
         }
     }
-
 
     private void closeWindow() {
         Stage stage = (Stage) videoField.getScene().getWindow();

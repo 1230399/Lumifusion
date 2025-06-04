@@ -125,7 +125,7 @@ public class ShowProposal {
      */
     public void addFigure(Figure figure) {
         if (figure == null) throw new IllegalArgumentException("Figure cannot be null.");
-        if (!figures.isEmpty() && figures.get(figures.size() - 1).getInternID() == figure.getInternID()) {
+        if (!figures.isEmpty() && Objects.equals(figures.get(figures.size() - 1).getCatalogCode().getCcode(), figure.getCatalogCode().getCcode())) {
             throw new IllegalArgumentException("Cannot repeat same figure in consecutive positions.");
         }
         figures.add(figure);

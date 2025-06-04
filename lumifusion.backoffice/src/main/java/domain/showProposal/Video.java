@@ -3,12 +3,16 @@ package domain.showProposal;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.util.Objects;
+
 /**
  * Value object representing a video associated with a show proposal.
  */
 @Embeddable
 public class Video {
-    @Column(name = "video_url")
+    @Column(nullable = false)
     private String url;
 
     public Video() {
@@ -16,26 +20,62 @@ public class Video {
 
     public Video(String url) {
         validate(url);
+        //url = url.trim();
+        this.url = url.trim();
     }
 
-    public void validate(String url) {
+    private void validate(String url) {
         if (url == null || url.trim().isEmpty()) {
             throw new IllegalArgumentException("Video URL cannot be null or empty");
         }
 
-        String modifiedUrl = url;
+        String trimmedUrl = url.trim();
 
-        if (!modifiedUrl.contains("www.")) {
-            modifiedUrl = "www." + modifiedUrl;
+        // Check if it's a valid URL with protocol
+        if (trimmedUrl.startsWith("http://") || trimmedUrl.startsWith("https://")) {
+            try {
+                new URL(trimmedUrl);
+                return;
+            } catch (MalformedURLException e) {
+                throw new IllegalArgumentException("Invalid URL format: " + url, e);
+            }
         }
 
-        if (!modifiedUrl.endsWith(".com") && !modifiedUrl.endsWith(".pt")) {
-            modifiedUrl = modifiedUrl + ".com";
+        // Check if it's a valid domain/path format without protocol
+        if (isValidDomainFormat(trimmedUrl)) {
+            return;
         }
 
-        this.url = modifiedUrl;
+        throw new IllegalArgumentException("Invalid URL format: " + url);
     }
 
+    private boolean isValidDomainFormat(String url) {
+        // Basic validation for domain format
+        // Must contain at least one dot and have valid characters
+        if (!url.contains(".")) {
+            return false;
+        }
+
+        // Check for invalid characters (basic validation)
+        if (url.contains(" ") || url.startsWith(".") || url.endsWith(".")) {
+            return false;
+        }
+
+        // Must have at least domain.extension format
+        String[] parts = url.split("\\.");
+        if (parts.length < 2) {
+            return false;
+        }
+
+        // Check that domain parts are not empty
+        for (String part : parts) {
+            if (part.trim().isEmpty()) {
+                return false;
+            }
+        }
+
+        return true;
+    }
 
     public String getUrl() {
         return url;
@@ -45,6 +85,16 @@ public class Video {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof Video video)) return false;
-        return url.equals(video.url);
+        return Objects.equals(url, video.url);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(url);
+    }
+
+    @Override
+    public String toString() {
+        return url;
     }
 }

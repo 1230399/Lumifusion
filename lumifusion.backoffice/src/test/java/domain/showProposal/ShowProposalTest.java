@@ -1,0 +1,491 @@
+package domain.showProposal;
+
+import domain.catalogue.*;
+import domain.costumer.*;
+import domain.figureCategory.Category;
+import domain.proposalTemplate.Document;
+import domain.showRequest.*;
+import domain.valueObjects.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import utils.MecanograficCodeGenerator;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class ShowProposalTest {
+
+    private ShowRequest showRequest;
+    private Customer customer;
+    private NumberOfDrones numberOfDrones;
+    private Schedule schedule;
+    private Duration duration;
+    private Price price;
+    private Geolocation location;
+    private Document template;
+    private Description description;
+
+    @BeforeEach
+    void setUp() {
+        // Arrange common test data
+
+        // Criação correta dos objetos de domínio
+        Name customerName = new Name("John", "Doe");
+        Email customerEmail = new Email("john@example.com", false);
+        PhoneNumber customerPhone = new PhoneNumber("123456789");
+        VatNumber vat = new VatNumber("PT123456789");
+        Address address = new Address(new Street("Rua das Flores 123"), new City("Lisboa"), new Country("Portugal"), new ZipCode("1200-450"));
+        List<domain.representative.Representative> reps = new java.util.ArrayList<>();
+        ShowRequestIdentifier id = new ShowRequestIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(1, LocalDate.now().getYear(), "SR"));
+        customer = new Customer(TypeCostumer.REGULAR, StatusCostumer.CREATED, vat, address, customerPhone, customerName, reps);
+
+        description = new Description("Test show description");
+        numberOfDrones = new NumberOfDrones(10);
+        schedule = new Schedule(LocalDate.now().plusDays(30), LocalTime.now());
+        duration = new Duration(60);
+        price = new Price(1000.0);
+        location = new Geolocation(40.7128, -74.0060); // New York coordinates
+        template = new Document("template.pdf", "PDF Template", "desc", "EN");
+
+        showRequest = new ShowRequest(id, customer, numberOfDrones, duration, schedule, location, null, description, false, null);
+    }
+
+    @Test
+    void ensureValidShowProposalIsCreatedSuccessfully() {
+        // Act
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Assert
+        assertNotNull(proposal);
+        assertEquals(showRequest, proposal.getShowRequest());
+        assertEquals(customer, proposal.getShowRequest().getCustomer());
+        assertEquals(numberOfDrones, proposal.getNumberOfDrones());
+        assertEquals(schedule, proposal.getSchedule());
+        assertEquals(duration, proposal.getDuration());
+        assertEquals(price.getPrice(), proposal.getPrice());
+        assertEquals(location, proposal.getLocation());
+        assertEquals(template, proposal.getTemplate());
+        assertEquals(ProposalStatus.NOT_SIMULATED, proposal.getProposalStatus());
+        assertTrue(proposal.getFigures().isEmpty());
+        assertTrue(proposal.getDroneModels().isEmpty());
+        assertNotNull(proposal.getVideo());
+    }
+
+    @Test
+    void ensureNullShowRequestThrowsIllegalArgumentException() {
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new ShowProposal(null, numberOfDrones, schedule, duration, price, location, template)
+        );
+
+        assertTrue(exception.getMessage().contains("Proposal must include request, drones, schedule and template"));
+    }
+
+    @Test
+    void ensureNullNumberOfDronesThrowsIllegalArgumentException() {
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new ShowProposal(showRequest, null, schedule, duration, price, location, template)
+        );
+
+        assertTrue(exception.getMessage().contains("Proposal must include request, drones, schedule and template"));
+    }
+
+    @Test
+    void ensureNullScheduleThrowsIllegalArgumentException() {
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new ShowProposal(showRequest, numberOfDrones, null, duration, price, location, template)
+        );
+
+        assertTrue(exception.getMessage().contains("Proposal must include request, drones, schedule and template"));
+    }
+
+    @Test
+    void ensureNullTemplateThrowsIllegalArgumentException() {
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, null)
+        );
+
+        assertTrue(exception.getMessage().contains("Proposal must include request, drones, schedule and template"));
+    }
+
+    @Test
+    void ensureNullDroneModelThrowsIllegalArgumentException() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> proposal.addDroneModel(null)
+        );
+
+        assertTrue(exception.getMessage().contains("Drone model cannot be null"));
+    }
+
+    @Test
+    void ensureFigureCanBeAddedSuccessfully() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Criação correta da Figure
+        CatalogCode catalogCode = new CatalogCode("FG-00000001");
+        Version version = new Version("1.0");
+        FigureType type = FigureType.PUBLIC;
+        Description desc = new Description("Basic circle formation");
+        Duration dur = new Duration(10);
+        DSLCode dslCode = new DSLCode("code");
+        DSLVersion dslVersion = new DSLVersion("1.0");
+        List<Category> categories = java.util.Collections.emptyList();
+        Figure figure = new Figure(catalogCode, version, type, desc, dur, dslCode, dslVersion, categories);
+
+        // Act
+        proposal.addFigure(figure);
+
+        // Assert
+        assertEquals(1, proposal.getFigures().size());
+        assertEquals(figure, proposal.getFigures().get(0));
+    }
+
+    @Test
+    void ensureNullFigureThrowsIllegalArgumentException() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> proposal.addFigure(null)
+        );
+
+        assertTrue(exception.getMessage().contains("Figure cannot be null"));
+    }
+
+    @Test
+    void ensureConsecutiveIdenticalFiguresThrowIllegalArgumentException() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Criação correta da Figure
+        CatalogCode catalogCode = new CatalogCode("FG-00000001");
+        Version version = new Version("1.0");
+        FigureType type = FigureType.PUBLIC;
+        Description desc = new Description("Basic circle formation");
+        Duration dur = new Duration(10);
+        DSLCode dslCode = new DSLCode("code");
+        DSLVersion dslVersion = new DSLVersion("1.0");
+        List<Category> categories = java.util.Collections.emptyList();
+        Figure figure = new Figure(catalogCode, version, type, desc, dur, dslCode, dslVersion, categories);
+
+        proposal.addFigure(figure);
+
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> proposal.addFigure(figure)
+        );
+
+        assertTrue(exception.getMessage().contains("Cannot repeat same figure in consecutive positions"));
+    }
+
+    @Test
+    void ensureDifferentFiguresCanBeAddedConsecutively() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Criação correta das Figures
+        Figure figure1 = new Figure(
+                new CatalogCode("FG-00000001"),
+                new Version("1.0"),
+                FigureType.PUBLIC,
+                new Description("Basic circle formation"),
+                new Duration(10),
+                new DSLCode("code"),
+                new DSLVersion("1.0"),
+                java.util.Collections.emptyList()
+        );
+        Figure figure2 = new Figure(
+                new CatalogCode("FG-00000002"),
+                new Version("1.0"),
+                FigureType.PUBLIC,
+                new Description("Basic square formation"),
+                new Duration(10),
+                new DSLCode("code"),
+                new DSLVersion("1.0"),
+                java.util.Collections.emptyList()
+        );
+
+        // Act
+        proposal.addFigure(figure1);
+        proposal.addFigure(figure2);
+
+        // Assert
+        assertEquals(2, proposal.getFigures().size());
+        assertEquals(figure1, proposal.getFigures().get(0));
+        assertEquals(figure2, proposal.getFigures().get(1));
+    }
+
+    @Test
+    void ensureSameFigureCanBeAddedAfterDifferentFigure() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Criação correta das Figures
+        Figure figure1 = new Figure(
+                new CatalogCode("FG-00000001"),
+                new Version("1.0"),
+                FigureType.PUBLIC,
+                new Description("Basic circle formation"),
+                new Duration(10),
+                new DSLCode("code"),
+                new DSLVersion("1.0"),
+                java.util.Collections.emptyList()
+        );
+        Figure figure2 = new Figure(
+                new CatalogCode("FG-00000002"),
+                new Version("1.0"),
+                FigureType.PUBLIC,
+                new Description("Basic square formation"),
+                new Duration(10),
+                new DSLCode("code"),
+                new DSLVersion("1.0"),
+                java.util.Collections.emptyList()
+        );
+
+        // Act
+        proposal.addFigure(figure1);
+        proposal.addFigure(figure2);
+        proposal.addFigure(figure1); // Same as first, but not consecutive
+
+        // Assert
+        assertEquals(3, proposal.getFigures().size());
+        assertEquals(figure1, proposal.getFigures().get(0));
+        assertEquals(figure2, proposal.getFigures().get(1));
+        assertEquals(figure1, proposal.getFigures().get(2));
+    }
+
+    @Test
+    void ensureStatusCanBeChangedSuccessfully() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+        assertEquals(ProposalStatus.NOT_SIMULATED, proposal.getProposalStatus());
+
+        // Act
+        proposal.changeStatus(ProposalStatus.SIMULATION_APPROVED);
+
+        // Assert
+        assertEquals(ProposalStatus.SIMULATION_APPROVED, proposal.getProposalStatus());
+    }
+
+    @Test
+    void ensureNullStatusThrowsIllegalArgumentException() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> proposal.changeStatus(null)
+        );
+
+        assertTrue(exception.getMessage().contains("Status cannot be null"));
+    }
+
+    @Test
+    void ensureChangingToNotSimulatedClearsSimulationReport() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+        SimulationReport report = new SimulationReport("Simulation successful");
+        proposal.assignSimulationReport(report);
+        assertNotNull(proposal.getSimulationReport());
+
+        // Act
+        proposal.changeStatus(ProposalStatus.NOT_SIMULATED);
+
+        // Assert
+        assertNull(proposal.getSimulationReport());
+    }
+
+    @Test
+    void ensureVideoUrlCanBeUpdated() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+        String videoUrl = "https://www.example.com/video.mp4";
+
+        // Act
+        proposal.updateVideoUrl(videoUrl);
+
+        // Assert
+        assertNotNull(proposal.getVideo());
+        assertEquals(videoUrl, proposal.getVideo().getUrl());
+    }
+
+    @Test
+    void ensureVideoCanBeAssigned() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+        Video newVideo = new Video("example.com/new-video");
+
+        // Act
+        proposal.assignVideo(newVideo);
+
+        // Assert
+        assertEquals(newVideo, proposal.getVideo());
+    }
+
+    @Test
+    void ensureSimulationReportCanBeAssigned() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+        SimulationReport report = new SimulationReport("Simulation completed successfully");
+
+        // Act
+        proposal.assignSimulationReport(report);
+
+        // Assert
+        assertEquals(report, proposal.getSimulationReport());
+    }
+
+    @Test
+    void ensureProposalCanBeApproved() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Act
+        proposal.approveProposal();
+
+        // Assert
+        assertEquals(ProposalStatus.APPROVED, proposal.getProposalStatus());
+    }
+
+    @Test
+    void ensureProposalCanBeRejected() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Act
+        proposal.rejectProposal();
+
+        // Assert
+        assertEquals(ProposalStatus.NOT_APPROVED, proposal.getProposalStatus());
+    }
+
+    @Test
+    void ensureSimulationCanBeApproved() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Act
+        proposal.simulateProposalApproved();
+
+        // Assert
+        assertEquals(ProposalStatus.SIMULATION_APPROVED, proposal.getProposalStatus());
+    }
+
+    @Test
+    void ensureSimulationCanBeRejected() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Act
+        proposal.simulateProposalRejected();
+
+        // Assert
+        assertEquals(ProposalStatus.SIMULATION_FAILED, proposal.getProposalStatus());
+    }
+
+    @Test
+    void ensureFiguresListIsUnmodifiable() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        Figure figure = new Figure(
+                new CatalogCode("FG-00000001"),
+                new Version("1.0"),
+                FigureType.PUBLIC,
+                new Description("Basic circle formation"),
+                new Duration(10),
+                new DSLCode("code"),
+                new DSLVersion("1.0"),
+                java.util.Collections.emptyList()
+        );
+        proposal.addFigure(figure);
+
+        // Act
+        List<Figure> figures = proposal.getFigures();
+
+        // Assert
+        assertThrows(UnsupportedOperationException.class, () -> figures.add(
+                new Figure(
+                        new CatalogCode("FG-00000002"),
+                        new Version("1.0"),
+                        FigureType.PUBLIC,
+                        new Description("Basic square formation"),
+                        new Duration(10),
+                        new DSLCode("code"),
+                        new DSLVersion("1.0"),
+                        java.util.Collections.emptyList()
+                )
+        ));
+        assertThrows(UnsupportedOperationException.class, () -> figures.remove(0));
+    }
+
+    @Test
+    void ensureTwoProposalsWithSameIdAreEqual() {
+        // Arrange
+        ShowProposal proposal1 = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+        ShowProposal proposal2 = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Act & Assert
+        assertEquals(proposal1, proposal2);
+        assertEquals(proposal1.hashCode(), proposal2.hashCode());
+    }
+
+    @Test
+    void ensureTwoProposalsWithSameShowRequestAreEqual() {
+        // Arrange
+        ShowProposal proposal1 = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+        ShowProposal proposal2 = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Act & Assert
+        assertEquals(proposal1, proposal2);
+        assertEquals(proposal1.hashCode(), proposal2.hashCode());
+    }
+
+    @Test
+    void ensureProposalIsEqualToItself() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Act & Assert
+        assertEquals(proposal, proposal);
+    }
+
+    @Test
+    void ensureProposalIsNotEqualToNull() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Act & Assert
+        assertNotEquals(proposal, null);
+    }
+
+    @Test
+    void ensureProposalIsNotEqualToDifferentClass() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+        String otherObject = "Not a ShowProposal";
+
+        // Act & Assert
+        assertNotEquals(proposal, otherObject);
+    }
+}

@@ -6,6 +6,7 @@ import domain.valueObjects.Description;
 import domain.valueObjects.Duration;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import utils.MecanograficCodeGenerator;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -28,7 +29,7 @@ class ShowRequestTest {
 
     @BeforeEach
     void setUp() {
-        identifier = ShowRequestIdentifier.generateCustomIdentifier(1, 2025);
+        identifier = new ShowRequestIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(1, 2025, "SR"));
         customer = new Customer();                         // construtor vazio assumido
         drones = new NumberOfDrones(5);
         duration = new Duration(3_600);                    // 60 min
@@ -141,7 +142,7 @@ class ShowRequestTest {
 
     @Test
     void hashCode_differentIdentifiers_differentHashCodes() {
-        ShowRequestIdentifier id2 = ShowRequestIdentifier.generateCustomIdentifier(2, 2025);
+        ShowRequestIdentifier id2 = new ShowRequestIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(2, 2025, "SR"));
 
         ShowRequest r1 = new ShowRequest(
                 identifier, customer, drones, duration, schedule,

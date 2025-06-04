@@ -110,7 +110,7 @@ public class ShowProposalController {
      * @param url            the new video URL
      * @param showProposalId the ID of the show proposal to update
      */
-    public void updateVideoUrl(String url, Long showProposalId) {
+    public boolean updateVideoUrl(String url, Long showProposalId) {
         try {
             ShowProposal proposal = showProposalRepository.findById(showProposalId);
             proposal.updateVideoUrl(url);
@@ -120,8 +120,10 @@ public class ShowProposalController {
                     "SHOW PROPOSAL",
                     "Show Proposal video (associated to " + proposal.getShowRequest().getShowRequestIdentifier() + ") updated."
             );
+            return true;
         } catch (Exception e) {
             NotificationService.error("Error updating video URL: " + e.getMessage());
+            return false;
         }
     }
 
