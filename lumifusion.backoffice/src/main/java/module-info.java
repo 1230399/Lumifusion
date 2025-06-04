@@ -12,6 +12,7 @@ module lumifusion.backoffice {
     requires org.antlr.antlr4.runtime;
     requires java.compiler;
     requires antlr.runtime;
+    requires jdk.compiler;
 
     opens graphical to javafx.fxml;
     exports graphical;
@@ -39,4 +40,5 @@ module lumifusion.backoffice {
     opens services.plugins.droneLanguageValidator;
     opens factory;
     opens domain.proposalTemplate;
+    opens domain.maintenance;
 }

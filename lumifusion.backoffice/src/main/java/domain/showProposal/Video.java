@@ -12,16 +12,16 @@ import java.util.Objects;
  */
 @Embeddable
 public class Video {
-    @Column(nullable = false)
-    private String url;
+    @Column
+    private String videoPath;
 
     public Video() {
     }
 
-    public Video(String url) {
-        validate(url);
+    public Video(String videoPath) {
+        validate(videoPath);
         //url = url.trim();
-        this.url = url.trim();
+        this.videoPath = videoPath.trim();
     }
 
     private void validate(String url) {
@@ -77,24 +77,24 @@ public class Video {
         return true;
     }
 
-    public String getUrl() {
-        return url;
+    public String getVideoPath() {
+        return videoPath;
     }
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof Video video)) return false;
-        return Objects.equals(url, video.url);
+        return Objects.equals(videoPath, video.videoPath);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(url);
+        return Objects.hash(videoPath);
     }
 
     @Override
     public String toString() {
-        return url;
+        return videoPath;
     }
 }

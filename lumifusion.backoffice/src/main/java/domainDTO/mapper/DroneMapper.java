@@ -26,7 +26,10 @@ public abstract class DroneMapper {
                 drone.getDroneModel().getName().getName(),
                 drone.getAcquisitionDate().toLocalDate(),
                 drone.getRemovalDate() != null ? drone.getRemovalDate().toLocalDate() : null,
-                drone.getRemovalReason() != null ? drone.getRemovalReason() : null);
+                drone.getRemovalReason() != null ? drone.getRemovalReason() : null,
+                drone.getMaintenanceType() != null ? drone.getMaintenanceType().getAbbreviation().getDesignation() : null,
+                drone.getMaintenanceType() != null ? drone.getMaintenanceType().getDescription().getText() : null
+        );
     }
 
     /**

@@ -8,7 +8,7 @@ import domain.drone.SerialNumber;
 import domain.droneLanguage.DroneLanguage;
 import domain.droneModel.*;
 import domain.figureCategory.Category;
-import domain.figureCategory.Designation;
+import domain.maintenance.MaintenanceType;
 import domain.proposalTemplate.Document;
 import domain.representative.Position;
 import domain.representative.Representative;
@@ -141,6 +141,23 @@ public abstract class DomainFactory {
             Designation n = new Designation(name);
             Category cat = new Category(n);
             return cat;
+        } catch (Exception e) {
+            NotificationService.error(e.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * Creates a MaintenanceType entity.
+     *
+     * @param abbr the designation name
+     * @return the MaintenanceType or null if error
+     */
+    public static MaintenanceType createMaintenanceType(String abbr, String description) {
+        try {
+            Description desc = new Description(description);
+            Designation designation = new Designation(abbr);
+            return new MaintenanceType(designation, desc);
         } catch (Exception e) {
             NotificationService.error(e.getMessage());
             return null;

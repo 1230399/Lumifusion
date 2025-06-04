@@ -11,35 +11,35 @@ class VideoTest {
     @Test
     void ensureDefaultConstructorCreatesEmptyVideo() {
         Video video = new Video();
-        assertNull(video.getUrl());
+        assertNull(video.getVideoPath());
     }
 
     @Test
     void ensureValidHttpUrlCreatesVideoSuccessfully() {
         String validUrl = "http://example.com";
         Video video = new Video(validUrl);
-        assertEquals(validUrl, video.getUrl());
+        assertEquals(validUrl, video.getVideoPath());
     }
 
     @Test
     void ensureValidHttpsUrlCreatesVideoSuccessfully() {
         String validUrl = "https://www.youtube.com/watch?v=123";
         Video video = new Video(validUrl);
-        assertEquals(validUrl, video.getUrl());
+        assertEquals(validUrl, video.getVideoPath());
     }
 
     @Test
     void ensureValidDomainFormatCreatesVideoSuccessfully() {
         String validDomain = "youtube.com/watch?v=123";
         Video video = new Video(validDomain);
-        assertEquals(validDomain, video.getUrl());
+        assertEquals(validDomain, video.getVideoPath());
     }
 
     @Test
     void ensureUrlWithWhitespaceIsTrimmed() {
         String urlWithSpaces = "  https://example.com  ";
         Video video = new Video(urlWithSpaces);
-        assertEquals("https://example.com", video.getUrl());
+        assertEquals("https://example.com", video.getVideoPath());
     }
 
     @Test
@@ -105,7 +105,7 @@ class VideoTest {
     void ensureValidUrlFormatsAreAccepted(String validUrl) {
         assertDoesNotThrow(() -> new Video(validUrl));
         Video video = new Video(validUrl);
-        assertEquals(validUrl, video.getUrl());
+        assertEquals(validUrl, video.getVideoPath());
     }
 
     @Test
@@ -184,7 +184,7 @@ class VideoTest {
         String longUrl = "https://www.verylongdomainname.com/very/long/path/to/video/with/many/segments/and/parameters?param1=value1&param2=value2&param3=value3";
         assertDoesNotThrow(() -> new Video(longUrl));
         Video video = new Video(longUrl);
-        assertEquals(longUrl, video.getUrl());
+        assertEquals(longUrl, video.getVideoPath());
     }
 
     @Test
@@ -192,7 +192,7 @@ class VideoTest {
         String minDomain = "a.b";
         assertDoesNotThrow(() -> new Video(minDomain));
         Video video = new Video(minDomain);
-        assertEquals(minDomain, video.getUrl());
+        assertEquals(minDomain, video.getVideoPath());
     }
 
     @Test
@@ -200,7 +200,7 @@ class VideoTest {
         String complexUrl = "https://sub-domain123.example-site.co.uk/path-123/video_456";
         assertDoesNotThrow(() -> new Video(complexUrl));
         Video video = new Video(complexUrl);
-        assertEquals(complexUrl, video.getUrl());
+        assertEquals(complexUrl, video.getVideoPath());
     }
 
     @Test
@@ -211,8 +211,8 @@ class VideoTest {
         Video upperVideo = new Video(upperCaseUrl);
         Video lowerVideo = new Video(lowerCaseUrl);
 
-        assertEquals(upperCaseUrl, upperVideo.getUrl());
-        assertEquals(lowerCaseUrl, lowerVideo.getUrl());
+        assertEquals(upperCaseUrl, upperVideo.getVideoPath());
+        assertEquals(lowerCaseUrl, lowerVideo.getVideoPath());
         assertNotEquals(upperVideo, lowerVideo);
     }
 }

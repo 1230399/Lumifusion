@@ -10,6 +10,7 @@ import domain.droneModel.DroneModel;
 import domain.droneModel.DroneType;
 import domain.droneModel.ModelName;
 import domain.droneModel.WindTolerance;
+import domain.maintenance.MaintenanceType;
 import domainDTO.DroneDTO;
 import domainDTO.DroneLanguageDTO;
 import domainDTO.DroneModelDTO;
@@ -17,10 +18,7 @@ import domainDTO.mapper.DroneLanguageMapper;
 import domainDTO.mapper.DroneMapper;
 import domainDTO.mapper.DroneModelMapper;
 import factory.DomainFactory;
-import repository.DroneLanguageRepository;
-import repository.DroneModelRepository;
-import repository.DroneRepository;
-import repository.DroneTypeRepository;
+import repository.*;
 import services.auditLog.ActionHistoryService;
 import utils.FileReader;
 import utils.NotificationService;
@@ -39,6 +37,8 @@ public class DroneController {
     private final DroneTypeRepository droneTypeRepository;
     private final DroneLanguageRepository droneLanguageRepository;
     private final ActionHistoryService actionHistoryService;
+    private final MaintenanceRepository maintenanceRepository;
+
 
     /**
      * Constructs a DroneController and initializes repositories.
@@ -49,6 +49,7 @@ public class DroneController {
         this.droneTypeRepository = new DroneTypeRepository();
         this.droneLanguageRepository = new DroneLanguageRepository();
         this.actionHistoryService = new ActionHistoryService();
+        this.maintenanceRepository = new MaintenanceRepository();
     }
 
     /**
@@ -248,7 +249,7 @@ public class DroneController {
      * @param serialNumber the serial number of the drone
      * @return true if sent to maintenance successfully, false otherwise
      */
-    public boolean sendDroneToMaintenance(String serialNumber) {
+    public boolean sendDroneToMaintenance(String serialNumber, Long mntID) {
         try {
             Drone drone = droneRepository.findBySerialNumber(new SerialNumber(serialNumber));
             if (drone == null) {
@@ -256,7 +257,9 @@ public class DroneController {
                 return false;
             }
 
-            drone.sendToMaintenance();
+            MaintenanceType a = maintenanceRepository.findById(mntID);
+            drone.sendToMaintenance(a);
+
             droneRepository.update(drone);
             actionHistoryService.logAction("UPDATE", "DRONE", "Drone " + drone.getSerialNumber() + " sent to maintenance.");
             NotificationService.info("Drone sent to maintenance: " + serialNumber);
@@ -286,7 +289,7 @@ public class DroneController {
                 return false;
             }
 
-            drone.changeDroneStatus(DroneStatus.ACTIVE);
+            drone.restoreFromMaintenance();
             droneRepository.update(drone);
             actionHistoryService.logAction("UPDATE", "DRONE", "Drone " + drone.getSerialNumber() + " restored from maintenance.");
             NotificationService.info("Drone restored from maintenance: " + serialNumber);
@@ -367,5 +370,14 @@ public class DroneController {
      */
     public List<String> getAllTypes() {
         return droneTypeRepository.findAllNames();
+    }
+
+    /**
+     * Gets the drones in maintenance.
+     *
+     * @return list of drones
+     */
+    public List<DroneDTO> getAllDronesInMaintenance() {
+        return DroneMapper.toDTOList(droneRepository.getAllInMaintenance());
     }
 }

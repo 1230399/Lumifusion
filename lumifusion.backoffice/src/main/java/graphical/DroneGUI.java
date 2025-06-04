@@ -1,10 +1,12 @@
 package graphical;
 
 import controller.DroneController;
+import controller.MaintenanceController;
 import domain.users.Role;
 import domainDTO.DroneDTO;
 import domainDTO.DroneLanguageDTO;
 import domainDTO.DroneModelDTO;
+import domainDTO.MaintenaceTypeDTO;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
 import javafx.beans.property.SimpleStringProperty;
@@ -104,6 +106,8 @@ public class DroneGUI {
             loadDroneModels();
             loadDrones();
             loadLanguages();
+            refreshTypesTable();
+            getDronesInMaintenance();
             return;
         }
 
@@ -123,6 +127,8 @@ public class DroneGUI {
         loadDroneModels();
         loadDrones();
         loadLanguages();
+        refreshTypesTable();
+        getDronesInMaintenance();
     }
 
     @FXML
@@ -132,6 +138,8 @@ public class DroneGUI {
         loadDroneModels();
         loadDrones();
         loadLanguages();
+        refreshTypesTable();
+        getDronesInMaintenance();
     }
 
     @FXML
@@ -141,6 +149,8 @@ public class DroneGUI {
             loadDroneModels();
             loadDrones();
             loadLanguages();
+            refreshTypesTable();
+            getDronesInMaintenance();
             return;
         }
 
@@ -178,29 +188,32 @@ public class DroneGUI {
                 loadDroneModels();
                 loadDrones();
                 loadLanguages();
+                refreshTypesTable();
+                getDronesInMaintenance();
             }
         }
     }
 
     @FXML
-    void maintenanceAction(ActionEvent event) {
+    void maintenanceAction(ActionEvent event) throws IOException {
         DroneDTO selectedDrone = dronesTable.getSelectionModel().getSelectedItem();
         if (selectedDrone == null) {
             NotificationService.error("Please select a drone to send to maintenance");
             return;
         }
+        MaintenanceGUI.setDroneDTO(selectedDrone);
+        GlobalGUIController.openNewScene(FileLocs.MAINTENANCE, "Select Maintenance Mode");
 
-        boolean success = controller.sendDroneToMaintenance(selectedDrone.serialNumber);
-        if (success) {
-            DroneModelDTO selectedModel = droneModelsTable.getSelectionModel().getSelectedItem();
-            if (selectedModel != null) {
-                loadDronesForModel(selectedModel);
-            }
-            // Load initial data
-            loadDroneModels();
-            loadDrones();
-            loadLanguages();
+        DroneModelDTO selectedModel = droneModelsTable.getSelectionModel().getSelectedItem();
+        if (selectedModel != null) {
+            loadDronesForModel(selectedModel);
         }
+        // Load initial data
+        loadDroneModels();
+        loadDrones();
+        loadLanguages();
+        refreshTypesTable();
+        getDronesInMaintenance();
     }
 
     @FXML
@@ -221,6 +234,8 @@ public class DroneGUI {
             loadDroneModels();
             loadDrones();
             loadLanguages();
+            refreshTypesTable();
+            getDronesInMaintenance();
         }
     }
 
@@ -241,6 +256,8 @@ public class DroneGUI {
             loadDroneModels();
             loadDrones();
             loadLanguages();
+            refreshTypesTable();
+            getDronesInMaintenance();
         }
     }
 
@@ -269,6 +286,8 @@ public class DroneGUI {
         loadDroneModels();
         loadDrones();
         loadLanguages();
+        refreshTypesTable();
+        getDronesInMaintenance();
     }
 
     private void loadLanguagePluginForDrone(DroneLanguageDTO newVal) {
@@ -379,6 +398,24 @@ public class DroneGUI {
         langdesignColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().languageName));
         langVersColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().version));
 
+        // Setup types table
+        abbreviationColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().name));
+        typeDescColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().description));
+
+        // Setup maintenance table
+        serialNumberMaintenanceColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().serialNumber));
+        droneModelMaintenanceColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().modelName));
+        droneStatusMaintenanceColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().droneStatus));
+        maintenanceTypeColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().typeMaintenance));
+        maintenanceDescColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().typeDesc));
+
         // Set up selection listeners
         droneModelsTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             boolean selected = newVal != null;
@@ -426,6 +463,11 @@ public class DroneGUI {
             }
         });
 
+        typesTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            boolean selected = newVal != null;
+            editMaintenance.setDisable(!selected);
+        });
+
         // Set up selection listeners
         languagesTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             boolean selected = newVal != null;
@@ -442,11 +484,14 @@ public class DroneGUI {
         maintenanceBtn.setDisable(true);
         activateBtn.setDisable(true);
         markBrokenBtn.setDisable(true);
+        editMaintenance.setDisable(true);
 
         // Load initial data
         loadDroneModels();
         loadDrones();
         loadLanguages();
+        refreshTypesTable();
+        getDronesInMaintenance();
     }
 
     private void loadDroneModels() {
@@ -488,6 +533,101 @@ public class DroneGUI {
         dialog.getDialogPane().getStyleClass().add("alert-dialog");
         Optional<String> result = dialog.showAndWait();
         return result.orElse(null);
+    }
+
+    // FOR MAINTENANCES
+    @FXML
+    private Button searchBtnMaintenance;
+    @FXML
+    private Button createTypeMaintenance;
+    @FXML
+    private Button editMaintenance;
+    @FXML
+    private TextField searchBarMaintenance;
+
+    @FXML
+    private TableView<DroneDTO> maintenanceTable;
+
+    @FXML
+    private TableColumn<DroneDTO, String> serialNumberMaintenanceColumn;
+    @FXML
+    private TableColumn<DroneDTO, String> droneModelMaintenanceColumn;
+    @FXML
+    private TableColumn<DroneDTO, String> droneStatusMaintenanceColumn;
+    @FXML
+    private TableColumn<DroneDTO, String> maintenanceTypeColumn;
+    @FXML
+    private TableColumn<DroneDTO, String> maintenanceDescColumn;
+
+
+    @FXML
+    private TableColumn<MaintenaceTypeDTO, String> abbreviationColumn;
+    @FXML
+    private TableColumn<MaintenaceTypeDTO, String> typeDescColumn;
+    @FXML
+    private TableView<MaintenaceTypeDTO> typesTable;
+
+
+    @FXML
+    void createMaintenanceType(ActionEvent event) throws IOException {
+        GlobalGUIController.openNewScene(FileLocs.ADD_MAINTENANCE, "Add New Maintenance Type");
+        loadDroneModels();
+        loadDrones();
+        loadLanguages();
+        refreshTypesTable();
+        getDronesInMaintenance();
+    }
+
+    @FXML
+    void editMaintenanceTypeAction(ActionEvent event) throws IOException {
+        MaintenaceTypeDTO selected = typesTable.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            NotificationService.warning("Please select a category to edit");
+            return;
+        }
+        EditMaintenanceGUI.setMaintenaceTypeDTO(selected);
+
+        GlobalGUIController.openNewScene(FileLocs.EDIT_MAINTENANCE, "Edit Maintenance Type: " + selected.name);
+        loadDroneModels();
+        loadDrones();
+        loadLanguages();
+        refreshTypesTable();
+        getDronesInMaintenance();
+    }
+
+    @FXML
+    void searchActionMaintenance(ActionEvent event) {
+        String query = searchBarMaintenance.getText().trim().toLowerCase();
+
+        MaintenanceController controller = new MaintenanceController();
+        List<MaintenaceTypeDTO> allTypes = controller.getMaintenanceTypes();
+
+        if (query.isEmpty()) {
+            typesTable.getItems().setAll(allTypes);
+            return;
+        }
+
+        List<MaintenaceTypeDTO> filtered = allTypes.stream()
+                .filter(type ->
+                        type.name.toLowerCase().contains(query) ||
+                                type.description.toLowerCase().contains(query))
+                .toList();
+
+        typesTable.getItems().setAll(filtered);
+    }
+
+    void getDronesInMaintenance() {
+        DroneController controller1 = new DroneController();
+        List<DroneDTO> drones = controller1.getAllDronesInMaintenance();
+        maintenanceTable.getItems().clear();
+        maintenanceTable.getItems().addAll(drones);
+    }
+
+    void refreshTypesTable() {
+        MaintenanceController controller = new MaintenanceController();
+        List<MaintenaceTypeDTO> maintenaceTypeDTOS = controller.getMaintenanceTypes();
+        typesTable.getItems().clear();
+        typesTable.getItems().setAll(maintenaceTypeDTOS);
     }
 
     public void disableByRole() throws UnauthorizedException {

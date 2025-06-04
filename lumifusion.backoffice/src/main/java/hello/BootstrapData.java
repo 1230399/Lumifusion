@@ -27,6 +27,7 @@ public abstract class BootstrapData {
     private static FigureCategoryController figureCategoryController = new FigureCategoryController();
     private static ShowRequestController showRequestController = new ShowRequestController();
     private static FigureCatalogueController catalogueController = new FigureCatalogueController();
+    private static MaintenanceController maintenanceController = new MaintenanceController();
     private static ShowProposalTemplateController showProposalTemplateController = new ShowProposalTemplateController();
 
     public static void initialize() {
@@ -40,6 +41,44 @@ public abstract class BootstrapData {
         addCategories();
         addFigures();
         addShowRequests();
+        addMaintenances();
+    }
+
+    private static void addMaintenances() {
+        maintenanceController.addMaintenanceType(
+                "Fix software",
+                "Detailed software analysis with a possible upgrade in the flash memory."
+        );
+
+        maintenanceController.addMaintenanceType(
+                "Hardware replacement",
+                "Replacement of faulty hardware components such as RAM, HDD, or motherboard."
+        );
+
+        maintenanceController.addMaintenanceType(
+                "Preventive maintenance",
+                "Routine inspection and cleaning to prevent future issues."
+        );
+
+        maintenanceController.addMaintenanceType(
+                "System diagnostics",
+                "Comprehensive diagnostics to detect and isolate system problems."
+        );
+
+        maintenanceController.addMaintenanceType(
+                "Firmware update",
+                "Upgrade to the latest firmware version for performance and security improvements."
+        );
+
+        maintenanceController.addMaintenanceType(
+                "Battery check",
+                "Testing and replacing worn-out batteries to ensure uninterrupted operation."
+        );
+
+        maintenanceController.addMaintenanceType(
+                "Cooling system cleaning",
+                "Removal of dust and debris from fans and heat sinks to prevent overheating."
+        );
     }
 
     private static void addCategories() {

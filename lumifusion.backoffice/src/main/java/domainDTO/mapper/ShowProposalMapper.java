@@ -30,7 +30,7 @@ public abstract class ShowProposalMapper {
 
         String videoUrl;
         if (sr.getVideo() != null) {
-            videoUrl = sr.getVideo().getUrl();
+            videoUrl = sr.getVideo().getVideoPath();
         } else {
             videoUrl = null;
         }

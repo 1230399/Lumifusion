@@ -28,6 +28,9 @@ public enum FileLocs {
     ADD_VIDEO_PROPOSAL("/GUI/addVideoProposal-view.fxml", 455, 189),
     ADD_DRONE_LANGUAGE("/GUI/addLanguage-view.fxml", 503, 281),
     ADD_FIGURE_PROPOSAL("/GUI/addFigureProposal-view.fxml", 455, 189),
+    MAINTENANCE("/GUI/selectMaintenanceType-view.fxml", 466, 189),
+    ADD_MAINTENANCE("/GUI/addMaintenanceType-view.fxml", 430, 263),
+    EDIT_MAINTENANCE("/GUI/editMaintenanceType-view.fxml", 430, 263),
     ADD_MODEL_PROPOSAL("/GUI/addDroneModelProposal-view.fxml", 500, 452);
 
     private final String path;

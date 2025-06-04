@@ -208,8 +208,9 @@
                                         <TableColumn fx:id="statusCategoryColumn" editable="false"
                                                      maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="75.0"
                                                      text="Status"/>
-                                        <TableColumn fx:id="categoryDesignationColumn" maxWidth="1.7976931348623157E308"
-                                                     minWidth="-1.0" prefWidth="275.0" text="Designation"/>
+                                        <TableColumn fx:id="categoryDesignationColumn" editable="false"
+                                                     maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="275.0"
+                                                     text="Designation"/>
                                     </columns>
                                 </TableView>
                             </children>

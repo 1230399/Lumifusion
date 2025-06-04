@@ -1,8 +1,8 @@
 package controller;
 
 import domain.figureCategory.Category;
-import domain.figureCategory.Designation;
 import domain.figureCategory.Status;
+import domain.valueObjects.Designation;
 import domainDTO.CategoryDTO;
 import domainDTO.mapper.CategoryMapper;
 import factory.DomainFactory;
@@ -37,7 +37,7 @@ public class FigureCategoryController {
      */
     public boolean addFigureCategory(String description) {
         if (!isDesignationUnique(description)) {
-            NotificationService.warning("Category designation must be unique");
+            NotificationService.warning("Category designation must be unique.");
             return false;
         }
 

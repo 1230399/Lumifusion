@@ -326,7 +326,7 @@ class ShowProposalTest {
 
         // Assert
         assertNotNull(proposal.getVideo());
-        assertEquals(videoUrl, proposal.getVideo().getUrl());
+        assertEquals(videoUrl, proposal.getVideo().getVideoPath());
     }
 
     @Test

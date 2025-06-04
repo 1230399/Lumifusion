@@ -2,6 +2,7 @@ package domain.drone;
 
 import domain.droneLanguage.DroneLanguage;
 import domain.droneModel.*;
+import domain.maintenance.MaintenanceType;
 import domain.valueObjects.G4File;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -59,7 +60,7 @@ class DroneTest {
     @Test
     void enxureSendToMaintenanceSetsStatusAndDate() {
         Drone drone = new Drone(serialNumber, dummyModel);
-        drone.sendToMaintenance();
+        drone.sendToMaintenance(new MaintenanceType());
         assertEquals(DroneStatus.MAINTENANCE, drone.getDroneStatus());
         assertNotNull(drone.getMaintenanceDate());
     }

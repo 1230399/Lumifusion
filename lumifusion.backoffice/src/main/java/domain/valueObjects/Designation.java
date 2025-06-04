@@ -1,4 +1,4 @@
-package domain.figureCategory;
+package domain.valueObjects;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
@@ -26,21 +26,21 @@ public class Designation {
      * @param designation the designation string
      */
     public Designation(String designation) {
-        validateName(designation, "Designation");
+        validateName(designation);
         this.desi = designation;
     }
 
-    private void validateName(String name, String fieldName) {
+    private void validateName(String name) {
         if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException(fieldName + " cannot be null or empty.");
+            throw new IllegalArgumentException("Designation" + " cannot be null or empty.");
         }
 
         if (!isValidNameFormat(name)) {
-            throw new IllegalArgumentException(fieldName + " contains invalid characters.");
+            throw new IllegalArgumentException("Designation" + " contains invalid characters.");
         }
 
         if (name.length() > 50) {
-            throw new IllegalArgumentException(fieldName + " cannot exceed 50 characters.");
+            throw new IllegalArgumentException("Designation" + " cannot exceed 50 characters.");
         }
     }
 

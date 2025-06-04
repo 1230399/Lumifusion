@@ -164,15 +164,16 @@
                         </ToolBar>
                         <TableView fx:id="repsTable" VBox.vgrow="ALWAYS">
                             <columns>
-                                <TableColumn fx:id="statusColumnReps" maxWidth="1.7976931348623157E308"
+                                <TableColumn fx:id="statusColumnReps" editable="false" maxWidth="1.7976931348623157E308"
                                              minWidth="-Infinity" prefWidth="67.0" resizable="false" text="Status"/>
-                                <TableColumn fx:id="nameColumnReps" maxWidth="1.7976931348623157E308"
+                                <TableColumn fx:id="nameColumnReps" editable="false" maxWidth="1.7976931348623157E308"
                                              minWidth="-Infinity" prefWidth="440.0" resizable="false" text="Name"/>
-                                <TableColumn fx:id="positionColumnReps" maxWidth="1.7976931348623157E308"
-                                             minWidth="-Infinity" prefWidth="170.0" resizable="false" text="Position"/>
-                                <TableColumn fx:id="phoneColumnReps" maxWidth="1.7976931348623157E308"
+                                <TableColumn fx:id="positionColumnReps" editable="false"
+                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="170.0"
+                                             resizable="false" text="Position"/>
+                                <TableColumn fx:id="phoneColumnReps" editable="false" maxWidth="1.7976931348623157E308"
                                              minWidth="-Infinity" prefWidth="197.0" resizable="false" text="Phone"/>
-                                <TableColumn fx:id="mailColumnReps" maxWidth="1.7976931348623157E308"
+                                <TableColumn fx:id="mailColumnReps" editable="false" maxWidth="1.7976931348623157E308"
                                              minWidth="-Infinity" prefWidth="320.0" resizable="false" text="E-Mail"/>
                             </columns>
                         </TableView>

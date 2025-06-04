@@ -1,5 +1,6 @@
 package domain.figureCategory;
 
+import domain.valueObjects.Designation;
 import jakarta.persistence.*;
 
 /**

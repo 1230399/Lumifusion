@@ -40,11 +40,11 @@ public class AddCategoryGUI implements Initializable {
             if (created) {
                 closeWindow();
             } else {
-                NotificationService.info("Failed to create customer.");
+                NotificationService.info("Failed to create category.");
             }
 
         } catch (Exception e) {
-            NotificationService.info("Error creating customer: " + e.getMessage());
+            NotificationService.info("Error creating category: " + e.getMessage());
         }
     }
 

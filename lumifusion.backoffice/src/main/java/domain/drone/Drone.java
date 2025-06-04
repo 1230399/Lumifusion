@@ -1,6 +1,7 @@
 package domain.drone;
 
 import domain.droneModel.DroneModel;
+import domain.maintenance.MaintenanceType;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -37,6 +38,9 @@ public class Drone {
     @Column(nullable = false)
     private LocalDateTime acquisitionDate;
 
+    @ManyToOne
+    private MaintenanceType maintenanceType;
+
 
     /**
      * Create a new drone.
@@ -70,9 +74,18 @@ public class Drone {
     /**
      * Send drone to maintenance.
      */
-    public void sendToMaintenance() {
+    public void sendToMaintenance(MaintenanceType mnt) {
         this.droneStatus = DroneStatus.MAINTENANCE;
         this.maintenanceDate = LocalDateTime.now();
+        maintenanceType = mnt;
+    }
+
+    /**
+     * Restores from maintenance.
+     */
+    public void restoreFromMaintenance() {
+        this.droneStatus = DroneStatus.ACTIVE;
+        maintenanceType = null;
     }
 
     /**
@@ -123,6 +136,10 @@ public class Drone {
             return null;
         }
         return removalReason.getRemovalValue();
+    }
+
+    public MaintenanceType getMaintenanceType() {
+        return maintenanceType;
     }
 
     public void addRemovalReason(RemovalReason removalReason) {

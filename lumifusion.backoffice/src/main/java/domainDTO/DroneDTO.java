@@ -15,6 +15,8 @@ public class DroneDTO {
     public LocalDate acquisitionDate;
     public LocalDate removalDate;
     public String removalReason;
+    public String typeMaintenance;
+    public String typeDesc;
 
     /**
      * Constructs a DroneDTO.
@@ -28,7 +30,7 @@ public class DroneDTO {
      * @param removalReason   the removal reason
      */
     public DroneDTO(Long id, String serialNumber, String droneStatus, String modelName,
-                    LocalDate acquisitionDate, LocalDate removalDate, String removalReason) {
+                    LocalDate acquisitionDate, LocalDate removalDate, String removalReason, String type, String desc) {
         this.id = id;
         this.serialNumber = serialNumber;
         this.droneStatus = droneStatus;
@@ -36,6 +38,8 @@ public class DroneDTO {
         this.acquisitionDate = acquisitionDate;
         this.removalDate = removalDate;
         this.removalReason = removalReason;
+        this.typeMaintenance = type;
+        this.typeDesc = desc;
     }
 
     /**

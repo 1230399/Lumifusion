@@ -41,4 +41,11 @@ public interface DroneRepository {
      * @param drone the {@link Drone} to be updated
      */
     void update(Drone drone);
+
+    /**
+     * Finds all maintenance drones.
+     *
+     * @return list of maintenance drones for the model
+     */
+    List<Drone> getAllInMaintenance();
 }

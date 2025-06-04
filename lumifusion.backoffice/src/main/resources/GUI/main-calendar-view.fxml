@@ -101,8 +101,10 @@
                         </Label>
                         <TableView fx:id="agendaTable" VBox.vgrow="ALWAYS">
                             <columns>
-                                <TableColumn fx:id="dateColumn" minWidth="-1.0" prefWidth="182.0" text="Date"/>
-                                <TableColumn fx:id="descriptionColumn" prefWidth="323.0" text="Show description"/>
+                                <TableColumn fx:id="dateColumn" editable="false" minWidth="-1.0" prefWidth="182.0"
+                                             text="Date"/>
+                                <TableColumn fx:id="descriptionColumn" editable="false" prefWidth="323.0"
+                                             text="Show description"/>
                             </columns>
                         </TableView>
                     </children>

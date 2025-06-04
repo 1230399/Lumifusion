@@ -118,5 +118,17 @@ public class DroneRepository implements Repository<Drone, Long>, repository.inte
             return false;
         }
     }
+
+    /**
+     * Finds all maintenance drones.
+     *
+     * @return list of maintenance drones for the model
+     */
+    @Override
+    public List<Drone> getAllInMaintenance() {
+        return entityManager.createQuery("SELECT d FROM Drone d WHERE d.droneStatus = :status", Drone.class)
+                .setParameter("status", DroneStatus.MAINTENANCE)
+                .getResultList();
+    }
 }
 
