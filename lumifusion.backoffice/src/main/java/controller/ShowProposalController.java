@@ -188,6 +188,20 @@ public class ShowProposalController {
             return false;
         }
 
+        int totalRequested = 0;
+        for (Integer qty : quantities) {
+            if (qty == null || qty <= 0) {
+                NotificationService.error("Quantities must be positive numbers.");
+                return false;
+            }
+            totalRequested += qty;
+        }
+
+        if (totalRequested > proposal.getNumberOfDrones().numberCount()) {
+            NotificationService.error("The total number of drone models (" + totalRequested + ") exceeds the allowed number of drones (" + proposal.getNumberOfDrones().numberCount() + ").");
+            return false;
+        }
+
         try {
             for (int i = 0; i < droneModelIds.size(); i++) {
                 Long modelId = droneModelIds.get(i);
@@ -203,7 +217,7 @@ public class ShowProposalController {
                 int availableActive = droneRepository.findActiveByModel(model).size();
                 if (requestedQty > availableActive) {
                     NotificationService.error(
-                            String.format("The solicited quantity (%d) for the model '%s' excedes the active stock(%d).",
+                            String.format("The solicited quantity (%d) for the model '%s' exceeds the active stock (%d).",
                                     requestedQty, model.getName(), availableActive));
                     return false;
                 }
@@ -222,8 +236,9 @@ public class ShowProposalController {
             return true;
 
         } catch (Exception e) {
-            NotificationService.error("Error adding the drone models" + e.getMessage());
+            NotificationService.error("Error adding the drone models: " + e.getMessage());
             return false;
         }
     }
+
 }
