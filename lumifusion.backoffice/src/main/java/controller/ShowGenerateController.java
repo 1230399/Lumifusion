@@ -1,8 +1,8 @@
 package controller;
 
 
-import domain.showProposal.ShowDSL;
 import domain.showProposal.ShowProposal;
+import domain.valueObjects.DSLCode;
 import factory.PluginFactory;
 import repository.ShowProposalRepository;
 import services.ShowGenerationService;
@@ -26,7 +26,7 @@ public class ShowGenerateController {
      * @param showProposalId the ID of the show proposal
      * @return the generated ShowDSL
      */
-    public ShowDSL generateShowDescription(Long showProposalId) {
+    public DSLCode generateShowDescription(Long showProposalId) {
         // 1. Find the show proposal
         ShowProposal showProposal = showProposalRepository.findById(showProposalId);
         if (showProposal == null) {
@@ -39,7 +39,7 @@ public class ShowGenerateController {
         }
 
         // 3. Generate the show DSL
-        ShowDSL showDSL = showGenerationService.generateShowDSL(showProposal);
+        DSLCode showDSL = showGenerationService.generateShowDSL(showProposal);
 
         // 4. Save the generated DSL to the show proposal
         showProposal.updateShowDSL(showDSL);
@@ -54,7 +54,7 @@ public class ShowGenerateController {
      * @param showProposalId the ID of the show proposal
      * @return the ShowDSL if exists
      */
-    public ShowDSL getGeneratedShowDSL(Long showProposalId) {
+    public DSLCode getGeneratedShowDSL(Long showProposalId) {
         ShowProposal showProposal = showProposalRepository.findById(showProposalId);
         if (showProposal == null) {
             throw new IllegalArgumentException("Show proposal not found with ID: " + showProposalId);

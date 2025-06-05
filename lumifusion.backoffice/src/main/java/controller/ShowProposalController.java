@@ -92,9 +92,12 @@ public class ShowProposalController {
             return false;
         }
 
+        int order = showProposalRepository.getNextOrderNumberForYear(date.getYear());
+
+
         ShowProposal proposal = DomainFactory.createShowProposal(
                 showRequest, numberDrones, date, time,
-                template, duration, price, latitude, longitude, version
+                template, duration, price, latitude, longitude, version, order
         );
 
         if (proposal == null) {

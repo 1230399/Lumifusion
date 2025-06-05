@@ -8,6 +8,8 @@ import domain.showRequest.Geolocation;
 import domain.showRequest.NumberOfDrones;
 import domain.showRequest.Schedule;
 import domain.showRequest.ShowRequest;
+import domain.valueObjects.DSLCode;
+import domain.valueObjects.DSLVersion;
 import domain.valueObjects.Description;
 import domain.valueObjects.Duration;
 import jakarta.persistence.*;
@@ -23,6 +25,9 @@ public class ShowProposal {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false)
+    private ShowProposalIdentifier showProposalIdentifier;
 
     @ManyToOne(optional = false)
     private ShowRequest showRequest;
@@ -69,10 +74,10 @@ public class ShowProposal {
     private Price price;
 
     @Embedded
-    private ShowDSL generatedShowDSL;
+    private DSLCode generatedShowDSL;
 
     @Embedded
-    private ShowDSLVersion versionShow;
+    private DSLVersion versionShow;
 
     @Column
     private String rejectionReason;
@@ -87,14 +92,14 @@ public class ShowProposal {
     /**
      * Constructs a new Show Proposal based on a ShowRequest and required data.
      */
-    public ShowProposal(ShowRequest showRequest,
+    public ShowProposal(ShowProposalIdentifier showProposalIdentifier, ShowRequest showRequest,
                         NumberOfDrones numberOfDrones,
                         Schedule schedule, Duration duration, Price price, Geolocation location,
-                        Document template, ShowDSLVersion version) {
+                        Document template, DSLVersion version) {
         if (showRequest == null || numberOfDrones == null || schedule == null || template == null) {
             throw new IllegalArgumentException("Proposal must include request, drones, schedule and template.");
         }
-
+        this.showProposalIdentifier = showProposalIdentifier;
         this.showRequest = showRequest;
         this.customer = showRequest.getCustomer();
         this.numberOfDrones = numberOfDrones;
@@ -167,9 +172,9 @@ public class ShowProposal {
     /**
      * Verifica se existe uma figura com o mesmo código de catálogo
      * posicionada imediatamente antes ou depois da posição fornecida.
-     *
-     * <p>Este método é utilizado para evitar a repetição de figuras
-     * idênticas em posições consecutivas dentro da proposta de espetáculo.</p>
+     * <p>
+     * Esta função é utilizado para evitar a repetição de figuras
+     * idênticas em posições consecutivas dentro da proposta de espetáculo.
      *
      * @param centralPosition a posição central da figura a ser verificada
      * @param centralFigure   a figura cuja repetição consecutiva se deseja evitar
@@ -291,24 +296,28 @@ public class ShowProposal {
         return location;
     }
 
-    public ShowDSL getGeneratedShowDSL() {
+    public DSLCode getGeneratedShowDSL() {
         return generatedShowDSL;
     }
 
-    public ShowDSLVersion getVersionShow() {
+    public DSLVersion getVersionShow() {
         return versionShow;
     }
 
-    public void updateShowDSL(ShowDSL showDSL) {
+    public void updateShowDSL(DSLCode showDSL) {
         this.generatedShowDSL = showDSL;
     }
 
-    public void updateVersion(ShowDSLVersion v) {
+    public void updateVersion(DSLVersion v) {
         this.versionShow = v;
     }
 
     public String getRejectionReason() {
         return rejectionReason;
+    }
+
+    public ShowProposalIdentifier getShowProposalIdentifier() {
+        return showProposalIdentifier;
     }
 
     @Override

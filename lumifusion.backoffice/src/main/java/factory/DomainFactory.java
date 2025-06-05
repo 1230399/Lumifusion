@@ -356,7 +356,7 @@ public abstract class DomainFactory {
             Description description = new Description(strDescription);
             Duration duration = new Duration(IntDuration);
             DSLCode dslCode = new DSLCode(strDslCode);
-            DSLVersion dslVersion = new DSLVersion(strDslVersion);
+            domain.valueObjects.DSLVersion dslVersion = new domain.valueObjects.DSLVersion(strDslVersion);
             return new Figure(catalogCode, version, figureType, description, duration, dslCode, dslVersion, listCategory);
         } catch (Exception e) {
             NotificationService.error("Error creating figure: " + e.getMessage());
@@ -445,17 +445,19 @@ public abstract class DomainFactory {
      * @param longitude      the longitude coordinate of the show's location
      * @return a fully constructed {@link ShowProposal} object, or {@code null} if an error occurred during creation
      */
-    public static ShowProposal createShowProposal(ShowRequest showRequest, int numberOfDrones, LocalDate date, LocalTime time, Document template1, int timex, double euro, double latitude, double longitude, String version) {
+    public static ShowProposal createShowProposal(ShowRequest showRequest, int numberOfDrones, LocalDate date, LocalTime time, Document template1, int timex, double euro, double latitude, double longitude, String version, int order) {
         try {
+            ShowProposalIdentifier i = new ShowProposalIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(order, LocalDate.now().getYear(), "SP"));
+
             NumberOfDrones numberOfDrone = new NumberOfDrones(numberOfDrones);
             Schedule schedule = new Schedule(date, time);
             Document template = template1;
             Duration duration = new Duration(timex);
             Price price = new Price(euro);
             Geolocation geolocation = new Geolocation(latitude, longitude);
-            ShowDSLVersion v = new ShowDSLVersion(version);
+            DSLVersion v = new DSLVersion(version);
 
-            return new ShowProposal(showRequest, numberOfDrone, schedule, duration, price, geolocation, template, v);
+            return new ShowProposal(i,showRequest, numberOfDrone, schedule, duration, price, geolocation, template, v);
 
         } catch (Exception e) {
             NotificationService.error("Error creating show proposal: " + e.getMessage());
@@ -510,9 +512,9 @@ public abstract class DomainFactory {
         }
     }
 
-    public static ShowDSL createShowDSL(DSLCode dslCode, DSLVersion dslVersion) {
+    public static DSLCode createShowDSL(DSLCode dslCode) {
         try {
-            return new ShowDSL(dslCode, dslVersion);
+            return new DSLCode(dslCode.getCode());
         } catch (Exception e) {
             NotificationService.error("Error creating show DSL: " + e.getMessage());
             return null;

@@ -1,8 +1,9 @@
 package graphical;
 
 import controller.*;
-import domain.showProposal.ShowDSL;
 import domain.users.Role;
+import domain.valueObjects.DSLCode;
+import domain.valueObjects.DSLVersion;
 import domainDTO.*;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
@@ -156,6 +157,7 @@ public class ShowsGUI implements Initializable {
     private final ShowRequestController showRequestController = new ShowRequestController();
     private final CustomerController customerController = new CustomerController();
     private final FigureCatalogueController figuresController = new FigureCatalogueController();
+    private final ShowProposalController showProposalController = new ShowProposalController();
 
     private void loadShowRequests() {
         ShowRequestController showRequestController1 = new ShowRequestController();
@@ -187,7 +189,7 @@ public class ShowsGUI implements Initializable {
         ObservableList<ShowProposalDTO> observableProposals = FXCollections.observableArrayList(proposals);
 
         idShowPropsColumn.setCellValueFactory(cellData ->
-                new SimpleStringProperty(cellData.getValue().showProposalId.toString()));
+                new SimpleStringProperty(cellData.getValue().showProposalIdentifier));
 
         customerShowPropsColumn.setCellValueFactory(cellData -> {
             Long requestById = cellData.getValue().requestDTO.id;
@@ -411,10 +413,11 @@ public class ShowsGUI implements Initializable {
 
         try {
             ShowGenerateController showGenerateController = new ShowGenerateController();
-            ShowDSL showDSL = showGenerateController.generateShowDescription(sel.showProposalId);
+            DSLCode showDSL = showGenerateController.generateShowDescription(sel.showProposalId);
+            DSLVersion version = new DSLVersion(sel.dslV);
 
             if (showDSL != null) {
-                exportDSLToFile(showDSL, sel.showProposalId);
+                exportDSLToFile(showDSL,version, sel.showProposalId);
             } else {
                 NotificationService.error("Failed to generate DSL for the selected proposal.");
             }
@@ -426,7 +429,7 @@ public class ShowsGUI implements Initializable {
         tableShowsProps.getSelectionModel().clearSelection();
     }
 
-    private void exportDSLToFile(ShowDSL showDSL, Long proposalId) {
+    private void exportDSLToFile(DSLCode showDSL,DSLVersion version, Long proposalId) {
         DirectoryChooser directoryChooser = new DirectoryChooser();
         directoryChooser.setTitle("Select Export Directory");
         directoryChooser.setInitialDirectory(new File(System.getProperty("user.home")));
@@ -439,7 +442,7 @@ public class ShowsGUI implements Initializable {
 
             try {
                 File exportFile = new File(selectedDirectory, fileName);
-                String dslContent = generateDSLContent(showDSL);
+                String dslContent = generateDSLContent(showDSL, version);
 
                 try (FileWriter writer = new FileWriter(exportFile)) {
                     writer.write(dslContent);
@@ -457,7 +460,7 @@ public class ShowsGUI implements Initializable {
         modelQuantityAndTypeTreeView.setRoot(null);
     }
 
-    private String generateDSLContent(ShowDSL showDSL) {
+    private String generateDSLContent(DSLCode showDSL, DSLVersion dslVersion) {
         if (showDSL == null) {
             return "// No DSL data available";
         }
@@ -468,15 +471,15 @@ public class ShowsGUI implements Initializable {
         content.append("// Show DSL Export\n");
         content.append("// Generated on: ").append(java.time.LocalDateTime.now()).append("\n");
 
-        if (showDSL.getDslVersion() != null) {
-            content.append("// DSL Version: ").append(showDSL.getDslVersion().toString()).append("\n");
+        if (showDSL.getCode() != null) {
+            content.append("// DSL Version: ").append(dslVersion.getVersion()).append("\n");
         }
 
         content.append("\n");
 
         // Add the actual DSL code
-        if (showDSL.getDslCode() != null) {
-            content.append(showDSL.getDslCode().toString());
+        if (showDSL.getCode() != null) {
+            content.append(showDSL.getCode());
         } else {
             content.append("// No DSL code available");
         }
@@ -507,6 +510,39 @@ public class ShowsGUI implements Initializable {
 
     @FXML
     void searchBarProposalAction(ActionEvent event) {
+
+        String query = searchBar.getText().trim().toLowerCase();
+        if (query.isEmpty()) {
+            loadShowRequests();
+            return;
+        }
+
+        List<ShowProposalDTO> allShows = showProposalController.getAllProposals();
+
+        List<ShowProposalDTO> filteredShows = allShows.stream()
+                .filter(show -> {
+                    String vat = showRequestController.findRequestById(show.requestDTO.id).getCustomer().getVatNumber().getVat();
+                    Long customerId = customerController.findCustomerByVat(vat);
+                    if (customerId != null) {
+                        CustomerDTO customer = customerController.findCustomerByID(customerId);
+                        if (customer != null && customer.name.toLowerCase().contains(query)) {
+                            return true;
+                        }
+                    }
+
+                    // Search by Show Request ID
+                    if (show.showProposalIdentifier.toLowerCase().contains(query)) {
+                        return true;
+                    }
+
+
+                    return false;
+                })
+                .toList();
+
+        ObservableList<ShowProposalDTO> observableShows = FXCollections.observableArrayList(filteredShows);
+        tableShowsProps.setItems(observableShows);
+
     }
 
     @FXML

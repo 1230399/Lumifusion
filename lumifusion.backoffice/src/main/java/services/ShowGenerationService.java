@@ -2,8 +2,6 @@ package services;
 
 
 import domain.catalogue.Figure;
-import domain.showProposal.ShowDSL;
-import domain.showProposal.ShowDSLVersion;
 import domain.showProposal.ShowProposal;
 import domain.valueObjects.DSLCode;
 import domain.valueObjects.DSLVersion;
@@ -29,7 +27,7 @@ public class ShowGenerationService {
      * Generates the high-level DSL description for a complete show
      * from its constituent figures.
      */
-    public ShowDSL generateShowDSL(ShowProposal showProposal) {
+    public DSLCode generateShowDSL(ShowProposal showProposal) {
         if (showProposal == null || showProposal.getFigures() == null || showProposal.getFigures().isEmpty()) {
             throw new IllegalArgumentException("Show proposal must contain at least one figure");
         }
@@ -43,23 +41,22 @@ public class ShowGenerationService {
         Duration totalDuration = calculateTotalDuration(figures);
 
         // Get DSL version from show proposal
-        DSLVersion dslVersion = new DSLVersion(showProposal.getVersionShow().getVersionDSLShow());
+        domain.valueObjects.DSLVersion dslVersion = new domain.valueObjects.DSLVersion(showProposal.getVersionShow().getVersion());
 
         return DomainFactory.createShowDSL(
-                new DSLCode(showDSLCode),
-                dslVersion
+                new DSLCode(showDSLCode)
         );
     }
 
     /**
      * Generates the DSL code for the complete show by combining individual figure DSL codes.
      */
-    private String generateShowDSLCode(List<Figure> figures, ShowDSLVersion showVersion) {
+    private String generateShowDSLCode(List<Figure> figures, DSLVersion showVersion) {
         try {
             StringBuilder showDSL = new StringBuilder();
 
             // DSL version declaration
-            showDSL.append("DSL version ").append(showVersion.getVersionDSLShow()).append(";\n\n");
+            showDSL.append("DSL version ").append(showVersion.getVersion()).append(";\n\n");
 
             // Generate Timeline block
             showDSL.append(generateTimelineBlock(figures));

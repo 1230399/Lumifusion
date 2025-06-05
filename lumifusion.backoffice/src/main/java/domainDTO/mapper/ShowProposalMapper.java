@@ -53,6 +53,7 @@ public abstract class ShowProposalMapper {
 
         return new ShowProposalDTO(
                 sr.getId(),
+                sr.getShowProposalIdentifier() != null ? sr.getShowProposalIdentifier().toString() : null,
                 ShowRequestMapper.toDTO(sr.getShowRequest()),
                 sr.getNumberOfDrones().numberCount(),
                 sr.getDuration().getSeconds(),
@@ -69,7 +70,7 @@ public abstract class ShowProposalMapper {
                 price,
                 simulationReport,
                 sr.getRejectionReason(),
-                sr.getVersionShow().getVersionDSLShow()
+                sr.getVersionShow().getVersion()
         );
 
     }

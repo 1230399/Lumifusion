@@ -147,7 +147,7 @@ function showProposal(id) {
     currentProposal = proposal;
 
     document.getElementById('proposalDetails').innerHTML = `
-        <strong>Proposal ID:</strong> ${proposal.pID}<br>
+        <strong>Proposal ID:</strong> ${proposal.showProposalIdentifier}<br>
         <strong>Title:</strong> ${proposal.title}<br>
         <strong>Location:</strong> ${proposal.location}<br>
         <strong>Number of used drones:</strong> ${proposal.numberDrones}<br>

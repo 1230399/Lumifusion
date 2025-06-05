@@ -4,7 +4,9 @@ import domain.showProposal.ProposalStatus;
 import domain.showProposal.ShowProposal;
 import factory.JPAUtil;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import repository.interfaces.Repository;
+import utils.NotificationService;
 
 import java.util.List;
 
@@ -70,5 +72,18 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
                 .setParameter("customerId", customerId)
                 .setParameter("status", ProposalStatus.APPROVED)
                 .getResultList();
+    }
+
+    public int getNextOrderNumberForYear(int year) {
+        try {
+            TypedQuery<Long> query = entityManager.createQuery(
+                    "SELECT COUNT(sp) FROM ShowProposal sp WHERE FUNCTION('YEAR', sp.schedule.date) = :year", Long.class);
+            query.setParameter("year", year);
+            Long count = query.getSingleResult();
+            return count.intValue() + 1;
+        } catch (Exception e) {
+            NotificationService.error("Erro ao contar ShowRequests do ano: " + e.getMessage());
+            return 1;
+        }
     }
 }

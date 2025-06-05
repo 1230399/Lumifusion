@@ -170,7 +170,6 @@ public class AddFigureProposalGUI implements Initializable {
 
     private void loadDroneModelsForShowProposal() {
         List<DroneModelDTO> droneModels = showProposalController.getDroneModelDTOs(showProposal.showProposalId);
-        ;
         if (droneModels != null && !droneModels.isEmpty()) {
             availableDroneModels = new ArrayList<>(droneModels);
             droneModelComboBox.setItems(FXCollections.observableArrayList(availableDroneModels));
@@ -268,8 +267,6 @@ public class AddFigureProposalGUI implements Initializable {
     void handleSaveAction(ActionEvent event) {
         try {
             if (selectedFigure != null && !associations.isEmpty()) {
-                // Aqui você precisa implementar o método no ShowProposalController
-                // que aceita as associações como parâmetro
                 if (showProposalController.addFigure(
                         selectedFigure.internID,
                         showProposal.showProposalId,
