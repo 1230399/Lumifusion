@@ -4,7 +4,8 @@ import java.util.List;
 
 public class Proposal {
     public int id;
-    public String pID;
+    public Long proposalId;
+    public String requestID;
     public String title;
     public String location;
     public String date;
@@ -16,9 +17,10 @@ public class Proposal {
     public List<String> dronesModels;
     public List<String> figures;
 
-    public Proposal(int id, String pID, String title, String location, String date, double payment, double duration, String video, String report, int nod, List<String> drones, List<String> figures) {
+    public Proposal(int id, Long sID, String srID, String title, String location, String date, double payment, double duration, String video, String report, int nod, List<String> drones, List<String> figures) {
         this.id = id;
-        this.pID = pID;
+        this.proposalId = sID;
+        this.requestID = srID;
         this.title = title;
         this.location = location;
         this.date = date;

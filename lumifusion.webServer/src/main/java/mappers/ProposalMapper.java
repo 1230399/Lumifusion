@@ -22,6 +22,7 @@ public class ProposalMapper {
 
         return new Proposal(
                 generatedId,
+                proposal.showProposalId,
                 proposal.requestDTO.showRequestIdentifier,
                 proposal.requestDTO.description,
                 proposal.latitude + ", " + proposal.longitude,

@@ -146,10 +146,107 @@ function closeProposalModal() {
 
 function acceptProposal() {
     if (!currentProposal) return;
-    showVisualAlert(`Proposal accepted: ${currentProposal.title}`, "success");
-    proposals = proposals.filter(p => p.id !== currentProposal.id);
-    loadProposals();
-    closeProposalModal();
+
+    // Mostrar loading
+    const acceptBtn = document.querySelector('#proposalModalButtons button[onclick="acceptProposal()"]');
+    if (acceptBtn) {
+        acceptBtn.disabled = true;
+        acceptBtn.textContent = 'Processing...';
+    }
+
+    fetch('/api/data', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            action: 'accept',
+            proposalId: currentProposal.proposalId // Corrigido para enviar o proposalId correto
+        })
+    })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                showVisualAlert(`Proposal accepted: ${currentProposal.title}`, "success");
+                // Remover a proposta da lista local
+                proposals = proposals.filter(p => p.id !== currentProposal.id);
+                loadProposals();
+                closeProposalModal();
+            } else {
+                showVisualAlert(`Failed to accept proposal: ${data.message}`, "error");
+            }
+        })
+        .catch(error => {
+            console.error('Error accepting proposal:', error);
+            showVisualAlert("Error accepting proposal. Please try again.", "error");
+        })
+        .finally(() => {
+            // Restaurar botão
+            if (acceptBtn) {
+                acceptBtn.disabled = false;
+                acceptBtn.textContent = 'Accept';
+            }
+        });
+}
+
+function confirmRejection() {
+    const reason = document.getElementById('rejectionReason').value.trim();
+    if (!reason) {
+        showVisualAlert('Please provide a reason for rejection.', "warning");
+        return;
+    }
+
+    // Mostrar loading
+    const rejectBtn = document.querySelector('#rejectionButtons button[onclick="confirmRejection()"]');
+    if (rejectBtn) {
+        rejectBtn.disabled = true;
+        rejectBtn.textContent = 'Processing...';
+    }
+
+    fetch('/api/data', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            action: 'reject',
+            proposalId: currentProposal.proposalId, // Corrigido para enviar o proposalId correto
+            reason: reason
+        })
+    })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                showVisualAlert(`Proposal rejected: ${currentProposal.title}\nReason: ${reason}`, "success");
+                // Remover a proposta da lista local
+                proposals = proposals.filter(p => p.id !== currentProposal.id);
+                loadProposals();
+                closeProposalModal();
+            } else {
+                showVisualAlert(`Failed to reject proposal: ${data.message}`, "error");
+            }
+        })
+        .catch(error => {
+            console.error('Error rejecting proposal:', error);
+            showVisualAlert("Error rejecting proposal. Please try again.", "error");
+        })
+        .finally(() => {
+            // Restaurar botão
+            if (rejectBtn) {
+                rejectBtn.disabled = false;
+                rejectBtn.textContent = 'Confirm Rejection';
+            }
+        });
 }
 
 function showRejectionArea() {
@@ -164,18 +261,6 @@ function hideRejectionArea() {
     document.getElementById('proposalModalButtons').classList.remove('hidden');
     document.getElementById('rejectionButtons').classList.add('hidden');
     document.getElementById('rejectionReason').value = '';
-}
-
-function confirmRejection() {
-    const reason = document.getElementById('rejectionReason').value.trim();
-    if (!reason) {
-        showVisualAlert('Please provide a reason for rejection.', "warning");
-        return;
-    }
-    showVisualAlert(`Proposal rejected: ${currentProposal.title}\nReason: ${reason}`);
-    proposals = proposals.filter(p => p.id !== currentProposal.id);
-    loadProposals();
-    closeProposalModal();
 }
 
 function showMessageModal(idx) {

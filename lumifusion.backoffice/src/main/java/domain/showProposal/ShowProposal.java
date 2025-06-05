@@ -66,7 +66,7 @@ public class ShowProposal {
     @ManyToOne(optional = false)
     private Document template;
 
-    @Column
+    @Column (nullable = false)
     private Price price;
 
     @Embedded
@@ -74,6 +74,9 @@ public class ShowProposal {
 
     @Embedded
     private ShowDSLVersion versionShow;
+
+    @Column
+    private String rejectionReason;
 
 
     /**
@@ -107,6 +110,7 @@ public class ShowProposal {
         this.status = ProposalStatus.NOT_SIMULATED;
         this.droneModelQuantities = new ArrayList<>();
         this.associatedFigures = new ArrayList<>();
+        this.rejectionReason= null;
     }
 
     public Map<DroneModel, Integer> getDroneModelQuantityMap() {
@@ -128,21 +132,6 @@ public class ShowProposal {
         }
         return Collections.unmodifiableMap(map);
     }
-
-    /*public void addDroneModel(DroneModel model, int quantity) {
-        if (model == null || quantity <= 0) {
-            throw new IllegalArgumentException("Model cannot be null and quantity must be > 0.");
-        }
-
-        for (DroneModelQuantity entry : droneModelQuantities) {
-            if (entry.getDroneModel().equals(model)) {
-                entry.setQuantity(quantity);
-                return;
-            }
-        }
-
-        droneModelQuantities.add(new DroneModelQuantity(model, quantity));
-    }*/
 
     public void addDroneModel(List<DroneModelQuantity> association) {
         if (association == null) {
@@ -327,6 +316,10 @@ public class ShowProposal {
         this.versionShow = v;
     }
 
+    public String getRejectionReason() {
+        return rejectionReason;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -338,4 +331,9 @@ public class ShowProposal {
     public int hashCode() {
         return Objects.hash(id, showRequest);
     }
+
+    public void setRejectionReason(String reason) {
+        this.rejectionReason=reason;
+    }
+
 }

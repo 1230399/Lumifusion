@@ -74,7 +74,8 @@ public abstract class ShowProposalMapper {
                 sr.getTemplate().getName(),
                 videoUrl,
                 price,
-                simulationReport
+                simulationReport,
+                sr.getRejectionReason()
         );
 
     }

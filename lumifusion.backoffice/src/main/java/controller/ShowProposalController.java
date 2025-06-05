@@ -286,5 +286,43 @@ public class ShowProposalController {
         }
     }
 
+    public boolean approveProposalByCustomer(Long proposalId) {
+        ShowProposal proposal = showProposalRepository.findById(proposalId);
+        if (proposal == null) {
+            return false;
+        }
+        try {
+            proposal.changeStatus(ProposalStatus.CUSTOMER_APPROVED);
+            showProposalRepository.save(proposal);
+            actionHistoryService.logAction(
+                    "UPDATE",
+                    "SHOW PROPOSAL",
+                    "Proposal " + proposalId + " approved by customer."
+            );
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
 
+    public boolean rejectProposalByCustomer(Long proposalId, String reason) {
+        ShowProposal proposal = showProposalRepository.findById(proposalId);
+        if (proposal == null) {
+            return false;
+        }
+        try {
+            proposal.changeStatus(ProposalStatus.NOT_APPROVED);
+            proposal.setRejectionReason(reason);
+
+            showProposalRepository.save(proposal);
+            actionHistoryService.logAction(
+                    "UPDATE",
+                    "SHOW PROPOSAL",
+                    "Proposal " + proposalId + " not approved by customer."
+            );
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }
