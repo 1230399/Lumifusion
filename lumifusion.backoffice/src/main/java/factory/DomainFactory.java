@@ -13,6 +13,7 @@ import domain.proposalTemplate.Document;
 import domain.representative.Position;
 import domain.representative.Representative;
 import domain.showProposal.AssociatedFigure;
+import domain.showProposal.DroneModelQuantity;
 import domain.showProposal.Price;
 import domain.showProposal.ShowProposal;
 import domain.showRequest.*;
@@ -503,6 +504,17 @@ public abstract class DomainFactory {
             return associatedFigures;
         } catch (Exception e) {
             NotificationService.error("Error creating association of drone types and models: " + e.getMessage());
+            return null;
+        }
+    }
+
+    public static List<DroneModelQuantity> createDroneModelAssociation(DroneModel model, int quantity) {
+        try {
+            List<DroneModelQuantity> association = new ArrayList<>();
+            association.add(new DroneModelQuantity(model, quantity));
+            return association;
+        } catch (Exception e) {
+            NotificationService.error("Error creating drone model quantity: " + e.getMessage());
             return null;
         }
     }

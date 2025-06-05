@@ -140,9 +140,9 @@ class ShowProposalTest {
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> proposal.addDroneModel(null, 5) // null model
+                () -> proposal.addDroneModel(null) // null model
         );
-        assertTrue(exception.getMessage().contains("Model cannot be null"));
+        assertTrue(exception.getMessage().contains("Model cannot be null and quantity must be > 0."));
     }
 
     @Test

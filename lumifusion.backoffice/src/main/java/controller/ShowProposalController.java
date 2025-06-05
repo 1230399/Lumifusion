@@ -254,7 +254,7 @@ public class ShowProposalController {
                     return false;
                 }
 
-                proposal.addDroneModel(model, requestedQty);
+                proposal.addDroneModel(DomainFactory.createDroneModelAssociation(model, requestedQty));
             }
 
             proposal.changeStatus(ProposalStatus.NOT_SIMULATED);

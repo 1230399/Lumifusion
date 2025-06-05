@@ -121,7 +121,7 @@ public class ShowProposal {
         return Collections.unmodifiableMap(map);
     }
 
-    public void addDroneModel(DroneModel model, int quantity) {
+    /*public void addDroneModel(DroneModel model, int quantity) {
         if (model == null || quantity <= 0) {
             throw new IllegalArgumentException("Model cannot be null and quantity must be > 0.");
         }
@@ -134,6 +134,13 @@ public class ShowProposal {
         }
 
         droneModelQuantities.add(new DroneModelQuantity(model, quantity));
+    }*/
+
+    public void addDroneModel(List<DroneModelQuantity> association) {
+        if (association == null) {
+            throw new IllegalArgumentException("Model cannot be null and quantity must be > 0.");
+        }
+        droneModelQuantities.addAll(association);
     }
 
     public void clearAllDroneModelQuantities() {
