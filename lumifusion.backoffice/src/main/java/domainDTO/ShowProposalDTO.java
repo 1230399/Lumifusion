@@ -23,17 +23,18 @@ public class ShowProposalDTO {
     public LocalTime startTime;
     public ProposalStatus status;
     public Map<DroneModelDTO, Integer> modelQuantities;
-    public Map<DroneModelDTO, List<String>> typeModelAssociation;
+    public List<AssociatedFigureDTO> typeModelAssociation;
     public String templateName;
     public String videoUrl;
     public double price;
     public String reportId;
     public String rejectReason;
+    public String dslV;
 
     public ShowProposalDTO(Long showProposalId, ShowRequestDTO requestDTO, int numberOfDrones, int duration,
                            double longitude, double latitude, LocalDate proposalDate, LocalTime startTime,
-                           ProposalStatus status, List<FigureDTO> figureIds, Map<DroneModelDTO, Integer> modelQuantity, Map<DroneModelDTO, List<String>> association, String templateName, String videoUrl,
-                           double price, String reportId, String rejectReason) {
+                           ProposalStatus status, List<FigureDTO> figureIds, Map<DroneModelDTO, Integer> modelQuantity, List<AssociatedFigureDTO> association, String templateName, String videoUrl,
+                           double price, String reportId, String rejectReason, String dslVersion) {
         this.showProposalId = showProposalId;
         this.requestDTO = requestDTO;
         this.numberOfDrones = numberOfDrones;
@@ -51,13 +52,14 @@ public class ShowProposalDTO {
         this.price = price;
         this.reportId = reportId;
         this.rejectReason = rejectReason;
+        this.dslV = dslVersion;
     }
 
     public String getLocation() {
-        return String.format("Coordinates: (%.2f, %.2f)", longitude, latitude);
+        return String.format("(%f, %f)", longitude, latitude);
     }
 
     public String getSchedule() {
-        return String.format("Date: %s | Time: %s", proposalDate.toString(), startTime.toString());
+        return String.format("%s, %sh", proposalDate.toString(), startTime.toString());
     }
 }

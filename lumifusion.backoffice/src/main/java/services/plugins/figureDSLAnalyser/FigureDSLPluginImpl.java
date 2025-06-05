@@ -6,9 +6,9 @@ import services.plugins.BaseAntlrPlugin;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.HashMap;
 
 public class FigureDSLPluginImpl extends BaseAntlrPlugin implements FigureDSLPlugin {
 
@@ -214,8 +214,8 @@ public class FigureDSLPluginImpl extends BaseAntlrPlugin implements FigureDSLPlu
 
             // Add statements that are not in special blocks and not declarations
             if (!inSpecialBlock && !trimmed.isEmpty() &&
-                !isDeclaration(trimmed) && !trimmed.startsWith("DSL version") &&
-                !trimmed.startsWith("DroneType")) {
+                    !isDeclaration(trimmed) && !trimmed.startsWith("DSL version") &&
+                    !trimmed.startsWith("DroneType")) {
                 if (trimmed.equals("group")) {
                     mainStatements.add(trimmed);
                 } else if (trimmed.startsWith("    ") && inSpecialBlock) {
@@ -230,9 +230,9 @@ public class FigureDSLPluginImpl extends BaseAntlrPlugin implements FigureDSLPlu
 
     private boolean isDeclaration(String line) {
         return line.startsWith("Position ") || line.startsWith("Velocity ") ||
-               line.startsWith("Distance ") || line.startsWith("Line ") ||
-               line.startsWith("Rectangle ") || line.startsWith("Circle ") ||
-               line.startsWith("Circumference ");
+                line.startsWith("Distance ") || line.startsWith("Line ") ||
+                line.startsWith("Rectangle ") || line.startsWith("Circle ") ||
+                line.startsWith("Circumference ");
     }
 
     private void findDroneTypeDeclarations(ParseTree tree, List<String> droneTypes) throws InvocationTargetException, IllegalAccessException, NoSuchMethodException {
@@ -324,7 +324,7 @@ public class FigureDSLPluginImpl extends BaseAntlrPlugin implements FigureDSLPlu
     private void findStatements(ParseTree tree, List<String> statements) throws InvocationTargetException, IllegalAccessException, NoSuchMethodException {
         String className = tree.getClass().getSimpleName();
         if (className.equals("MethodCallContext") || className.equals("PauseStatementContext") ||
-            className.equals("GroupBlockContext")) {
+                className.equals("GroupBlockContext")) {
             statements.add(tree.getText());
         }
 

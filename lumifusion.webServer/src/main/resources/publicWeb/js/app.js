@@ -315,7 +315,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (e.target === this) e.preventDefault();
     });
 
-    window.addEventListener('beforeunload', function() {
+    window.addEventListener('beforeunload', function () {
         stopAutoRefresh();
     });
 });

@@ -3,10 +3,7 @@ package graphical;
 import controller.*;
 import domain.showProposal.ShowDSL;
 import domain.users.Role;
-import domainDTO.CustomerDTO;
-import domainDTO.FigureDTO;
-import domainDTO.ShowProposalDTO;
-import domainDTO.ShowRequestDTO;
+import domainDTO.*;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
 import javafx.beans.property.SimpleStringProperty;
@@ -25,8 +22,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URL;
-import java.util.List;
-import java.util.ResourceBundle;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class ShowsGUI implements Initializable {
@@ -128,6 +124,15 @@ public class ShowsGUI implements Initializable {
     private Label priceLabel;
 
     @FXML
+    private Label rejectionLabelProps;
+
+    @FXML
+    Label dslversionshowProps;
+
+    @FXML
+    private TreeView<String> modelQuantityAndTypeTreeView;
+
+    @FXML
     private Label repLabelProps;
 
     @FXML
@@ -212,12 +217,90 @@ public class ShowsGUI implements Initializable {
             videoLabelProps.setText(proposal.videoUrl != null ? proposal.videoUrl : "N/A");
             priceLabel.setText(proposal.price + " €");
             repLabelProps.setText(proposal.reportId != null ? (proposal.reportId) : "N/A");
+            rejectionLabelProps.setText(proposal.rejectReason != null ? (proposal.rejectReason) : "N/A");
+            dslversionshowProps.setText(proposal.dslV);
 
             List<String> figures = proposal.figures.stream()
                     .map(figure -> figure.catalogCode + ": " + figure.description)
                     .toList();
 
             showPropsFiguresListView.setItems(FXCollections.observableArrayList(figures));
+            buildDroneModelTreeView(proposal.showProposalId);
+        }
+    }
+
+    private void buildDroneModelTreeView(Long showProposalId) {
+        ShowProposalController showProposalController = new ShowProposalController();
+        try {
+            Map<DroneModelDTO, Integer> quantityMap = showProposalController.getProposalById(showProposalId).modelQuantities;
+            List<AssociatedFigureDTO> association = showProposalController.getProposalById(showProposalId).typeModelAssociation;
+
+            // Group associations by model name and type
+            Map<String, Map<String, List<AssociatedFigureDTO>>> groupedAssociations = new HashMap<>();
+
+            for (AssociatedFigureDTO assoc : association) {
+                String modelName = assoc.droneModel.modelName;
+                String type = assoc.type;
+
+                // Get or create model map
+                Map<String, List<AssociatedFigureDTO>> modelMap = groupedAssociations.computeIfAbsent(modelName, k -> new HashMap<>());
+
+                // Get or create type list
+                List<AssociatedFigureDTO> typeList = modelMap.computeIfAbsent(type, k -> new ArrayList<>());
+
+                // Add association to the list
+                typeList.add(assoc);
+            }
+
+            // Create root item
+            TreeItem<String> rootItem = new TreeItem<>("Drone Models");
+            rootItem.setExpanded(false);
+
+            // Iterate through drone models
+            for (Map.Entry<DroneModelDTO, Integer> entry : quantityMap.entrySet()) {
+                DroneModelDTO droneModel = entry.getKey();
+                Integer quantity = entry.getValue();
+
+                // Create parent node with model name and quantity
+                String modelDisplayName = droneModel.modelName + " (Qty: " + quantity + ")";
+                TreeItem<String> modelItem = new TreeItem<>(modelDisplayName);
+                modelItem.setExpanded(false); // Start collapsed
+
+                // Get types and figures for this model
+                Map<String, List<AssociatedFigureDTO>> typesForModel = groupedAssociations.get(droneModel.modelName);
+
+                if (typesForModel != null && !typesForModel.isEmpty()) {
+                    for (Map.Entry<String, List<AssociatedFigureDTO>> typeEntry : typesForModel.entrySet()) {
+                        String type = typeEntry.getKey();
+                        List<AssociatedFigureDTO> figures = typeEntry.getValue();
+
+                        // Create type node
+                        TreeItem<String> typeItem = new TreeItem<>(type);
+                        typeItem.setExpanded(false);
+
+                        // Add figures as children of the type
+                        for (AssociatedFigureDTO figure : figures) {
+                            String figureDisplay = figure.figure.catalogCode + " - " + figure.figure.description;
+                            TreeItem<String> figureItem = new TreeItem<>(figureDisplay);
+                            typeItem.getChildren().add(figureItem);
+                        }
+
+                        modelItem.getChildren().add(typeItem);
+                    }
+                } else {
+                    TreeItem<String> noTypesItem = new TreeItem<>("No types available");
+                    modelItem.getChildren().add(noTypesItem);
+                }
+
+                rootItem.getChildren().add(modelItem);
+            }
+
+            // Set the root item to the TreeView
+            modelQuantityAndTypeTreeView.setRoot(rootItem);
+            modelQuantityAndTypeTreeView.setShowRoot(false); // Hide the root item
+
+        } catch (Exception e) {
+            NotificationService.error("Error loading drone model information: " + e.getMessage());
         }
     }
 
@@ -363,6 +446,10 @@ public class ShowsGUI implements Initializable {
                 NotificationService.error("Error exporting DSL file: " + e.getMessage());
             }
         }
+    }
+
+    private void cleanTree() {
+        modelQuantityAndTypeTreeView.setRoot(null);
     }
 
     private String generateDSLContent(ShowDSL showDSL) {
@@ -589,7 +676,6 @@ public class ShowsGUI implements Initializable {
         simulateBtn.setDisable(true);
 
 
-
         showFiguresListView.setCellFactory(lv -> new ListCell<>() {
             @Override
             protected void updateItem(String code, boolean empty) {
@@ -616,38 +702,28 @@ public class ShowsGUI implements Initializable {
         tableShowsProps.getSelectionModel().selectedItemProperty().addListener((obs, old, sel) -> {
             if (sel != null) {
                 fillProposalDetailLabels(sel);
-                editProposal.setDisable(false);
-                addVideo.setDisable(false);
-                addFigureProps.setDisable(new ShowProposalController().getDroneModelDTOs(sel.showProposalId).isEmpty());
-                addModelProposalBtn.setDisable(false);
-                generateDslBtn.setDisable((new ShowProposalController().getDroneModelDTOs(sel.showProposalId).isEmpty() || new ShowProposalController().getFiguresDTOs(sel.showProposalId).isEmpty()));
-                simulateBtn.setDisable(false);
-
 
                 boolean isCustomerApproved = sel.status.toString().equals("CUSTOMER_APPROVED");
                 ApproveBtn.setDisable(!isCustomerApproved);
-                fillProposalDetailLabels(sel);
                 boolean isApproved = sel.status.toString().equals("APPROVED");
-                edit.setDisable(isApproved);
                 createProposal.setDisable(isApproved);
                 editProposal.setDisable(isApproved);
                 addVideo.setDisable(isApproved);
-                addFigureProps.setDisable(isApproved);
+                addFigureProps.setDisable(new ShowProposalController().getDroneModelDTOs(sel.showProposalId).isEmpty() || isApproved);
                 generateDslBtn.setDisable(isApproved);
                 addModelProposalBtn.setDisable(isApproved);
                 simulateBtn.setDisable(isApproved);
 
             } else {
+                ApproveBtn.setDisable(true);
                 editProposal.setDisable(true);
                 addVideo.setDisable(true);
                 addFigureProps.setDisable(true);
                 addModelProposalBtn.setDisable(true);
                 generateDslBtn.setDisable(true);
                 simulateBtn.setDisable(true);
-
-
                 ApproveBtn.setDisable(true);
-
+                cleanTree();
             }
         });
 

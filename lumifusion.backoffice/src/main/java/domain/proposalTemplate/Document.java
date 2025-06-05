@@ -34,7 +34,6 @@ public class Document {
     private G4File pluginCode;
 
 
-
     // Construtor padrão
     public Document() {
         this.createdAt = LocalDateTime.now();

@@ -2,8 +2,8 @@ package domain.showProposal;
 
 import domain.valueObjects.DSLCode;
 import domain.valueObjects.DSLVersion;
-import jakarta.persistence.Embeddable;
 import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
 
 @Embeddable
 public class ShowDSL {

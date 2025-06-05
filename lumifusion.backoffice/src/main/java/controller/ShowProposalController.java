@@ -215,7 +215,7 @@ public class ShowProposalController {
      * @param showProposalId the ID of the show proposal to retrieve the figures for.
      * @return a list of {@link FigureDTO} objects representing the figures associated with the given show proposal.
      */
-      public List<FigureDTO> getFiguresDTOs(Long showProposalId) {
+    public List<FigureDTO> getFiguresDTOs(Long showProposalId) {
         return FigureMapper.toDTOList(showProposalRepository.findById(showProposalId).getFigures());
 
     }
@@ -352,6 +352,10 @@ public class ShowProposalController {
             NotificationService.error("Error approving proposal: " + e.getMessage());
             return false;
         }
+    }
+
+    public ShowProposalDTO getProposalById(Long proposalId) {
+        return ShowProposalMapper.toDTO(showProposalRepository.findById(proposalId));
     }
 
 }

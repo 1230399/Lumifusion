@@ -62,7 +62,7 @@ public class ActionHistoryService {
             if (tx.isActive()) {
                 tx.rollback();
             }
-            NotificationService.error("Erro ao registar ação: " + e.getMessage());
+            NotificationService.error("Error registering action: " + e.getMessage());
         } finally {
             entityManager.close();
         }

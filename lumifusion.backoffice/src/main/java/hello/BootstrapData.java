@@ -102,8 +102,8 @@ public abstract class BootstrapData {
 
     public static void addTemplates() {
         showProposalTemplateController.loadTemplatesFromFiles("lumifusion.proposal/sample_DSL_ShowProposal1.txt", "Proposal 1", "First Sample recived from the DSL", "PT", "lumifusion.proposal/ProposalLanguageS3.g4");
-        showProposalTemplateController.loadTemplatesFromFiles("lumifusion.proposal/sample_DSL_ShowProposal2.txt", "Proposal 2", "Second Sample recived from the DSL", "ENG","lumifusion.proposal/ProposalLanguageS3.g4");
-        showProposalTemplateController.loadTemplatesFromFiles("lumifusion.proposal/sample_DSL_ShowProposal3.txt", "Proposal 3", "Third Sample recived from the DSL", "ENG","lumifusion.proposal/ProposalLanguageS3.g4");
+        showProposalTemplateController.loadTemplatesFromFiles("lumifusion.proposal/sample_DSL_ShowProposal2.txt", "Proposal 2", "Second Sample recived from the DSL", "ENG", "lumifusion.proposal/ProposalLanguageS3.g4");
+        showProposalTemplateController.loadTemplatesFromFiles("lumifusion.proposal/sample_DSL_ShowProposal3.txt", "Proposal 3", "Third Sample recived from the DSL", "ENG", "lumifusion.proposal/ProposalLanguageS3.g4");
     }
 
     protected static void addDroneTypes() {

@@ -3,7 +3,6 @@ package domain.showProposal;
 import domain.catalogue.Figure;
 import domain.costumer.Customer;
 import domain.droneModel.DroneModel;
-import domain.droneModel.DroneType;
 import domain.proposalTemplate.Document;
 import domain.showRequest.Geolocation;
 import domain.showRequest.NumberOfDrones;
@@ -66,7 +65,7 @@ public class ShowProposal {
     @ManyToOne(optional = false)
     private Document template;
 
-    @Column (nullable = false)
+    @Column(nullable = false)
     private Price price;
 
     @Embedded
@@ -110,7 +109,7 @@ public class ShowProposal {
         this.status = ProposalStatus.NOT_SIMULATED;
         this.droneModelQuantities = new ArrayList<>();
         this.associatedFigures = new ArrayList<>();
-        this.rejectionReason= null;
+        this.rejectionReason = null;
     }
 
     public Map<DroneModel, Integer> getDroneModelQuantityMap() {
@@ -121,16 +120,8 @@ public class ShowProposal {
         return Collections.unmodifiableMap(map);
     }
 
-    public Map<DroneModel, List<String>> getTypeModelMap() {
-        Map<DroneModel, List<String>> map = new HashMap<>();
-        for (AssociatedFigure entry : associatedFigures) {
-            if (map.containsKey(entry.getDroneModel())) {
-                map.get(entry.getDroneModel()).add(entry.getType());
-            } else {
-                map.put(entry.getDroneModel(), new ArrayList<>(Collections.singletonList(entry.getType())));
-            }
-        }
-        return Collections.unmodifiableMap(map);
+    public List<AssociatedFigure> getTypeModelList() {
+        return Collections.unmodifiableList(associatedFigures);
     }
 
     public void addDroneModel(List<DroneModelQuantity> association) {
@@ -333,7 +324,7 @@ public class ShowProposal {
     }
 
     public void setRejectionReason(String reason) {
-        this.rejectionReason=reason;
+        this.rejectionReason = reason;
     }
 
 }

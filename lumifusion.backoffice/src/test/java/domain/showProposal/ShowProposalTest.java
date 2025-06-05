@@ -1,6 +1,9 @@
 package domain.showProposal;
 
-import domain.catalogue.*;
+import domain.catalogue.CatalogCode;
+import domain.catalogue.Figure;
+import domain.catalogue.FigureType;
+import domain.catalogue.Version;
 import domain.costumer.*;
 import domain.droneLanguage.DroneLanguage;
 import domain.droneModel.*;
@@ -85,7 +88,7 @@ class ShowProposalTest {
     @Test
     void ensureValidShowProposalIsCreatedSuccessfully() {
         // Act
-        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template,new ShowDSLVersion("1.1.1"));
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template, new ShowDSLVersion("1.1.1"));
 
         // Assert
         assertEquals(showRequest, proposal.getShowRequest());
@@ -108,7 +111,7 @@ class ShowProposalTest {
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new ShowProposal(null, numberOfDrones, schedule, duration, price, location, template,new ShowDSLVersion("1.1.1"))
+                () -> new ShowProposal(null, numberOfDrones, schedule, duration, price, location, template, new ShowDSLVersion("1.1.1"))
         );
 
         assertTrue(exception.getMessage().contains("Proposal must include request, drones, schedule and template"));
@@ -119,7 +122,7 @@ class ShowProposalTest {
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new ShowProposal(showRequest, null, schedule, duration, price, location, template,new ShowDSLVersion("1.1.1"))
+                () -> new ShowProposal(showRequest, null, schedule, duration, price, location, template, new ShowDSLVersion("1.1.1"))
         );
 
         assertTrue(exception.getMessage().contains("Proposal must include request, drones, schedule and template"));

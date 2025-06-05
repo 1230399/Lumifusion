@@ -31,13 +31,6 @@ public abstract class ShowProposalMapper {
             a.put(DroneModelMapper.toDTO(entry.getKey()), entry.getValue());
         }
 
-        Map<DroneModel, List<String>> association = sr.getTypeModelMap();
-        Map<DroneModelDTO, List<String>> b = new HashMap<>();
-
-        for (Map.Entry<DroneModel, List<String>> entry : association.entrySet()) {
-            b.put(DroneModelMapper.toDTO(entry.getKey()), entry.getValue());
-        }
-
         double price = sr.getPrice();
 
         String videoUrl;
@@ -70,12 +63,13 @@ public abstract class ShowProposalMapper {
                 sr.getProposalStatus(),
                 figureDTOs,
                 a,
-                b,
+                AssociatedFigureMapper.toDTOList(sr.getTypeModelList()),
                 sr.getTemplate().getName(),
                 videoUrl,
                 price,
                 simulationReport,
-                sr.getRejectionReason()
+                sr.getRejectionReason(),
+                sr.getVersionShow().getVersionDSLShow()
         );
 
     }

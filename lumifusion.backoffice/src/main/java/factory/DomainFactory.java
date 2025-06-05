@@ -1,6 +1,9 @@
 package factory;
 
-import domain.catalogue.*;
+import domain.catalogue.CatalogCode;
+import domain.catalogue.Figure;
+import domain.catalogue.FigureType;
+import domain.catalogue.Version;
 import domain.costumer.*;
 import domain.drone.Drone;
 import domain.drone.RemovalReason;
@@ -13,10 +16,6 @@ import domain.proposalTemplate.Document;
 import domain.representative.Position;
 import domain.representative.Representative;
 import domain.showProposal.*;
-import domain.showProposal.AssociatedFigure;
-import domain.showProposal.DroneModelQuantity;
-import domain.showProposal.Price;
-import domain.showProposal.ShowProposal;
 import domain.showRequest.*;
 import domain.users.User;
 import domain.valueObjects.*;
@@ -514,8 +513,7 @@ public abstract class DomainFactory {
     public static ShowDSL createShowDSL(DSLCode dslCode, DSLVersion dslVersion) {
         try {
             return new ShowDSL(dslCode, dslVersion);
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             NotificationService.error("Error creating show DSL: " + e.getMessage());
             return null;
         }

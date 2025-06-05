@@ -1,6 +1,8 @@
 package controller;
 
-import domain.catalogue.*;
+import domain.catalogue.Figure;
+import domain.catalogue.FigureType;
+import domain.catalogue.Version;
 import domain.figureCategory.Category;
 import domain.valueObjects.DSLCode;
 import domain.valueObjects.DSLVersion;
@@ -261,9 +263,9 @@ public class FigureCatalogueController {
             boolean flag;
             FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin();
             if (plugin == null) {
-                    NotificationService.error("Failed to load DSL plugin.");
-                    return false;
-                }
+                NotificationService.error("Failed to load DSL plugin.");
+                return false;
+            }
             flag = (plugin.analyze(figureCode));
             return flag;
         } catch (Exception e) {

@@ -5,6 +5,7 @@ import com.sun.net.httpserver.HttpHandler;
 import domain.representative.Representative;
 import domain.users.Role;
 import domain.valueObjects.Email;
+import graphical.master.GlobalGUIController;
 import repository.interfaces.CustomerRepository;
 
 import java.io.IOException;
@@ -31,7 +32,7 @@ public class LoginController implements HttpHandler {
 
         //System.out.println("Request body: " + body);
 
-        AuthController authController = new AuthController();
+        AuthController authController = GlobalGUIController.getAuthController();
         boolean isValid = false;
         if (authController.login(new Email(username), password)) {
             try {
