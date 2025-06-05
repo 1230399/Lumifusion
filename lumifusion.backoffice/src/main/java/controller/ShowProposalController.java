@@ -227,11 +227,13 @@ public class ShowProposalController {
         }
 
         if (totalRequested > proposal.getNumberOfDrones().numberCount()) {
-            NotificationService.error("The total number of drone models (" + totalRequested + ") exceeds the allowed number of drones (" + proposal.getNumberOfDrones().numberCount() + ").");
+            NotificationService.error("The total number of drone models (" + totalRequested + ") exceeds the allowed number of drones (" + proposal.getNumberOfDrones().numberCount() + "). Please correct this and try again.");
             return false;
         }
 
         try {
+            proposal.clearAllDroneModelQuantities();
+
             for (int i = 0; i < droneModelIds.size(); i++) {
                 Long modelId = droneModelIds.get(i);
                 Integer requestedQty = quantities.get(i);
@@ -242,11 +244,10 @@ public class ShowProposalController {
                 }
 
                 DroneModel model = droneModelRepository.findById(modelId);
-
                 int availableActive = droneRepository.findActiveByModel(model).size();
                 if (requestedQty > availableActive) {
                     NotificationService.error(
-                            String.format("The solicited quantity (%d) for the model '%s' exceeds the active stock (%d).",
+                            String.format("The solicited quantity (%d) for the model '%s' exceeds the active stock (%d). Please correct this and try again.",
                                     requestedQty, model.getName(), availableActive));
                     return false;
                 }
@@ -255,12 +256,12 @@ public class ShowProposalController {
             }
 
             proposal.changeStatus(ProposalStatus.NOT_SIMULATED);
-
             showProposalRepository.save(proposal);
             actionHistoryService.logAction(
                     "UPDATE",
                     "SHOW PROPOSAL",
-                    "Show Proposal drones models added successfully (ID: " + proposal.getShowRequest().getShowRequestIdentifier() + ")."
+                    "Show Proposal drones models updated successfully (ID: " +
+                            proposal.getShowRequest().getShowRequestIdentifier() + ")."
             );
             return true;
 

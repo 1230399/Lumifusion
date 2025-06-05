@@ -140,6 +140,9 @@ public class ShowProposal {
         droneModelQuantities.add(new DroneModelQuantity(model, quantity));
     }
 
+    public void clearAllDroneModelQuantities() {
+        this.droneModelQuantities.clear();
+    }
 
     public List<DroneModelQuantity> getDroneModelQuantities() {
         return Collections.unmodifiableList(droneModelQuantities);

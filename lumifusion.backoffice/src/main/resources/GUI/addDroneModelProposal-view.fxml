@@ -41,6 +41,7 @@
                 <HBox alignment="CENTER_RIGHT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="2">
                     <children>
                         <Button fx:id="addBtn" onAction="#handleAddBtn" styleClass="button-custom" text="Add"/>
+                        <Button fx:id="removeBtn" onAction="#handleRemoveBtn" styleClass="button-custom" text="Remove"/>
                     </children>
                 </HBox>
                 <Label fx:id="tableTooltip" styleClass="info-icon" text="?" GridPane.columnIndex="2"

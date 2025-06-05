@@ -18,6 +18,8 @@ import utils.NotificationService;
 
 import java.util.Map;
 
+import java.util.Optional;
+
 
 public class AddDroneModelProposalGUI {
 
@@ -41,6 +43,10 @@ public class AddDroneModelProposalGUI {
 
     @FXML
     private Button addBtn;
+
+    @FXML
+    private Button removeBtn;
+
 
     @FXML
     private ComboBox<DroneModelDTO> modelComboBox;
@@ -67,7 +73,6 @@ public class AddDroneModelProposalGUI {
                 droneController.getAllDroneModels()
         );
         modelComboBox.setItems(comboItems);
-        modelComboBox.setPromptText("Selecione um modelo");
 
         modelComboBox.setCellFactory(lv -> new ListCell<>() {
             @Override
@@ -103,6 +108,9 @@ public class AddDroneModelProposalGUI {
                 }
             }
         }
+        removeBtn.disableProperty().bind(
+                resultsTable.getSelectionModel().selectedItemProperty().isNull()
+        );
     }
 
     @FXML
@@ -143,10 +151,27 @@ public class AddDroneModelProposalGUI {
     }
 
     @FXML
+    void handleRemoveBtn(ActionEvent event) {
+        ModelQuantityItem selectedItem = resultsTable.getSelectionModel().getSelectedItem();
+        if (selectedItem != null) {
+            selectedItems.remove(selectedItem);
+        } else {
+            NotificationService.error("Please select a model in the table to remove.");
+        }
+    }
+
+    @FXML
     void handleSaveAction(ActionEvent event) {
         if (selectedItems.isEmpty()) {
-            NotificationService.error("No drone model selected. Please select a drone model.");
-            return;
+            Alert confirmAlert = new Alert(Alert.AlertType.CONFIRMATION);
+            confirmAlert.setTitle("Confirm Removal");
+            confirmAlert.setHeaderText("No drone model selected.");
+            confirmAlert.setContentText("Do you really wish to save this change?");
+            Optional<ButtonType> result = confirmAlert.showAndWait();
+
+            if (result.isEmpty() || result.get() != ButtonType.OK) {
+                return;
+            }
         }
 
         var modelIds = new java.util.ArrayList<Long>();
@@ -162,7 +187,7 @@ public class AddDroneModelProposalGUI {
                 quantities
         );
         if (success) {
-            NotificationService.info("Drone model configuration successful.");
+            NotificationService.info("Drone model configuration successfully saved!");
             closeWindow(event);
         }
     }
