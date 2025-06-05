@@ -383,19 +383,24 @@ public class ShowsGUI implements Initializable {
     void addModelAction(ActionEvent event) throws IOException {
         ShowProposalDTO sel = tableShowsProps.getSelectionModel().getSelectedItem();
         if (sel == null) {
-            NotificationService.warning("Selecione primeiro uma proposta antes de clicar em Add Model.");
+            NotificationService.warning("First select a show proposal to edit.");
             return;
         }
-        // Passa a DTO selecionada para a próxima GUI, igual ao addFigureAction
+
+        if (sel.figures != null && !sel.figures.isEmpty()) {
+            NotificationService.warning("It's not possible do edit the drone model because these proposal already has figures associated with it.");
+            return;
+        }
+
         AddDroneModelProposalGUI.setProposalDto(sel);
         GlobalGUIController.openNewScene(
                 FileLocs.ADD_MODEL_PROPOSAL,
                 "Add Drone Model to proposal " + sel.showProposalId
         );
-        // Recarrega a lista de propostas e limpa seleção
         loadShowProposals();
         tableShowsProps.getSelectionModel().clearSelection();
     }
+
 
     @FXML
     void generateDslAction(ActionEvent event) throws Exception {

@@ -221,12 +221,17 @@ public class ShowProposalController {
     }
 
     public boolean configureDroneModels(Long proposalId, List<Long> droneModelIds, List<Integer> quantities) {
+        ShowProposal proposal = showProposalRepository.findById(proposalId);
+        if (!proposal.getTypeModelList().isEmpty()) {
+            NotificationService.error("Cannot modify drone models because figures have already been associated with the proposal.");
+            return false;
+        }
+
         if (droneModelIds == null || quantities == null || droneModelIds.size() != quantities.size()) {
             NotificationService.error("Drone model list and quantities do not match.");
             return false;
         }
 
-        ShowProposal proposal = showProposalRepository.findById(proposalId);
         if (proposal == null) {
             NotificationService.error("Show Proposal not found (ID: " + proposalId + ").");
             return false;
