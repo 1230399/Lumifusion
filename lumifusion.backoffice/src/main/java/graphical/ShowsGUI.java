@@ -16,9 +16,13 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
+import javafx.stage.DirectoryChooser;
+import javafx.stage.Stage;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 
+import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URL;
 import java.util.List;
@@ -305,30 +309,82 @@ public class ShowsGUI implements Initializable {
     }
 
     @FXML
-void generateDslAction(ActionEvent event) throws Exception {
-    ShowProposalDTO sel = tableShowsProps.getSelectionModel().getSelectedItem();
-    if (sel == null) {
-        return;
-    }
-
-    try {
-        ShowGenerateController showGenerateController = new ShowGenerateController();
-        ShowDSL showDSL = showGenerateController.generateShowDescription(sel.showProposalId);
-
-        if (showDSL != null) {
-            ExportDSLGUI.setShowDSL(showDSL);
-            GlobalGUIController.openNewScene(FileLocs.EXPORT_DSL, "Export DSL - Proposal " + sel.showProposalId);
-        } else {
-            NotificationService.error("Failed to generate DSL for the selected proposal.");
+    void generateDslAction(ActionEvent event) throws Exception {
+        ShowProposalDTO sel = tableShowsProps.getSelectionModel().getSelectedItem();
+        if (sel == null) {
+            return;
         }
-    } catch (Exception e) {
-        NotificationService.error("Error generating DSL: " + e.getMessage());
+
+        try {
+            ShowGenerateController showGenerateController = new ShowGenerateController();
+            ShowDSL showDSL = showGenerateController.generateShowDescription(sel.showProposalId);
+
+            if (showDSL != null) {
+                exportDSLToFile(showDSL, sel.showProposalId);
+            } else {
+                NotificationService.error("Failed to generate DSL for the selected proposal.");
+            }
+        } catch (Exception e) {
+            NotificationService.error("Error generating DSL: " + e.getMessage());
+        }
+
+        loadShowProposals();
+        tableShowsProps.getSelectionModel().clearSelection();
     }
 
-    loadShowProposals();
-    tableShowsProps.getSelectionModel().clearSelection();
-}
+    private void exportDSLToFile(ShowDSL showDSL, Long proposalId) {
+        DirectoryChooser directoryChooser = new DirectoryChooser();
+        directoryChooser.setTitle("Select Export Directory");
+        directoryChooser.setInitialDirectory(new File(System.getProperty("user.home")));
 
+        Stage stage = (Stage) tableShowsProps.getScene().getWindow();
+        File selectedDirectory = directoryChooser.showDialog(stage);
+
+        if (selectedDirectory != null) {
+            String fileName = "show-dsl-proposal-" + proposalId + ".txt";
+
+            try {
+                File exportFile = new File(selectedDirectory, fileName);
+                String dslContent = generateDSLContent(showDSL);
+
+                try (FileWriter writer = new FileWriter(exportFile)) {
+                    writer.write(dslContent);
+                }
+
+                NotificationService.info("DSL exported successfully to: " + exportFile.getAbsolutePath());
+
+            } catch (IOException e) {
+                NotificationService.error("Error exporting DSL file: " + e.getMessage());
+            }
+        }
+    }
+
+    private String generateDSLContent(ShowDSL showDSL) {
+        if (showDSL == null) {
+            return "// No DSL data available";
+        }
+
+        StringBuilder content = new StringBuilder();
+
+        // Add header with version information
+        content.append("// Show DSL Export\n");
+        content.append("// Generated on: ").append(java.time.LocalDateTime.now()).append("\n");
+
+        if (showDSL.getDslVersion() != null) {
+            content.append("// DSL Version: ").append(showDSL.getDslVersion().toString()).append("\n");
+        }
+
+        content.append("\n");
+
+        // Add the actual DSL code
+        if (showDSL.getDslCode() != null) {
+            content.append(showDSL.getDslCode().toString());
+        } else {
+            content.append("// No DSL code available");
+        }
+
+        return content.toString();
+    }
 
     @FXML
     void simulateProposalAction(ActionEvent event) {
@@ -349,7 +405,6 @@ void generateDslAction(ActionEvent event) throws Exception {
         GlobalGUIController.openNewScene(FileLocs.ADD_VIDEO_PROPOSAL, "Add Video Proposal");
         loadShowProposals();
     }
-
 
 
     @FXML

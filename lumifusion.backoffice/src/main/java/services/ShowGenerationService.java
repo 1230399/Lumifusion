@@ -3,15 +3,17 @@ package services;
 
 import domain.catalogue.Figure;
 import domain.showProposal.ShowDSL;
-import domain.showProposal.ShowProposal;
 import domain.showProposal.ShowDSLVersion;
+import domain.showProposal.ShowProposal;
 import domain.valueObjects.DSLCode;
 import domain.valueObjects.DSLVersion;
 import domain.valueObjects.Duration;
 import factory.DomainFactory;
 import services.plugins.figureDSLAnalyser.FigureDSLPluginImpl;
 
-import java.util.*;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -222,7 +224,7 @@ public class ShowGenerationService {
         for (String line : lines) {
             String trimmed = line.trim();
             if (trimmed.startsWith("Line ") || trimmed.startsWith("Rectangle ") ||
-                trimmed.startsWith("Circle ") || trimmed.startsWith("Circumference ")) {
+                    trimmed.startsWith("Circle ") || trimmed.startsWith("Circumference ")) {
                 figureContent.append("    ").append(trimmed).append("\n");
             }
         }

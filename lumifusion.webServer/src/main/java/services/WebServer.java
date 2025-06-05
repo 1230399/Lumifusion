@@ -14,7 +14,6 @@ public class WebServer {
     public static void start(int port) throws IOException {
         HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
 
-        // Serve arquivos estáticos da pasta "public"
         server.createContext("/", exchange -> {
             String path = exchange.getRequestURI().getPath();
             if (path.equals("/")) path = "/index.html";

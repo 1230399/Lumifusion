@@ -3,6 +3,7 @@ let proposals = [];
 let inboxMessages = [];
 let loggedUser = null;
 let currentProposal = null;
+let autoRefreshInterval = null;
 
 function showVisualAlert(message, type = "error") {
     const alertDiv = document.getElementById('visualAlert');
@@ -48,6 +49,7 @@ function login() {
             document.getElementById('mainContent').classList.remove('hidden');
             document.getElementById('profileName').textContent = `${user}`;
             fetchDataAndLoad();
+            startAutoRefresh();
         })
         .catch(error => {
             showVisualAlert("Access denied. Please check your credentials.", "error");
@@ -80,6 +82,24 @@ function fetchDataAndLoad() {
             console.error('Error loading data:', error);
             showVisualAlert("Error loading data", "error");
         });
+}
+
+function startAutoRefresh() {
+    if (autoRefreshInterval) {
+        clearInterval(autoRefreshInterval);
+    }
+
+    autoRefreshInterval = setInterval(() => {
+        showVisualAlert('Auto-refreshing data...', "success");
+        fetchDataAndLoad();
+    }, 60000);
+}
+
+function stopAutoRefresh() {
+    if (autoRefreshInterval) {
+        clearInterval(autoRefreshInterval);
+        autoRefreshInterval = null;
+    }
 }
 
 function loadCalendar() {
@@ -275,6 +295,12 @@ function closeMessageModal() {
     document.getElementById('messageModal').classList.add('hidden');
 }
 
+function logout() {
+    stopAutoRefresh();
+    loggedUser = null;
+    // ... resto da lógica de logout
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('username').addEventListener('keydown', function (e) {
         if (e.key === 'Enter') login();
@@ -287,5 +313,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     document.getElementById('loginModal').addEventListener('mousedown', function (e) {
         if (e.target === this) e.preventDefault();
+    });
+
+    window.addEventListener('beforeunload', function() {
+        stopAutoRefresh();
     });
 });
