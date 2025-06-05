@@ -3,6 +3,7 @@ package domain.showProposal;
 import domain.catalogue.Figure;
 import domain.costumer.Customer;
 import domain.droneModel.DroneModel;
+import domain.droneModel.DroneType;
 import domain.proposalTemplate.Document;
 import domain.showRequest.Geolocation;
 import domain.showRequest.NumberOfDrones;
@@ -68,6 +69,12 @@ public class ShowProposal {
     @Column
     private Price price;
 
+    @Embedded
+    private ShowDSL generatedShowDSL;
+
+    @Embedded
+    private ShowDSLVersion versionShow;
+
 
     /**
      * Default constructor for JPA.
@@ -81,7 +88,7 @@ public class ShowProposal {
     public ShowProposal(ShowRequest showRequest,
                         NumberOfDrones numberOfDrones,
                         Schedule schedule, Duration duration, Price price, Geolocation location,
-                        Document template) {
+                        Document template, ShowDSLVersion version) {
         if (showRequest == null || numberOfDrones == null || schedule == null || template == null) {
             throw new IllegalArgumentException("Proposal must include request, drones, schedule and template.");
         }
@@ -94,6 +101,7 @@ public class ShowProposal {
         this.location = location;
         this.description = showRequest.getDescription();
         this.template = template;
+        this.versionShow = version;
         this.video = new Video();
         this.price = price;
         this.status = ProposalStatus.NOT_SIMULATED;
@@ -301,6 +309,22 @@ public class ShowProposal {
 
     public Geolocation getLocation() {
         return location;
+    }
+
+    public ShowDSL getGeneratedShowDSL() {
+        return generatedShowDSL;
+    }
+
+    public ShowDSLVersion getVersionShow() {
+        return versionShow;
+    }
+
+    public void updateShowDSL(ShowDSL showDSL) {
+        this.generatedShowDSL = showDSL;
+    }
+
+    public void updateVersion(ShowDSLVersion v) {
+        this.versionShow = v;
     }
 
     @Override

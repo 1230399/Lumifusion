@@ -1,5 +1,6 @@
 package domain.proposalTemplate;
 
+import domain.valueObjects.G4File;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -26,9 +27,12 @@ public class Document {
     @Column(nullable = false)
     private String language; // Idioma do template (PT, EN, etc.)
 
-
     @Column(nullable = false)
     private LocalDateTime createdAt;
+
+    @Column(nullable = false)
+    private G4File pluginCode;
+
 
 
     // Construtor padrão
@@ -37,12 +41,13 @@ public class Document {
     }
 
     // Construtor com parâmetros
-    public Document(String name, String content, String description, String language) {
+    public Document(String name, String content, String description, String language, G4File pluginCode) {
         this.name = name;
         this.content = content;
         this.description = description;
         this.language = language;
         this.createdAt = LocalDateTime.now();
+        this.pluginCode = pluginCode;
     }
 
     // Getters e Setters

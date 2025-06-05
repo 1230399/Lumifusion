@@ -2,6 +2,8 @@ package controller;
 
 import domain.catalogue.*;
 import domain.figureCategory.Category;
+import domain.valueObjects.DSLCode;
+import domain.valueObjects.DSLVersion;
 import domain.valueObjects.Description;
 import domain.valueObjects.Duration;
 import domainDTO.CategoryDTO;
@@ -60,6 +62,10 @@ public class FigureCatalogueController {
             //String strCatalogCode = String.format("FG-%08d", figureCount + 1);
             String fullFile = FileReader.readCompleteFile(strDslCode);
             FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin();
+            if (plugin == null) {
+                NotificationService.error("Error loading DSL plugin.");
+                return false;
+            }
 
             String versionDSL = plugin.getVersionNumber(fullFile);
 
@@ -207,6 +213,10 @@ public class FigureCatalogueController {
             if (strDslCodeFile != null) {
 
                 FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin();
+                if (plugin == null) {
+                    NotificationService.error("Failed to load DSL plugin.");
+                    return false;
+                }
                 String dsl = FileReader.readCompleteFile(strDslCodeFile);
                 String strDslVersion = plugin.getVersionNumber(dsl);
                 existingFigure.changeDSLVersion(new DSLVersion(strDslVersion));
@@ -248,12 +258,16 @@ public class FigureCatalogueController {
 
     public boolean analyzeFigureDescription(String figureCode) {
         try {
-            boolean flag = false;
+            boolean flag;
             FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin();
-            flag = (plugin.analyze(figureCode) && plugin.validate(figureCode));
+            if (plugin == null) {
+                    NotificationService.error("Failed to load DSL plugin.");
+                    return false;
+                }
+            flag = (plugin.analyze(figureCode));
             return flag;
         } catch (Exception e) {
-            e.printStackTrace();
+            NotificationService.error("Error processing DSL: " + e.getMessage());
             return false;
         }
     }
@@ -266,6 +280,10 @@ public class FigureCatalogueController {
     public List<String> getAllFigureDroneTypes(Long fID) {
         try {
             FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin();
+            if (plugin == null) {
+                NotificationService.error("Failed to load DSL plugin.");
+                return null;
+            }
             return plugin.getAllDrones(figureRepository.findById(fID).getDslCode().getCode());
         } catch (Exception e) {
             NotificationService.error("Error processing DSL: " + e.getMessage());

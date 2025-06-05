@@ -12,6 +12,7 @@ import domain.maintenance.MaintenanceType;
 import domain.proposalTemplate.Document;
 import domain.representative.Position;
 import domain.representative.Representative;
+import domain.showProposal.*;
 import domain.showProposal.AssociatedFigure;
 import domain.showProposal.DroneModelQuantity;
 import domain.showProposal.Price;
@@ -445,7 +446,7 @@ public abstract class DomainFactory {
      * @param longitude      the longitude coordinate of the show's location
      * @return a fully constructed {@link ShowProposal} object, or {@code null} if an error occurred during creation
      */
-    public static ShowProposal createShowProposal(ShowRequest showRequest, int numberOfDrones, LocalDate date, LocalTime time, Document template1, int timex, double euro, double latitude, double longitude) {
+    public static ShowProposal createShowProposal(ShowRequest showRequest, int numberOfDrones, LocalDate date, LocalTime time, Document template1, int timex, double euro, double latitude, double longitude, String version) {
         try {
             NumberOfDrones numberOfDrone = new NumberOfDrones(numberOfDrones);
             Schedule schedule = new Schedule(date, time);
@@ -453,8 +454,9 @@ public abstract class DomainFactory {
             Duration duration = new Duration(timex);
             Price price = new Price(euro);
             Geolocation geolocation = new Geolocation(latitude, longitude);
+            ShowDSLVersion v = new ShowDSLVersion(version);
 
-            return new ShowProposal(showRequest, numberOfDrone, schedule, duration, price, geolocation, template);
+            return new ShowProposal(showRequest, numberOfDrone, schedule, duration, price, geolocation, template, v);
 
         } catch (Exception e) {
             NotificationService.error("Error creating show proposal: " + e.getMessage());
@@ -472,9 +474,10 @@ public abstract class DomainFactory {
      * @param language        the language used in the template
      * @return a {@link Document} object, or {@code null} if an error occurred during creation
      */
-    public static Document createTemplate(String name, String templateContent, String description, String language) {
+    public static Document createTemplate(String name, String templateContent, String description, String language, String pluginCode, String grammarName) {
         try {
-            return new Document(name, templateContent, description, language);
+            G4File g4File = new G4File(grammarName, pluginCode);
+            return new Document(name, templateContent, description, language, g4File);
         } catch (Exception e) {
             NotificationService.error("Error creating template: " + e.getMessage());
             return null;
@@ -504,6 +507,16 @@ public abstract class DomainFactory {
             return associatedFigures;
         } catch (Exception e) {
             NotificationService.error("Error creating association of drone types and models: " + e.getMessage());
+            return null;
+        }
+    }
+
+    public static ShowDSL createShowDSL(DSLCode dslCode, DSLVersion dslVersion) {
+        try {
+            return new ShowDSL(dslCode, dslVersion);
+        }
+        catch (Exception e) {
+            NotificationService.error("Error creating show DSL: " + e.getMessage());
             return null;
         }
     }

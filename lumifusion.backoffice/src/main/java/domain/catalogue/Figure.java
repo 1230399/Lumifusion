@@ -1,6 +1,8 @@
 package domain.catalogue;
 
 import domain.figureCategory.Category;
+import domain.valueObjects.DSLCode;
+import domain.valueObjects.DSLVersion;
 import domain.valueObjects.Description;
 import domain.valueObjects.Duration;
 import jakarta.persistence.*;

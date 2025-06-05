@@ -1,6 +1,7 @@
 package graphical;
 
 import controller.*;
+import domain.showProposal.ShowDSL;
 import domain.users.Role;
 import domainDTO.CustomerDTO;
 import domainDTO.FigureDTO;
@@ -133,6 +134,9 @@ public class ShowsGUI implements Initializable {
 
     @FXML
     private Button addFigureProps;
+
+    @FXML
+    private Button generateDslBtn;
 
     private final ShowRequestController showRequestController = new ShowRequestController();
     private final CustomerController customerController = new CustomerController();
@@ -300,6 +304,31 @@ public class ShowsGUI implements Initializable {
         tableShowsProps.getSelectionModel().clearSelection();
     }
 
+    @FXML
+void generateDslAction(ActionEvent event) throws Exception {
+    ShowProposalDTO sel = tableShowsProps.getSelectionModel().getSelectedItem();
+    if (sel == null) {
+        return;
+    }
+
+    try {
+        ShowGenerateController showGenerateController = new ShowGenerateController();
+        ShowDSL showDSL = showGenerateController.generateShowDescription(sel.showProposalId);
+
+        if (showDSL != null) {
+            ExportDSLGUI.setShowDSL(showDSL);
+            GlobalGUIController.openNewScene(FileLocs.EXPORT_DSL, "Export DSL - Proposal " + sel.showProposalId);
+        } else {
+            NotificationService.error("Failed to generate DSL for the selected proposal.");
+        }
+    } catch (Exception e) {
+        NotificationService.error("Error generating DSL: " + e.getMessage());
+    }
+
+    loadShowProposals();
+    tableShowsProps.getSelectionModel().clearSelection();
+}
+
 
     @FXML
     void simulateProposalAction(ActionEvent event) {
@@ -320,6 +349,8 @@ public class ShowsGUI implements Initializable {
         GlobalGUIController.openNewScene(FileLocs.ADD_VIDEO_PROPOSAL, "Add Video Proposal");
         loadShowProposals();
     }
+
+
 
     @FXML
     void searchBarProposalAction(ActionEvent event) {
@@ -469,6 +500,7 @@ public class ShowsGUI implements Initializable {
         editProposal.setDisable(true);
         addVideo.setDisable(true);
         addFigureProps.setDisable(true);
+        generateDslBtn.setDisable(true);
         addModelProposalBtn.setDisable(true);
 
 
@@ -502,11 +534,15 @@ public class ShowsGUI implements Initializable {
                 addVideo.setDisable(false);
                 addFigureProps.setDisable(new ShowProposalController().getDroneModelDTOs(sel.showProposalId).isEmpty());
                 addModelProposalBtn.setDisable(false);
+                generateDslBtn.setDisable((new ShowProposalController().getDroneModelDTOs(sel.showProposalId).isEmpty() || new ShowProposalController().getFiguresDTOs(sel.showProposalId).isEmpty()));
+
+
             } else {
                 editProposal.setDisable(true);
                 addVideo.setDisable(true);
                 addFigureProps.setDisable(true);
                 addModelProposalBtn.setDisable(true);
+                generateDslBtn.setDisable(true);
             }
         });
 

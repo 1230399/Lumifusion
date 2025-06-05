@@ -1,4 +1,4 @@
-package domain.catalogue;
+package domain.valueObjects;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
@@ -10,7 +10,7 @@ import java.util.Objects;
  */
 @Embeddable
 public class DSLCode {
-    @Column(nullable = false, columnDefinition = "LONGTEXT")
+    @Column(columnDefinition = "LONGTEXT")
     private final String code;
 
     /**

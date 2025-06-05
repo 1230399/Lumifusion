@@ -8,8 +8,10 @@ import domain.showProposal.ShowProposal;
 import domain.showRequest.ShowRequest;
 import domainDTO.DocumentDTO;
 import domainDTO.DroneModelDTO;
+import domainDTO.FigureDTO;
 import domainDTO.ShowProposalDTO;
 import domainDTO.mapper.DroneModelMapper;
+import domainDTO.mapper.FigureMapper;
 import domainDTO.mapper.ShowProposalMapper;
 import domainDTO.mapper.ShowProposalTemplateMapper;
 import factory.DomainFactory;
@@ -81,7 +83,7 @@ public class ShowProposalController {
                                       int duration,
                                       double price,
                                       double latitude,
-                                      double longitude) {
+                                      double longitude, String version) {
 
         ShowRequest showRequest = showRequestRepository.findById(showRequestId);
         Document template = showProposalTemplateController.findById(templatedto.id);
@@ -92,7 +94,7 @@ public class ShowProposalController {
 
         ShowProposal proposal = DomainFactory.createShowProposal(
                 showRequest, numberDrones, date, time,
-                template, duration, price, latitude, longitude
+                template, duration, price, latitude, longitude, version
         );
 
         if (proposal == null) {
@@ -207,6 +209,17 @@ public class ShowProposalController {
         return DroneModelMapper.toDTOList(showProposalRepository.findById(sID).getDroneModels());
     }
 
+    /**
+     * Retrieves all figures associated with a given show proposal.
+     *
+     * @param showProposalId the ID of the show proposal to retrieve the figures for.
+     * @return a list of {@link FigureDTO} objects representing the figures associated with the given show proposal.
+     */
+      public List<FigureDTO> getFiguresDTOs(Long showProposalId) {
+        return FigureMapper.toDTOList(showProposalRepository.findById(showProposalId).getFigures());
+
+    }
+
     public boolean configureDroneModels(Long proposalId, List<Long> droneModelIds, List<Integer> quantities) {
         if (droneModelIds == null || quantities == null || droneModelIds.size() != quantities.size()) {
             NotificationService.error("Drone model list and quantities do not match.");
@@ -272,4 +285,6 @@ public class ShowProposalController {
             return false;
         }
     }
+
+
 }
