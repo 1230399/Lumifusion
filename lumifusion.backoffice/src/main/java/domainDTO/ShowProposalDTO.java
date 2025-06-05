@@ -31,7 +31,7 @@ public class ShowProposalDTO {
 
     public ShowProposalDTO(Long showProposalId, ShowRequestDTO requestDTO, int numberOfDrones, int duration,
                            double longitude, double latitude, LocalDate proposalDate, LocalTime startTime,
-                           ProposalStatus status, List<FigureDTO> figureIds, Map<DroneModelDTO, Integer> modelQuantity, Map<DroneModelDTO, List<String>> typeModel, String templateName, String videoUrl,
+                           ProposalStatus status, List<FigureDTO> figureIds, Map<DroneModelDTO, Integer> modelQuantity, Map<DroneModelDTO, List<String>> association, String templateName, String videoUrl,
                            double price, String reportId) {
         this.showProposalId = showProposalId;
         this.requestDTO = requestDTO;
@@ -44,7 +44,7 @@ public class ShowProposalDTO {
         this.status = status;
         this.figures = figureIds;
         this.modelQuantities = modelQuantity;
-        this.typeModelAssociation = typeModel;
+        this.typeModelAssociation = association;
         this.templateName = templateName;
         this.videoUrl = videoUrl;
         this.price = price;

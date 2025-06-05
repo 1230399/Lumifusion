@@ -12,7 +12,7 @@ import domain.maintenance.MaintenanceType;
 import domain.proposalTemplate.Document;
 import domain.representative.Position;
 import domain.representative.Representative;
-import domain.showProposal.DroneTypeModel;
+import domain.showProposal.AssociatedFigure;
 import domain.showProposal.Price;
 import domain.showProposal.ShowProposal;
 import domain.showRequest.*;
@@ -481,25 +481,26 @@ public abstract class DomainFactory {
     }
 
     /**
-     * Creates a list of {@link DroneTypeModel} objects based on the provided mapping between
+     * Creates a list of {@link AssociatedFigure} objects based on the provided mapping between
      * {@link DroneModel} instances and their associated type identifiers.
      *
      * <p>For each entry in the map, a {@code DroneTypeModel} is created for every string in the associated list.
      * This allows for a one-to-many relationship between a single {@code DroneModel} and multiple type strings.</p>
      *
-     * @param asso a map where each key is a {@link DroneModel} and the value is a list of type identifiers (strings)
-     *             associated with that model
-     * @return a list of {@link DroneTypeModel} objects representing the associations, or {@code null} if an error occurs
+     * @param asso  a map where each key is a {@link DroneModel} and the value is a list of type identifiers (strings)
+     *              associated with that model
+     * @param index the index of the figure to add
+     * @return a list of {@link AssociatedFigure} objects representing the associations, or {@code null} if an error occurs
      */
-    public static List<DroneTypeModel> createDroneTypeModel(Map<DroneModel, List<String>> asso) {
+    public static List<AssociatedFigure> createFigureAssociation(Map<DroneModel, List<String>> asso, Figure toAdd, int index) {
         try {
-            List<DroneTypeModel> droneTypeModels = new ArrayList<>();
+            List<AssociatedFigure> associatedFigures = new ArrayList<>();
             for (Map.Entry<DroneModel, List<String>> entry : asso.entrySet()) {
                 for (String x : entry.getValue()) {
-                    droneTypeModels.add(new DroneTypeModel(entry.getKey(), x));
+                    associatedFigures.add(new AssociatedFigure(entry.getKey(), x, toAdd, index));
                 }
             }
-            return droneTypeModels;
+            return associatedFigures;
         } catch (Exception e) {
             NotificationService.error("Error creating association of drone types and models: " + e.getMessage());
             return null;

@@ -1,5 +1,6 @@
 package domain.showProposal;
 
+import domain.catalogue.Figure;
 import domain.droneLanguage.DroneLanguage;
 import domain.droneModel.*;
 import domain.valueObjects.Description;
@@ -12,7 +13,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class DroneTypeModelTest {
+class AssociatedFigureTest {
 
     private DroneModel droneModel;
     private String validType;
@@ -35,11 +36,11 @@ class DroneTypeModelTest {
     @Test
     void ensureValidDroneTypeModelIsCreatedSuccessfully() {
         // Act
-        DroneTypeModel droneTypeModel = new DroneTypeModel(droneModel, validType);
+        AssociatedFigure associatedFigure = new AssociatedFigure(droneModel, validType, new Figure(), 0);
 
         // Assert
-        assertEquals(droneModel, droneTypeModel.getDroneModel());
-        assertEquals(validType, droneTypeModel.getType());
+        assertEquals(droneModel, associatedFigure.getDroneModel());
+        assertEquals(validType, associatedFigure.getType());
     }
 
     @Test
@@ -47,7 +48,7 @@ class DroneTypeModelTest {
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new DroneTypeModel(null, validType)
+                () -> new AssociatedFigure(null, validType, new Figure(), 0)
         );
 
         assertTrue(exception.getMessage().contains("Invalid drone model or type"));
@@ -58,7 +59,7 @@ class DroneTypeModelTest {
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new DroneTypeModel(droneModel, null)
+                () -> new AssociatedFigure(droneModel, null, new Figure(), 0)
         );
 
         assertTrue(exception.getMessage().contains("Invalid drone model or type"));
@@ -69,7 +70,7 @@ class DroneTypeModelTest {
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new DroneTypeModel(null, null)
+                () -> new AssociatedFigure(null, null, new Figure(), 0)
         );
 
         assertTrue(exception.getMessage().contains("Invalid drone model or type"));
@@ -81,11 +82,11 @@ class DroneTypeModelTest {
         String emptyType = "";
 
         // Act
-        DroneTypeModel droneTypeModel = new DroneTypeModel(droneModel, emptyType);
+        AssociatedFigure associatedFigure = new AssociatedFigure(droneModel, emptyType, new Figure(), 0);
 
         // Assert
-        assertEquals(droneModel, droneTypeModel.getDroneModel());
-        assertEquals(emptyType, droneTypeModel.getType());
+        assertEquals(droneModel, associatedFigure.getDroneModel());
+        assertEquals(emptyType, associatedFigure.getType());
     }
 
     @Test
@@ -95,60 +96,61 @@ class DroneTypeModelTest {
 
         // Act & Assert
         for (String type : types) {
-            DroneTypeModel droneTypeModel = new DroneTypeModel(droneModel, type);
-            assertEquals(droneModel, droneTypeModel.getDroneModel());
-            assertEquals(type, droneTypeModel.getType());
+            AssociatedFigure associatedFigure = new AssociatedFigure(droneModel, type, new Figure(), 0);
+            assertEquals(droneModel, associatedFigure.getDroneModel());
+            assertEquals(type, associatedFigure.getType());
         }
     }
 
     @Test
     void ensureTwoDroneTypeModelsWithSameDataAreEqual() {
         // Arrange
-        DroneTypeModel droneTypeModel1 = new DroneTypeModel(droneModel, validType);
-        DroneTypeModel droneTypeModel2 = new DroneTypeModel(droneModel, validType);
+        Figure figure = new Figure();
+        AssociatedFigure associatedFigure1 = new AssociatedFigure(droneModel, validType, figure, 0);
+        AssociatedFigure associatedFigure2 = new AssociatedFigure(droneModel, validType, figure, 0);
 
         // Act & Assert
-        assertEquals(droneTypeModel1, droneTypeModel2);
-        assertEquals(droneTypeModel1.hashCode(), droneTypeModel2.hashCode());
+        assertEquals(associatedFigure1, associatedFigure2);
+        assertEquals(associatedFigure1.hashCode(), associatedFigure2.hashCode());
     }
 
     @Test
     void ensureDroneTypeModelIsEqualToItself() {
         // Arrange
-        DroneTypeModel droneTypeModel = new DroneTypeModel(droneModel, validType);
+        AssociatedFigure associatedFigure = new AssociatedFigure(droneModel, validType, new Figure(), 0);
 
         // Act & Assert
-        assertEquals(droneTypeModel, droneTypeModel);
+        assertEquals(associatedFigure, associatedFigure);
     }
 
     @Test
     void ensureDroneTypeModelIsNotEqualToNull() {
         // Arrange
-        DroneTypeModel droneTypeModel = new DroneTypeModel(droneModel, validType);
+        AssociatedFigure associatedFigure = new AssociatedFigure(droneModel, validType, new Figure(), 0);
 
         // Act & Assert
-        assertNotEquals(droneTypeModel, null);
+        assertNotEquals(associatedFigure, null);
     }
 
     @Test
     void ensureDroneTypeModelIsNotEqualToDifferentClass() {
         // Arrange
-        DroneTypeModel droneTypeModel = new DroneTypeModel(droneModel, validType);
+        AssociatedFigure associatedFigure = new AssociatedFigure(droneModel, validType, new Figure(), 0);
         String otherObject = "Not a DroneTypeModel";
 
         // Act & Assert
-        assertNotEquals(droneTypeModel, otherObject);
+        assertNotEquals(associatedFigure, otherObject);
     }
 
     @Test
     void ensureDroneTypeModelsWithDifferentTypesAreNotEqual() {
         // Arrange
-        DroneTypeModel droneTypeModel1 = new DroneTypeModel(droneModel, "LED");
-        DroneTypeModel droneTypeModel2 = new DroneTypeModel(droneModel, "Camera");
+        AssociatedFigure associatedFigure1 = new AssociatedFigure(droneModel, "LED", new Figure(), 0);
+        AssociatedFigure associatedFigure2 = new AssociatedFigure(droneModel, "Camera", new Figure(), 0);
 
         // Act & Assert
-        assertNotEquals(droneTypeModel1, droneTypeModel2);
-        assertNotEquals(droneTypeModel1.hashCode(), droneTypeModel2.hashCode());
+        assertNotEquals(associatedFigure1, associatedFigure2);
+        assertNotEquals(associatedFigure1.hashCode(), associatedFigure2.hashCode());
     }
 
     @Test
@@ -165,35 +167,24 @@ class DroneTypeModelTest {
         DroneModel differentDroneModel = new DroneModel(differentModelName, differentDescription,
                 differentWindTolerance, differentDroneType, differentDroneLanguage);
 
-        DroneTypeModel droneTypeModel1 = new DroneTypeModel(droneModel, "LED");
-        DroneTypeModel droneTypeModel2 = new DroneTypeModel(differentDroneModel, "Camera");
+        AssociatedFigure associatedFigure1 = new AssociatedFigure(droneModel, "LED", new Figure(), 0);
+        AssociatedFigure associatedFigure2 = new AssociatedFigure(differentDroneModel, "Camera", new Figure(), 0);
 
         // Act & Assert
-        assertNotEquals(droneTypeModel1, droneTypeModel2);
-        assertNotEquals(droneTypeModel1.hashCode(), droneTypeModel2.hashCode());
+        assertNotEquals(associatedFigure1, associatedFigure2);
+        assertNotEquals(associatedFigure1.hashCode(), associatedFigure2.hashCode());
     }
 
     @Test
     void ensureHashCodeConsistency() {
         // Arrange
-        DroneTypeModel droneTypeModel = new DroneTypeModel(droneModel, validType);
+        AssociatedFigure associatedFigure = new AssociatedFigure(droneModel, validType, new Figure(), 0);
 
         // Act
-        int hashCode1 = droneTypeModel.hashCode();
-        int hashCode2 = droneTypeModel.hashCode();
+        int hashCode1 = associatedFigure.hashCode();
+        int hashCode2 = associatedFigure.hashCode();
 
         // Assert
         assertEquals(hashCode1, hashCode2);
-    }
-
-    @Test
-    void ensureGettersReturnCorrectValues() {
-        // Arrange
-        String testType = "Sensor";
-        DroneTypeModel droneTypeModel = new DroneTypeModel(droneModel, testType);
-
-        // Act & Assert
-        assertEquals(droneModel, droneTypeModel.getDroneModel());
-        assertEquals(testType, droneTypeModel.getType());
     }
 }

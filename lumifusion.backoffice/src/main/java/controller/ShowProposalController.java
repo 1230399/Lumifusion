@@ -180,7 +180,9 @@ public class ShowProposalController {
                 asso.put(droneModelRepository.findById(key), values);
             }
 
-            proposal.addFigure(toAdd, DomainFactory.createDroneTypeModel(asso));
+            int index = proposal.getFigures().size();
+
+            proposal.addFigure(DomainFactory.createFigureAssociation(asso, toAdd, index));
             proposal.changeStatus(ProposalStatus.NOT_SIMULATED);
             showProposalRepository.save(proposal);
             actionHistoryService.logAction(

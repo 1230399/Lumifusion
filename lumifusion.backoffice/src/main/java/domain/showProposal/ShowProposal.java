@@ -49,14 +49,11 @@ public class ShowProposal {
     @Column(nullable = false)
     private ProposalStatus status;
 
-    @ManyToMany
-    private List<Figure> figures;
-
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     private List<DroneModelQuantity> droneModelQuantities;
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<DroneTypeModel> droneTypeModels;
+    private List<AssociatedFigure> associatedFigures;
 
     @Embedded
     private Video video;
@@ -100,9 +97,8 @@ public class ShowProposal {
         this.video = new Video();
         this.price = price;
         this.status = ProposalStatus.NOT_SIMULATED;
-        this.figures = new ArrayList<>();
         this.droneModelQuantities = new ArrayList<>();
-        this.droneTypeModels = new ArrayList<>();
+        this.associatedFigures = new ArrayList<>();
     }
 
     public Map<DroneModel, Integer> getDroneModelQuantityMap() {
@@ -115,7 +111,7 @@ public class ShowProposal {
 
     public Map<DroneModel, List<String>> getTypeModelMap() {
         Map<DroneModel, List<String>> map = new HashMap<>();
-        for (DroneTypeModel entry : droneTypeModels) {
+        for (AssociatedFigure entry : associatedFigures) {
             if (map.containsKey(entry.getDroneModel())) {
                 map.get(entry.getDroneModel()).add(entry.getType());
             } else {
@@ -159,20 +155,18 @@ public class ShowProposal {
      *       preventing consecutive repetitions.</li>
      * </ul>
      *
-     * @param figure the {@code Figure} to add
+     * @param association the {@code Figure and @code DroneModel} association
      * @throws IllegalArgumentException if the figure is {@code null} or if it is equal
      *                                  to the last figure in the list
      */
-    public void addFigure(Figure figure, List<DroneTypeModel> droneTM) {
-        if (figure == null) throw new IllegalArgumentException("Figure cannot be null.");
-        if (!figures.isEmpty() && Objects.equals(figures.get(figures.size() - 1).getCatalogCode().getCcode(), figure.getCatalogCode().getCcode())) {
+    public void addFigure(List<AssociatedFigure> association) {
+        if (association == null || association.isEmpty()) {
+            throw new IllegalArgumentException("Association cannot be null.");
+        }
+        if (!associatedFigures.isEmpty() && Objects.equals(associatedFigures.get(associatedFigures.size() - 1).getFigure().getCatalogCode().getCcode(), association.get(0).getFigure().getCatalogCode().getCcode())) {
             throw new IllegalArgumentException("Cannot repeat same figure in consecutive positions.");
         }
-        if (droneTM == null || droneTM.isEmpty()) {
-            throw new IllegalArgumentException("DroneTypeModel cannot be null.");
-        }
-        droneTypeModels.addAll(droneTM);
-        figures.add(figure);
+        associatedFigures.addAll(association);
     }
 
     public void changeStatus(ProposalStatus newStatus) {
@@ -240,7 +234,17 @@ public class ShowProposal {
     }
 
     public List<Figure> getFigures() {
-        return Collections.unmodifiableList(figures);
+        List<Figure> result = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+        for (AssociatedFigure entry : associatedFigures) {
+            Figure figure = entry.getFigure();
+            String key = figure.getCatalogCode() + "@" + entry.getIndexPosition();
+
+            if (seen.add(key)) {
+                result.add(figure);
+            }
+        }
+        return Collections.unmodifiableList(result);
     }
 
     public Video getVideo() {

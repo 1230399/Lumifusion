@@ -31,10 +31,10 @@ public abstract class ShowProposalMapper {
             a.put(DroneModelMapper.toDTO(entry.getKey()), entry.getValue());
         }
 
-        Map<DroneModel, List<String>> typeModel = sr.getTypeModelMap();
+        Map<DroneModel, List<String>> association = sr.getTypeModelMap();
         Map<DroneModelDTO, List<String>> b = new HashMap<>();
 
-        for (Map.Entry<DroneModel, List<String>> entry : typeModel.entrySet()) {
+        for (Map.Entry<DroneModel, List<String>> entry : association.entrySet()) {
             b.put(DroneModelMapper.toDTO(entry.getKey()), entry.getValue());
         }
 
