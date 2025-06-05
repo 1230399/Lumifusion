@@ -17,12 +17,13 @@
     </div>
     <div class="profile" id="profileArea">
         <span id="profileName"></span>
+        <span id="logoutBtn" class="logout-btn" style="display:none;" onclick="logout()">Logout</span>
     </div>
 </header>
 
 <!-- Main Content -->
 <main id="mainContent" class="hidden">
-    <div style="display: flex; gap: 40px; flex: 1 1 auto; width: 100%;">
+    <div class="main-top-row" style="display: flex; gap: 40px; flex: 1 1 auto; width: 100%;">
         <section class="calendar">
             <h3>Show Schedule</h3>
             <div id="calendarContent" class="calendar-list"></div>

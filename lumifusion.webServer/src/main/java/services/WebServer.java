@@ -1,44 +1,84 @@
 package services;
 
-import com.sun.net.httpserver.HttpServer;
+import com.sun.net.httpserver.*;
 import controller.InformationController;
 import controller.LoginController;
 
-import java.io.File;
-import java.io.IOException;
-import java.io.OutputStream;
+import javax.net.ssl.*;
+import java.io.*;
 import java.net.InetSocketAddress;
 import java.nio.file.Files;
+import java.security.KeyStore;
 
 public class WebServer {
     public static void start(int port) throws IOException {
-        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+        // --- HTTPS CONFIG START ---
+        // Caminho para o keystore e password
+        String keystoreFilename = "lumifusion.webServer/src/main/resources/META-INF/lumifusion.jks";
+        char[] keystorePassword = "fourcorp".toCharArray(); // Troque para a sua password
 
-        server.createContext("/", exchange -> {
-            String path = exchange.getRequestURI().getPath();
-            if (path.equals("/")) path = "/index.html";
-            File file = new File("lumifusion.webServer/src/main/resources/publicWeb", path);
+        try {
+            // Carregar o keystore
+            KeyStore ks = KeyStore.getInstance("JKS");
+            FileInputStream fis = new FileInputStream(keystoreFilename);
+            ks.load(fis, keystorePassword);
 
-            if (!file.exists() || file.isDirectory()) {
-                exchange.sendResponseHeaders(404, -1);
-                return;
-            }
+            // Inicializar KeyManagerFactory
+            KeyManagerFactory kmf = KeyManagerFactory.getInstance("SunX509");
+            kmf.init(ks, keystorePassword);
 
-            byte[] bytes = Files.readAllBytes(file.toPath());
-            String contentType = guessContentType(path);
-            exchange.getResponseHeaders().set("Content-Type", contentType);
-            exchange.sendResponseHeaders(200, bytes.length);
-            OutputStream os = exchange.getResponseBody();
-            os.write(bytes);
-            os.close();
-        });
+            // Inicializar SSLContext
+            SSLContext sslContext = SSLContext.getInstance("TLS");
+            sslContext.init(kmf.getKeyManagers(), null, null);
 
-        server.createContext("/api/login", new LoginController());
-        server.createContext("/api/data", new InformationController());
+            // Criar HttpsServer
+            HttpsServer server = HttpsServer.create(new InetSocketAddress(port), 0);
+            server.setHttpsConfigurator(new HttpsConfigurator(sslContext) {
+                public void configure(HttpsParameters params) {
+                    try {
+                        SSLContext c = getSSLContext();
+                        SSLEngine engine = c.createSSLEngine();
+                        params.setNeedClientAuth(false);
+                        params.setCipherSuites(engine.getEnabledCipherSuites());
+                        params.setProtocols(engine.getEnabledProtocols());
+                        params.setSSLParameters(c.getDefaultSSLParameters());
+                    } catch (Exception ex) {
+                        throw new RuntimeException(ex);
+                    }
+                }
+            });
 
-        server.setExecutor(null); // default
-        server.start();
-        System.out.println("Servidor iniciado em http://localhost:" + port);
+            // --- CONTEXTS ---
+            server.createContext("/", exchange -> {
+                String path = exchange.getRequestURI().getPath();
+                if (path.equals("/")) path = "/index.html";
+                File file = new File("lumifusion.webServer/src/main/resources/publicWeb", path);
+
+                if (!file.exists() || file.isDirectory()) {
+                    exchange.sendResponseHeaders(404, -1);
+                    return;
+                }
+
+                byte[] bytes = Files.readAllBytes(file.toPath());
+                String contentType = guessContentType(path);
+                exchange.getResponseHeaders().set("Content-Type", contentType);
+                exchange.sendResponseHeaders(200, bytes.length);
+                OutputStream os = exchange.getResponseBody();
+                os.write(bytes);
+                os.close();
+            });
+
+            server.createContext("/api/login", new LoginController());
+            server.createContext("/api/data", new InformationController());
+
+            server.setExecutor(null); // default
+            server.start();
+            System.out.println("Servidor HTTPS iniciado em https://localhost:" + port);
+        } catch (Exception e) {
+            System.err.println("Erro ao iniciar HTTPS: " + e.getMessage());
+            e.printStackTrace();
+        }
+        // --- HTTPS CONFIG END ---
     }
 
     private static String guessContentType(String path) {

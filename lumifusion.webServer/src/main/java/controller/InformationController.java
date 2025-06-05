@@ -22,6 +22,13 @@ public class InformationController implements HttpHandler {
 
     @Override
     public void handle(HttpExchange exchange) throws IOException {
+        // Verificar sessão
+        Long userId = LoginController.getUserIdFromSession(exchange);
+        if (userId == null) {
+            exchange.sendResponseHeaders(401, -1);
+            return;
+        }
+
         if (exchange.getRequestMethod().equalsIgnoreCase("GET")) {
             List<Show> shows = getShows();
             List<InboxMessage> inbox = getInbox();

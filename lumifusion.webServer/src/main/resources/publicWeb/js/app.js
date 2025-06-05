@@ -48,6 +48,7 @@ function login() {
             document.getElementById('loginModal').classList.add('hidden');
             document.getElementById('mainContent').classList.remove('hidden');
             document.getElementById('profileName').textContent = `${user}`;
+            document.getElementById('logoutBtn').style.display = 'inline';
             fetchDataAndLoad();
             startAutoRefresh();
         })
@@ -66,6 +67,10 @@ function login() {
 function fetchDataAndLoad() {
     fetch('/api/data')
         .then(response => {
+            if (response.status === 401) {
+                logout();
+                return Promise.reject('Session expired');
+            }
             if (!response.ok) throw new Error('Error in server answer.');
             return response.json();
         })
@@ -79,6 +84,7 @@ function fetchDataAndLoad() {
             loadInbox();
         })
         .catch(error => {
+            if (error === 'Session expired') return;
             console.error('Error loading data:', error);
             showVisualAlert("Error loading data", "error");
         });
@@ -298,7 +304,13 @@ function closeMessageModal() {
 function logout() {
     stopAutoRefresh();
     loggedUser = null;
-    // ... resto da lógica de logout
+    document.getElementById('mainContent').classList.add('hidden');
+    document.getElementById('loginModal').classList.remove('hidden');
+    document.getElementById('profileName').textContent = '';
+    document.getElementById('logoutBtn').style.display = 'none';
+    // Limpar campos de login
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
 }
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -318,4 +330,36 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('beforeunload', function () {
         stopAutoRefresh();
     });
+
+    // Não restaurar mais sessão do localStorage
+    // Em vez disso, tentar carregar dados e, se 401, mostrar login
+    fetch('/api/data')
+        .then(response => {
+            if (response.status === 401) {
+                document.getElementById('logoutBtn').style.display = 'none';
+                document.getElementById('mainContent').classList.add('hidden');
+                document.getElementById('loginModal').classList.remove('hidden');
+                return;
+            }
+            document.getElementById('mainContent').classList.remove('hidden');
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('logoutBtn').style.display = 'inline';
+            return response.json();
+        })
+        .then(data => {
+            if (!data) return;
+            shows = Array.isArray(data.shows) ? data.shows : [];
+            proposals = Array.isArray(data.proposals) ? data.proposals : [];
+            inboxMessages = Array.isArray(data.inbox) ? data.inbox : [];
+            loadCalendar();
+            loadProposals();
+            loadInbox();
+            startAutoRefresh();
+        })
+        .catch(() => {
+            // fallback: mostrar login
+            document.getElementById('logoutBtn').style.display = 'none';
+            document.getElementById('mainContent').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('hidden');
+        });
 });
