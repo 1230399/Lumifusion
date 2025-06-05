@@ -325,4 +325,33 @@ public class ShowProposalController {
             return false;
         }
     }
+
+
+    public boolean approveProposal(Long proposalId) {
+        ShowProposal proposal = showProposalRepository.findById(proposalId);
+        if (proposal == null) {
+            NotificationService.error("Proposal not found.");
+            return false;
+        }
+
+        if (proposal.getProposalStatus() != ProposalStatus.CUSTOMER_APPROVED) {
+            NotificationService.error("Proposal must be in CUSTOMER_APPROVED state to be approved.");
+            return false;
+        }
+
+        try {
+            proposal.changeStatus(ProposalStatus.APPROVED);
+            showProposalRepository.save(proposal);
+            actionHistoryService.logAction(
+                    "UPDATE",
+                    "SHOW PROPOSAL",
+                    "Proposal " + proposalId + " marked as APPROVED."
+            );
+            return true;
+        } catch (Exception e) {
+            NotificationService.error("Error approving proposal: " + e.getMessage());
+            return false;
+        }
+    }
+
 }

@@ -89,6 +89,12 @@ public class ShowsGUI implements Initializable {
     private Button figBtn;
 
     @FXML
+    private Button ApproveBtn;
+
+    @FXML
+    private Button simulateBtn;
+
+    @FXML
     private TableView<ShowProposalDTO> tableShowsProps;
 
     @FXML
@@ -492,6 +498,28 @@ public class ShowsGUI implements Initializable {
         }
     }
 
+    @FXML
+    void approveAction(ActionEvent event) {
+        ShowProposalDTO selectedProposal = tableShowsProps.getSelectionModel().getSelectedItem();
+
+        try {
+            ShowProposalController controller = new ShowProposalController();
+            boolean success = controller.approveProposal(selectedProposal.showProposalId);
+
+            if (success) {
+                NotificationService.info("Proposal successufully approved.");
+                loadShowProposals();
+                tableShowsProps.getSelectionModel().clearSelection();
+                showPropsFiguresListView.getItems().clear();
+            } else {
+                NotificationService.error("Proposal could not be approved.");
+            }
+        } catch (Exception e) {
+            NotificationService.error("Error approving proposal" + e.getMessage());
+        }
+    }
+
+
     public void disableByRole() throws UnauthorizedException {
         costumBtn.setDisable(true);
         figBtn.setDisable(true);
@@ -557,6 +585,9 @@ public class ShowsGUI implements Initializable {
         addFigureProps.setDisable(true);
         generateDslBtn.setDisable(true);
         addModelProposalBtn.setDisable(true);
+        ApproveBtn.setDisable(true);
+        simulateBtn.setDisable(true);
+
 
 
         showFiguresListView.setCellFactory(lv -> new ListCell<>() {
@@ -590,7 +621,21 @@ public class ShowsGUI implements Initializable {
                 addFigureProps.setDisable(new ShowProposalController().getDroneModelDTOs(sel.showProposalId).isEmpty());
                 addModelProposalBtn.setDisable(false);
                 generateDslBtn.setDisable((new ShowProposalController().getDroneModelDTOs(sel.showProposalId).isEmpty() || new ShowProposalController().getFiguresDTOs(sel.showProposalId).isEmpty()));
+                simulateBtn.setDisable(false);
 
+
+                boolean isCustomerApproved = sel.status.toString().equals("CUSTOMER_APPROVED");
+                ApproveBtn.setDisable(!isCustomerApproved);
+                fillProposalDetailLabels(sel);
+                boolean isApproved = sel.status.toString().equals("APPROVED");
+                edit.setDisable(isApproved);
+                createProposal.setDisable(isApproved);
+                editProposal.setDisable(isApproved);
+                addVideo.setDisable(isApproved);
+                addFigureProps.setDisable(isApproved);
+                generateDslBtn.setDisable(isApproved);
+                addModelProposalBtn.setDisable(isApproved);
+                simulateBtn.setDisable(isApproved);
 
             } else {
                 editProposal.setDisable(true);
@@ -598,6 +643,11 @@ public class ShowsGUI implements Initializable {
                 addFigureProps.setDisable(true);
                 addModelProposalBtn.setDisable(true);
                 generateDslBtn.setDisable(true);
+                simulateBtn.setDisable(true);
+
+
+                ApproveBtn.setDisable(true);
+
             }
         });
 
