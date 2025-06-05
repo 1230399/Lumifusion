@@ -42,7 +42,7 @@
                     <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@icons/menu_book_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
+                                <Image url="@icons/menu_book_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
                             </image>
                         </ImageView>
                     </graphic>
@@ -140,7 +140,7 @@
                                                         <Font name="System Bold" size="20.0"/>
                                                     </font>
                                                     <VBox.margin>
-                                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                                     </VBox.margin>
                                                 </Label>
                                                 <ListView fx:id="showFiguresListView">
@@ -197,23 +197,13 @@
                             <children>
                                 <ToolBar styleClass="toolbar">
                                     <items>
-                                        <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false"
-                                                onAction="#simulateProposalAction" styleClass="toolbar-button"
-                                                text="Simulate"/>
-                                        <Button fx:id="editProposal" alignment="CENTER" contentDisplay="CENTER"
-                                                mnemonicParsing="false" onAction="#editProposalAction"
-                                                styleClass="toolbar-button" text="Edit"/>
-                                        <Button fx:id="addFigureProps" alignment="CENTER" contentDisplay="CENTER"
-                                                mnemonicParsing="false" onAction="#addFigureAction"
-                                                styleClass="toolbar-button" text="Add figure"/>
-                                        <Button fx:id="addModelProposalBtn" alignment="CENTER" contentDisplay="CENTER"
-                                                mnemonicParsing="false" onAction="#addModelAction"
-                                                styleClass="toolbar-button" text="Edit Drone Model"/>
-                                        <Button fx:id="addVideo" alignment="CENTER" contentDisplay="CENTER"
-                                                mnemonicParsing="false" onAction="#addVideoAction"
-                                                styleClass="toolbar-button" text="Video"/>
-                                        <TextField fx:id="searchBarProposal" onAction="#searchBarProposalAction"
-                                                   prefHeight="25.0" prefWidth="576.0" promptText="Search proposals ">
+                                        <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#simulateProposalAction" styleClass="toolbar-button" text="Simulate" />
+                                        <Button fx:id="editProposal" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#editProposalAction" styleClass="toolbar-button" text="Edit" />
+                                        <Button fx:id="addFigureProps" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#addFigureAction" styleClass="toolbar-button" text="Add figure" />
+                                        <Button fx:id="addModelProposalBtn" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#addModelAction" styleClass="toolbar-button" text="Edit Drone Model" />
+                                        <Button fx:id="addVideo" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#addVideoAction" styleClass="toolbar-button" text="Video" />
+                                        <Button fx:id="generateDslBtn" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#generateDslAction" styleClass="toolbar-button" text="Generate DSL" />
+                                        <TextField fx:id="searchBarProposal" onAction="#searchBarProposalAction" prefHeight="25.0" prefWidth="576.0" promptText="Search proposals ">
                                             <font>
                                                 <Font size="12.0"/>
                                             </font>
