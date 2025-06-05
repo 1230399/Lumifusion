@@ -93,7 +93,7 @@ class FigureCatalogueTest {
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> {
             new CatalogCode("INVALID");
         });
-        assertEquals("Catalog code must follow the pattern XXX-1234", e.getMessage());
+        assertEquals("Catalog code must follow the pattern FG-12309874", e.getMessage());
     }
 
     @Test

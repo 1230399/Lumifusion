@@ -232,6 +232,7 @@ class ShowProposalTest {
         // Create DroneTypeModel list
         List<AssociatedFigure> associatedFigures = new ArrayList<>();
         associatedFigures.add(new AssociatedFigure(droneModel, "LED", figure, 0));
+        associatedFigures.add(new AssociatedFigure(droneModel, "LED", figure, 1));
 
         proposal.addFigure(associatedFigures);
 
@@ -241,7 +242,7 @@ class ShowProposalTest {
                 () -> proposal.addFigure(associatedFigures)
         );
 
-        assertTrue(exception.getMessage().contains("Cannot repeat same figure in consecutive positions"));
+        assertTrue(exception.getMessage().contains("Cannot repeat same figure in consecutive positions."));
     }
 
     @Test
@@ -556,4 +557,87 @@ class ShowProposalTest {
         // Act & Assert
         assertNotEquals(proposal, otherObject);
     }
+
+    @Test
+    void ensureAddingNullAssociationThrowsException() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> proposal.addFigure(null)
+        );
+        assertEquals("Association cannot be null.", exception.getMessage());
+    }
+
+    @Test
+    void ensureAddingEmptyAssociationThrowsException() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+        List<AssociatedFigure> emptyList = new ArrayList<>();
+
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> proposal.addFigure(emptyList)
+        );
+        assertEquals("Association cannot be null.", exception.getMessage());
+    }
+
+    @Test
+    void ensureAddingConsecutiveIdenticalFigureThrowsException() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        CatalogCode code = new CatalogCode("FG-34598762");
+        Figure figure = new Figure(code, new Version("1.0"), FigureType.PUBLIC, new Description("Duplicate"), new Duration(10), new DSLCode("code"), new DSLVersion("1.0"), List.of());
+
+        // Add first figure at position 0
+        List<AssociatedFigure> first = List.of(new AssociatedFigure(droneModel, "LED", figure, 0));
+        proposal.addFigure(first);
+
+        // Try to add the same figure at position 1 (consecutive)
+        List<AssociatedFigure> second = List.of(new AssociatedFigure(droneModel, "LED", figure, 1));
+
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> proposal.addFigure(second)
+        );
+        assertEquals("Cannot repeat same figure in consecutive positions.", exception.getMessage());
+    }
+
+    @Test
+    void ensureAddingSameFigureWithGapIsAccepted() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        CatalogCode code = new CatalogCode("FG-11111111");
+        Figure figure = new Figure(code, new Version("1.0"), FigureType.PUBLIC, new Description("Reused later"), new Duration(10), new DSLCode("code"), new DSLVersion("1.0"), List.of());
+
+        Figure otherFigure = new Figure(new CatalogCode("FG-78098847"), new Version("1.0"), FigureType.PUBLIC, new Description("Other"), new Duration(10), new DSLCode("code"), new DSLVersion("1.0"), List.of());
+
+        proposal.addFigure(List.of(new AssociatedFigure(droneModel, "LED", figure, 0)));
+        proposal.addFigure(List.of(new AssociatedFigure(droneModel, "LED", otherFigure, 1)));
+
+        // Should be allowed: not consecutive with same figure
+        assertDoesNotThrow(() -> proposal.addFigure(List.of(new AssociatedFigure(droneModel, "LED", figure, 2))));
+    }
+
+    @Test
+    void ensureAddingDifferentFiguresConsecutivelyIsAccepted() {
+        // Arrange
+        ShowProposal proposal = new ShowProposal(showRequest, numberOfDrones, schedule, duration, price, location, template);
+
+        Figure figure1 = new Figure(new CatalogCode("FG-34299992"), new Version("1.0"), FigureType.PUBLIC, new Description("Figure A"), new Duration(10), new DSLCode("code"), new DSLVersion("1.0"), List.of());
+        Figure figure2 = new Figure(new CatalogCode("FG-43000032"), new Version("1.0"), FigureType.PUBLIC, new Description("Figure B"), new Duration(10), new DSLCode("code"), new DSLVersion("1.0"), List.of());
+
+        // Add figure at position 0
+        proposal.addFigure(List.of(new AssociatedFigure(droneModel, "LED", figure1, 0)));
+
+        // Add different figure at position 1 (consecutive, but allowed)
+        assertDoesNotThrow(() -> proposal.addFigure(List.of(new AssociatedFigure(droneModel, "LED", figure2, 1))));
+    }
+
 }

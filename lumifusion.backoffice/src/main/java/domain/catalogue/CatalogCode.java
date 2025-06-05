@@ -30,7 +30,7 @@ public class CatalogCode {
      */
     public CatalogCode(String ccode) {
         if (!CODE_PATTERN.matcher(ccode).matches()) {
-            throw new IllegalArgumentException("Catalog code must follow the pattern XXX-1234");
+            throw new IllegalArgumentException("Catalog code must follow the pattern FG-12309874");
         }
         this.ccode = ccode;
     }

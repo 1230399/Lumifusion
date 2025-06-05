@@ -163,10 +163,35 @@ public class ShowProposal {
         if (association == null || association.isEmpty()) {
             throw new IllegalArgumentException("Association cannot be null.");
         }
-        if (!associatedFigures.isEmpty() && Objects.equals(associatedFigures.get(associatedFigures.size() - 1).getFigure().getCatalogCode().getCcode(), association.get(0).getFigure().getCatalogCode().getCcode())) {
+        if (consecutiveFiguresExist(association.get(0).getIndexPosition(), association.get(0).getFigure())) {
             throw new IllegalArgumentException("Cannot repeat same figure in consecutive positions.");
         }
         associatedFigures.addAll(association);
+    }
+
+    /**
+     * Verifica se existe uma figura com o mesmo código de catálogo
+     * posicionada imediatamente antes ou depois da posição fornecida.
+     *
+     * <p>Este método é utilizado para evitar a repetição de figuras
+     * idênticas em posições consecutivas dentro da proposta de espetáculo.</p>
+     *
+     * @param centralPosition a posição central da figura a ser verificada
+     * @param centralFigure   a figura cuja repetição consecutiva se deseja evitar
+     * @return {@code true} se houver uma figura com o mesmo código imediatamente antes ou depois da posição fornecida;
+     * {@code false} caso contrário
+     */
+    private boolean consecutiveFiguresExist(int centralPosition, Figure centralFigure) {
+        String targetCode = centralFigure.getCatalogCode().getCcode();
+
+        for (AssociatedFigure entry : associatedFigures) {
+            int pos = entry.getIndexPosition();
+            if ((pos == centralPosition - 1 || pos == centralPosition + 1) &&
+                    Objects.equals(entry.getFigure().getCatalogCode().getCcode(), targetCode)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void changeStatus(ProposalStatus newStatus) {
