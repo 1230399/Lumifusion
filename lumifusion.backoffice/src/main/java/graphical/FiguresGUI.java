@@ -421,6 +421,7 @@ public class FiguresGUI implements Initializable {
             typeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().type));
 
             refreshFigureTable();
+            refreshPluginTableAndText();
 
             // Adicionar o listener para atualizar o label de duração
             figuresTable.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
@@ -439,11 +440,17 @@ public class FiguresGUI implements Initializable {
                 }
             });
 
+            pluginsDSLtable.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+                if (newSelection != null) {
+                    updateTextArea(newSelection);
+                } else {
+                    clearDSLText();
+                }
+            });
         } catch (UnauthorizedException e) {
             throw new RuntimeException(e);
         }
     }
-
 
     private void updateDurationLabel(FigureDTO figure) {
         if (figure != null) {
@@ -533,4 +540,50 @@ public class FiguresGUI implements Initializable {
     }
 
 
+    //FOR PLUGINS
+
+
+    @FXML
+    private TextField searchBarPlugins;
+
+    @FXML
+    private Button searchPluginsBtn;
+
+    @FXML
+    private TableView<?> pluginsDSLtable;
+
+    @FXML
+    private TableColumn<?, ?> pluginDesignationColumn;
+
+    @FXML
+    private Button addPluginDSLBtn;
+
+    @FXML
+    private TableColumn<?, ?> pluginVersionColumn;
+
+    @FXML
+    private TextArea pluginDSLviewer;
+
+    @FXML
+    void addPluginAction(ActionEvent event) throws IOException {
+        GlobalGUIController.openNewScene(FileLocs.ADD_DSLPLUGIN, "Add New Plugin DSL");
+        refreshPluginTableAndText();
+    }
+
+    @FXML
+    void searchPluginsAction(ActionEvent event) {
+
+    }
+
+    private void refreshPluginTableAndText() {
+        //fazer update de novo à tabela para carregar novos plugins
+    }
+
+    private void clearDSLText() {
+        pluginDSLviewer.setText("");
+    }
+
+    private void updateTextArea(Object newSelection) {
+        // mudar para o conteudo do ficheiro
+    }
 }
