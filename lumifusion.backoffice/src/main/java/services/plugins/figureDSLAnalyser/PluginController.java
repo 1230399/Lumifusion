@@ -31,7 +31,7 @@ public class PluginController {
      */
     public Plugin createFigurePlugin(DSLVersion version, G4File g4File){
         if (pluginRepository.existsByDslVersion(version)) {
-            throw new IllegalArgumentException("Plugin already registered with version: : " + version.getVersion());
+            throw new IllegalArgumentException("Plugin already registered with version: " + version.getVersion());
         }
 
         String pluginName = "Plugin_" + version.getVersion().replace(".", "_");
@@ -116,6 +116,10 @@ public class PluginController {
 
     public List<Plugin> getAllPlugins() {
         return pluginRepository.findAll();
+    }
+
+    public List<PluginDTO> getAllPluginsDTO() {
+        return pluginRepository.findAll().stream().map(PluginMapper::toDTO).toList();
     }
 
 }

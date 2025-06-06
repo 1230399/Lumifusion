@@ -1,5 +1,6 @@
 package graphical;
 
+import javafx.stage.FileChooser;
 import services.plugins.figureDSLAnalyser.PluginController;
 import domain.valueObjects.DSLVersion;
 import domain.valueObjects.G4File;
@@ -10,6 +11,8 @@ import javafx.scene.control.Tooltip;
 import javafx.stage.Stage;
 import utils.FileReader;
 import utils.NotificationService;
+
+import java.io.File;
 
 public class AddFigurePluginGUI {
 
@@ -40,7 +43,16 @@ public class AddFigurePluginGUI {
 
     @FXML
     private void handleBrowse() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Select Grammar File");
+        fileChooser.getExtensionFilters().add(
+            new FileChooser.ExtensionFilter("Grammar Files", "*.g4")
+        );
 
+        File selectedFile = fileChooser.showOpenDialog(grammarLabel.getScene().getWindow());
+        if (selectedFile != null) {
+            grammarPathField.setText(selectedFile.getAbsolutePath());
+        }
     }
 
     @FXML

@@ -14,6 +14,10 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+import services.plugins.figureDSLAnalyser.PluginController;
+import services.plugins.figureDSLAnalyser.PluginDTO;
+import services.plugins.figureDSLAnalyser.PluginMapper;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 
@@ -398,6 +402,7 @@ public class FiguresGUI implements Initializable {
         }
     }
 
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try {
@@ -440,6 +445,10 @@ public class FiguresGUI implements Initializable {
                 }
             });
 
+
+            pluginDesignationColumn.setCellValueFactory(new PropertyValueFactory<>("Name"));
+            pluginVersionColumn.setCellValueFactory(new PropertyValueFactory<>("DSLVersion"));
+
             pluginsDSLtable.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
                 if (newSelection != null) {
                     updateTextArea(newSelection);
@@ -447,6 +456,8 @@ public class FiguresGUI implements Initializable {
                     clearDSLText();
                 }
             });
+
+            refreshPluginTableAndText();
         } catch (UnauthorizedException e) {
             throw new RuntimeException(e);
         }
@@ -548,19 +559,21 @@ public class FiguresGUI implements Initializable {
     private Button searchPluginsBtn;
 
     @FXML
-    private TableView<?> pluginsDSLtable;
+    private TableView<PluginDTO> pluginsDSLtable;
 
     @FXML
-    private TableColumn<?, ?> pluginDesignationColumn;
+    private TableColumn<String, PluginDTO> pluginDesignationColumn;
 
     @FXML
     private Button addPluginDSLBtn;
 
     @FXML
-    private TableColumn<?, ?> pluginVersionColumn;
+    private TableColumn<String, PluginDTO> pluginVersionColumn;
 
     @FXML
     private TextArea pluginDSLviewer;
+
+    private final static PluginController pluginController = new PluginController();
 
     @FXML
     void addPluginAction(ActionEvent event) throws IOException {
@@ -570,18 +583,64 @@ public class FiguresGUI implements Initializable {
 
     @FXML
     void searchPluginsAction(ActionEvent event) {
+        String query = searchBarPlugins.getText().trim().toLowerCase();
 
+        PluginController controller = new PluginController();
+        List<PluginDTO> results = controller.getAllPlugins().stream()
+                .map(PluginMapper::toDTO)
+                .filter(dto -> dto.name.toLowerCase().contains(query)
+                        || dto.dslVersion.toLowerCase().contains(query)
+                        || dto.grammarName.toLowerCase().contains(query))
+                .toList();
+
+        pluginsDSLtable.getItems().setAll(results);
+        pluginDSLviewer.clear();
     }
+
+
+    private void updatePluginTable(List<PluginDTO> plugins) {
+        ObservableList<PluginDTO> data = FXCollections.observableArrayList();
+
+        data.addAll(plugins);
+
+
+        pluginDesignationColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+        pluginVersionColumn.setCellValueFactory(new PropertyValueFactory<>("dslVersion"));
+
+
+        pluginsDSLtable.setItems(data);
+    }
+
 
     private void refreshPluginTableAndText() {
-        //fazer update de novo à tabela para carregar novos plugins
+        pluginDSLviewer.clear();
+        pluginsDSLtable.getItems().clear();
+
+        PluginController pluginController = new PluginController();
+        List<PluginDTO> pluginDTOList = pluginController.getAllPluginsDTO();
+
+
+        updatePluginTable(pluginDTOList);
     }
+
 
     private void clearDSLText() {
         pluginDSLviewer.setText("");
     }
 
     private void updateTextArea(Object newSelection) {
-        // mudar para o conteudo do ficheiro
+        if (newSelection instanceof PluginDTO selectedDTO) {
+            PluginController controller = new PluginController();
+            List<PluginDTO> allPlugins = controller.getAllPluginsDTO();
+
+            for (PluginDTO plugin : allPlugins) {
+                if (plugin.dslVersion.equals(selectedDTO.dslVersion)) {
+                    pluginDSLviewer.setText(plugin.grammar);
+                    return;
+                }
+            }
+            pluginDSLviewer.setText("Error: plugin not found in repository.");
+        }
     }
+
 }

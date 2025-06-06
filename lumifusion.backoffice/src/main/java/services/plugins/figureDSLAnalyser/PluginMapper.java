@@ -1,8 +1,5 @@
-package domainDTO.mapper;
+package services.plugins.figureDSLAnalyser;
 
-
-import services.plugins.figureDSLAnalyser.Plugin;
-import domainDTO.PluginDTO;
 
 public abstract class PluginMapper {
 
@@ -12,7 +9,8 @@ public abstract class PluginMapper {
                     plugin.getId(),
                     plugin.name(),
                     plugin.dslVersion().getVersion(),
-                    plugin.grammar().getGrammarName()
+                    plugin.grammar().getGrammarName(),
+                    plugin.grammar().getCode()
             );
         } catch (Exception e) {
             throw new RuntimeException(e);
