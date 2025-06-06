@@ -51,6 +51,8 @@ function login() {
             document.getElementById('logoutBtn').style.display = 'inline';
             fetchDataAndLoad();
             startAutoRefresh();
+
+            document.getElementById('actionButtons').classList.remove('hidden');
         })
         .catch(error => {
             showVisualAlert("Access denied. Please check your credentials.", "error");
@@ -114,9 +116,21 @@ function loadCalendar() {
         calendar.innerHTML = '<div class="empty">No scheduled shows.</div>';
         return;
     }
-    calendar.innerHTML = shows.map(s =>
-        `<div class="calendar-item" title="${s.city}">(${s.date}) ${s.city}</div>`
-    ).join('');
+
+    // Ordenar shows por data
+    const sortedShows = shows.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+    calendar.innerHTML = sortedShows.map(s => {
+        const showDate = new Date(s.date);
+        const isUpcoming = showDate > new Date();
+        const isPast = showDate < new Date();
+
+        return `<div class="calendar-item ${isPast ? 'past-show' : ''} ${isUpcoming ? 'upcoming-show' : ''}" 
+                     title="${s.city} - ${s.date}">
+                    <div class="show-date">${s.date}</div>
+                    <div class="show-city">${s.city}</div>
+                </div>`;
+    }).join('');
 }
 
 function loadProposals() {
@@ -126,7 +140,9 @@ function loadProposals() {
         return;
     }
     list.innerHTML = proposals.map(p =>
-        `<li onclick="showProposal(${p.id})" title="${p.title}">${p.title}</li>`
+        `<li onclick="showProposal(${p.id})" title="${p.title}" class="proposal-item">
+            <div class="proposal-title">${p.title}</div>
+        </li>`
     ).join('');
 }
 
@@ -308,12 +324,18 @@ function logout() {
     document.getElementById('loginModal').classList.remove('hidden');
     document.getElementById('profileName').textContent = '';
     document.getElementById('logoutBtn').style.display = 'none';
+
+    document.getElementById('actionButtons').classList.add('hidden');
+
     // Limpar campos de login
     document.getElementById('username').value = '';
     document.getElementById('password').value = '';
 }
 
 document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('calendarModal').addEventListener('mousedown', function (e) {
+        if (e.target === this) closeCalendarModal();
+    });
     document.getElementById('username').addEventListener('keydown', function (e) {
         if (e.key === 'Enter') login();
     });
@@ -363,3 +385,217 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('loginModal').classList.remove('hidden');
         });
 });
+
+function toggleCalendarView() {
+    document.getElementById('calendarModal').classList.remove('hidden');
+    loadCalendarView();
+}
+
+function closeCalendarModal() {
+    document.getElementById('calendarModal').classList.add('hidden');
+}
+
+function loadCalendarView() {
+    const calendarView = document.getElementById('calendarView');
+    if (!shows.length) {
+        calendarView.innerHTML = '<div class="empty">No scheduled shows.</div>';
+        return;
+    }
+
+    // Ordenar shows por data
+    const sortedShows = shows.sort((a, b) => new Date(a.date) - new Date(b.date));
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    calendarView.innerHTML = sortedShows.map(s => {
+        const showDate = new Date(s.date);
+        showDate.setHours(0, 0, 0, 0);
+
+        const isUpcoming = showDate >= today;
+        const isPast = showDate < today;
+
+        return `<div class="calendar-show-item ${isPast ? 'past' : ''} ${isUpcoming ? 'upcoming' : ''}">
+                    <div class="show-date-large">${s.date}</div>
+                    <div class="show-city-large">${s.city}</div>
+                    <div class="show-status ${isPast ? 'past' : 'upcoming'}">
+                        ${isPast ? 'Past Show' : 'Upcoming Show'}
+                    </div>
+                </div>`;
+    }).join('');
+}
+
+async function downloadProposalData() {
+    if (!proposals.length) {
+        showVisualAlert("No proposals available to download.", "warning");
+        return;
+    }
+
+    showVisualAlert("Generating Proposal View...", "success");
+
+    try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        const pageWidth = doc.internal.pageSize.width;
+        const pageHeight = doc.internal.pageSize.height;
+        const margin = 20;
+        let yPosition = margin;
+
+        // Carregar e adicionar logo primeiro
+        try {
+            const logoDataURL = await loadImageAsBase64('assets/icon.png');
+
+            // Logo centralizado e com tamanho considerável
+            const logoWidth = 160;  // Largura do logo
+            const logoHeight = 50; // Altura do logo
+            const logoX = (pageWidth - logoWidth) / 2; // Centralizar horizontalmente
+
+            doc.addImage(logoDataURL, 'PNG', logoX, yPosition, logoWidth, logoHeight);
+            yPosition += logoHeight + 20; // Espaço após o logo
+
+        } catch (error) {
+            console.log('Could not load logo, continuing without it');
+            // Se não conseguir carregar o logo, adiciona só o nome da empresa
+            doc.setFontSize(24);
+            doc.setFont(undefined, 'bold');
+            const companyName = 'LUMIFUSION';
+            const textWidth = doc.getTextWidth(companyName);
+            doc.text(companyName, (pageWidth - textWidth) / 2, yPosition + 15);
+            yPosition += 35;
+        }
+
+        // Título do relatório - centralizado
+        doc.setFontSize(18);
+        doc.setFont(undefined, 'bold');
+        const title = 'PROPOSALS VIEW';
+        const titleWidth = doc.getTextWidth(title);
+        doc.text(title, (pageWidth - titleWidth) / 2, yPosition);
+        yPosition += 20;
+
+        // Data do relatório - centralizada
+        doc.setFontSize(10);
+        doc.setFont(undefined, 'normal');
+        const dateText = `Generated on: ${new Date().toLocaleDateString()}`;
+        const dateWidth = doc.getTextWidth(dateText);
+        doc.text(dateText, (pageWidth - dateWidth) / 2, yPosition);
+        yPosition += 25;
+
+        // Linha separadora
+        doc.setLineWidth(0.5);
+        doc.line(margin, yPosition, pageWidth - margin, yPosition);
+        yPosition += 15;
+
+        // Propostas
+        proposals.forEach((proposal, index) => {
+            // Verificar se precisa de nova página
+            if (yPosition > pageHeight - 80) {
+                doc.addPage();
+                yPosition = margin;
+            }
+
+            // Cabeçalho da proposta
+            doc.setFontSize(14);
+            doc.setFont(undefined, 'bold');
+            doc.text(`Proposal ${index + 1}: ${proposal.title}`, margin, yPosition);
+            yPosition += 10;
+
+            // Linha separadora menor
+            doc.setLineWidth(0.3);
+            doc.line(margin, yPosition, pageWidth - margin, yPosition);
+            yPosition += 8;
+
+            // Detalhes da proposta
+            doc.setFontSize(11);
+            doc.setFont(undefined, 'normal');
+
+            const details = [
+                `Proposal ID: ${proposal.showProposalIdentifier}`,
+                `Location: ${proposal.location}`,
+                `Date: ${proposal.date}`,
+                `Insure Amount: ${proposal.payment} €`,
+                `Duration: ${proposal.duration} min`,
+                `Number of Drones: ${proposal.numberDrones}`,
+                `Drone Models: ${proposal.dronesModels.join(', ')}`,
+                `Figures: ${proposal.figures.join(', ')}`,
+                `Video: ${proposal.video || 'N/A'}`,
+                `Report: ${proposal.report || 'N/A'}`
+            ];
+
+            details.forEach(detail => {
+                if (yPosition > pageHeight - 20) {
+                    doc.addPage();
+                    yPosition = margin;
+                }
+
+                // Quebrar texto se for muito longo
+                const lines = doc.splitTextToSize(detail, pageWidth - 2 * margin);
+                lines.forEach(line => {
+                    if (yPosition > pageHeight - 20) {
+                        doc.addPage();
+                        yPosition = margin;
+                    }
+                    doc.text(line, margin + 5, yPosition);
+                    yPosition += 6;
+                });
+            });
+
+            yPosition += 12; // Espaço entre propostas
+        });
+
+        // Rodapé em todas as páginas
+        const totalPages = doc.internal.getNumberOfPages();
+        for (let i = 1; i <= totalPages; i++) {
+            doc.setPage(i);
+            doc.setFontSize(8);
+            doc.setFont(undefined, 'normal');
+
+            // Número da página (direita)
+            doc.text(`Page ${i} of ${totalPages}`, pageWidth - 30, pageHeight - 10);
+
+            // Nome da empresa (esquerda)
+            doc.text('LUMIFUSION - Proposals View', margin, pageHeight - 10);
+        }
+
+        // Salvar o PDF
+        const fileName = `proposals_view_${new Date().toISOString().split('T')[0]}.pdf`;
+        doc.save(fileName);
+
+        showVisualAlert("PDF report downloaded successfully!", "success");
+
+    } catch (error) {
+        console.error('Error generating Proposal View:', error);
+        showVisualAlert("Error generating Proposal View. Please try again.", "error");
+    }
+}
+
+// Função auxiliar para carregar imagem como base64
+function loadImageAsBase64(src) {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous'; // Para evitar problemas de CORS
+
+        img.onload = function() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            canvas.width = this.naturalWidth;
+            canvas.height = this.naturalHeight;
+
+            ctx.drawImage(this, 0, 0);
+
+            try {
+                const dataURL = canvas.toDataURL('image/png');
+                resolve(dataURL);
+            } catch (error) {
+                reject(error);
+            }
+        };
+
+        img.onerror = function() {
+            reject(new Error('Failed to load image'));
+        };
+
+        // Tentar diferentes caminhos para a imagem
+        img.src = src;
+    });
+}
