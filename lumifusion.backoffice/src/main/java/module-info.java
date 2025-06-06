@@ -41,4 +41,5 @@ module lumifusion.backoffice {
     opens factory;
     opens domain.proposalTemplate;
     opens domain.maintenance;
+    opens services.plugins.figureDSLAnalyser;
 }

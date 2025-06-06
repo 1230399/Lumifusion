@@ -1,13 +1,14 @@
 package services;
 
 
+import services.plugins.figureDSLAnalyser.PluginController;
 import domain.catalogue.Figure;
 import domain.showProposal.ShowProposal;
 import domain.valueObjects.DSLCode;
 import domain.valueObjects.DSLVersion;
 import domain.valueObjects.Duration;
 import factory.DomainFactory;
-import services.plugins.figureDSLAnalyser.FigureDSLPluginImpl;
+import services.plugins.figureDSLAnalyser.FigureDSLPlugin;
 
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -17,10 +18,10 @@ import java.util.regex.Pattern;
 
 public class ShowGenerationService {
 
-    private final FigureDSLPluginImpl figureDSLPlugin;
+    private final PluginController pluginController;
 
-    public ShowGenerationService(FigureDSLPluginImpl figureDSLPlugin) {
-        this.figureDSLPlugin = figureDSLPlugin;
+    public ShowGenerationService(PluginController pluginController) {
+        this.pluginController = pluginController;
     }
 
     /**
@@ -90,7 +91,12 @@ public class ShowGenerationService {
             timeline.append("    execute ").append(figureName).append(";\n");
 
             // Extract pause from figure if exists
-            List<String> mainStatements = figureDSLPlugin.getMainStatements(figure.getDslCode().getCode());
+            FigureDSLPlugin plugin = pluginController.getFigurePluginByVersion(figure.getDslVersion());
+            if (plugin == null) {
+                throw new IllegalStateException("Plugin not found for version: " + figure.getDslVersion().getVersion());
+            }
+
+            List<String> mainStatements = plugin.getMainStatements(figure.getDslCode().getCode());
             for (String statement : mainStatements) {
                 if (statement.trim().startsWith("pause(")) {
                     timeline.append("    ").append(statement.trim()).append("\n");
@@ -109,9 +115,13 @@ public class ShowGenerationService {
     private String generateFleetBlock(List<Figure> figures) throws Exception {
         Set<String> allDroneTypes = new LinkedHashSet<>();
 
-        // Extract drone types from all figures
         for (Figure figure : figures) {
-            List<String> figureDroneTypes = figureDSLPlugin.getAllDrones(figure.getDslCode().getCode());
+            FigureDSLPlugin plugin = pluginController.getFigurePluginByVersion(figure.getDslVersion());
+            if (plugin == null) {
+                throw new IllegalStateException("Plugin not found for version  " + figure.getDslVersion().getVersion());
+            }
+
+            List<String> figureDroneTypes = plugin.getAllDrones(figure.getDslCode().getCode());
             allDroneTypes.addAll(figureDroneTypes);
         }
 
@@ -233,8 +243,13 @@ public class ShowGenerationService {
     private void addStatements(StringBuilder figureContent, Figure figure) throws Exception {
         String figureDslCode = figure.getDslCode().getCode();
 
+        FigureDSLPlugin plugin = pluginController.getFigurePluginByVersion(figure.getDslVersion());
+        if (plugin == null) {
+            throw new IllegalStateException("Plugin not found for version: " + figure.getDslVersion().getVersion());
+        }
+
         // Add before statements first
-        List<String> beforeStatements = figureDSLPlugin.getBeforeStatements(figureDslCode);
+        List<String> beforeStatements = plugin.getBeforeStatements(figureDslCode);
         if (!beforeStatements.isEmpty()) {
             for (String statement : beforeStatements) {
                 figureContent.append("    ").append(statement).append("\n");
@@ -243,7 +258,7 @@ public class ShowGenerationService {
         }
 
         // Add group statements
-        List<String> groupStatements = figureDSLPlugin.getGroupStatements(figureDslCode);
+        List<String> groupStatements = plugin.getGroupStatements(figureDslCode);
         if (!groupStatements.isEmpty()) {
             for (String statement : groupStatements) {
                 if (statement.trim().equals("group") || statement.trim().equals("endgroup")) {
@@ -256,7 +271,7 @@ public class ShowGenerationService {
         }
 
         // Add main statements (those not in before/after/group blocks)
-        List<String> mainStatements = figureDSLPlugin.getMainStatements(figureDslCode);
+        List<String> mainStatements = plugin.getMainStatements(figureDslCode);
         for (String statement : mainStatements) {
             if (!statement.trim().equals("group") && !statement.trim().equals("endgroup")) {
                 figureContent.append("    ").append(statement.trim()).append("\n");
@@ -264,7 +279,7 @@ public class ShowGenerationService {
         }
 
         // Add after statements last
-        List<String> afterStatements = figureDSLPlugin.getAfterStatements(figureDslCode);
+        List<String> afterStatements = plugin.getAfterStatements(figureDslCode);
         if (!afterStatements.isEmpty()) {
             figureContent.append("\n");
             for (String statement : afterStatements) {

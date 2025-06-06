@@ -541,8 +541,6 @@ public class FiguresGUI implements Initializable {
 
 
     //FOR PLUGINS
-
-
     @FXML
     private TextField searchBarPlugins;
 

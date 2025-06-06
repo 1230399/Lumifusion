@@ -10,10 +10,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class FigureDSLPluginImpl extends BaseAntlrPlugin implements FigureDSLPlugin {
+public class DynamicFigureDSLPlugin extends BaseAntlrPlugin implements FigureDSLPlugin {
 
-    public FigureDSLPluginImpl(String grammarFilePath) throws Exception {
-        super(grammarFilePath, "figureDslAntlr");
+    public DynamicFigureDSLPlugin(String grammarFilePath, String tempDirPrefix) throws Exception {
+        super(grammarFilePath, tempDirPrefix);
     }
 
     @Override
@@ -23,8 +23,8 @@ public class FigureDSLPluginImpl extends BaseAntlrPlugin implements FigureDSLPlu
 
     @Override
     public boolean analyze(String figureDslCode) {
-        analyzeAndGetTree(figureDslCode);
-        return true;
+                analyzeAndGetTree(figureDslCode);
+        return validate(figureDslCode);
     }
 
     @Override
@@ -350,4 +350,6 @@ public class FigureDSLPluginImpl extends BaseAntlrPlugin implements FigureDSLPlu
         }
         return null;
     }
+
 }
+

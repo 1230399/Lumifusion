@@ -457,7 +457,7 @@ public abstract class DomainFactory {
             Geolocation geolocation = new Geolocation(latitude, longitude);
             DSLVersion v = new DSLVersion(version);
 
-            return new ShowProposal(i,showRequest, numberOfDrone, schedule, duration, price, geolocation, template, v);
+            return new ShowProposal(i, showRequest, numberOfDrone, schedule, duration, price, geolocation, template, v);
 
         } catch (Exception e) {
             NotificationService.error("Error creating show proposal: " + e.getMessage());

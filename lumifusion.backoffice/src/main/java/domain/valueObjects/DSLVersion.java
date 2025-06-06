@@ -24,7 +24,7 @@ public class DSLVersion {
      * Constructs a DSLVersion with validation.
      *
      * @param version the DSL version string
-     * @throws IllegalArgumentException if version is null or blank
+     * @throws IllegalArgumentException if version is null, blank or doesn't match pattern "DSL version X.Y.Z;"
      */
     public DSLVersion(String version) {
         if (version == null || version.isBlank()) {

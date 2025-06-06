@@ -3,22 +3,23 @@ package controller;
 
 import domain.showProposal.ShowProposal;
 import domain.valueObjects.DSLCode;
-import factory.PluginFactory;
 import repository.ShowProposalRepository;
 import services.ShowGenerationService;
-import services.plugins.figureDSLAnalyser.FigureDSLPluginImpl;
+import services.plugins.figureDSLAnalyser.PluginController;
 
 public class ShowGenerateController {
 
 
-    private ShowGenerationService showGenerationService;
-
+    private final PluginController pluginController;
     private final ShowProposalRepository showProposalRepository;
+    private final ShowGenerationService showGenerationService;
 
-    public ShowGenerateController() throws Exception {
-        showProposalRepository = new ShowProposalRepository();
-        showGenerationService = new ShowGenerationService((FigureDSLPluginImpl) PluginFactory.loadFigureDSLPlugin());
+    public ShowGenerateController() {
+        this.pluginController = new PluginController();
+        this.showProposalRepository = new ShowProposalRepository();
+        this.showGenerationService = new ShowGenerationService(pluginController);
     }
+
 
     /**
      * US348 - Generate show high-level description from its set of figures

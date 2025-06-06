@@ -1,11 +1,12 @@
 package factory;
 
 import controller.FigureCatalogueController;
+import services.plugins.figureDSLAnalyser.PluginController;
 import domain.droneLanguage.DroneLanguage;
+import domain.valueObjects.DSLVersion;
 import services.plugins.droneLanguageValidator.DroneLanguagePlugin;
 import services.plugins.droneLanguageValidator.DroneLanguagePluginImpl;
 import services.plugins.figureDSLAnalyser.FigureDSLPlugin;
-import services.plugins.figureDSLAnalyser.FigureDSLPluginImpl;
 import utils.NotificationService;
 
 import java.io.FileWriter;
@@ -15,6 +16,7 @@ import java.nio.file.Paths;
 
 public class PluginFactory {
     private static FigureCatalogueController controller = new FigureCatalogueController();
+    private static PluginController pluginController = new PluginController();
 
 
     /**
@@ -43,11 +45,18 @@ public class PluginFactory {
         return new DroneLanguagePluginImpl(g4Path.toString());
     }
 
-    public static FigureDSLPlugin loadFigureDSLPlugin() throws Exception {
+    public static FigureDSLPlugin loadFigureDSLPlugin(String fullFile) throws Exception {
         try {
-            String g4 = "lumifusion.dsl/figure/DSL.g4";
+            String version = pluginController.extractDslVersion(fullFile);
+            FigureDSLPlugin plugin = pluginController.getFigurePluginByVersion(new DSLVersion(version));
 
-            return new FigureDSLPluginImpl(g4);
+            if (plugin == null) {
+                NotificationService.error("No plugin found for version " + version);
+                return null;
+            }
+
+
+            return plugin;
         } catch (Exception e) {
             NotificationService.error("Error loading figure DSL plugin: " + e.getMessage());
             return null;

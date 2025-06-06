@@ -1,37 +1,85 @@
 package graphical;
 
-import javafx.event.ActionEvent;
+import services.plugins.figureDSLAnalyser.PluginController;
+import domain.valueObjects.DSLVersion;
+import domain.valueObjects.G4File;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
+import javafx.stage.Stage;
+import utils.FileReader;
+import utils.NotificationService;
 
 public class AddFigurePluginGUI {
 
     @FXML
+    private TextField dslVersionField;
+    @FXML
+    private TextField grammarPathField;
+    @FXML
     private Label dslVersionLabel;
-
     @FXML
     private Label grammarLabel;
 
-    @FXML
-    private TextField dslVersionField;
+    private final PluginController pluginController = new PluginController();
+
 
     @FXML
-    private TextField grammarPathField;
+    private void initialize() {
+        setupTooltips();
+    }
+
+    private void setupTooltips() {
+        Tooltip versionTooltip = new Tooltip("DSL version must match pattern 'DSL version X.Y.Z;'");
+        Tooltip.install(dslVersionLabel, versionTooltip);
+
+        Tooltip grammarTooltip = new Tooltip("Select a valid ANTLR grammar (.g4) file");
+        Tooltip.install(grammarLabel, grammarTooltip);
+    }
 
     @FXML
-    void handleBrowse(ActionEvent event) {
+    private void handleBrowse() {
 
     }
 
     @FXML
-    void handleCancel(ActionEvent event) {
+    private void handleCreate() {
+        try {
+            // Validate DSL version
+            String dslVersionText = dslVersionField.getText().trim();
+            DSLVersion dslVersion = new DSLVersion(dslVersionText);
 
+            // Validate grammar file
+            String grammarPath = grammarPathField.getText().trim();
+            if (grammarPath.isEmpty()) {
+                NotificationService.error("Please select a grammar file");
+                return;
+            }
+
+            String grammarName = FileReader.readGrammarName(grammarPath);
+            String grammarContent = FileReader.readCompleteFile(grammarPath);
+            G4File g4File = new G4File(grammarName, grammarContent);
+
+            // Create and save the plugin
+            pluginController.createFigurePlugin(dslVersion, g4File);
+
+            NotificationService.info("Plugin created successfully!");
+            closeWindow();
+        } catch (Exception e) {
+            NotificationService.error("Error creating plugin: " + e.getMessage());
+        }
     }
 
     @FXML
-    void handleCreate(ActionEvent event) {
+    private void handleCancel() {
+        closeWindow();
+    }
+
+    private void closeWindow() {
+        ((Stage) grammarLabel.getScene().getWindow()).close();
 
     }
+
 
 }

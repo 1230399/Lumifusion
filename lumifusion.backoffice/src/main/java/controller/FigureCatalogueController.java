@@ -17,6 +17,7 @@ import repository.FigureCategoryRepository;
 import repository.FigureRepository;
 import services.auditLog.ActionHistoryService;
 import services.plugins.figureDSLAnalyser.FigureDSLPlugin;
+import services.plugins.figureDSLAnalyser.PluginController;
 import utils.FileReader;
 import utils.MecanograficCodeGenerator;
 import utils.NotificationService;
@@ -30,6 +31,7 @@ import java.util.List;
 public class FigureCatalogueController {
     private final FigureRepository figureRepository;
     private final FigureCategoryRepository figureCategoryRepository;
+    private final PluginController pluginController;
     private final ActionHistoryService actionHistoryService;
 
     /**
@@ -38,6 +40,7 @@ public class FigureCatalogueController {
     public FigureCatalogueController() {
         this.figureRepository = new FigureRepository();
         this.figureCategoryRepository = new FigureCategoryRepository();
+        this.pluginController = new PluginController();
         this.actionHistoryService = new ActionHistoryService();
     }
 
@@ -63,7 +66,7 @@ public class FigureCatalogueController {
             String strCatalogCode = MecanograficCodeGenerator.generateUpcomingMecanograficCode(figureCount, "FG");
             //String strCatalogCode = String.format("FG-%08d", figureCount + 1);
             String fullFile = FileReader.readCompleteFile(strDslCode);
-            FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin();
+            FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin(fullFile);
             if (plugin == null) {
                 NotificationService.error("Error loading DSL plugin.");
                 return false;
@@ -214,15 +217,32 @@ public class FigureCatalogueController {
 
             if (strDslCodeFile != null) {
 
-                FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin();
+                String dsl = FileReader.readCompleteFile(strDslCodeFile);
+
+                // Extrai a versão diretamente do DSLCode com regex (ou plugin auxiliar simples)
+                String strDslVersion = pluginController.extractDslVersion(dsl);
+                DSLVersion dslVersion = new DSLVersion(strDslVersion);
+
+                // Tenta obter o plugin da base de dados
+                FigureDSLPlugin plugin = pluginController.getFigurePluginByVersion(dslVersion);
+                if (plugin == null) {
+                    NotificationService.error("Plugin for version  " + strDslVersion + " not registered.");
+                    return false;
+                }
+
+                // Valida o DSL antes de guardar
+                if (!plugin.analyze(dsl)) {
+                    NotificationService.error("DSLCode has errors.");
+                    return false;
+                }
+
+                // Atualiza os campos
+                existingFigure.changeDSLCode(new DSLCode(dsl));
+                existingFigure.changeDSLVersion(dslVersion);
                 if (plugin == null) {
                     NotificationService.error("Failed to load DSL plugin.");
                     return false;
                 }
-                String dsl = FileReader.readCompleteFile(strDslCodeFile);
-                String strDslVersion = plugin.getVersionNumber(dsl);
-                existingFigure.changeDSLVersion(new DSLVersion(strDslVersion));
-                existingFigure.changeDSLCode(new DSLCode(dsl));
             }
 
             // Update the fields of the existing figure
@@ -261,7 +281,7 @@ public class FigureCatalogueController {
     public boolean analyzeFigureDescription(String figureCode) {
         try {
             boolean flag;
-            FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin();
+            FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin(figureCode);
             if (plugin == null) {
                 NotificationService.error("Failed to load DSL plugin.");
                 return false;
@@ -281,7 +301,8 @@ public class FigureCatalogueController {
      */
     public List<String> getAllFigureDroneTypes(Long fID) {
         try {
-            FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin();
+            String dslCode = figureRepository.findById(fID).getDslCode().getCode();
+            FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin(dslCode);
             if (plugin == null) {
                 NotificationService.error("Failed to load DSL plugin.");
                 return null;
