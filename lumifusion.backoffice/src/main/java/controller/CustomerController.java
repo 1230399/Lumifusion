@@ -146,7 +146,7 @@ public class CustomerController {
                 customer.infringement();
             }
             customerRepository.save(customer);
-            actionHistoryService.logAction("UPDATE", "CUSTOMER", "Customer " + customer.getVatNumber() + " is now " + customer.getStatus()+".");
+            actionHistoryService.logAction("UPDATE", "CUSTOMER", "Customer " + customer.getVatNumber() + " is now " + customer.getStatus() + ".");
             return true;
         } catch (Exception e) {
             NotificationService.error(e.getMessage());

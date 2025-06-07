@@ -53,10 +53,7 @@ public class ShowProposalTemplateController {
                 );
                 actionHistoryService.logAction("CREATE", "SHOW PROPOSAL TEMPLATE", "Proposal template " + name + " saved.");
                 templateRepository.save(template);
-
             }
-
-
         } catch (Exception e) {
             NotificationService.error("Error loading templates: " + e.getMessage());
         }

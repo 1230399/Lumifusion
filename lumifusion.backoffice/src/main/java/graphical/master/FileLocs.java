@@ -34,7 +34,7 @@ public enum FileLocs {
     EDIT_MAINTENANCE("/GUI/editMaintenanceType-view.fxml", 430, 263),
     ADD_MODEL_PROPOSAL("/GUI/addDroneModelProposal-view.fxml", 500, 452),
     ADD_DSLPLUGIN("/GUI/addFigurePlugin-view.fxml", 496, 210),
-    ADD_TEMPLATE("/GUI/addTemplate-view.fxml", 430, 263);
+    ADD_TEMPLATE("/GUI/addTemplate-view.fxml", 496, 338);
 
     private final String path;
     private final int i1;

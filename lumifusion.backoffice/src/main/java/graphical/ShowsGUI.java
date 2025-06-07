@@ -83,6 +83,9 @@ public class ShowsGUI implements Initializable {
     private TextField searchBar;
 
     @FXML
+    private TextField searchBarProposal;
+
+    @FXML
     private Button figBtn;
 
     @FXML
@@ -128,7 +131,7 @@ public class ShowsGUI implements Initializable {
     private Label rejectionLabelProps;
 
     @FXML
-    Label dslversionshowProps;
+    private Label dslversionshowProps;
 
     @FXML
     private TreeView<String> modelQuantityAndTypeTreeView;
@@ -520,7 +523,7 @@ public class ShowsGUI implements Initializable {
     @FXML
     void searchBarProposalAction(ActionEvent event) {
 
-        String query = searchBar.getText().trim().toLowerCase();
+        String query = searchBarProposal.getText().trim().toLowerCase();
         if (query.isEmpty()) {
             loadShowRequests();
             return;
@@ -895,7 +898,7 @@ public class ShowsGUI implements Initializable {
 
 
     public void searchBarTemplateAction(ActionEvent actionEvent) {
-            String query = searchBarTemplates.getText().trim().toLowerCase();
+        String query = searchBarTemplates.getText().trim().toLowerCase();
 
         List<DocumentDTO> allTemplates = controller.getAllTemplateDTOs();
 
