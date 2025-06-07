@@ -3,23 +3,29 @@ skinparam packageStyle rectangle
 skinparam shadowing false
 skinparam linetype polyline
 
-class Customer {
-    + getShowDetails(showId)
+' Only use the classes provided in your codebase (Proposal, Show, Figure, DroneModel, Location, etc.)
+
+class Proposal {
+    + id : int
+    + proposalId : Long
+    + showProposalIdentifier : String
+    + title : String
+    + location : String
+    + date : String
+    + payment : double
+    + duration : double
+    + video : String
+    + report : String
+    + numberDrones : String
+    + dronesModels : List<String>
+    + figures : List<String>
 }
 
 class Show {
-    + id
-    + dateTime
-    + duration
-    + getDetails()
+    + date : String
+    + city : String
 }
 
-class DroneModel {
-    + name
-    + figure
-}
-
-Customer --> Show : requests details
-Show "1" o-- "*" DroneModel : includes
+Proposal "1" o-- "1" Show : schedules
 
 @enduml

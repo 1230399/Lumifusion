@@ -42,39 +42,11 @@ package _ShowProposal_ <<Rectangle>> {
     entity SimulationReport <<Value object>> {
     }
 }
-
-' Agrupamento Catalogue
-package _Catalogue_ <<Rectangle>> {
-    entity Figure <<Entity>> <<Root>> {
-    }
-    entity FigureType <<Entity>> {
-    }
-    entity Exclusive {
-    }
-    entity Public {
-    }
-    entity CatalogCode <<Value object>> {
-    }
-    entity Version <<Value object>> {
-    }
-    entity DSL_Version <<Value object>> {
-        +getId(): ID
-    }
-
-    entity DSL_Code <<Value object>> {
-    }
-
-    entity DSL_Validator <<Service>> {
-        +validateCode(DSL_Code dsl): boolean
-        +validateVersion(DSL_Version v): boolean
-    }
-
-    entity ID <<Value object>> {
-    }
-    entity Description <<Value object>> {
-    }
-}
-
+StatusProposal --> Approved
+StatusProposal --> NotApproved
+StatusProposal --> SimulationApproved
+StatusProposal --> SimulationFailed
+StatusProposal --> NotSimulated
 
 ShowProposal ----> "1" Document
 ShowProposal "1" <--- Schedule
@@ -83,30 +55,6 @@ ShowProposal --> StatusProposal
 ShowProposal ---> "1" NumberOfDrones
 ShowProposal --> Video
 ShowProposal --> SimulationReport
-' Document createProposal()
-
-
-StatusProposal --> Approved
-StatusProposal --> NotApproved
-StatusProposal --> SimulationApproved
-StatusProposal --> SimulationFailed
-StatusProposal --> NotSimulated
-'changeStatus()
-
-
-Figure --> DSL_Version
-Figure --> DSL_Code
-Figure --> "1" Duration
-Figure --> Description
-Figure --> CatalogCode
-Figure --> Version
-Figure --> FigureType
-
-' Outras relações de Figure
-DSL_Code <-- DSL_Validator
-DSL_Version --> ID
-FigureType <-- Exclusive
-FigureType <-- Public
-
+ShowProposal ---> "1..*" DroneModel
 
 @enduml

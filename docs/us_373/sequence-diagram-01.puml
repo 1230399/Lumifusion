@@ -6,37 +6,47 @@ skinparam shadowing false
 autonumber
 
 actor "Customer" as CUSTOMER
-participant ":ShowDetailsUI" as UI
-participant ":ShowDetailsController" as CTRL
-participant ":ShowRepository" as SHOW_REPO
-participant "show: Show" as SHOW
+participant "Web UI" as WEBUI
+participant "InformationController" as INFOCTRL
+participant "ShowProposalController" as SHOWCTRL
+participant "ShowMapper" as SHOWMAPPER
+participant "ShowProposalDTO" as SHOWDTO
+participant "Show" as SHOW
 
 activate CUSTOMER
+CUSTOMER -> WEBUI : Selects show to view details
+activate WEBUI
 
-    CUSTOMER -> UI : requests show details (showId)
-    activate UI
+WEBUI -> INFOCTRL : HTTP GET /api/data (with session)
+activate INFOCTRL
 
-        UI -> CTRL : getShowDetails(showId)
-        activate CTRL
+INFOCTRL -> SHOWCTRL : getClientShowsAccepted(customerId)
+activate SHOWCTRL
 
-            CTRL -> SHOW_REPO : findShowById(showId)
-            activate SHOW_REPO
+SHOWCTRL -> SHOWDTO : fetch show proposals
+activate SHOWDTO
+SHOWDTO --> SHOWCTRL : list of ShowProposalDTO
+deactivate SHOWDTO
 
-                SHOW_REPO -> SHOW : getDetails()
-                activate SHOW
+SHOWCTRL --> INFOCTRL : list of ShowProposalDTO
+deactivate SHOWCTRL
 
-                    SHOW --> SHOW_REPO : showDetails (models, figures, duration, etc.)
-                deactivate SHOW
+INFOCTRL -> SHOWMAPPER : toList(list of ShowProposalDTO)
+activate SHOWMAPPER
 
-                SHOW_REPO --> CTRL : showDetails
-            deactivate SHOW_REPO
+SHOWMAPPER -> SHOW : mapShow(ShowProposalDTO)
+activate SHOW
+SHOW --> SHOWMAPPER : Show
+deactivate SHOW
 
-            CTRL --> UI : showDetails
-        deactivate CTRL
+SHOWMAPPER --> INFOCTRL : list of Show
+deactivate SHOWMAPPER
 
-        UI --> CUSTOMER : displays show details
-    deactivate UI
+INFOCTRL --> WEBUI : JSON with shows/proposals
+deactivate INFOCTRL
 
+WEBUI -> CUSTOMER : Display show details (id, drones, duration, location, figures, models, status)
+deactivate WEBUI
 deactivate CUSTOMER
 
 @enduml

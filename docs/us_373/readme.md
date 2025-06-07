@@ -10,27 +10,40 @@
 
 ## 2. Requirements
 
-**US373**
-As a Customer, I want to get the details of a show (scheduled or in the past), including the drone models, figures, duration, etc.
+**US373**  
+As a Customer, I want to get the details of a show (scheduled or in the past), including the show ID, number of drones, duration, location, figures, drone models, and status.
 
 ### Acceptance Criteria:
-- **US373.1:** Fetch show by ID or selection; 
-- **US373.2:** Include: figures, drone models, duration, location; 
-- **US373.3:** Display read-only info to customer;
+- **US373.1:** Fetch show by ID or selection.
+- **US373.2:** Returned info must include:
+  - Show ID
+  - Number of drones
+  - Duration
+  - Location (latitude, longitude)
+  - Figures (list, with code and description)
+  - Drone models (list, with model name and type)
+  - Status (e.g., scheduled, completed, cancelled)
+- **US373.3:** Display read-only info to customer.
 
 ### Dependencies/References:
 
-- There must existe a order to the client.
+- There must exist an order for the client.
 - The client must exist in the system.
 - H2 database configured.
 
 ## 3. Analysis
+
+The system must provide a way for customers to view all relevant details of their shows. This includes not only the basic show information (ID, number of drones, duration, location), but also the list of figures and drone models used, and the current status of the show.
 
 ![Excerpt from the domain model](use-01.svg "Excerpt from the domain model")
 
 ## 4. Design
 
 ### 4.1. Realization
+
+- The backend exposes an endpoint or service to fetch show details by ID.
+- The returned data structure contains all required fields (see Acceptance Criteria).
+- The frontend displays this information in a read-only format.
 
 ![Class Diagram](class-diagram-01.svg "Class Diagram")
 
@@ -55,17 +68,20 @@ void customerFetchesShowDetailsById() {
 }
 ```
 
-**Test 2:** *Show details include figures, drone models, duration, and location.*
+**Test 2:** *Show details include all required information (ID, number of drones, duration, location, figures, drone models, status).*
 
 ```java
 @Test
 void showDetailsIncludeAllRequiredInformation() {
   ShowController controller = new ShowController();
   Show show = controller.getShowById("SHOW123");
-  assertNotNull(show.getFigures(), "Figures should be included");
-  assertNotNull(show.getDroneModels(), "Drone models should be included");
+  assertEquals("SHOW123", show.getId());
+  assertTrue(show.getNumberOfDrones() > 0, "Number of drones should be specified");
   assertTrue(show.getDuration() > 0, "Duration should be specified");
   assertNotNull(show.getLocation(), "Location should be included");
+  assertNotNull(show.getFigures(), "Figures should be included");
+  assertNotNull(show.getDroneModels(), "Drone models should be included");
+  assertNotNull(show.getStatus(), "Status should be included");
 }
 ```
 
@@ -83,10 +99,10 @@ void customerCanOnlyViewShowInformation() {
 ## 5. Implementation
 
 - **Artifacts used/created:**
-  - **H2 Database:** Stores show information, including figures, drone models, duration, and location.
+  - **H2 Database:** Stores show information, including figures, drone models, duration, location, and status.
   - **Java:** Used for implementing the logic to fetch and display show details.
   - **Entities and Value Objects:**
-    - **Show:** Represents a show with its details (figures, drone models, duration, location).
+    - **Show:** Represents a show with its details (ID, number of drones, duration, location, figures, drone models, status).
     - **Figure:** Represents a figure included in the show.
     - **DroneModel:** Represents a drone model used in the show.
     - **Duration, Location:** Value objects for show duration and location.
@@ -102,7 +118,7 @@ void customerCanOnlyViewShowInformation() {
   The backend service exposes endpoints for retrieving show details by ID or selection. These endpoints are secured to ensure only authenticated customers can access their own show information.
 
 - **Frontend Demonstration:**  
-  The customer portal UI provides a section where customers can view a list of their past and scheduled shows. Upon selecting a show, the UI fetches and displays the show details (figures, drone models, duration, location) in a read-only format.
+  The customer portal UI provides a section where customers can view a list of their past and scheduled shows. Upon selecting a show, the UI fetches and displays the show details (ID, number of drones, duration, location, figures, drone models, status) in a read-only format.
 
 - **Testing:**  
   Automated unit and integration tests verify that show details are correctly retrieved and displayed, and that customers cannot modify the information. Manual testing in the UI confirms the correct flow and data presentation.

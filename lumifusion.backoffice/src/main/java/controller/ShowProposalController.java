@@ -313,6 +313,11 @@ public class ShowProposalController {
 
             show.markAsSent();
             showProposalRepository.save(show);
+            actionHistoryService.logAction(
+                    "UPDATE",
+                    "SHOW PROPOSAL",
+                    "Proposal " + show.getShowProposalIdentifier().getId() + " sent to the customer."
+            );
             return true;
         } catch (Exception e) {
             NotificationService.error("Error sending proposal: " + e.getMessage());
@@ -328,6 +333,11 @@ public class ShowProposalController {
             show.simulateProposalApproved();
             showProposalRepository.save(show);
             //ReportToPDF.generateReport("simulate-show-" + System.currentTimeMillis() + ".pdf");
+            actionHistoryService.logAction(
+                    "UPDATE",
+                    "SHOW PROPOSAL",
+                    "Proposal " + show.getShowProposalIdentifier().getId() + " simulation approved."
+            );
             return true;
         } catch (Exception e) {
             NotificationService.error("Error simulating proposal: " + e.getMessage());

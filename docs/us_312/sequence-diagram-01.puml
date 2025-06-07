@@ -3,106 +3,50 @@ skinparam monochrome true
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-autonumber
+actor "CRM Collaborator" as UI
+participant ":ShowProposalController" as CTRL
+participant ":FigureCatalogueController" as FIGCTRL
+participant ":ActionHistoryService" as LOG
+participant ":DomainFactory" as FACTORY
+participant "showRepo:\nShowProposalRepository" as SHOWREPO
+participant "figureRepo:\nFigureRepository" as FIGREPO
+participant "modelRepo:\nDroneModelRepository" as MODELREPO
+participant "showProposal:\nShowProposal" as SHOWPROP
 
-actor "CRM Collaborator" as CRM
-participant ":AddFigureToShowUI" as UI
-participant ":AddFigureToShowController" as CTRL
-participant ":Repositories" as RepositorySingleton
-participant "repositories\n:Repositories" as PLAT
-participant "figureRepository:\nFigureRepository" as FigureRepository
-participant "showRepository:\nShowRepository" as ShowRepository
-participant "show\n:Show" as SHOW
-participant "figure\n:Figure" as FIGURE
 
-activate CRM
+activate UI
 
-    CRM -> UI : requests to add figure to show proposal
-    activate UI
+    UI -> FIGCTRL : activeFigures()
+    activate FIGCTRL
+        FIGCTRL -> FIGREPO : findActiveFigures()
+        activate FIGREPO
+        FIGREPO --> FIGCTRL : figures
+        deactivate FIGREPO
+        FIGCTRL --> UI : List<FigureDTO> 
+    deactivate FIGCTRL
 
-        UI -> CTRL : create
-        UI -> CTRL : getAvailableFigures()
-        activate CTRL
 
-            CTRL -> RepositorySingleton : getInstance()
-            activate RepositorySingleton
-                RepositorySingleton --> CTRL : repositories
-            deactivate RepositorySingleton
 
-            CTRL -> PLAT : getFigureRepository()
-            activate PLAT
-                PLAT --> CTRL : figureRepository
-            deactivate PLAT
-
-            CTRL -> FigureRepository : getActiveFigures()
-            activate FigureRepository
-                FigureRepository --> CTRL : activeFigureList
-            deactivate FigureRepository
-
-            CTRL --> UI : activeFigureList
-        deactivate CTRL
-
-        UI --> CRM : shows active figures, asks to select one
-    deactivate UI
-
-    CRM -> UI : selects figure and show proposal
-    activate UI
-
-        UI -> CTRL : addFigureToShow(showId, figureId)
-        activate CTRL
-
-            CTRL -> RepositorySingleton : getInstance()
-            activate RepositorySingleton
-                RepositorySingleton --> CTRL : repositories
-            deactivate RepositorySingleton
-
-            CTRL -> PLAT : getShowRepository()
-            activate PLAT
-                PLAT --> CTRL : showRepository
-            deactivate PLAT
-
-            CTRL -> ShowRepository : getShowById(showId)
-            activate ShowRepository
-                ShowRepository --> CTRL : show
-            deactivate ShowRepository
-
-            CTRL -> PLAT : getFigureRepository()
-            activate PLAT
-                PLAT --> CTRL : figureRepository
-            deactivate PLAT
-
-            CTRL -> FigureRepository : getFigureById(figureId)
-            activate FigureRepository
-                FigureRepository --> CTRL : figure
-            deactivate FigureRepository
-
-            CTRL -> SHOW : canAddFigure(figure)
-            activate SHOW
-                SHOW --> CTRL : true/false
-            deactivate SHOW
-
-            alt can add figure
-                CTRL -> UI : request drone type to model mapping for figure
-                UI --> CRM : asks mapping for each drone type in figure
-
-                CRM -> UI : provides mapping
-                UI -> CTRL : setDroneTypeModelMapping(mapping)
-
-                CTRL -> SHOW : addFigure(figure, mapping)
-                activate SHOW
-                    SHOW -> SHOW : validateNoConsecutiveFigures()
-                    SHOW --> CTRL : success/failure
-                deactivate SHOW
-
-                CTRL --> UI : operation success/failure
-            else cannot add figure
-                CTRL --> UI : error (consecutive figure)
-            end
-        deactivate CTRL
-
-        UI --> CRM : displays result
-    deactivate UI
-
-deactivate CRM
+    UI -> CTRL : addFigure(figureId, proposalId, associations)
+    activate CTRL
+        CTRL -> FIGREPO : findById(figureId)
+        CTRL -> SHOWREPO : findById(proposalId) 
+        
+        loop for each model mapping
+            CTRL -> MODELREPO : findById(modelId)
+        end
+        
+        CTRL -> SHOWPROP : addFigure(figureAssoc)
+        activate SHOWPROP
+            SHOWPROP -> SHOWPROP : validateFigureSequence()
+            SHOWPROP --> CTRL : success
+        deactivate SHOWPROP
+        
+        CTRL -> SHOWREPO : save(proposal)
+        CTRL -> CTRL : logAction()
+        CTRL --> UI : success
+    deactivate CTRL
+    
+deactivate UI
 
 @enduml

@@ -4,39 +4,52 @@ skinparam shadowing false
 skinparam linetype polyline
 
 class ShowProposal {
-    + addFigure(figure: Figure, position: int)
-    figures: List<FigureOccurrence>
+    - id: Long
+    - status: ProposalStatus
+    - figures: List<AssociatedFigure>
+    - droneModels: List<DroneModelQuantity>
+    + addFigure(figures: List<AssociatedFigure>)
+    + validateFigureSequence(): boolean
+    + getDroneModels(): List<DroneModel>
+    + getFigures(): List<Figure>
+}
+
+class AssociatedFigure {
+    - id: Long  
+    - type: String
+    - model: DroneModel
+    - figure: Figure
+    - indexPosition: int
+    + getDroneModel(): DroneModel
+    + getType(): String
+    + getFigure(): Figure
 }
 
 class Figure {
-    isActive: boolean
-    droneTypes: List<DroneType>
-}
-
-class FigureOccurrence {
-    figure: Figure
-    position: int
-    droneTypeModelRelations: List<DroneTypeModelRelation>
-}
-
-class DroneType {
-    name: String
+    - id: Long
+    - catalogCode: String
+    - status: Status
+    - droneTypes: List<DroneType>
+    + isActive(): boolean 
 }
 
 class DroneModel {
-    name: String
+    - id: Long
+    - modelName: String
+    - description: String
 }
 
-class DroneTypeModelRelation {
-    droneType: DroneType
-    droneModel: DroneModel
+class DroneModelQuantity {
+    - id: Long
+    - quantity: int
+    + getQuantity(): int
+    + getDroneModel(): DroneModel
 }
 
-ShowProposal "1" o-- "*" FigureOccurrence
-FigureOccurrence "*" --> "1" Figure
-FigureOccurrence "*" o-- "*" DroneTypeModelRelation
-DroneTypeModelRelation "*" --> "1" DroneType
-DroneTypeModelRelation "*" --> "1" DroneModel
-Figure "*" --> "*" DroneType
+ShowProposal "1" *-- "*" AssociatedFigure
+ShowProposal "1" *-- "*" DroneModelQuantity
+AssociatedFigure "*" --> "1" Figure
+AssociatedFigure "*" --> "1" DroneModel  
+DroneModelQuantity "*" --> "1" DroneModel
 
 @enduml

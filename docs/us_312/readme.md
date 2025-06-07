@@ -40,14 +40,41 @@ For each figure, it must be established the relation between each drone type in 
 
 ![Sequence Diagram](sequence-diagram-01.svg "Sequence Diagram")
 
-### 4.2. Applied Patterns
+The sequence for adding a figure to a proposal follows these steps:
+1. CRM Collaborator requests to add a figure
+2. System displays list of active figures
+3. Collaborator selects a figure
+4. System validates figure position (no consecutive duplicates)
+5. System prompts for drone type to model mapping
+6. Collaborator provides mapping
+7. System validates and stores the mapping
+8. System updates proposal status to NOT_SIMULATED
+
+### 4.2. Figure Validation Rules
+
+When adding figures to a proposal:
+- Each figure must have valid drone type mappings
+- No consecutive duplicate figures allowed
+- Maximum of 10 figures per proposal
+- Figure sequence must maintain proper ordering
+
+### 4.3. Error Handling
+
+The system handles the following error conditions:
+- Invalid figure selection
+- Duplicate consecutive positions
+- Invalid drone type mapping
+- Missing required mappings
+- Exceeded maximum figure limit
+
+### 4.4. Applied Patterns
 - **Aggregate Pattern:** Organizes related entities to maintain consistency.
 - **Ubiquitous Language:** Ensures consistent terminology across the design and implementation.
 - **Entity:** Represents concepts with a distinct identity and lifecycle.
 - **Value Object:** Represents immutable, descriptive concepts without identity.
 - **Repository Pattern:** An abstraction layer between domain model and data storage that provides collection-like access to domain objects.
 
-### 4.3. Acceptance Tests
+### 4.5. Acceptance Tests
 
 **Test 1:** *Add a single active figure to a show proposal.*
 
