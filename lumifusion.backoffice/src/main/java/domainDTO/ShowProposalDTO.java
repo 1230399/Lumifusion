@@ -32,7 +32,7 @@ public class ShowProposalDTO {
     public String rejectReason;
     public String dslV;
 
-    public ShowProposalDTO(Long showProposalId, String showProposalIdentifier,  ShowRequestDTO requestDTO, int numberOfDrones, int duration,
+    public ShowProposalDTO(Long showProposalId, String showProposalIdentifier, ShowRequestDTO requestDTO, int numberOfDrones, int duration,
                            double longitude, double latitude, LocalDate proposalDate, LocalTime startTime,
                            ProposalStatus status, List<FigureDTO> figureIds, Map<DroneModelDTO, Integer> modelQuantity, List<AssociatedFigureDTO> association, String templateName, String videoUrl,
                            double price, String reportId, String rejectReason, String dslVersion) {

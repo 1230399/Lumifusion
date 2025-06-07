@@ -1,7 +1,6 @@
 package services;
 
 
-import services.plugins.figureDSLAnalyser.PluginController;
 import domain.catalogue.Figure;
 import domain.showProposal.ShowProposal;
 import domain.valueObjects.DSLCode;
@@ -9,6 +8,7 @@ import domain.valueObjects.DSLVersion;
 import domain.valueObjects.Duration;
 import factory.DomainFactory;
 import services.plugins.figureDSLAnalyser.FigureDSLPlugin;
+import services.plugins.figureDSLAnalyser.PluginController;
 
 import java.util.LinkedHashSet;
 import java.util.List;

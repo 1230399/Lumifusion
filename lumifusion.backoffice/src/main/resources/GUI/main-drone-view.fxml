@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import javafx.geometry.*?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
-
-<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="1202.0" stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.DroneGUI">
+<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="1202.0"
+            stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.DroneGUI">
     <top>
         <ToolBar orientation="HORIZONTAL" styleClass="toolbar">
             <items>
@@ -16,7 +15,7 @@
                     <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@icons/logout_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
+                                <Image url="@icons/logout_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
                             </image>
                         </ImageView>
                     </graphic>
@@ -25,7 +24,7 @@
                     <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@icons/group_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
+                                <Image url="@icons/group_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
                             </image>
                         </ImageView>
                     </graphic>
@@ -34,7 +33,7 @@
                     <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@icons/theater_comedy_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
+                                <Image url="@icons/theater_comedy_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
                             </image>
                         </ImageView>
                     </graphic>
@@ -43,7 +42,7 @@
                     <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@icons/menu_book_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
+                                <Image url="@icons/menu_book_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
                             </image>
                         </ImageView>
                     </graphic>
@@ -52,7 +51,7 @@
                     <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@icons/precision_manufacturing_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
+                                <Image url="@icons/precision_manufacturing_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
                             </image>
                         </ImageView>
                     </graphic>
@@ -61,7 +60,7 @@
                     <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@icons/calendar_month_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
+                                <Image url="@icons/calendar_month_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
                             </image>
                         </ImageView>
                     </graphic>
@@ -70,7 +69,7 @@
                     <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@icons/manage_accounts_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
+                                <Image url="@icons/manage_accounts_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
                             </image>
                         </ImageView>
                     </graphic>
@@ -79,7 +78,7 @@
                     <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@icons/policy_alert_48dp_999999_FILL0_wght400_GRAD0_opsz48.png" />
+                                <Image url="@icons/policy_alert_48dp_999999_FILL0_wght400_GRAD0_opsz48.png"/>
                             </image>
                         </ImageView>
                     </graphic>
@@ -92,43 +91,64 @@
             <tabs>
                 <Tab closable="false" text="Inventory">
                     <content>
-                        <SplitPane dividerPositions="0.6257575757575757" orientation="VERTICAL" styleClass="split-pane-custom">
+                        <SplitPane dividerPositions="0.6257575757575757" orientation="VERTICAL"
+                                   styleClass="split-pane-custom">
                             <items>
                                 <!-- Drones section (moved first) -->
                                 <VBox>
                                     <children>
                                         <ToolBar styleClass="toolbar">
                                             <items>
-                                                <Button fx:id="addDroneBtn" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#addDroneAction" styleClass="toolbar-button" text="Add Drone" />
-                                                <Button fx:id="removeDroneBtn" mnemonicParsing="false" onAction="#removeDroneAction" styleClass="toolbar-button" text="Remove Drone">
+                                                <Button fx:id="addDroneBtn" alignment="CENTER" contentDisplay="CENTER"
+                                                        mnemonicParsing="false" onAction="#addDroneAction"
+                                                        styleClass="toolbar-button" text="Add Drone"/>
+                                                <Button fx:id="removeDroneBtn" mnemonicParsing="false"
+                                                        onAction="#removeDroneAction" styleClass="toolbar-button"
+                                                        text="Remove Drone">
                                                     <font>
-                                                        <Font size="12.0" />
+                                                        <Font size="12.0"/>
                                                     </font>
                                                 </Button>
-                                                <Button fx:id="maintenanceBtn" mnemonicParsing="false" onAction="#maintenanceAction" styleClass="toolbar-button" text="Send to Maintenance">
+                                                <Button fx:id="maintenanceBtn" mnemonicParsing="false"
+                                                        onAction="#maintenanceAction" styleClass="toolbar-button"
+                                                        text="Send to Maintenance">
                                                     <font>
-                                                        <Font size="12.0" />
+                                                        <Font size="12.0"/>
                                                     </font>
                                                 </Button>
-                                                <Button fx:id="activateBtn" mnemonicParsing="false" onAction="#activateAction" styleClass="toolbar-button" text="Restore from Maintenance">
+                                                <Button fx:id="activateBtn" mnemonicParsing="false"
+                                                        onAction="#activateAction" styleClass="toolbar-button"
+                                                        text="Restore from Maintenance">
                                                     <font>
-                                                        <Font size="12.0" />
+                                                        <Font size="12.0"/>
                                                     </font>
                                                 </Button>
-                                                <Button fx:id="markBrokenBtn" mnemonicParsing="false" onAction="#markBrokenAction" styleClass="toolbar-button" text="Mark as Broken">
+                                                <Button fx:id="markBrokenBtn" mnemonicParsing="false"
+                                                        onAction="#markBrokenAction" styleClass="toolbar-button"
+                                                        text="Mark as Broken">
                                                     <font>
-                                                        <Font size="12.0" />
+                                                        <Font size="12.0"/>
                                                     </font>
                                                 </Button>
                                             </items>
                                         </ToolBar>
                                         <TableView fx:id="dronesTable" VBox.vgrow="ALWAYS">
                                             <columns>
-                                                <TableColumn fx:id="serialNumberColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="200.0" resizable="false" text="Serial Number" />
-                                                <TableColumn fx:id="droneModelColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="258.0" resizable="false" text="Model" />
-                                                <TableColumn fx:id="droneStatusColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="150.0" resizable="false" text="Status" />
-                                                <TableColumn fx:id="removalReasonColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="350.0" resizable="false" text="Removal Reason" />
-                                                <TableColumn fx:id="removalDateColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="208.0" resizable="false" text="Removal Date" />
+                                                <TableColumn fx:id="serialNumberColumn" editable="false"
+                                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity"
+                                                             prefWidth="200.0" resizable="false" text="Serial Number"/>
+                                                <TableColumn fx:id="droneModelColumn" editable="false"
+                                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity"
+                                                             prefWidth="258.0" resizable="false" text="Model"/>
+                                                <TableColumn fx:id="droneStatusColumn" editable="false"
+                                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity"
+                                                             prefWidth="150.0" resizable="false" text="Status"/>
+                                                <TableColumn fx:id="removalReasonColumn" editable="false"
+                                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity"
+                                                             prefWidth="350.0" resizable="false" text="Removal Reason"/>
+                                                <TableColumn fx:id="removalDateColumn" editable="false"
+                                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity"
+                                                             prefWidth="208.0" resizable="false" text="Removal Date"/>
                                             </columns>
                                         </TableView>
                                     </children>
@@ -139,23 +159,34 @@
                                     <children>
                                         <ToolBar styleClass="toolbar">
                                             <items>
-                                                <TextField fx:id="searchBar" onAction="#searchAction" prefWidth="590.0" promptText="Search drone models">
+                                                <TextField fx:id="searchBar" onAction="#searchAction" prefWidth="590.0"
+                                                           promptText="Search drone models">
                                                     <opaqueInsets>
-                                                        <Insets />
+                                                        <Insets/>
                                                     </opaqueInsets>
                                                     <font>
-                                                        <Font size="12.0" />
+                                                        <Font size="12.0"/>
                                                     </font>
                                                 </TextField>
-                                                <Button fx:id="searchBtn" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#searchAction" styleClass="toolbar-button" text="Search" />
-                                                <Button fx:id="addModelBtn" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#addModelAction" styleClass="toolbar-button" text="Create Model" />
+                                                <Button fx:id="searchBtn" alignment="CENTER" contentDisplay="CENTER"
+                                                        mnemonicParsing="false" onAction="#searchAction"
+                                                        styleClass="toolbar-button" text="Search"/>
+                                                <Button fx:id="addModelBtn" alignment="CENTER" contentDisplay="CENTER"
+                                                        mnemonicParsing="false" onAction="#addModelAction"
+                                                        styleClass="toolbar-button" text="Create Model"/>
                                             </items>
                                         </ToolBar>
                                         <TableView fx:id="droneModelsTable" VBox.vgrow="ALWAYS">
                                             <columns>
-                                                <TableColumn fx:id="modelNameColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="400.0" resizable="false" text="Model Name" />
-                                                <TableColumn fx:id="modelDescriptionColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="519.0" resizable="false" text="Description" />
-                                                <TableColumn fx:id="modelTypeColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="248.0" resizable="false" text="Drone Type" />
+                                                <TableColumn fx:id="modelNameColumn" editable="false"
+                                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity"
+                                                             prefWidth="400.0" resizable="false" text="Model Name"/>
+                                                <TableColumn fx:id="modelDescriptionColumn" editable="false"
+                                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity"
+                                                             prefWidth="519.0" resizable="false" text="Description"/>
+                                                <TableColumn fx:id="modelTypeColumn" editable="false"
+                                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity"
+                                                             prefWidth="248.0" resizable="false" text="Drone Type"/>
                                             </columns>
                                         </TableView>
                                     </children>
@@ -170,30 +201,37 @@
                             <children>
                                 <ToolBar styleClass="toolbar">
                                     <items>
-                                        <Button fx:id="addLangBtn" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#addLangAction" styleClass="toolbar-button" text="Add new language" />
+                                        <Button fx:id="addLangBtn" alignment="CENTER" contentDisplay="CENTER"
+                                                mnemonicParsing="false" onAction="#addLangAction"
+                                                styleClass="toolbar-button" text="Add new language"/>
                                     </items>
                                 </ToolBar>
                                 <HBox VBox.vgrow="ALWAYS">
                                     <children>
                                         <TableView fx:id="languagesTable">
                                             <columns>
-                                                <TableColumn fx:id="langdesignColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="346.0" resizable="false" text="Designation" />
-                                                <TableColumn fx:id="langVersColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="132.0" resizable="false" text="Version" />
+                                                <TableColumn fx:id="langdesignColumn" editable="false"
+                                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity"
+                                                             prefWidth="346.0" resizable="false" text="Designation"/>
+                                                <TableColumn fx:id="langVersColumn" editable="false"
+                                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity"
+                                                             prefWidth="132.0" resizable="false" text="Version"/>
                                             </columns>
                                         </TableView>
                                         <VBox HBox.hgrow="ALWAYS">
                                             <children>
                                                 <Label text="Language Validator Plugin">
                                                     <font>
-                                                        <Font name="System Bold" size="20.0" />
+                                                        <Font name="System Bold" size="20.0"/>
                                                     </font>
                                                     <VBox.margin>
-                                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
                                                     </VBox.margin>
                                                 </Label>
-                                                <TextArea fx:id="validatorPluginTextArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS">
+                                                <TextArea fx:id="validatorPluginTextArea" editable="false"
+                                                          wrapText="true" VBox.vgrow="ALWAYS">
                                                     <VBox.margin>
-                                                        <Insets bottom="10.0" left="10.0" right="10.0" />
+                                                        <Insets bottom="10.0" left="10.0" right="10.0"/>
                                                     </VBox.margin>
                                                 </TextArea>
                                             </children>
@@ -206,17 +244,30 @@
                 </Tab>
                 <Tab closable="false" text="Maintenance">
                     <content>
-                        <SplitPane dividerPositions="0.6257575757575757" orientation="VERTICAL" styleClass="split-pane-custom">
+                        <SplitPane dividerPositions="0.6257575757575757" orientation="VERTICAL"
+                                   styleClass="split-pane-custom">
                             <items>
                                 <VBox>
                                     <children>
                                         <TableView fx:id="maintenanceTable" VBox.vgrow="ALWAYS">
                                             <columns>
-                                                <TableColumn fx:id="serialNumberMaintenanceColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="200.0" resizable="false" text="Serial Number" />
-                                                <TableColumn fx:id="droneModelMaintenanceColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="258.0" resizable="false" text="Model" />
-                                                <TableColumn fx:id="droneStatusMaintenanceColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="150.0" resizable="false" text="Status" />
-                                                <TableColumn fx:id="maintenanceTypeColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="204.0" resizable="false" text="Maintenance Type" />
-                                                <TableColumn fx:id="maintenanceDescColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="354.0" resizable="false" text="Maintenance Description" />
+                                                <TableColumn fx:id="serialNumberMaintenanceColumn" editable="false"
+                                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity"
+                                                             prefWidth="200.0" resizable="false" text="Serial Number"/>
+                                                <TableColumn fx:id="droneModelMaintenanceColumn" editable="false"
+                                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity"
+                                                             prefWidth="258.0" resizable="false" text="Model"/>
+                                                <TableColumn fx:id="droneStatusMaintenanceColumn" editable="false"
+                                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity"
+                                                             prefWidth="150.0" resizable="false" text="Status"/>
+                                                <TableColumn fx:id="maintenanceTypeColumn" editable="false"
+                                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity"
+                                                             prefWidth="204.0" resizable="false"
+                                                             text="Maintenance Type"/>
+                                                <TableColumn fx:id="maintenanceDescColumn" editable="false"
+                                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity"
+                                                             prefWidth="354.0" resizable="false"
+                                                             text="Maintenance Description"/>
                                             </columns>
                                         </TableView>
                                     </children>
@@ -225,23 +276,38 @@
                                     <children>
                                         <ToolBar styleClass="toolbar">
                                             <items>
-                                                <TextField fx:id="searchBarMaintenance" onAction="#searchActionMaintenance" prefWidth="590.0" promptText="Search types of maintenance">
+                                                <TextField fx:id="searchBarMaintenance"
+                                                           onAction="#searchActionMaintenance" prefWidth="590.0"
+                                                           promptText="Search types of maintenance">
                                                     <font>
-                                                        <Font size="12.0" />
+                                                        <Font size="12.0"/>
                                                     </font>
                                                     <opaqueInsets>
-                                                        <Insets />
+                                                        <Insets/>
                                                     </opaqueInsets>
                                                 </TextField>
-                                                <Button fx:id="searchBtnMaintenance" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#searchActionMaintenance" styleClass="toolbar-button" text="Search" />
-                                                <Button fx:id="createTypeMaintenance" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#createMaintenanceType" styleClass="toolbar-button" text="Create new type" />
-                                                <Button fx:id="editMaintenance" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#editMaintenanceTypeAction" styleClass="toolbar-button" text="Edit" />
+                                                <Button fx:id="searchBtnMaintenance" alignment="CENTER"
+                                                        contentDisplay="CENTER" mnemonicParsing="false"
+                                                        onAction="#searchActionMaintenance" styleClass="toolbar-button"
+                                                        text="Search"/>
+                                                <Button fx:id="createTypeMaintenance" alignment="CENTER"
+                                                        contentDisplay="CENTER" mnemonicParsing="false"
+                                                        onAction="#createMaintenanceType" styleClass="toolbar-button"
+                                                        text="Create new type"/>
+                                                <Button fx:id="editMaintenance" alignment="CENTER"
+                                                        contentDisplay="CENTER" mnemonicParsing="false"
+                                                        onAction="#editMaintenanceTypeAction"
+                                                        styleClass="toolbar-button" text="Edit"/>
                                             </items>
                                         </ToolBar>
                                         <TableView fx:id="typesTable" VBox.vgrow="ALWAYS">
                                             <columns>
-                                                <TableColumn fx:id="abbreviationColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="400.0" resizable="false" text="Abbreviation" />
-                                                <TableColumn fx:id="typeDescColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="766.0" resizable="false" text="Description" />
+                                                <TableColumn fx:id="abbreviationColumn" editable="false"
+                                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity"
+                                                             prefWidth="400.0" resizable="false" text="Abbreviation"/>
+                                                <TableColumn fx:id="typeDescColumn" editable="false"
+                                                             maxWidth="1.7976931348623157E308" minWidth="-Infinity"
+                                                             prefWidth="766.0" resizable="false" text="Description"/>
                                             </columns>
                                         </TableView>
                                     </children>

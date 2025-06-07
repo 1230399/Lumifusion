@@ -1,12 +1,12 @@
 package factory;
 
 import controller.FigureCatalogueController;
-import services.plugins.figureDSLAnalyser.PluginController;
 import domain.droneLanguage.DroneLanguage;
 import domain.valueObjects.DSLVersion;
 import services.plugins.droneLanguageValidator.DroneLanguagePlugin;
 import services.plugins.droneLanguageValidator.DroneLanguagePluginImpl;
 import services.plugins.figureDSLAnalyser.FigureDSLPlugin;
+import services.plugins.figureDSLAnalyser.PluginController;
 import utils.NotificationService;
 
 import java.io.FileWriter;

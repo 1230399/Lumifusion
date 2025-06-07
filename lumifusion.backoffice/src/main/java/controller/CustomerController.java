@@ -127,9 +127,31 @@ public class CustomerController {
      *
      * @return boolean of status Customer
      */
-    public boolean verifyIdValidity(Long id) {
+    public boolean isCustomerValidForOperations(Long id) {
         Customer customer = customerRepository.findById(id);
-        return customer.getStatus() == StatusCostumer.DELETED || customer.getStatus() == StatusCostumer.INFRINGEMENT;
+        return !(customer.getStatus() == StatusCostumer.DELETED || customer.getStatus() == StatusCostumer.INFRINGEMENT);
+    }
+
+    public boolean changeStatus(Long cID, StatusCostumer status) {
+        try {
+            Customer customer = customerRepository.findById(cID);
+            if (customer == null) return false;
+            if (status == StatusCostumer.REGULARIZED) {
+                customer.regularized();
+            }
+            if (status == StatusCostumer.DELETED) {
+                customer.deleted();
+            }
+            if (status == StatusCostumer.INFRINGEMENT) {
+                customer.infringement();
+            }
+            customerRepository.save(customer);
+            actionHistoryService.logAction("UPDATE", "CUSTOMER", "Customer " + customer.getVatNumber() + " is now " + customer.getStatus());
+            return true;
+        } catch (Exception e) {
+            NotificationService.error(e.getMessage());
+            return false;
+        }
     }
 
     /**

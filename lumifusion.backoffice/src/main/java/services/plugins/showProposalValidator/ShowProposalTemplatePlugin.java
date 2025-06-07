@@ -8,15 +8,6 @@ import java.util.List;
  * de templates escritos na linguagem de propostas.
  */
 public interface ShowProposalTemplatePlugin {
-
-    /**
-     * Valida a sintaxe do template de proposta fornecido.
-     *
-     * @param proposalTemplate o código do template de proposta a ser validado
-     * @return true se o template for sintaticamente válido; false caso contrário
-     */
-    boolean validate(String proposalTemplate);
-
     /**
      * Executa análise detalhada do template de proposta e exibe informações estruturais.
      *

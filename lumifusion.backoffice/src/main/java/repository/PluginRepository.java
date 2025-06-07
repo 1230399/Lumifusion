@@ -3,10 +3,10 @@ package repository;
 import domain.valueObjects.DSLVersion;
 import factory.JPAUtil;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.TypedQuery;
 import jakarta.persistence.NoResultException;
-import services.plugins.figureDSLAnalyser.Plugin;
+import jakarta.persistence.TypedQuery;
 import repository.interfaces.Repository;
+import services.plugins.figureDSLAnalyser.Plugin;
 
 import java.util.List;
 
@@ -17,7 +17,7 @@ public class PluginRepository implements Repository<Plugin, Long>, repository.in
     public Plugin findByDslVersion(DSLVersion version) {
         try {
             TypedQuery<Plugin> query = entityManager.createQuery(
-                "SELECT p FROM Plugin p WHERE p.dslVersion = :version", Plugin.class);
+                    "SELECT p FROM Plugin p WHERE p.dslVersion = :version", Plugin.class);
             query.setParameter("version", version);
             return query.getSingleResult();
         } catch (NoResultException e) {
@@ -29,7 +29,7 @@ public class PluginRepository implements Repository<Plugin, Long>, repository.in
     public boolean existsByDslVersion(DSLVersion version) {
         try {
             TypedQuery<Long> query = entityManager.createQuery(
-                "SELECT COUNT(p) FROM Plugin p WHERE p.dslVersion = :version", Long.class);
+                    "SELECT COUNT(p) FROM Plugin p WHERE p.dslVersion = :version", Long.class);
             query.setParameter("version", version);
             return query.getSingleResult() > 0;
         } catch (Exception e) {
@@ -51,16 +51,16 @@ public class PluginRepository implements Repository<Plugin, Long>, repository.in
 
     @Override
     public List<Plugin> findAll() {
-    try {
-        TypedQuery<Plugin> query = entityManager.createQuery(
-            "SELECT p FROM Plugin p", Plugin.class);
-        List<Plugin> results = query.getResultList();
-        return results;
-    } catch (Exception e) {
-        System.err.println("Error fetching plugins: " + e.getMessage());
-        return List.of();
+        try {
+            TypedQuery<Plugin> query = entityManager.createQuery(
+                    "SELECT p FROM Plugin p", Plugin.class);
+            List<Plugin> results = query.getResultList();
+            return results;
+        } catch (Exception e) {
+            System.err.println("Error fetching plugins: " + e.getMessage());
+            return List.of();
+        }
     }
-}
 
     @Override
     public void save(Plugin entity) {
@@ -89,13 +89,11 @@ public class PluginRepository implements Repository<Plugin, Long>, repository.in
     }
 
 
-
-
     public List<Plugin> findByVersionRange(DSLVersion minVersion, DSLVersion maxVersion) {
         try {
             TypedQuery<Plugin> query = entityManager.createQuery(
-                "SELECT p FROM Plugin p WHERE p.dslVersion >= :minVersion AND p.dslVersion <= :maxVersion",
-                Plugin.class);
+                    "SELECT p FROM Plugin p WHERE p.dslVersion >= :minVersion AND p.dslVersion <= :maxVersion",
+                    Plugin.class);
             query.setParameter("minVersion", minVersion);
             query.setParameter("maxVersion", maxVersion);
             return query.getResultList();

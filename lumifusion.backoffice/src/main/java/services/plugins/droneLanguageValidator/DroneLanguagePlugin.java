@@ -10,14 +10,6 @@ package services.plugins.droneLanguageValidator;
 public interface DroneLanguagePlugin {
 
     /**
-     * Validates the syntax of a given drone program.
-     *
-     * @param droneProgram the source code of the drone program as a String
-     * @return true if the program is syntactically correct, false otherwise
-     */
-    boolean validate(String droneProgram);
-
-    /**
      * Performs semantic analysis or inspection of a given drone program.
      * <p>
      * This method may include steps like building an abstract syntax tree,

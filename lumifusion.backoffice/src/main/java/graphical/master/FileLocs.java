@@ -29,6 +29,7 @@ public enum FileLocs {
     ADD_DRONE_LANGUAGE("/GUI/addLanguage-view.fxml", 503, 281),
     ADD_FIGURE_PROPOSAL("/GUI/addFigureProposal-view.fxml", 700, 600),
     MAINTENANCE("/GUI/selectMaintenanceType-view.fxml", 466, 189),
+    CUSTOMER_STATUS("/GUI/changeStatus-view.fxml", 466, 189),
     ADD_MAINTENANCE("/GUI/addMaintenanceType-view.fxml", 430, 263),
     EDIT_MAINTENANCE("/GUI/editMaintenanceType-view.fxml", 430, 263),
     ADD_MODEL_PROPOSAL("/GUI/addDroneModelProposal-view.fxml", 500, 452),

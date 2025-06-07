@@ -13,6 +13,10 @@ public enum StatusCostumer {
      */
     DELETED,
     /**
+     * Customer is OK.
+     */
+    REGULARIZED,
+    /**
      * Customer is in infringement status.
      */
     INFRINGEMENT

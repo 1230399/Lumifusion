@@ -197,9 +197,6 @@
                             <children>
                                 <ToolBar styleClass="toolbar">
                                     <items>
-                                        <Button fx:id="editProposal" alignment="CENTER" contentDisplay="CENTER"
-                                                mnemonicParsing="false" onAction="#editProposalAction"
-                                                styleClass="toolbar-button" text="Edit"/>
                                         <Button fx:id="addFigureProps" alignment="CENTER" contentDisplay="CENTER"
                                                 mnemonicParsing="false" onAction="#addFigureAction"
                                                 styleClass="toolbar-button" text="Add figure"/>
@@ -227,6 +224,9 @@
                                         <Button fx:id="generateDslBtn" alignment="CENTER" contentDisplay="CENTER"
                                                 mnemonicParsing="false" onAction="#generateDslAction"
                                                 styleClass="toolbar-button" text="Generate DSL"/>
+                                        <Button fx:id="sendProposalBtn" alignment="CENTER" contentDisplay="CENTER"
+                                                mnemonicParsing="false" onAction="#sendProposalAction"
+                                                styleClass="toolbar-button" text="Send Proposal"/>
                                         <Button fx:id="ApproveBtn" alignment="CENTER" contentDisplay="CENTER"
                                                 mnemonicParsing="false" onAction="#approveAction"
                                                 styleClass="toolbar-button" text="Approve Proposal"/>

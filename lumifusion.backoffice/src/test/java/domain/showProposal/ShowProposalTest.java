@@ -1,7 +1,9 @@
 package domain.showProposal;
 
-import domain.catalogue.*;
-import domain.valueObjects.DSLVersion;
+import domain.catalogue.CatalogCode;
+import domain.catalogue.Figure;
+import domain.catalogue.FigureType;
+import domain.catalogue.Version;
 import domain.costumer.*;
 import domain.droneLanguage.DroneLanguage;
 import domain.droneModel.*;
@@ -88,7 +90,7 @@ class ShowProposalTest {
     @Test
     void ensureValidShowProposalIsCreatedSuccessfully() {
         // Act
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template,new DSLVersion("1.1.1"));
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, new DSLVersion("1.1.1"));
 
         // Assert
         assertEquals(showRequest, proposal.getShowRequest());
@@ -111,7 +113,7 @@ class ShowProposalTest {
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new ShowProposal(identifier, null, numberOfDrones, schedule, duration, price, location, template,new DSLVersion("1.1.1"))
+                () -> new ShowProposal(identifier, null, numberOfDrones, schedule, duration, price, location, template, new DSLVersion("1.1.1"))
         );
 
         assertTrue(exception.getMessage().contains("Proposal must include request, drones, schedule and template"));
@@ -122,7 +124,7 @@ class ShowProposalTest {
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new ShowProposal(identifier, showRequest, null, schedule, duration, price, location, template,new DSLVersion("1.1.1"))
+                () -> new ShowProposal(identifier, showRequest, null, schedule, duration, price, location, template, new DSLVersion("1.1.1"))
         );
 
         assertTrue(exception.getMessage().contains("Proposal must include request, drones, schedule and template"));
@@ -362,24 +364,10 @@ class ShowProposalTest {
         assertEquals(ProposalStatus.NOT_SIMULATED, proposal.getProposalStatus());
 
         // Act
-        proposal.changeStatus(ProposalStatus.SIMULATION_APPROVED);
+        proposal.simulateProposalApproved();
 
         // Assert
         assertEquals(ProposalStatus.SIMULATION_APPROVED, proposal.getProposalStatus());
-    }
-
-    @Test
-    void ensureNullStatusThrowsIllegalArgumentException() {
-        // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, new DSLVersion("1.1.1"));
-
-        // Act & Assert
-        IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> proposal.changeStatus(null)
-        );
-
-        assertTrue(exception.getMessage().contains("Status cannot be null"));
     }
 
     @Test
@@ -391,7 +379,7 @@ class ShowProposalTest {
         assertNotNull(proposal.getSimulationReport());
 
         // Act
-        proposal.changeStatus(ProposalStatus.NOT_SIMULATED);
+        proposal.markAsNotSimulated();
 
         // Assert
         assertNull(proposal.getSimulationReport());
@@ -455,7 +443,7 @@ class ShowProposalTest {
         ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, new DSLVersion("1.1.1"));
 
         // Act
-        proposal.rejectProposal();
+        proposal.rejectProposal("not waNTED");
 
         // Assert
         assertEquals(ProposalStatus.NOT_APPROVED, proposal.getProposalStatus());

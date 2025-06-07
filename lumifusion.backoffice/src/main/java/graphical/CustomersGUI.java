@@ -9,14 +9,15 @@ import graphical.master.GlobalGUIController;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
 
 public class CustomersGUI {
     private final CustomerController controller = new CustomerController();
@@ -76,7 +77,7 @@ public class CustomersGUI {
     private Button addRep;
 
     @FXML
-    private Button editCostumer;
+    private Button changeStatus;
 
     @FXML
     private TableColumn<CustomerDTO, String> typeColumn;
@@ -176,7 +177,13 @@ public class CustomersGUI {
     }
 
     @FXML
-    void editCostumerAction(ActionEvent event) throws IOException {
+    void changeStatusAction(ActionEvent event) throws IOException {
+        CustomerDTO selectedCustomer = customersTable.getSelectionModel().getSelectedItem();
+        if (selectedCustomer == null) return;
+
+        CustomerStatusGUI.setCustomerDTO(selectedCustomer);
+        GlobalGUIController.openNewScene(FileLocs.CUSTOMER_STATUS, "Edit Status for " + selectedCustomer.name);
+        loadCustomers(); // Refresh table
     }
 
     @FXML
@@ -269,7 +276,7 @@ public class CustomersGUI {
         }
         removeCostumer.setDisable(true);
         addRep.setDisable(true);
-        editCostumer.setDisable(true);
+        changeStatus.setDisable(true);
         removeCostumer.setDisable(true);
         editPhoneRepButton.setDisable(true);
         editMailRepButton.setDisable(true);
@@ -298,10 +305,11 @@ public class CustomersGUI {
             boolean selected = newVal != null;
             removeCostumer.setDisable(!selected);
             addRep.setDisable(!selected);
+            changeStatus.setDisable(!selected);
 
             if (selected) {
                 loadRepresentativesForCustomer(newVal);
-                if (controller.verifyIdValidity(newVal.internID)) addRep.setDisable(true);
+                if (!new CustomerController().isCustomerValidForOperations(newVal.internID)) addRep.setDisable(true);
             } else {
                 repsTable.getItems().clear();
             }
@@ -326,21 +334,9 @@ public class CustomersGUI {
     }
 
     private void loadCustomers() {
-        List<CustomerDTO> customers = controller.getAllCostumers();
+        CustomerController controller2 = new CustomerController();
+        List<CustomerDTO> customers = controller2.getAllCostumers();
         customersTable.getItems().setAll(customers);
-    }
-
-    private String showTextInput(String title, String content) {
-        TextInputDialog dialog = new TextInputDialog();
-        dialog.setTitle(title);
-        dialog.setHeaderText(null);
-        dialog.setContentText(content);
-        dialog.getDialogPane().getStylesheets().add(
-                Objects.requireNonNull(getClass().getResource("/GUI/stylesheets/alert-styles.css")).toExternalForm()
-        );
-        dialog.getDialogPane().getStyleClass().add("alert-dialog");
-        Optional<String> result = dialog.showAndWait();
-        return result.orElse(null);
     }
 
     public void disableByRole() throws UnauthorizedException {

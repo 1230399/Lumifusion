@@ -108,9 +108,9 @@
                                         text="Search"/>
                                 <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false"
                                         onAction="#addNewCostumerAction" styleClass="toolbar-button" text="Add new"/>
-                                <Button fx:id="editCostumer" alignment="CENTER" contentDisplay="CENTER"
-                                        mnemonicParsing="false" onAction="#editCostumerAction"
-                                        styleClass="toolbar-button" text="Edit"/>
+                                <Button fx:id="changeStatus" alignment="CENTER" contentDisplay="CENTER"
+                                        mnemonicParsing="false" onAction="#changeStatusAction"
+                                        styleClass="toolbar-button" text="Change Status"/>
                                 <Button fx:id="removeCostumer" alignment="CENTER" contentDisplay="CENTER"
                                         mnemonicParsing="false" onAction="#removeCostumerAction"
                                         styleClass="toolbar-button" text="Remove"/>

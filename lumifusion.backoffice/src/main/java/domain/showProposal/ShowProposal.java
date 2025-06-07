@@ -66,7 +66,6 @@ public class ShowProposal {
     @Embedded
     private SimulationReport simulationReport;
 
-    // Referência ao template escolhido
     @ManyToOne(optional = false)
     private Document template;
 
@@ -194,20 +193,42 @@ public class ShowProposal {
         return false;
     }
 
-    public void changeStatus(ProposalStatus newStatus) {
-        if (newStatus == null) throw new IllegalArgumentException("Status cannot be null.");
-        if (ProposalStatus.NOT_SIMULATED == newStatus) {
-            simulationReport = null;
-        }
-        status = newStatus;
-    }
-
     public List<DroneModel> getDroneModels() {
         List<DroneModel> list = new ArrayList<>();
         for (DroneModelQuantity entry : droneModelQuantities) {
             list.add(entry.getDroneModel());
         }
         return list;
+    }
+
+    public void approveProposal() {
+        this.status = ProposalStatus.APPROVED;
+    }
+
+    public void rejectProposal(String reason) {
+        this.status = ProposalStatus.NOT_APPROVED;
+        this.rejectionReason = reason;
+    }
+
+    public void simulateProposalApproved() {
+        this.status = ProposalStatus.SIMULATION_APPROVED;
+    }
+
+    public void markAsNotSimulated() {
+        this.status = ProposalStatus.NOT_SIMULATED;
+        this.simulationReport = null;
+    }
+
+    public void markAsSent() {
+        this.status = ProposalStatus.SENT;
+    }
+
+    public void customerApproval() {
+        this.status = ProposalStatus.CUSTOMER_APPROVED;
+    }
+
+    public void simulateProposalRejected() {
+        this.status = ProposalStatus.SIMULATION_FAILED;
     }
 
     public void updateVideoUrl(String videoUrl) {
@@ -222,20 +243,12 @@ public class ShowProposal {
         this.simulationReport = report;
     }
 
-    public void approveProposal() {
-        this.status = ProposalStatus.APPROVED;
+    public void updateShowDSL(DSLCode showDSL) {
+        this.generatedShowDSL = showDSL;
     }
 
-    public void rejectProposal() {
-        this.status = ProposalStatus.NOT_APPROVED;
-    }
-
-    public void simulateProposalApproved() {
-        this.status = ProposalStatus.SIMULATION_APPROVED;
-    }
-
-    public void simulateProposalRejected() {
-        this.status = ProposalStatus.SIMULATION_FAILED;
+    public void updateVersion(DSLVersion v) {
+        this.versionShow = v;
     }
 
     public Long getId() {
@@ -304,14 +317,6 @@ public class ShowProposal {
         return versionShow;
     }
 
-    public void updateShowDSL(DSLCode showDSL) {
-        this.generatedShowDSL = showDSL;
-    }
-
-    public void updateVersion(DSLVersion v) {
-        this.versionShow = v;
-    }
-
     public String getRejectionReason() {
         return rejectionReason;
     }
@@ -331,9 +336,4 @@ public class ShowProposal {
     public int hashCode() {
         return Objects.hash(id, showRequest);
     }
-
-    public void setRejectionReason(String reason) {
-        this.rejectionReason = reason;
-    }
-
 }

@@ -25,11 +25,10 @@ public class PluginController {
     }
 
 
-
     /**
      * Regista um novo plugin, se ainda não existir para a DSLVersion.
      */
-    public Plugin createFigurePlugin(DSLVersion version, G4File g4File){
+    public Plugin createFigurePlugin(DSLVersion version, G4File g4File) {
         if (pluginRepository.existsByDslVersion(version)) {
             throw new IllegalArgumentException("Plugin already registered with version: " + version.getVersion());
         }
@@ -39,8 +38,6 @@ public class PluginController {
         // Guarda na base de dados
         Plugin plugin = new Plugin(version, pluginName, g4File);
         pluginRepository.save(plugin);
-
-
 
         return plugin;
     }
@@ -57,7 +54,7 @@ public class PluginController {
      * Compila o .g4 e regista em memória como plugin ativo.
      */
     public void compileAndRegisterInMemoryPlugin(Plugin plugin) throws Exception {
-        if (!inMemoryPlugins.containsKey(plugin.dslVersion().getVersion())){
+        if (!inMemoryPlugins.containsKey(plugin.dslVersion().getVersion())) {
 
             // Obter o conteúdo da gramática
             String grammarContent = plugin.grammar().getCode();

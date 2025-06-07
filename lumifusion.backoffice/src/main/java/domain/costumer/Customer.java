@@ -72,6 +72,18 @@ public class Customer {
         return representatives.add(a);
     }
 
+    public void infringement() {
+        this.status = StatusCostumer.INFRINGEMENT;
+    }
+
+    public void deleted() {
+        this.status = StatusCostumer.DELETED;
+    }
+
+    public void regularized() {
+        this.status = StatusCostumer.REGULARIZED;
+    }
+
     /**
      * Gets the internal ID.
      *

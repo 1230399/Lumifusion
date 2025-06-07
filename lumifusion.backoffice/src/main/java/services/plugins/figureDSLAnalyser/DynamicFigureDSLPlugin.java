@@ -23,7 +23,7 @@ public class DynamicFigureDSLPlugin extends BaseAntlrPlugin implements FigureDSL
 
     @Override
     public boolean analyze(String figureDslCode) {
-                analyzeAndGetTree(figureDslCode);
+        analyzeAndGetTree(figureDslCode);
         return validate(figureDslCode);
     }
 

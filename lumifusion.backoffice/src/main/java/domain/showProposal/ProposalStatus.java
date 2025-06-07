@@ -22,6 +22,10 @@ public enum ProposalStatus {
      */
     APPROVED,
     /**
+     * The show request has been sent to the customer.
+     */
+    SENT,
+    /**
      * The show request has been customer approved.
      */
     CUSTOMER_APPROVED,

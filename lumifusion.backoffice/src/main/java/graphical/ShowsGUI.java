@@ -140,7 +140,7 @@ public class ShowsGUI implements Initializable {
     private Button addModelProposalBtn;
 
     @FXML
-    private Button editProposal;
+    private Button sendProposalBtn;
 
     @FXML
     private Button searchProposal;
@@ -417,7 +417,7 @@ public class ShowsGUI implements Initializable {
             DSLVersion version = new DSLVersion(sel.dslV);
 
             if (showDSL != null) {
-                exportDSLToFile(showDSL,version, sel.showProposalId);
+                exportDSLToFile(showDSL, version, sel.showProposalId);
             } else {
                 NotificationService.error("Failed to generate DSL for the selected proposal.");
             }
@@ -429,7 +429,7 @@ public class ShowsGUI implements Initializable {
         tableShowsProps.getSelectionModel().clearSelection();
     }
 
-    private void exportDSLToFile(DSLCode showDSL,DSLVersion version, Long proposalId) {
+    private void exportDSLToFile(DSLCode showDSL, DSLVersion version, Long proposalId) {
         DirectoryChooser directoryChooser = new DirectoryChooser();
         directoryChooser.setTitle("Select Export Directory");
         directoryChooser.setInitialDirectory(new File(System.getProperty("user.home")));
@@ -489,8 +489,17 @@ public class ShowsGUI implements Initializable {
 
     @FXML
     void simulateProposalAction(ActionEvent event) {
-        //AINDA NÃO FEITO
-        ReportToPDF.generateReport("simulate-show-" + System.currentTimeMillis() + ".pdf");
+        try {
+            boolean f = showProposalController.simulateProposal(tableShowsProps.getSelectionModel().getSelectedItem().showProposalId);
+            if (!f) {
+                NotificationService.warning("Proposal simulation failed.");
+            }
+        } catch (Exception e) {
+            NotificationService.error("Error simulating proposal: " + e.getMessage());
+        } finally {
+            loadShowRequests();
+            loadShowProposals();
+        }
     }
 
     @FXML
@@ -546,11 +555,18 @@ public class ShowsGUI implements Initializable {
     }
 
     @FXML
-    void editProposalAction(ActionEvent event) {
-    }
-
-    @FXML
-    void removeProposalAction(ActionEvent event) {
+    void sendProposalAction(ActionEvent event) {
+        try {
+            boolean f = showProposalController.sendProposal(tableShowsProps.getSelectionModel().getSelectedItem().showProposalId);
+            if (!f) {
+                NotificationService.warning("Proposal sending failed.");
+            }
+        } catch (Exception e) {
+            NotificationService.error("Error sending proposal: " + e.getMessage());
+        } finally {
+            loadShowRequests();
+            loadShowProposals();
+        }
     }
 
     @FXML
@@ -708,7 +724,7 @@ public class ShowsGUI implements Initializable {
         }
         edit.setDisable(true);
         createProposal.setDisable(true);
-        editProposal.setDisable(true);
+        sendProposalBtn.setDisable(true);
         addVideo.setDisable(true);
         addFigureProps.setDisable(true);
         generateDslBtn.setDisable(true);
@@ -732,8 +748,9 @@ public class ShowsGUI implements Initializable {
         tableShows.getSelectionModel().selectedItemProperty().addListener((obs, old, sel) -> {
             if (sel != null) {
                 fillDetailLabels(sel);
-                edit.setDisable(false);
-                createProposal.setDisable(false);
+                boolean isCustomerValid = !showRequestController.canModifyShowRequest(sel.id);
+                edit.setDisable(isCustomerValid);
+                createProposal.setDisable(isCustomerValid);
             } else {
                 edit.setDisable(true);
                 createProposal.setDisable(true);
@@ -744,26 +761,67 @@ public class ShowsGUI implements Initializable {
             if (sel != null) {
                 fillProposalDetailLabels(sel);
 
-                boolean isCustomerApproved = sel.status.toString().equals("CUSTOMER_APPROVED");
+                String status = sel.status.toString();
+
+                // Estados das propostas
+                boolean isCustomerApproved = status.equals("CUSTOMER_APPROVED");
+                boolean isSimApproved = status.equals("SIMULATION_APPROVED");
+                boolean isSent = status.equals("SENT");
+                boolean isAccepted = status.equals("ACCEPTED");
+                boolean isRejected = status.equals("REJECTED");
+
+                // Verifica se cliente está irregular ou proposta é imutável
+                boolean isUnmodifiable = showProposalController.isShowUnmodifiableOrIrregularCustomer(sel.showProposalId);
+
+                if (isUnmodifiable) {
+                    // Se cliente irregular ou proposta imutável, desabilita tudo
+                    ApproveBtn.setDisable(!isCustomerApproved);
+                    sendProposalBtn.setDisable(true);
+                    createProposal.setDisable(true);
+                    addVideo.setDisable(true);
+                    generateDslBtn.setDisable(true);
+                    addFigureProps.setDisable(true);
+                    addModelProposalBtn.setDisable(true);
+                    simulateBtn.setDisable(true);
+                    return;
+                }
+
+                // Verifica se existem drones e figuras
+                boolean hasDrones = !new ShowProposalController().getDroneModelDTOs(sel.showProposalId).isEmpty();
+                boolean hasFigures = !new ShowProposalController().getFiguresDTOs(sel.showProposalId).isEmpty(); // Assumindo que existe este método
+
+                // Lógica dos botões baseada nos estados
+
+                // APPROVE PROPOSAL: só ativo se CUSTOMER_APPROVED
                 ApproveBtn.setDisable(!isCustomerApproved);
-                boolean isApproved = sel.status.toString().equals("APPROVED");
-                createProposal.setDisable(isApproved);
-                editProposal.setDisable(isApproved);
-                addVideo.setDisable(isApproved);
-                addFigureProps.setDisable(new ShowProposalController().getDroneModelDTOs(sel.showProposalId).isEmpty() || isApproved);
-                generateDslBtn.setDisable(isApproved);
-                addModelProposalBtn.setDisable(isApproved);
-                simulateBtn.setDisable(isApproved);
+
+                // SEND PROPOSAL: só ativo se SIMULATION_APPROVED
+                sendProposalBtn.setDisable(!isSimApproved);
+
+                // Botões que devem estar desabilitados se já foi CUSTOMER_APPROVED, SENT, ACCEPTED ou REJECTED
+                boolean isProposalFinalized = isCustomerApproved || isSent || isAccepted || isRejected;
+
+                createProposal.setDisable(isProposalFinalized);
+                addVideo.setDisable(isProposalFinalized);
+                generateDslBtn.setDisable(isProposalFinalized);
+                simulateBtn.setDisable(isProposalFinalized);
+
+                // ADD FIGURE: precisa ter drones E não estar finalizada
+                addFigureProps.setDisable(!hasDrones || isProposalFinalized);
+
+                // EDIT DRONE MODELS: não pode estar ativo se já existem figuras OU se proposta finalizada
+                addModelProposalBtn.setDisable(hasFigures || isProposalFinalized);
 
             } else {
+                // Nenhuma proposta selecionada — desativa tudo
                 ApproveBtn.setDisable(true);
-                editProposal.setDisable(true);
+                sendProposalBtn.setDisable(true);
+                createProposal.setDisable(true);
                 addVideo.setDisable(true);
+                generateDslBtn.setDisable(true);
                 addFigureProps.setDisable(true);
                 addModelProposalBtn.setDisable(true);
-                generateDslBtn.setDisable(true);
                 simulateBtn.setDisable(true);
-                ApproveBtn.setDisable(true);
                 cleanTree();
             }
         });

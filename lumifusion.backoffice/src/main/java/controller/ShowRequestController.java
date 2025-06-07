@@ -33,12 +33,14 @@ public class ShowRequestController {
     private final ShowRequestRepository showReqRepo;
     private final FigureRepository figureRepo;
     private final ActionHistoryService actionHistoryService;
+    private final CustomerController customerController;
 
     public ShowRequestController() {
         this.customerRepo = new CustomerRepository();
         this.showReqRepo = new ShowRequestRepository();
         this.figureRepo = new FigureRepository();
         this.actionHistoryService = new ActionHistoryService();
+        this.customerController = new CustomerController();
     }
 
     /**
@@ -69,6 +71,10 @@ public class ShowRequestController {
 
         try {
             Customer c = customerRepo.findById(cId);
+            if (!customerController.isCustomerValidForOperations(c.getInternID())) {
+                NotificationService.error("Customer deleted or in Infringement to the company.");
+                return false;
+            }
             int order = showReqRepo.getNextOrderNumberForYear(schedule.getYear());
 
             ShowRequest sR = DomainFactory.createShowRequest(c, numberOfDrones, duration, schedule, time, latitude, longitude, figures, description, hasNewFigure, newFigureDescription, order);
@@ -104,15 +110,20 @@ public class ShowRequestController {
     public boolean updateShowRequest(ShowRequestDTO dto) {
         try {
             ShowRequest existing = showReqRepo.findById(dto.id);
+
             if (existing == null) {
                 NotificationService.error("Show Request not found by id=" + dto.id);
                 return false;
             }
 
+            if (!canModifyShowRequest(existing.getId())) {
+                NotificationService.error("Customer deleted or in Infringement to the company.");
+                return false;
+            }
 
             existing.editNumberOfDrones(new NumberOfDrones(dto.numberOfDrones));
 
-            existing.editDuration(Duration.fromMinutes((int) dto.duration));
+            existing.editDuration(Duration.fromMinutes(dto.duration));
 
             double lat = dto.latitude;
             double lon = dto.longitude;
@@ -152,6 +163,10 @@ public class ShowRequestController {
             NotificationService.error("Error editing Show Request: " + e.getMessage());
             return false;
         }
+    }
+
+    public boolean canModifyShowRequest(Long srID) {
+        return customerController.isCustomerValidForOperations(showReqRepo.findById(srID).getCustomer().getInternID());
     }
 
     public ShowRequest findRequestById(Long showRequestId) {

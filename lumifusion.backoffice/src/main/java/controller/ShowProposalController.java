@@ -37,6 +37,7 @@ public class ShowProposalController {
     public DroneModelRepository droneModelRepository;
     public DroneRepository droneRepository;
     public ShowProposalTemplateController showProposalTemplateController;
+    public CustomerController customerController;
     private final ActionHistoryService actionHistoryService;
 
     /**
@@ -50,6 +51,7 @@ public class ShowProposalController {
         droneRepository = new DroneRepository();
         showProposalTemplateController = new ShowProposalTemplateController();
         actionHistoryService = new ActionHistoryService();
+        customerController = new CustomerController();
     }
 
     /**
@@ -92,6 +94,11 @@ public class ShowProposalController {
             return false;
         }
 
+        if (!customerController.isCustomerValidForOperations(showRequest.getCustomer().getInternID())) {
+            NotificationService.error("Customer deleted or in Infringement to the company.");
+            return false;
+        }
+
         int order = showProposalRepository.getNextOrderNumberForYear(date.getYear());
 
 
@@ -122,6 +129,7 @@ public class ShowProposalController {
     public boolean updateVideoUrl(String url, Long showProposalId) {
         try {
             ShowProposal proposal = showProposalRepository.findById(showProposalId);
+            if (isShowUnmodifiableOrIrregularCustomer(proposal.getId())) return false;
             proposal.updateVideoUrl(url);
             showProposalRepository.save(proposal);
             actionHistoryService.logAction(
@@ -178,6 +186,8 @@ public class ShowProposalController {
             Figure toAdd = figureRepository.findById(figureId);
             ShowProposal proposal = showProposalRepository.findById(showProposalId);
 
+            if (isShowUnmodifiableOrIrregularCustomer(proposal.getId())) return false;
+
             Map<DroneModel, List<String>> asso = new HashMap<>();
             for (Long key : association.keySet()) {
                 droneModelRepository.findById(key);
@@ -188,7 +198,7 @@ public class ShowProposalController {
             int index = proposal.getFigures().size();
 
             proposal.addFigure(DomainFactory.createFigureAssociation(asso, toAdd, index));
-            proposal.changeStatus(ProposalStatus.NOT_SIMULATED);
+            proposal.markAsNotSimulated();
             showProposalRepository.save(proposal);
             actionHistoryService.logAction(
                     "UPDATE",
@@ -220,11 +230,17 @@ public class ShowProposalController {
      */
     public List<FigureDTO> getFiguresDTOs(Long showProposalId) {
         return FigureMapper.toDTOList(showProposalRepository.findById(showProposalId).getFigures());
-
     }
 
     public boolean configureDroneModels(Long proposalId, List<Long> droneModelIds, List<Integer> quantities) {
         ShowProposal proposal = showProposalRepository.findById(proposalId);
+        if (proposal == null) {
+            NotificationService.error("Show Proposal not found (ID: " + proposalId + ").");
+            return false;
+        }
+
+        if (isShowUnmodifiableOrIrregularCustomer(proposal.getId())) return false;
+
         if (!proposal.getTypeModelList().isEmpty()) {
             NotificationService.error("Cannot modify drone models because figures have already been associated with the proposal.");
             return false;
@@ -232,11 +248,6 @@ public class ShowProposalController {
 
         if (droneModelIds == null || quantities == null || droneModelIds.size() != quantities.size()) {
             NotificationService.error("Drone model list and quantities do not match.");
-            return false;
-        }
-
-        if (proposal == null) {
-            NotificationService.error("Show Proposal not found (ID: " + proposalId + ").");
             return false;
         }
 
@@ -278,7 +289,7 @@ public class ShowProposalController {
                 proposal.addDroneModel(DomainFactory.createDroneModelAssociation(model, requestedQty));
             }
 
-            proposal.changeStatus(ProposalStatus.NOT_SIMULATED);
+            proposal.markAsNotSimulated();
             showProposalRepository.save(proposal);
             actionHistoryService.logAction(
                     "UPDATE",
@@ -294,13 +305,59 @@ public class ShowProposalController {
         }
     }
 
+    public boolean sendProposal(Long pID) {
+        //Francisco implementa aqui
+        try {
+            ShowProposal show = showProposalRepository.findById(pID);
+            if (isShowUnmodifiableOrIrregularCustomer(pID)) return false;
+
+            show.markAsSent();
+            showProposalRepository.save(show);
+            return true;
+        } catch (Exception e) {
+            NotificationService.error("Error sending proposal: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean simulateProposal(Long pID) {
+        try {
+            ShowProposal show = showProposalRepository.findById(pID);
+            if (isShowUnmodifiableOrIrregularCustomer(pID)) return false;
+
+            show.simulateProposalApproved();
+            showProposalRepository.save(show);
+            //ReportToPDF.generateReport("simulate-show-" + System.currentTimeMillis() + ".pdf");
+            return true;
+        } catch (Exception e) {
+            NotificationService.error("Error simulating proposal: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean isShowUnmodifiableOrIrregularCustomer(Long id) {
+        try {
+            ShowProposal proposal = showProposalRepository.findById(id);
+            if (proposal.getProposalStatus() == ProposalStatus.APPROVED || proposal.getProposalStatus() == ProposalStatus.NOT_APPROVED || proposal.getProposalStatus() == ProposalStatus.CUSTOMER_APPROVED || proposal.getProposalStatus() == ProposalStatus.SENT) {
+                return true;
+            }
+
+            if (!customerController.isCustomerValidForOperations(proposal.getShowRequest().getCustomer().getInternID())) {
+                return true;
+            }
+            return false;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     public boolean approveProposalByCustomer(Long proposalId) {
         ShowProposal proposal = showProposalRepository.findById(proposalId);
         if (proposal == null) {
             return false;
         }
         try {
-            proposal.changeStatus(ProposalStatus.CUSTOMER_APPROVED);
+            proposal.customerApproval();
             showProposalRepository.save(proposal);
             actionHistoryService.logAction(
                     "UPDATE",
@@ -319,8 +376,7 @@ public class ShowProposalController {
             return false;
         }
         try {
-            proposal.changeStatus(ProposalStatus.NOT_APPROVED);
-            proposal.setRejectionReason(reason);
+            proposal.rejectProposal(reason);
 
             showProposalRepository.save(proposal);
             actionHistoryService.logAction(
@@ -333,7 +389,6 @@ public class ShowProposalController {
             return false;
         }
     }
-
 
     public boolean approveProposal(Long proposalId) {
         ShowProposal proposal = showProposalRepository.findById(proposalId);
@@ -348,7 +403,7 @@ public class ShowProposalController {
         }
 
         try {
-            proposal.changeStatus(ProposalStatus.APPROVED);
+            proposal.approveProposal();
             showProposalRepository.save(proposal);
             actionHistoryService.logAction(
                     "UPDATE",
@@ -365,5 +420,4 @@ public class ShowProposalController {
     public ShowProposalDTO getProposalById(Long proposalId) {
         return ShowProposalMapper.toDTO(showProposalRepository.findById(proposalId));
     }
-
 }

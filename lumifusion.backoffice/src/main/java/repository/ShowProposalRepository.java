@@ -58,7 +58,7 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
 
         return entityManager.createQuery(jpql, ShowProposal.class)
                 .setParameter("customerId", customerId)
-                .setParameter("status", ProposalStatus.SIMULATION_APPROVED)
+                .setParameter("status", ProposalStatus.SENT)
                 .getResultList();
     }
 
