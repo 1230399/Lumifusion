@@ -1,6 +1,8 @@
 package controller;
 
 import domain.proposalTemplate.Document;
+import domainDTO.DocumentDTO;
+import domainDTO.mapper.ShowProposalTemplateMapper;
 import factory.DomainFactory;
 import repository.ShowProposalTemplateRepository;
 import services.auditLog.ActionHistoryService;
@@ -37,27 +39,43 @@ public class ShowProposalTemplateController {
             String pluginCode = FileReader.readCompleteFile(pluginFile);
             String grammarName = FileReader.readGrammarName(pluginFile);
 
-            String templateContent = FileReader.readCompleteFile(path);
+            ShowProposalTemplatePluginImpl plugin = new ShowProposalTemplatePluginImpl(pluginFile);
+            if (plugin.validate(pluginCode)) {
+                String templateContent = FileReader.readCompleteFile(path);
 
-            Document template = DomainFactory.createTemplate(
-                    name,
-                    templateContent,
-                    description,
-                    language,
-                    pluginCode,
-                    grammarName
-            );
-            actionHistoryService.logAction("CREATE", "SHOW PROPOSAL TEMPLATE", "Proposal template " + name + " saved.");
-            templateRepository.save(template);
+                Document template = DomainFactory.createTemplate(
+                        name,
+                        templateContent,
+                        description,
+                        language,
+                        pluginCode,
+                        grammarName
+                );
+                actionHistoryService.logAction("CREATE", "SHOW PROPOSAL TEMPLATE", "Proposal template " + name + " saved.");
+                templateRepository.save(template);
+
+            }
+
+
         } catch (Exception e) {
             NotificationService.error("Error loading templates: " + e.getMessage());
         }
     }
 
-    public void createNewTemplate(String content, String name, String description, String language, String pluginCode, String grammarName) {
+    public void createNewTemplate(String name, String description, String language, String contentPath, String pluginCodePath) {
         try {
-            //Para já usa a gramática default
-            ShowProposalTemplatePluginImpl plugin = new ShowProposalTemplatePluginImpl();
+            ShowProposalTemplatePluginImpl plugin = new ShowProposalTemplatePluginImpl(pluginCodePath);
+
+            String pluginCode = FileReader.readCompleteFile(pluginCodePath);
+            String grammarName = FileReader.readGrammarName(pluginCodePath);
+
+            String content = FileReader.readCompleteFile(contentPath);
+
+            if (templateRepository.findAll().stream().anyMatch(t -> t.getContent().equals(content))) {
+                NotificationService.error("Template with the same content already exists.");
+                return;
+            }
+
 
             if (plugin.validate(content)) {
                 Document template = DomainFactory.createTemplate(
@@ -76,5 +94,11 @@ public class ShowProposalTemplateController {
             NotificationService.error("Error creating new template: " + e.getMessage());
         }
     }
+
+    public List<DocumentDTO> getAllTemplateDTOs() {
+        List<Document> templates = getAllTemplates();
+        return ShowProposalTemplateMapper.toDTOList(templates);
+    }
+
 
 }

@@ -362,6 +362,67 @@
                         </VBox>
                     </content>
                 </Tab>
+                <Tab closable="false" text="Templates">
+                    <content>
+                        <VBox>
+                            <children>
+                                <ToolBar styleClass="toolbar">
+                                    <items>
+                                        <Button fx:id="addTemplate" alignment="CENTER" contentDisplay="CENTER"
+                                                mnemonicParsing="false" onAction="#addTemplateAction"
+                                                styleClass="toolbar-button" text="Add Template"/>
+                                        <TextField fx:id="searchBarTemplates" onAction="#searchBarTemplatesAction"
+                                                   prefWidth="386.0" promptText="Search Templates ">
+                                            <font>
+                                                <Font size="12.0"/>
+                                            </font>
+                                            <opaqueInsets>
+                                                <Insets/>
+                                            </opaqueInsets>
+                                        </TextField>
+                                        <Button fx:id="searchTemplate" alignment="CENTER" contentDisplay="CENTER"
+                                                mnemonicParsing="false" onAction="#searchBarTemplateAction"
+                                                styleClass="toolbar-button" text="Search"/>
+                                    </items>
+                                </ToolBar>
+                                <HBox VBox.vgrow="ALWAYS">
+                                    <children>
+                                        <TableView fx:id="tableTemplates" prefHeight="616.0" prefWidth="616.0">
+                                            <columns>
+                                                <TableColumn fx:id="templateNameColumn" editable="false"
+                                                             minWidth="-Infinity" prefWidth="134.0" resizable="false"
+                                                             text="Name"/>
+                                                <TableColumn fx:id="templateLanguageColumn" editable="false"
+                                                             minWidth="-Infinity" prefWidth="173.0" resizable="false"
+                                                             text="Language"/>
+                                                <TableColumn fx:id="templateDescriptionColumn" editable="false"
+                                                             minWidth="-Infinity" prefWidth="298.0" resizable="false"
+                                                             text="Description"/>
+                                            </columns>
+                                        </TableView>
+                                        <VBox HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label prefHeight="30.0" prefWidth="532.0" text="Template Content">
+                                                    <font>
+                                                        <Font name="System Bold" size="20.0"/>
+                                                    </font>
+                                                    <VBox.margin>
+                                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                                                    </VBox.margin>
+                                                </Label>
+                                                <ListView fx:id="templateListView" prefHeight="569.0" prefWidth="533.0">
+                                                    <VBox.margin>
+                                                        <Insets bottom="10.0" left="10.0" right="10.0"/>
+                                                    </VBox.margin>
+                                                </ListView>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
             </tabs>
         </TabPane>
     </left>

@@ -722,6 +722,8 @@ public class ShowsGUI implements Initializable {
         } catch (UnauthorizedException e) {
             throw new RuntimeException(e);
         }
+
+
         edit.setDisable(true);
         createProposal.setDisable(true);
         sendProposalBtn.setDisable(true);
@@ -828,5 +830,81 @@ public class ShowsGUI implements Initializable {
 
         loadShowRequests();
         loadShowProposals();
+
+        templateNameColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().name));
+        templateLanguageColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().language));
+        templateDescriptionColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().description));
+
+        tableTemplates.setItems(FXCollections.observableArrayList(controller.getAllTemplateDTOs()));
+
+        tableTemplates.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, selectedTemplate) -> {
+            if (selectedTemplate != null) {
+                ObservableList<String> lines = FXCollections.observableArrayList(selectedTemplate.content.split("\\R"));
+                templateListView.setItems(lines);
+            } else {
+                templateListView.getItems().clear();
+            }
+        });
+    }
+
+
+    //Template
+    @FXML
+    public TableColumn<DocumentDTO, String> templateDescriptionColumn;
+    @FXML
+    public TableColumn<DocumentDTO, String> templateLanguageColumn;
+    @FXML
+    public TableColumn<DocumentDTO, String> templateNameColumn;
+    @FXML
+    public TableView<DocumentDTO> tableTemplates;
+    @FXML
+    public Button searchTemplate;
+    @FXML
+    public Button addTemplate;
+    @FXML
+    public TextField searchBarTemplates;
+    @FXML
+    public ListView<String> templateListView;
+    private static final ShowProposalTemplateController controller = new ShowProposalTemplateController();
+
+
+    public void addTemplateAction(ActionEvent actionEvent) throws IOException {
+        GlobalGUIController.openNewScene(FileLocs.ADD_TEMPLATE, "Add New Proposal Template");
+        loadTemplatesInTable(controller.getAllTemplateDTOs());
+
+    }
+
+    private void loadTemplatesInTable(List<DocumentDTO> templates) {
+        tableTemplates.setItems(FXCollections.observableArrayList(templates));
+    }
+
+
+    public void searchBarTemplatesAction(ActionEvent actionEvent) {
+        String query = searchBarTemplates.getText().trim().toLowerCase();
+
+        List<DocumentDTO> allTemplates = controller.getAllTemplateDTOs();
+
+        List<DocumentDTO> filtered = allTemplates.stream()
+                .filter(dto -> dto.name.toLowerCase().contains(query) ||
+                        dto.description.toLowerCase().contains(query) ||
+                        dto.language.toLowerCase().contains(query))
+                .collect(Collectors.toList());
+
+        loadTemplatesInTable(filtered);
+    }
+
+
+    public void searchBarTemplateAction(ActionEvent actionEvent) {
+            String query = searchBarTemplates.getText().trim().toLowerCase();
+
+        List<DocumentDTO> allTemplates = controller.getAllTemplateDTOs();
+
+        List<DocumentDTO> filtered = allTemplates.stream()
+                .filter(dto -> dto.name.toLowerCase().contains(query) ||
+                        dto.description.toLowerCase().contains(query) ||
+                        dto.language.toLowerCase().contains(query))
+                .collect(Collectors.toList());
+
+        loadTemplatesInTable(filtered);
     }
 }

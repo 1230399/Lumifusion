@@ -8,6 +8,7 @@ public class DocumentDTO {
     public String description;
     public String language;
     public String preview;
+    public String content;
 
     public DocumentDTO(Document template) {
         this.id = template.getId();
@@ -17,6 +18,8 @@ public class DocumentDTO {
         this.preview = template.getContent().length() > 100
                 ? template.getContent().substring(0, 100) + "..."
                 : template.getContent();
+        this.content = template.getContent();
     }
+
 
 }

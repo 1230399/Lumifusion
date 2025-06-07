@@ -4,6 +4,7 @@ import org.antlr.v4.runtime.Parser;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.TerminalNode;
 import services.plugins.BaseAntlrPlugin;
+import utils.NotificationService;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -27,14 +28,6 @@ public class ShowProposalTemplatePluginImpl extends BaseAntlrPlugin implements S
         super(grammarFilePath, "proposalTemplateAntlr");
     }
 
-    /**
-     * Construtor de conveniência que usa o caminho padrão da gramática.
-     *
-     * @throws Exception se a geração da gramática, compilação ou carregamento de classe falhar
-     */
-    public ShowProposalTemplatePluginImpl() throws Exception {
-        this("lumifusion.proposal/ProposalLanguageS3.g4");
-    }
 
     @Override
     protected String getEntryPointMethodName() {
@@ -65,8 +58,7 @@ public class ShowProposalTemplatePluginImpl extends BaseAntlrPlugin implements S
             return hasNoSyntaxErrors && hasValidTree;
 
         } catch (Exception e) {
-            // Log do erro para debugging (opcional)
-            System.err.println("Erro durante validação: " + e.getMessage());
+            NotificationService.error("Error validating proposal template. ");
             return false;
         }
     }

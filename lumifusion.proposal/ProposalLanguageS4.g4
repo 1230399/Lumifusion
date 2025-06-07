@@ -153,7 +153,7 @@ UNIDADES: ' unidades.' | ' units.';
 ESPACO: (' – ' | ' - ');
 LISTA_DRONES: '#Lista de drones utilizados' | '#List of used drones';
 LISTA_FIGURAS: '#Lista de figuras' | '#List of figures';
-PONTOS: '...' | '...';
+PONTOS: '...';
 
 // Regras léxicas comuns
 PLACEHOLDER: '[' (~[\]] | '\\]')+ ']';
