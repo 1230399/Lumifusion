@@ -6,7 +6,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.TypedQuery;
 import repository.interfaces.Repository;
-import services.plugins.figureDSLAnalyser.Plugin;
+import services.plugins.plugin.Plugin;
 
 import java.util.List;
 

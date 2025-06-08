@@ -1,37 +1,32 @@
 package controller;
 
 import domain.proposalTemplate.Document;
+import domain.valueObjects.G4File;
 import domainDTO.DocumentDTO;
 import domainDTO.mapper.ShowProposalTemplateMapper;
 import factory.DomainFactory;
-import repository.ShowProposalTemplateRepository;
+import repository.ProposalTemplateRepository;
 import services.auditLog.ActionHistoryService;
-import services.plugins.showProposalValidator.ShowProposalTemplatePluginImpl;
+import services.plugins.DSLValidatorFactory;
+import services.plugins.proposalTemplate.ProposalTemplateValidator;
 import utils.FileReader;
 import utils.NotificationService;
 
 import java.util.List;
 
-/**
- * Controller responsible for managing show proposal templates in the system.
- * This class handles:
- * - Template creation and management
- * - Template loading from files
- * - Template validation and storage
- * - Template retrieval operations
- * <p>
- * All operations are logged through the ActionHistoryService for audit purposes.
- */
-public class ShowProposalTemplateController {
-    private final ShowProposalTemplateRepository templateRepository;
+public class ProposalTemplateController {
+
+    private final ProposalTemplateRepository templateRepository;
+
     private final ActionHistoryService actionHistoryService;
+
 
     /**
      * Initializes a new ShowProposalTemplateController.
      * Sets up the template repository and action history service for logging.
      */
-    public ShowProposalTemplateController() {
-        templateRepository = new ShowProposalTemplateRepository();
+    public ProposalTemplateController() {
+        templateRepository = new ProposalTemplateRepository();
         actionHistoryService = new ActionHistoryService();
     }
 
@@ -64,7 +59,8 @@ public class ShowProposalTemplateController {
      * @param language    The programming language used in the template
      * @param pluginFile  The path to the plugin grammar file for validation
      */
-    public void loadTemplatesFromFiles(String path, String name, String description, String language, String pluginFile) {
+    public void loadTemplatesFromFiles(String path, String name, String description, String language, String
+            pluginFile) {
         try {
             if (pluginFile == null) {
                 throw new IllegalArgumentException("Plugin file is null.");
@@ -72,9 +68,11 @@ public class ShowProposalTemplateController {
             String pluginCode = FileReader.readCompleteFile(pluginFile);
             String grammarName = FileReader.readGrammarName(pluginFile);
 
-            ShowProposalTemplatePluginImpl plugin = new ShowProposalTemplatePluginImpl(pluginFile);
-            if (plugin.validate(pluginCode)) {
-                String templateContent = FileReader.readCompleteFile(path);
+            G4File g4File = new G4File(grammarName, pluginCode);
+
+            String templateContent = FileReader.readCompleteFile(path);
+
+            if (validateTemplate(g4File, templateContent)) {
 
                 Document template = DomainFactory.createTemplate(
                         name,
@@ -101,12 +99,13 @@ public class ShowProposalTemplateController {
      * @param contentPath    The path to the file containing the template content
      * @param pluginCodePath The path to the plugin grammar file for validation
      */
-    public void createNewTemplate(String name, String description, String language, String contentPath, String pluginCodePath) {
+    public void createNewTemplate(String name, String description, String language, String contentPath, String
+            pluginCodePath) {
         try {
-            ShowProposalTemplatePluginImpl plugin = new ShowProposalTemplatePluginImpl(pluginCodePath);
-
             String pluginCode = FileReader.readCompleteFile(pluginCodePath);
             String grammarName = FileReader.readGrammarName(pluginCodePath);
+
+            G4File pluginFile = new G4File(grammarName, pluginCode);
 
             String content = FileReader.readCompleteFile(contentPath);
 
@@ -116,7 +115,7 @@ public class ShowProposalTemplateController {
             }
 
 
-            if (plugin.validate(content)) {
+            if (validateTemplate(pluginFile, content)) {
                 Document template = DomainFactory.createTemplate(
                         name,
                         content,
@@ -143,4 +142,18 @@ public class ShowProposalTemplateController {
         List<Document> templates = getAllTemplates();
         return ShowProposalTemplateMapper.toDTOList(templates);
     }
+
+
+    public boolean validateTemplate(G4File grammarPath, String figureCode) {
+        try {
+            ProposalTemplateValidator validator = DSLValidatorFactory.createShowProposalValidator(grammarPath);
+            return validator.validate(figureCode);
+
+        } catch (Exception e) {
+            NotificationService.error("Error validating template: " + e.getMessage());
+            return false;
+        }
+    }
+
+
 }

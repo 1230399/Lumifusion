@@ -71,6 +71,9 @@ public class Document {
         return language;
     }
 
+    public G4File getPluginCode() {
+        return pluginCode;
+    }
 
     public LocalDateTime getCreatedAt() {
         return createdAt;

@@ -23,7 +23,7 @@
         <class>services.auditLog.AuditLog</class>
         <class>domain.maintenance.MaintenanceType</class>
         <class>domain.showProposal.DroneModelQuantity</class>
-        <class>services.plugins.figureDSLAnalyser.Plugin</class>
+        <class>services.plugins.plugin.Plugin</class>
         <class>domain.showProposal.AssociatedFigure</class>
 
         <properties>

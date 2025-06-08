@@ -1,4 +1,4 @@
-package services.plugins.figureDSLAnalyser;
+package services.plugins.plugin;
 
 
 public abstract class PluginMapper {
