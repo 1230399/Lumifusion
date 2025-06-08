@@ -11,6 +11,14 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+/**
+ * Controller responsible for managing DSL plugins in the system.
+ * This class handles:
+ * - Plugin loading and initialization
+ * - Grammar file processing
+ * - Plugin version management
+ * - Plugin compilation and registration
+ */
 public class PluginController {
 
     private final PluginRepository pluginRepository;
@@ -82,6 +90,14 @@ public class PluginController {
 
     }
 
+    /**
+     * Extracts the grammar name from the grammar content.
+     * Used for identifying and registering plugins.
+     *
+     * @param grammarContent The content of the grammar file
+     * @return The extracted grammar name
+     * @throws IllegalArgumentException if grammar name can't be found
+     */
     private String extractGrammarName(String grammarContent) {
         Pattern pattern = Pattern.compile("grammar\\s+(\\w+)\\s*;");
         Matcher matcher = pattern.matcher(grammarContent);
@@ -104,6 +120,13 @@ public class PluginController {
         });
     }
 
+    /**
+     * Extracts the DSL version from the provided code.
+     *
+     * @param code The DSL code to analyze
+     * @return The extracted version string
+     * @throws IllegalArgumentException if version can't be found in the code
+     */
     public String extractDslVersion(String code) {
         Pattern p = Pattern.compile("DSL\\s+version\\s+([\\d\\.]+);");
         Matcher m = p.matcher(code);
@@ -111,10 +134,20 @@ public class PluginController {
         throw new IllegalArgumentException("DSL version Not found in code.");
     }
 
+    /**
+     * Retrieves all available plugins.
+     *
+     * @return A list of all Plugin objects in the system
+     */
     public List<Plugin> getAllPlugins() {
         return pluginRepository.findAll();
     }
 
+    /**
+     * Retrieves all plugins as DTOs for safe data transfer.
+     *
+     * @return A list of PluginDTO objects representing all plugins
+     */
     public List<PluginDTO> getAllPluginsDTO() {
         return pluginRepository.findAll().stream().map(PluginMapper::toDTO).toList();
     }

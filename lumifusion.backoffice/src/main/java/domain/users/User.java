@@ -11,42 +11,79 @@ import java.util.Set;
 
 /**
  * Entity representing a user in the system.
+ * This class encapsulates all user-related information including personal details,
+ * authentication credentials, roles, and account status.
+ * <p>
+ * Users can have multiple roles and their account can be enabled or disabled.
+ * The email address serves as the username for authentication purposes.
+ * Passwords are stored in hashed form for security.
+ * <p>
+ * This is a JPA entity that maps to the "users" table in the database.
  */
 @Entity
 @Table(name = "users")
 public class User {
+    /**
+     * Unique identifier for the user
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    /**
+     * User's email address, used as username for authentication.
+     * Must be unique in the system.
+     */
     @Column
     private Email email;
 
+    /**
+     * User's password, stored in hashed form.
+     * Never stored or transmitted in plain text.
+     */
     @Column
     private Password password;
 
+    /**
+     * User's full name, combining first and last name.
+     * Used for display and identification purposes.
+     */
     @Column
     private Name name;
 
+    /**
+     * User's contact phone number.
+     * Used for system notifications and contact purposes.
+     */
     @Column
     private PhoneNumber phoneNumber;
 
+    /**
+     * Set of roles assigned to the user.
+     * Roles determine the user's permissions in the system.
+     * Loaded eagerly to ensure roles are always available.
+     */
     @ElementCollection(fetch = FetchType.EAGER)
     @Enumerated(EnumType.STRING)
     @CollectionTable(name = "user_roles", joinColumns = @JoinColumn(name = "user_id"))
     @Column(name = "role")
     private Set<Role> roles = new HashSet<>();
 
+    /**
+     * Flag indicating whether the user account is active.
+     * Disabled accounts cannot log in or perform operations.
+     */
     @Column(nullable = false)
     private boolean enabled = true;
 
     /**
-     * Constructs a User with all required fields.
+     * Constructs a new User with all required fields.
+     * The user account is enabled by default and starts with no roles assigned.
      *
-     * @param email       the email
-     * @param password    the password
-     * @param name        the name
-     * @param phoneNumber the phone number
+     * @param email       the user's email address
+     * @param password    the user's password
+     * @param name        the user's full name
+     * @param phoneNumber the user's phone number
      */
     public User(Email email, Password password, Name name, PhoneNumber phoneNumber) {
         if (email == null || password == null || name == null || phoneNumber == null) {

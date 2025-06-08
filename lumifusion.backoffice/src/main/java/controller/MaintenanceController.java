@@ -12,25 +12,45 @@ import utils.NotificationService;
 
 import java.util.List;
 
+/**
+ * Controller responsible for managing maintenance operations and types in the system.
+ * This class provides functionality for:
+ * - Creating and managing maintenance types
+ * - Retrieving maintenance information
+ * - Managing maintenance operations tracking
+ * <p>
+ * All operations are logged through the ActionHistoryService for audit purposes.
+ */
 public class MaintenanceController {
-    private final ActionHistoryService actionHistoryService;
     private final MaintenanceRepository maintenanceRepository;
+    private final ActionHistoryService actionHistoryService;
 
+    /**
+     * Constructs a new MaintenanceController.
+     * Initializes the maintenance repository and action history service for logging.
+     */
     public MaintenanceController() {
         this.actionHistoryService = new ActionHistoryService();
         this.maintenanceRepository = new MaintenanceRepository();
     }
 
-    public boolean addMaintenanceType(String name, String description) {
-        if (!isDesignationUnique(name)) {
+    /**
+     * Creates a new maintenance type in the system.
+     *
+     * @param designation The name/designation of the maintenance type
+     * @param description A detailed description of what this maintenance type involves
+     * @return true if the maintenance type was successfully created, false otherwise
+     */
+    public boolean addMaintenanceType(String designation, String description) {
+        if (!isDesignationUnique(designation)) {
             NotificationService.warning("Maintenance Type abbreviation must be unique.");
             return false;
         }
         try {
-            MaintenanceType a = DomainFactory.createMaintenanceType(name, description);
+            MaintenanceType a = DomainFactory.createMaintenanceType(designation, description);
             if (a == null) return false;
             maintenanceRepository.save(a);
-            actionHistoryService.logAction("CREATE", "MAINTENANCE TYPE", "Maintenance Type added: " + name + ".");
+            actionHistoryService.logAction("CREATE", "MAINTENANCE TYPE", "Maintenance Type added: " + designation + ".");
             return true;
         } catch (Exception e) {
             NotificationService.error(e.getMessage());
@@ -38,6 +58,14 @@ public class MaintenanceController {
         }
     }
 
+    /**
+     * Edits an existing maintenance type in the system.
+     *
+     * @param id          The unique identifier of the maintenance type
+     * @param name        The new name/designation for the maintenance type
+     * @param description The new description for the maintenance type
+     * @return true if the maintenance type was successfully updated, false otherwise
+     */
     public boolean editMaintenanceType(Long id, String name, String description) {
         if (!isDesignationUnique(name)) {
             NotificationService.warning("Maintenance Type abbreviation must be unique.");
@@ -57,10 +85,21 @@ public class MaintenanceController {
         }
     }
 
+    /**
+     * Retrieves all maintenance types registered in the system.
+     *
+     * @return A list of MaintenaceTypeDTO objects representing all maintenance types
+     */
     public List<MaintenaceTypeDTO> getMaintenanceTypes() {
         return MaintenanceTypeMapper.toDTOList(maintenanceRepository.findAll());
     }
 
+    /**
+     * Checks if the given designation is unique among all maintenance types.
+     *
+     * @param description The designation to check for uniqueness
+     * @return true if the designation is unique, false otherwise
+     */
     private boolean isDesignationUnique(String description) {
         for (MaintenanceType maintenanceType : maintenanceRepository.findAll()) {
             if (maintenanceType.getAbbreviation().getDesignation().equals(description)) {

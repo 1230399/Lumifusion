@@ -10,33 +10,65 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Entity representing a show request.
+ * Entity representing a drone show request from a customer.
+ * This class encapsulates all the information needed for a drone show request, including:
+ * - Customer information
+ * - Show specifications (duration, number of drones)
+ * - Scheduling and location details
+ * - Figure requirements
+ * <p>
+ * The entity maintains the relationship between customers and their requested shows,
+ * tracking all necessary details for show proposal creation.
  */
 @Entity
 public class ShowRequest {
 
+    /**
+     * Unique identifier for the show request
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    /**
+     * Business identifier for the show request
+     */
     @Column(nullable = false)
     private ShowRequestIdentifier showRequestIdentifier;
 
+    /**
+     * Customer who made the show request
+     */
     @ManyToOne(optional = false)
     private Customer customer;
 
+    /**
+     * Number of drones required for the show
+     */
     @Column(nullable = false)
     private NumberOfDrones numberOfDrones;
 
+    /**
+     * Requested duration of the show
+     */
     @Column(nullable = false)
     private Duration duration;
 
+    /**
+     * Requested date and time for the show
+     */
     @Column(nullable = false)
     private Schedule schedule;
 
+    /**
+     * Geographic location where the show will take place
+     */
     @Column(nullable = false)
     private Geolocation location;
 
+    /**
+     * List of figures to be performed in the show
+     */
     @OneToMany(
             cascade = {CascadeType.MERGE},
             orphanRemoval = false
@@ -44,9 +76,15 @@ public class ShowRequest {
     @JoinColumn(name = "showrequest_id")
     private List<Figure> figures;
 
+    /**
+     * Detailed description of the show requirements
+     */
     @Column(nullable = false)
     private Description description;
 
+    /**
+     * Flag indicating if the request includes new, custom figures
+     */
     @Column(nullable = false)
     private boolean hasNewFigure = false;
 

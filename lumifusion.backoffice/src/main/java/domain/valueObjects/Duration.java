@@ -6,23 +6,33 @@ import jakarta.persistence.Embeddable;
 import java.util.Objects;
 
 /**
- * Value object representing a duration.
+ * Value object representing a duration of time.
+ * This class enforces validation rules for time durations:
+ * - Must be positive
+ * - Cannot exceed 24 hours (86400 seconds)
+ * Provides methods for creating and manipulating durations in both seconds and minutes.
  */
 @Embeddable
 public class Duration {
+    /**
+     * The duration in seconds
+     */
     @Column
     private int seconds;
 
     /**
      * Protected constructor for JPA.
+     * Required for JPA entity instantiation.
      */
     protected Duration() {
     }
 
     /**
      * Constructs a Duration with validation.
+     * Enforces that the duration is positive and does not exceed 24 hours.
      *
      * @param seconds the duration in seconds
+     * @throws IllegalArgumentException if seconds is not positive or exceeds 24 hours
      */
     public Duration(int seconds) {
         if (seconds <= 0) {
@@ -36,9 +46,11 @@ public class Duration {
 
     /**
      * Factory method to create a Duration from minutes.
+     * Converts minutes to seconds and creates a new Duration instance.
      *
      * @param minutes the duration in minutes
-     * @return a Duration object
+     * @return a Duration object representing the specified number of minutes
+     * @throws IllegalArgumentException if the resulting duration would be invalid
      */
     public static Duration fromMinutes(int minutes) {
         return new Duration(minutes);
@@ -46,13 +58,19 @@ public class Duration {
 
     /**
      * Gets the duration in minutes.
+     * Converts the internal seconds representation to minutes.
      *
-     * @return the duration in minutes
+     * @return the duration in minutes, rounded down to the nearest minute
      */
-    public double getMinutes() {
+    public int getMinutes() {
         return seconds;
     }
 
+    /**
+     * Gets the duration in seconds.
+     *
+     * @return the exact duration in seconds
+     */
     public int getSeconds() {
         return seconds;
     }

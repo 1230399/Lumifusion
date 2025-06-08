@@ -1,6 +1,5 @@
 package services;
 
-
 import domain.catalogue.Figure;
 import domain.showProposal.ShowProposal;
 import domain.valueObjects.DSLCode;
@@ -16,17 +15,31 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+/**
+ * Service responsible for generating drone show DSL code.
+ * This service handles the compilation of individual figure descriptions
+ * into a complete show description using the appropriate DSL version.
+ */
 public class ShowGenerationService {
 
     private final PluginController pluginController;
 
+    /**
+     * Constructs a new ShowGenerationService with the specified plugin controller.
+     *
+     * @param pluginController the controller for managing DSL plugins
+     */
     public ShowGenerationService(PluginController pluginController) {
         this.pluginController = pluginController;
     }
 
     /**
-     * Generates the high-level DSL description for a complete show
-     * from its constituent figures.
+     * Generates the high-level DSL description for a complete show from its constituent figures.
+     * Validates the show proposal, compiles the figures, and calculates the total duration.
+     *
+     * @param showProposal the show proposal containing figures and version information
+     * @return DSLCode object containing the generated show description
+     * @throws IllegalArgumentException if the show proposal is null or contains no figures
      */
     public DSLCode generateShowDSL(ShowProposal showProposal) {
         if (showProposal == null || showProposal.getFigures() == null || showProposal.getFigures().isEmpty()) {
@@ -50,14 +63,18 @@ public class ShowGenerationService {
     }
 
     /**
-     * Generates the DSL code for the complete show by combining individual figure DSL codes.
+     * Generates the show DSL code by combining multiple figure descriptions.
+     *
+     * @param figures the list of figures to include in the show
+     * @param version the DSL version to use for code generation
+     * @return generated show DSL code as a string
      */
-    private String generateShowDSLCode(List<Figure> figures, DSLVersion showVersion) {
+    private String generateShowDSLCode(List<Figure> figures, DSLVersion version) {
         try {
             StringBuilder showDSL = new StringBuilder();
 
             // DSL version declaration
-            showDSL.append("DSL version ").append(showVersion.getVersion()).append(";\n\n");
+            showDSL.append("DSL version ").append(version.getVersion()).append(";\n\n");
 
             // Generate Timeline block
             showDSL.append(generateTimelineBlock(figures));

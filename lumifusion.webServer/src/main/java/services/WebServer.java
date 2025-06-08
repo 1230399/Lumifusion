@@ -10,7 +10,17 @@ import java.net.InetSocketAddress;
 import java.nio.file.Files;
 import java.security.KeyStore;
 
+/**
+ * WebServer class responsible for setting up and managing the HTTPS server.
+ * This class handles the SSL configuration and context setup for secure communication.
+ */
 public class WebServer {
+    /**
+     * Starts the HTTPS server on the specified port.
+     *
+     * @param port The port number on which the server will listen
+     * @throws IOException If there is an error initializing the server or reading SSL certificates
+     */
     public static void start(int port) throws IOException {
         // --- HTTPS CONFIG START ---
         // Caminho para o keystore e password

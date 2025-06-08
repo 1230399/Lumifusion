@@ -16,12 +16,28 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.Map;
 
+/**
+ * LoginController handles HTTP authentication requests and manages user sessions.
+ * This class implements HttpHandler to process login requests and maintain session state
+ * for authenticated users.
+ */
 public class LoginController implements HttpHandler {
+    /** The ID of the currently logged-in user */
     private static Long userId;
+    /** The ID of the current customer */
     private static Long customerId;
 
+    /** Thread-safe map to store active user sessions */
     private static final Map<String, Long> sessions = new ConcurrentHashMap<>();
 
+    /**
+     * Handles incoming HTTP requests for login.
+     * Processes POST requests with username and password credentials,
+     * validates them, and creates a session if authentication is successful.
+     *
+     * @param exchange the HTTP exchange containing the request and response
+     * @throws IOException if an I/O error occurs while handling the request
+     */
     @Override
     public void handle(HttpExchange exchange) throws IOException {
         if (!exchange.getRequestMethod().equalsIgnoreCase("POST")) {
@@ -124,15 +140,22 @@ public class LoginController implements HttpHandler {
         return customerId;
     }
 
-    private String extractValue(String json, String key) {
+    /**
+     * Extracts a value from the request body string based on a key.
+     * 
+     * @param body the request body string
+     * @param key the key to search for in the body
+     * @return the value associated with the key, or null if not found
+     */
+    private String extractValue(String body, String key) {
         String search = "\"" + key + "\":\"";
-        int start = json.indexOf(search);
+        int start = body.indexOf(search);
         if (start == -1) return null;
 
         start += search.length();
-        int end = json.indexOf("\"", start);
+        int end = body.indexOf("\"", start);
         if (end == -1) return null;
 
-        return json.substring(start, end);
+        return body.substring(start, end);
     }
 }

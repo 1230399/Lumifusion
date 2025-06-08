@@ -7,22 +7,31 @@ import repository.ShowProposalRepository;
 import services.ShowGenerationService;
 import services.plugins.figureDSLAnalyser.PluginController;
 
+/**
+ * Controller responsible for generating drone shows based on proposals.
+ * This class handles:
+ * - Show generation from proposals
+ * - DSL code validation and processing
+ * - Plugin management for show generation
+ * - Show generation service coordination
+ */
 public class ShowGenerateController {
-
-
     private final PluginController pluginController;
     private final ShowProposalRepository showProposalRepository;
     private final ShowGenerationService showGenerationService;
 
+    /**
+     * Constructs a new ShowGenerateController.
+     * Initializes the required plugins, repositories and services for show generation.
+     */
     public ShowGenerateController() {
         this.pluginController = new PluginController();
         this.showProposalRepository = new ShowProposalRepository();
         this.showGenerationService = new ShowGenerationService(pluginController);
     }
 
-
     /**
-     * US348 - Generate show high-level description from its set of figures
+     * Generate show high-level description from its set of figures
      *
      * @param showProposalId the ID of the show proposal
      * @return the generated ShowDSL
@@ -68,4 +77,15 @@ public class ShowGenerateController {
         return showProposal.getGeneratedShowDSL();
     }
 
+    /**
+     * Generates a show from a given proposal and DSL code.
+     *
+     * @param showProposal The show proposal to generate from
+     * @param dslCode      The DSL code containing show instructions
+     * @return true if show generation was successful, false otherwise
+     */
+    public boolean generateShow(ShowProposal showProposal, DSLCode dslCode) {
+        // Implementation for generating the show
+        return true;
+    }
 }

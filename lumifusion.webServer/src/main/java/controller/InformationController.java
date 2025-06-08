@@ -18,8 +18,21 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * InformationController handles HTTP requests for retrieving and managing user-specific information.
+ * This class implements HttpHandler to process requests for shows, proposals, and inbox messages,
+ * as well as handling proposal acceptance/rejection.
+ */
 public class InformationController implements HttpHandler {
 
+    /**
+     * Handles incoming HTTP requests for information retrieval and management.
+     * Processes both GET requests for retrieving user data and POST requests for
+     * managing proposals. Requires valid user session for access.
+     *
+     * @param exchange the HTTP exchange containing the request and response
+     * @throws IOException if an I/O error occurs while handling the request
+     */
     @Override
     public void handle(HttpExchange exchange) throws IOException {
         // Verificar sessão
@@ -100,18 +113,33 @@ public class InformationController implements HttpHandler {
         exchange.sendResponseHeaders(405, -1);
     }
 
+    /**
+     * Retrieves the list of shows available to the current user.
+     *
+     * @return List of Show objects
+     */
     private List<Show> getShows() {
         ShowProposalController controller = new ShowProposalController();
         return ShowMapper.toList(controller.getClientShowsAccepted(LoginController.getCID()));
     }
 
+    /**
+     * Retrieves the inbox messages for the current user.
+     *
+     * @return List of InboxMessage objects
+     */
+    private List<InboxMessage> getInbox() {
+        return new ArrayList<>();
+    }
+
+    /**
+     * Retrieves the list of proposals for the current user.
+     *
+     * @return List of Proposal objects
+     */
     private List<Proposal> getProposals() {
         ShowProposalController controller = new ShowProposalController();
         return ProposalMapper.toList(controller.getClientShowsWaitingForAnswer(LoginController.getCID()));
-    }
-
-    private List<InboxMessage> getInbox() {
-        return new ArrayList<>();
     }
 
     private boolean acceptProposal(Proposal proposal) {

@@ -8,6 +8,19 @@ import java.time.LocalDateTime;
 
 /**
  * Entity representing a physical drone in the inventory.
+ * <p>
+ * This class represents a physical drone asset within the LumiFusion system. Each drone has a unique
+ * serial number, is associated with a specific drone model, and can transition through various states
+ * during its lifecycle (active, broken, maintenance, or removed).
+ * <p>
+ * The drone entity tracks important dates such as:
+ * - Acquisition date (when the drone was added to inventory)
+ * - Maintenance date (when the drone was last sent for maintenance)
+ * - Removal date (if/when the drone was removed from service)
+ *
+ * @see DroneModel Associated model containing technical specifications
+ * @see DroneStatus Current operational status of the drone
+ * @see MaintenanceType Type of maintenance when drone is under maintenance
  */
 @Entity
 public class Drone {

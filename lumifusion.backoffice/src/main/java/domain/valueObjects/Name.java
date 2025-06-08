@@ -36,6 +36,19 @@ public class Name {
     protected Name() {
     }
 
+    /**
+     * Validates the given name according to specific rules:
+     * <ul>
+     *   <li>The name must not be {@code null} or empty.</li>
+     *   <li>The name must match the valid name format as defined by {@code isValidNameFormat(String)}.</li>
+     *   <li>The name must be at least 2 characters long.</li>
+     * </ul>
+     *
+     * @param name      the name to validate
+     * @param fieldName the name of the field being validated, used in exception messages
+     * @throws IllegalArgumentException if the name is {@code null}, empty, contains invalid characters,
+     *                                  or is shorter than 2 characters
+     */
     private void validateName(String name, String fieldName) {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException(fieldName + " cannot be null or empty.");
@@ -51,6 +64,20 @@ public class Name {
 
     }
 
+    /**
+     * Validates if the provided name matches the allowed format.
+     * <p>
+     * The name is considered valid if it contains only:
+     * <ul>
+     *   <li>Uppercase and lowercase letters (including accented characters)</li>
+     *   <li>Apostrophes (')</li>
+     *   <li>Spaces</li>
+     *   <li>Hyphens (-)</li>
+     * </ul>
+     *
+     * @param name the name string to validate
+     * @return {@code true} if the name matches the allowed format; {@code false} otherwise
+     */
     private boolean isValidNameFormat(String name) {
         return name.matches("^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$");
     }

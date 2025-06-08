@@ -26,7 +26,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Controller for managing show requests.
+ * Controller responsible for managing show requests in the system.
+ * This class handles:
+ * - Creation and management of customer show requests
+ * - Request validation and processing
+ * - Management of show request lifecycle
+ * - Coordination with customer and figure repositories
+ * <p>
+ * All significant operations are logged through the ActionHistoryService for audit purposes.
  */
 public class ShowRequestController {
     private final CustomerRepository customerRepo;
@@ -35,6 +42,10 @@ public class ShowRequestController {
     private final ActionHistoryService actionHistoryService;
     private final CustomerController customerController;
 
+    /**
+     * Constructs a new ShowRequestController.
+     * Initializes all required repositories and services for request management.
+     */
     public ShowRequestController() {
         this.customerRepo = new CustomerRepository();
         this.showReqRepo = new ShowRequestRepository();

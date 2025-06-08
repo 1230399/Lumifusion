@@ -17,6 +17,12 @@ public class ShowRequestRepository implements Repository<ShowRequest, Long>, rep
 
     private final EntityManager entityManager = JPAUtil.getEntityManager();
 
+    /**
+     * Retrieves a {@link ShowRequest} entity by its unique identifier.
+     *
+     * @param id the unique identifier of the {@link ShowRequest} to retrieve
+     * @return the {@link ShowRequest} entity if found, or {@code null} if not found or an error occurs
+     */
     @Override
     public ShowRequest findById(Long id) {
         try {
@@ -27,6 +33,11 @@ public class ShowRequestRepository implements Repository<ShowRequest, Long>, rep
         }
     }
 
+    /**
+     * Retrieves all {@link ShowRequest} entities from the database.
+     *
+     * @return a list of all {@link ShowRequest} instances; returns an empty list if an error occurs.
+     */
     @Override
     public List<ShowRequest> findAll() {
         try {

@@ -30,19 +30,37 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Factory class for creating domain entities and value objects.
+ * Factory class responsible for creating domain entities and value objects.
+ * Provides centralized, validated object creation for all domain objects in the system.
+ * <p>
+ * This factory implements the Factory pattern to encapsulate object creation logic and ensures:
+ * - Proper validation of all input parameters
+ * - Consistent error handling through NotificationService
+ * - Single responsibility for object creation
+ * - Reduced coupling between domain objects
+ * <p>
+ * Supported domain object categories:
+ * - Users and authentication
+ * - Customers and representatives
+ * - Drones and drone models
+ * - Show requests and proposals
+ * - Figures and categories
+ * - Value objects and identifiers
+ * <p>
+ * All methods return null and log an error message if creation fails.
  */
 public abstract class DomainFactory {
 
     /**
-     * Creates a User entity.
+     * Creates a new User entity with the specified credentials and personal information.
      *
-     * @param password    the password
-     * @param email       the email
-     * @param name        the first name
-     * @param surname     the last name
-     * @param phoneNumber the phone number
-     * @return the User or null if error
+     * @param password    the user's password (must meet security requirements)
+     * @param email       the user's email address (must be valid format)
+     * @param name        the user's first name (cannot be empty)
+     * @param surname     the user's last name (cannot be empty)
+     * @param phoneNumber the user's phone number (must be valid format)
+     * @param needDomain  whether the email needs domain validation
+     * @return a new User instance if successful, null if validation fails
      */
     public static User createUser(String password, String email, String name, String surname, String phoneNumber, boolean needDomain) {
         try {
@@ -58,21 +76,23 @@ public abstract class DomainFactory {
     }
 
     /**
-     * Creates a Customer entity.
+     * Creates a new Customer entity with complete business and contact information.
      *
-     * @param type        the customer type
-     * @param status      the customer status
-     * @param vatNumber   the VAT number
-     * @param street      the street
-     * @param city        the city
-     * @param country     the country
-     * @param zipCode     the zip code
-     * @param phoneNumber the phone number
-     * @param fname       the first name
-     * @param lname       the last name
-     * @return the Customer or null if error
+     * @param type        the customer's business type
+     * @param status      the customer's current status
+     * @param vatNumber   the customer's VAT/tax identification number
+     * @param street      the street address
+     * @param city        the city name
+     * @param country     the country name
+     * @param zipCode     the postal/zip code
+     * @param phoneNumber the contact phone number
+     * @param fname       the contact person's first name
+     * @param lname       the contact person's last name
+     * @return a new Customer instance if successful, null if validation fails
      */
-    public static Customer createCostumer(TypeCostumer type, StatusCostumer status, String vatNumber, String street, String city, String country, String zipCode, String phoneNumber, String fname, String lname) {
+    public static Customer createCostumer(TypeCostumer type, StatusCostumer status, String vatNumber,
+                                          String street, String city, String country, String zipCode,
+                                          String phoneNumber, String fname, String lname) {
         try {
             VatNumber vat = new VatNumber(vatNumber);
             Address address = createAddress(street, city, country, zipCode);
@@ -87,16 +107,17 @@ public abstract class DomainFactory {
     }
 
     /**
-     * Creates a Representative entity.
+     * Creates a new Representative entity for a customer organization.
      *
-     * @param firstName   the first name
-     * @param lastName    the last name
-     * @param position    the position
-     * @param email       the email
-     * @param phoneNumber the phone number
-     * @return the Representative or null if error
+     * @param firstName   the representative's first name
+     * @param lastName    the representative's last name
+     * @param position    the representative's position in the organization
+     * @param email       the representative's email address
+     * @param phoneNumber the representative's contact number
+     * @return a new Representative instance if successful, null if validation fails
      */
-    public static Representative createRepresentative(String firstName, String lastName, String position, String email, String phoneNumber) {
+    public static Representative createRepresentative(String firstName, String lastName, String position,
+                                                      String email, String phoneNumber) {
         try {
             Name c = new Name(firstName, lastName);
             Position p = new Position(position);
@@ -112,11 +133,11 @@ public abstract class DomainFactory {
     /**
      * Creates an Address value object.
      *
-     * @param street  the street
-     * @param city    the city
-     * @param country the country
-     * @param zipCode the zip code
-     * @return the Address or null if error
+     * @param street  The street name and number
+     * @param city    The city name
+     * @param country The country name
+     * @param zipCode The postal/zip code
+     * @return The Address object if creation succeeds, null otherwise
      */
     public static Address createAddress(String street, String city, String country, String zipCode) {
         try {
@@ -135,8 +156,8 @@ public abstract class DomainFactory {
     /**
      * Creates a Category entity.
      *
-     * @param name the designation name
-     * @return the Category or null if error
+     * @param name The designation/name for the category
+     * @return The Category object if creation succeeds, null otherwise
      */
     public static Category createCategory(String name) {
         try {
@@ -152,8 +173,9 @@ public abstract class DomainFactory {
     /**
      * Creates a MaintenanceType entity.
      *
-     * @param abbr the designation name
-     * @return the MaintenanceType or null if error
+     * @param abbr        The abbreviated name/code for the maintenance type
+     * @param description A detailed description of the maintenance type
+     * @return The MaintenanceType object if creation succeeds, null otherwise
      */
     public static MaintenanceType createMaintenanceType(String abbr, String description) {
         try {
@@ -512,6 +534,15 @@ public abstract class DomainFactory {
         }
     }
 
+    /**
+     * Creates a new instance of {@link DSLCode} by copying the code from the provided {@code dslCode}.
+     * <p>
+     * If an error occurs during the creation, an error notification is sent and {@code null} is returned.
+     * </p>
+     *
+     * @param dslCode the {@link DSLCode} instance to copy the code from
+     * @return a new {@link DSLCode} instance with the same code as the input, or {@code null} if an error occurs
+     */
     public static DSLCode createShowDSL(DSLCode dslCode) {
         try {
             return new DSLCode(dslCode.getCode());
@@ -521,6 +552,18 @@ public abstract class DomainFactory {
         }
     }
 
+    /**
+     * Creates a list containing a single association between a {@link DroneModel} and its quantity.
+     * <p>
+     * This method wraps the provided {@code DroneModel} and {@code quantity} into a {@link DroneModelQuantity}
+     * object and returns it as a singleton list. If an exception occurs during the process, an error notification
+     * is sent and {@code null} is returned.
+     * </p>
+     *
+     * @param model    the {@link DroneModel} to associate
+     * @param quantity the quantity of the drone model
+     * @return a list containing one {@link DroneModelQuantity} association, or {@code null} if an error occurs
+     */
     public static List<DroneModelQuantity> createDroneModelAssociation(DroneModel model, int quantity) {
         try {
             List<DroneModelQuantity> association = new ArrayList<>();

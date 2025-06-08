@@ -24,6 +24,20 @@ public class Video {
         this.videoPath = videoPath.trim();
     }
 
+    /**
+     * Validates the given video URL string.
+     * <p>
+     * The URL is considered valid if:
+     * <ul>
+     *   <li>It is not {@code null} or empty.</li>
+     *   <li>It starts with "http://" or "https://" and is a well-formed URL.</li>
+     *   <li>It matches a valid domain/path format without protocol (as determined by {@code isValidDomainFormat}).</li>
+     * </ul>
+     * If the URL is invalid, an {@link IllegalArgumentException} is thrown with a descriptive message.
+     *
+     * @param url the video URL to validate
+     * @throws IllegalArgumentException if the URL is {@code null}, empty, or does not match the expected formats
+     */
     private void validate(String url) {
         if (url == null || url.trim().isEmpty()) {
             throw new IllegalArgumentException("Video URL cannot be null or empty");
@@ -49,6 +63,20 @@ public class Video {
         throw new IllegalArgumentException("Invalid URL format: " + url);
     }
 
+    /**
+     * Validates whether the given URL string is in a basic domain format.
+     * <p>
+     * The validation checks that:
+     * <ul>
+     *   <li>The URL contains at least one dot ('.').</li>
+     *   <li>The URL does not contain spaces, does not start or end with a dot.</li>
+     *   <li>The URL has at least a "domain.extension" format (at least two parts separated by a dot).</li>
+     *   <li>None of the domain parts are empty or consist only of whitespace.</li>
+     * </ul>
+     *
+     * @param url the URL string to validate
+     * @return {@code true} if the URL is in a valid domain format, {@code false} otherwise
+     */
     private boolean isValidDomainFormat(String url) {
         // Basic validation for domain format
         // Must contain at least one dot and have valid characters

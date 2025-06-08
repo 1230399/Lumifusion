@@ -7,17 +7,55 @@ import org.mindrot.jbcrypt.BCrypt;
 import java.util.regex.Pattern;
 
 /**
- * Value object representing a hashed password.
+ * Value object representing a hashed password in the system.
+ * This class handles password validation, hashing, and verification.
+ * <p>
+ * Password Requirements:
+ * - Minimum length of 8 characters
+ * - Must contain at least one uppercase letter
+ * - Must contain at least one lowercase letter
+ * - Must contain at least one number
+ * - Must contain at least one special character
+ * <p>
+ * Security Features:
+ * - Passwords are never stored in plain text
+ * - Uses BCrypt for secure password hashing
+ * - Includes password strength validation
+ * - Implements secure password comparison
+ * <p>
+ * This is a JPA embeddable value object that can be embedded in other entities.
  */
 @Embeddable
 public class Password {
 
+    /**
+     * Minimum required length for passwords
+     */
     private static final int MIN_LENGTH = 8;
+
+    /**
+     * Pattern to check for uppercase letters
+     */
     private static final Pattern HAS_UPPERCASE = Pattern.compile("[A-Z]");
+
+    /**
+     * Pattern to check for lowercase letters
+     */
     private static final Pattern HAS_LOWERCASE = Pattern.compile("[a-z]");
+
+    /**
+     * Pattern to check for numbers
+     */
     private static final Pattern HAS_NUMBER = Pattern.compile("\\d");
+
+    /**
+     * Pattern to check for special characters
+     */
     private static final Pattern HAS_SPECIAL = Pattern.compile("[^A-Za-z0-9]");
 
+    /**
+     * The hashed password value
+     */
     @Column(name = "password", nullable = false)
     private String hashedValue;
 

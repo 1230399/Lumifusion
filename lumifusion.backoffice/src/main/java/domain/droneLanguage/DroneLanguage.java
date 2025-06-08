@@ -102,12 +102,6 @@ public class DroneLanguage {
         return pluginCode;
     }
 
-    /**
-     * Compares this DroneLanguage with another for equality based on language name and version.
-     *
-     * @param o the object to compare
-     * @return true if both have the same name and version; false otherwise
-     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -116,11 +110,6 @@ public class DroneLanguage {
         return languageName.equals(that.languageName) && version.equals(that.version);
     }
 
-    /**
-     * Computes the hash code using language name and version.
-     *
-     * @return the hash code
-     */
     @Override
     public int hashCode() {
         return 31 * languageName.hashCode() + version.hashCode();

@@ -10,7 +10,23 @@ import java.util.List;
 
 /**
  * DroneModel represents a specific model of drone in the system.
- * It holds information about the drone type and wind tolerance behavior.
+ * <p>
+ * This entity defines the technical specifications and capabilities of a drone model,
+ * serving as a template for physical drone instances. Each model is characterized by:
+ * - A unique model name
+ * - Detailed technical description
+ * - Wind tolerance specifications for safety
+ * - Supported drone programming language
+ * <p>
+ * DroneModel is a critical entity that:
+ * - Enables consistent drone fleet management
+ * - Ensures safety through defined operational limits
+ * - Supports maintenance planning through common characteristics
+ * - Facilitates drone show programming through language specifications
+ *
+ * @see Drone Physical drone instances of this model
+ * @see WindTolerance Operating conditions specification
+ * @see DroneLanguage Programming language support
  */
 @Entity
 public class DroneModel {

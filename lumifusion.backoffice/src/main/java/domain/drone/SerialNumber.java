@@ -6,7 +6,18 @@ import jakarta.persistence.Embeddable;
 import java.util.regex.Pattern;
 
 /**
- * Value object representing a serial number.
+ * Value object representing a drone's serial number.
+ * <p>
+ * A serial number is a unique identifier for each drone in the system. It follows
+ * a specific format enforced by validation rules:
+ * - Must be between 8 and 12 characters long
+ * - Can only contain uppercase letters (A-Z) and numbers (0-9)
+ * - Must be unique across all drones in the system
+ * <p>
+ * The serial number is immutable once assigned and serves as a natural identifier
+ * for tracking drones throughout their lifecycle.
+ *
+ * @see Drone The entity that owns this serial number
  */
 @Embeddable
 public class SerialNumber {

@@ -6,17 +6,39 @@ import jakarta.persistence.Embeddable;
 import java.util.Objects;
 
 /**
- * Value object representing a phone number with country code.
+ * Value object representing a phone number with international format support.
+ * This class handles phone number validation and formatting.
+ * <p>
+ * Features:
+ * - International phone number support with country codes
+ * - Phone number format validation
+ * - Parsing of various phone number formats
+ * - Standard format output generation
+ * <p>
+ * Validation Rules:
+ * - Country code must be present and valid
+ * - Phone number must be numeric and of valid length
+ * - Supports different country-specific formats
+ * <p>
+ * This is a JPA embeddable value object that can be embedded in other entities.
  */
 @Embeddable
 public class PhoneNumber {
+    /**
+     * The country code part of the phone number (e.g., +1, +44)
+     */
     @Column
     private final String countryCode;
+
+    /**
+     * The local number part without country code
+     */
     @Column
     private final String number;
 
     /**
      * Protected constructor for JPA.
+     * Required for JPA entity instantiation.
      */
     protected PhoneNumber() {
         this.countryCode = null;

@@ -4,17 +4,17 @@ import org.antlr.v4.runtime.tree.ParseTree;
 import services.plugins.BaseAntlrPlugin;
 
 /**
- * Plugin responsável por carregar e compilar dinamicamente uma gramática de linguagem de drone
- * definida em um arquivo ANTLR `.g4`. Pode então usar as classes lexer e parser geradas
- * para validar e analisar programas de drone.
+ * Plugin responsible for dynamically loading and compiling a drone language grammar
+ * defined in an ANTLR `.g4` file. It can then use the generated lexer and parser classes
+ * to validate and analyze drone programs.
  */
 public class DroneLanguagePluginImpl extends BaseAntlrPlugin implements DroneLanguagePlugin {
 
     /**
-     * Constrói um novo Plugin compilando e carregando a gramática do caminho de arquivo fornecido.
+     * Constructs a new Plugin by compiling and loading the grammar from the provided file path.
      *
-     * @param grammarFilePath o caminho para a gramática ANTLR (arquivo .g4)
-     * @throws Exception se a geração da gramática, compilação ou carregamento de classe falhar
+     * @param grammarFilePath the path to the ANTLR grammar file (.g4)
+     * @throws Exception if grammar generation, compilation, or class loading fails
      */
     public DroneLanguagePluginImpl(String grammarFilePath) throws Exception {
         super(grammarFilePath, "antlr");
@@ -26,9 +26,9 @@ public class DroneLanguagePluginImpl extends BaseAntlrPlugin implements DroneLan
     }
 
     /**
-     * Executa análise do programa de drone fornecido e imprime sua árvore de parse.
+     * Performs analysis of the provided drone program and prints its parse tree.
      *
-     * @param droneProgram o código fonte do programa de drone
+     * @param droneProgram the source code of the drone program
      */
     @Override
     public void analyze(String droneProgram) {

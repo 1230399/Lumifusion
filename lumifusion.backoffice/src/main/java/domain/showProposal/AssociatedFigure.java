@@ -6,6 +6,10 @@ import jakarta.persistence.*;
 
 import java.util.Objects;
 
+/**
+ * Entity representing the association between a figure, drone model, and its position in a show sequence.
+ * This class manages the relationship between figures and drone models, including their sequence order.
+ */
 @Entity
 public class AssociatedFigure {
     @Id
@@ -24,9 +28,21 @@ public class AssociatedFigure {
     @Column(nullable = false)
     private int indexPosition;
 
+    /**
+     * Default constructor required by JPA.
+     */
     public AssociatedFigure() {
     }
 
+    /**
+     * Creates a new association between a drone model, type, figure, and its position in the sequence.
+     *
+     * @param droneModel    the drone model to be associated (cannot be null)
+     * @param type          the type of the association (cannot be null)
+     * @param figure        the figure to be associated (cannot be null)
+     * @param indexPosition the position in the sequence (must be non-negative)
+     * @throws IllegalArgumentException if any parameter is invalid
+     */
     public AssociatedFigure(DroneModel droneModel, String type, Figure figure, int indexPosition) {
         if (droneModel == null || type == null) {
             throw new IllegalArgumentException("Invalid drone model or type.");
@@ -43,18 +59,38 @@ public class AssociatedFigure {
         this.indexPosition = indexPosition;
     }
 
+    /**
+     * Returns the drone model associated with this figure.
+     *
+     * @return the {@link DroneModel} instance
+     */
     public DroneModel getDroneModel() {
         return droneModel;
     }
 
+    /**
+     * Returns the type of the association.
+     *
+     * @return the type as a String
+     */
     public String getType() {
         return type;
     }
 
+    /**
+     * Returns the figure in this association.
+     *
+     * @return the {@link Figure} instance
+     */
     public Figure getFigure() {
         return figure;
     }
 
+    /**
+     * Returns the position of this figure in the sequence.
+     *
+     * @return the index position as an integer
+     */
     public int getIndexPosition() {
         return indexPosition;
     }

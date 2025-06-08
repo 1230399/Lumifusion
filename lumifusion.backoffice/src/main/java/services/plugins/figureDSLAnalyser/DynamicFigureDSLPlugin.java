@@ -10,23 +10,61 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Dynamic plugin implementation for analyzing and processing Figure DSL code.
+ * Extends BaseAntlrPlugin to provide specialized parsing and analysis of figure definitions.
+ * <p>
+ * This plugin supports:
+ * - DSL code validation and analysis
+ * - Extraction of drone type declarations
+ * - Processing of position, velocity, and distance declarations
+ * - Shape definitions analysis
+ * - Statement and block structure processing
+ */
 public class DynamicFigureDSLPlugin extends BaseAntlrPlugin implements FigureDSLPlugin {
 
+    /**
+     * Constructs a new DynamicFigureDSLPlugin instance.
+     *
+     * @param grammarFilePath the path to the grammar file
+     * @param tempDirPrefix   prefix for temporary directory used during compilation
+     * @throws Exception if plugin initialization fails
+     */
     public DynamicFigureDSLPlugin(String grammarFilePath, String tempDirPrefix) throws Exception {
         super(grammarFilePath, tempDirPrefix);
     }
 
+    /**
+     * Gets the entry point method name for the DSL parser.
+     *
+     * @return the name of the entry point method ("prog")
+     */
     @Override
     protected String getEntryPointMethodName() {
         return "prog";
     }
 
+    /**
+     * Analyzes the provided figure DSL code for validity.
+     *
+     * @param figureDslCode the DSL code to analyze
+     * @return true if the code is valid, false otherwise
+     */
     @Override
     public boolean analyze(String figureDslCode) {
         analyzeAndGetTree(figureDslCode);
         return validate(figureDslCode);
     }
 
+    /**
+     * Extracts all drone type declarations from the DSL code.
+     *
+     * @param figureDslCode the DSL code to analyze
+     * @return list of drone type names
+     * @throws InvocationTargetException if reflection invocation fails
+     * @throws IllegalAccessException    if method access is denied
+     * @throws NoSuchMethodException     if required method is not found
+     */
     @Override
     public List<String> getAllDrones(String figureDslCode) throws InvocationTargetException, IllegalAccessException, NoSuchMethodException {
         List<String> droneTypes = new ArrayList<>();
@@ -37,6 +75,15 @@ public class DynamicFigureDSLPlugin extends BaseAntlrPlugin implements FigureDSL
         return droneTypes;
     }
 
+    /**
+     * Extracts the DSL version number from the code.
+     *
+     * @param figureDslCode the DSL code to analyze
+     * @return version number as string, or null if not found
+     * @throws InvocationTargetException if reflection invocation fails
+     * @throws IllegalAccessException    if method access is denied
+     * @throws NoSuchMethodException     if required method is not found
+     */
     @Override
     public String getVersionNumber(String figureDslCode) throws InvocationTargetException, IllegalAccessException, NoSuchMethodException {
         ParseTree tree = analyzeAndGetTree(figureDslCode);
@@ -47,7 +94,13 @@ public class DynamicFigureDSLPlugin extends BaseAntlrPlugin implements FigureDSL
     }
 
     /**
-     * Extracts all position declarations from the figure DSL code.
+     * Extracts all position declarations from the DSL code.
+     *
+     * @param figureDslCode the DSL code to analyze
+     * @return map of position names to their coordinate definitions
+     * @throws InvocationTargetException if reflection invocation fails
+     * @throws IllegalAccessException    if method access is denied
+     * @throws NoSuchMethodException     if required method is not found
      */
     public Map<String, String> getAllPositions(String figureDslCode) throws InvocationTargetException, IllegalAccessException, NoSuchMethodException {
         Map<String, String> positions = new HashMap<>();
@@ -59,7 +112,13 @@ public class DynamicFigureDSLPlugin extends BaseAntlrPlugin implements FigureDSL
     }
 
     /**
-     * Extracts all velocity declarations from the figure DSL code.
+     * Extracts all velocity declarations from the DSL code.
+     *
+     * @param figureDslCode the DSL code to analyze
+     * @return map of velocity names to their expression definitions
+     * @throws InvocationTargetException if reflection invocation fails
+     * @throws IllegalAccessException    if method access is denied
+     * @throws NoSuchMethodException     if required method is not found
      */
     public Map<String, String> getAllVelocities(String figureDslCode) throws InvocationTargetException, IllegalAccessException, NoSuchMethodException {
         Map<String, String> velocities = new HashMap<>();
@@ -71,7 +130,13 @@ public class DynamicFigureDSLPlugin extends BaseAntlrPlugin implements FigureDSL
     }
 
     /**
-     * Extracts all distance declarations from the figure DSL code.
+     * Extracts all distance declarations from the DSL code.
+     *
+     * @param figureDslCode the DSL code to analyze
+     * @return map of distance names to their expression definitions
+     * @throws InvocationTargetException if reflection invocation fails
+     * @throws IllegalAccessException    if method access is denied
+     * @throws NoSuchMethodException     if required method is not found
      */
     public Map<String, String> getAllDistances(String figureDslCode) throws InvocationTargetException, IllegalAccessException, NoSuchMethodException {
         Map<String, String> distances = new HashMap<>();
@@ -83,7 +148,13 @@ public class DynamicFigureDSLPlugin extends BaseAntlrPlugin implements FigureDSL
     }
 
     /**
-     * Extracts all shape declarations from the figure DSL code.
+     * Extracts all shape declarations from the DSL code.
+     *
+     * @param figureDslCode the DSL code to analyze
+     * @return list of shape declarations
+     * @throws InvocationTargetException if reflection invocation fails
+     * @throws IllegalAccessException    if method access is denied
+     * @throws NoSuchMethodException     if required method is not found
      */
     public List<String> getAllShapes(String figureDslCode) throws InvocationTargetException, IllegalAccessException, NoSuchMethodException {
         List<String> shapes = new ArrayList<>();
@@ -95,7 +166,13 @@ public class DynamicFigureDSLPlugin extends BaseAntlrPlugin implements FigureDSL
     }
 
     /**
-     * Extracts all statements (method calls, pauses, etc.) from the figure DSL code.
+     * Extracts all statements (method calls, pauses, etc.) from the DSL code.
+     *
+     * @param figureDslCode the DSL code to analyze
+     * @return list of statements found in the code
+     * @throws InvocationTargetException if reflection invocation fails
+     * @throws IllegalAccessException    if method access is denied
+     * @throws NoSuchMethodException     if required method is not found
      */
     public List<String> getAllStatements(String figureDslCode) throws InvocationTargetException, IllegalAccessException, NoSuchMethodException {
         List<String> statements = new ArrayList<>();
@@ -108,6 +185,9 @@ public class DynamicFigureDSLPlugin extends BaseAntlrPlugin implements FigureDSL
 
     /**
      * Extracts the content inside before/endbefore blocks.
+     *
+     * @param figureDslCode the DSL code to analyze
+     * @return list of statements found in the before block
      */
     public List<String> getBeforeStatements(String figureDslCode) {
         List<String> beforeStatements = new ArrayList<>();
@@ -133,6 +213,9 @@ public class DynamicFigureDSLPlugin extends BaseAntlrPlugin implements FigureDSL
 
     /**
      * Extracts the content inside after/endafter blocks.
+     *
+     * @param figureDslCode the DSL code to analyze
+     * @return list of statements found in the after block
      */
     public List<String> getAfterStatements(String figureDslCode) {
         List<String> afterStatements = new ArrayList<>();
@@ -158,6 +241,9 @@ public class DynamicFigureDSLPlugin extends BaseAntlrPlugin implements FigureDSL
 
     /**
      * Extracts the content inside group/endgroup blocks.
+     *
+     * @param figureDslCode the DSL code to analyze
+     * @return list of statements found in group blocks, including indentation
      */
     public List<String> getGroupStatements(String figureDslCode) {
         List<String> groupStatements = new ArrayList<>();
@@ -184,7 +270,10 @@ public class DynamicFigureDSLPlugin extends BaseAntlrPlugin implements FigureDSL
     }
 
     /**
-     * Gets all statements that are not inside before/after/group blocks.
+     * Extracts main statements not contained in special blocks.
+     *
+     * @param figureDslCode the DSL code to analyze
+     * @return list of main statements excluding declarations and special blocks
      */
     public List<String> getMainStatements(String figureDslCode) {
         List<String> mainStatements = new ArrayList<>();

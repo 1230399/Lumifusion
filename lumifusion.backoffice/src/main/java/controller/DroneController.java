@@ -29,7 +29,15 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
- * Controller for managing drones, drone models, types, and languages.
+ * Controller responsible for managing all drone-related operations in the system.
+ * This class handles:
+ * - Drone inventory management (adding, removing, status updates)
+ * - Drone model management
+ * - Drone type management
+ * - Drone language management and grammar loading
+ * - Maintenance operations
+ * <p>
+ * All significant operations are logged through the ActionHistoryService for audit purposes.
  */
 public class DroneController {
     private final DroneRepository droneRepository;
@@ -41,7 +49,14 @@ public class DroneController {
 
 
     /**
-     * Constructs a DroneController and initializes repositories.
+     * Initializes a new DroneController with all required repositories and services.
+     * Sets up:
+     * - DroneRepository for drone entity management
+     * - DroneModelRepository for drone model management
+     * - DroneTypeRepository for drone type definitions
+     * - DroneLanguageRepository for supported programming languages
+     * - ActionHistoryService for operation logging
+     * - MaintenanceRepository for maintenance operations
      */
     public DroneController() {
         this.droneRepository = new DroneRepository();
@@ -53,11 +68,13 @@ public class DroneController {
     }
 
     /**
-     * Creates a new drone type and saves it to the repository.
+     * Creates and registers a new drone type in the system.
+     * Each drone type represents a distinct category of drones with specific characteristics.
      *
-     * @param name        the name of the drone type
-     * @param description the description of the drone type
-     * @return true if created successfully, false otherwise
+     * @param name        The unique name identifier for the drone type
+     * @param description A detailed description of the drone type's characteristics
+     * @return true if the drone type was successfully created and saved, false if there was an error
+     * or if the type already exists
      */
     public boolean createDroneType(String name, String description) {
         try {
@@ -75,14 +92,18 @@ public class DroneController {
     }
 
     /**
-     * Creates a new drone model and saves it to the repository.
+     * Creates and registers a new drone model in the system.
+     * A drone model represents a specific make and model with defined characteristics
+     * including wind tolerance specifications and programming language support.
      *
-     * @param modelName      the model name
-     * @param windTolerances map of wind speed to max altitude
-     * @param description    the model description
-     * @param droneTypeName  the drone type name
-     * @param languageCode   the language code
-     * @return true if created successfully, false otherwise
+     * @param modelName      The unique name for the drone model
+     * @param windTolerances A map of wind speeds (in m/s) to maximum altitudes (in meters)
+     * @param description    A detailed description of the drone model
+     * @param droneTypeName  The name of the existing drone type this model belongs to
+     * @param languageCode   The programming language code supported by this model
+     * @return true if the model was successfully created and saved, false if there was an error
+     * or if the model name already exists
+     * @throws IllegalArgumentException if the wind tolerances are invalid or required parameters are missing
      */
     public boolean createDroneModel(String modelName, Map<Double, Double> windTolerances, String description, String droneTypeName, String languageCode) {
         try {
@@ -128,11 +149,13 @@ public class DroneController {
     }
 
     /**
-     * Adds a drone to the inventory.
+     * Adds a new drone instance to the system inventory.
+     * Each drone is associated with a specific model and identified by a unique serial number.
      *
-     * @param modelId      the drone model ID
-     * @param serialNumber the drone serial number
-     * @return true if added successfully, false otherwise
+     * @param modelId      The unique identifier of the drone model
+     * @param serialNumber The unique serial number for the drone
+     * @return true if the drone was successfully added to inventory, false if there was an error
+     * or if a drone with the same serial number already exists
      */
     public boolean addDroneToInventory(Long modelId, String serialNumber) {
         try {
@@ -163,11 +186,13 @@ public class DroneController {
     }
 
     /**
-     * Removes a drone from the inventory.
+     * Removes a drone from active inventory with a specified reason.
+     * The drone is not deleted but marked as removed with the removal date and reason recorded.
      *
-     * @param serialNumber the serial number of the drone to remove
-     * @param reason       the reason for removal
-     * @return true if removed successfully, false otherwise
+     * @param serialNumber The serial number of the drone to remove
+     * @param reason       The reason for removing the drone from inventory
+     * @return true if the drone was successfully marked as removed, false if there was an error
+     * or if the drone was not found
      */
     public boolean removeDroneFromInventory(String serialNumber, String reason) {
         try {
@@ -196,10 +221,12 @@ public class DroneController {
     }
 
     /**
-     * Lists active drones of a given model in the inventory.
+     * Retrieves a list of all active drones of a specific model.
+     * Active drones are those that are not removed, broken, or in maintenance.
      *
-     * @param modelId the ID of the drone model
-     * @return list of active drones for the given model
+     * @param modelId The unique identifier of the drone model to filter by
+     * @return A list of DroneDTO objects representing active drones of the specified model.
+     * Returns an empty list if no drones are found or if the model doesn't exist.
      */
     public List<DroneDTO> listActiveDronesByModel(Long modelId) {
         try {
@@ -219,10 +246,12 @@ public class DroneController {
     }
 
     /**
-     * Marks a drone as broken.
+     * Marks a drone as broken, changing its status and making it unavailable for operations.
+     * This status change is logged for maintenance tracking purposes.
      *
-     * @param serialNumber the serial number of the drone
-     * @return true if marked as broken successfully, false otherwise
+     * @param serialNumber The serial number of the drone to mark as broken
+     * @return true if the drone's status was successfully updated, false if there was an error
+     * or if the drone was not found
      */
     public boolean markDroneAsBroken(String serialNumber) {
         try {
@@ -244,10 +273,13 @@ public class DroneController {
     }
 
     /**
-     * Sends a drone to maintenance.
+     * Sends a drone to maintenance, updating its status and associating it with a maintenance type.
+     * The drone becomes unavailable for normal operations while in maintenance.
      *
-     * @param serialNumber the serial number of the drone
-     * @return true if sent to maintenance successfully, false otherwise
+     * @param serialNumber The serial number of the drone to send to maintenance
+     * @param mntID        The unique identifier of the maintenance type to be performed
+     * @return true if the drone was successfully marked for maintenance, false if there was an error
+     * or if the drone was not found
      */
     public boolean sendDroneToMaintenance(String serialNumber, Long mntID) {
         try {
@@ -271,10 +303,12 @@ public class DroneController {
     }
 
     /**
-     * Restores a drone from maintenance to active status.
+     * Restores a drone from maintenance status to active status.
+     * This can only be done for drones that are currently in maintenance status.
      *
-     * @param serialNumber the serial number of the drone
-     * @return true if restored successfully, false otherwise
+     * @param serialNumber The serial number of the drone to restore
+     * @return true if the drone was successfully restored to active status, false if there was an error,
+     * if the drone was not found, or if it wasn't in maintenance status
      */
     public boolean restoreDroneFromMaintenance(String serialNumber) {
         try {
@@ -301,31 +335,35 @@ public class DroneController {
     }
 
     /**
-     * Gets all drone models in the system.
+     * Retrieves all registered drone models in the system.
      *
-     * @return list of all drone models
+     * @return A list of DroneModelDTO objects representing all drone models.
+     * Returns an empty list if no models exist.
      */
     public List<DroneModelDTO> getAllDroneModels() {
         return DroneModelMapper.toDTOList(droneModelRepository.findAll());
     }
 
     /**
-     * Gets all drones in the system.
+     * Retrieves all drones in the system, regardless of their status.
      *
-     * @return list of all drones
+     * @return A list of DroneDTO objects representing all drones.
+     * Returns an empty list if no drones exist.
      */
     public List<DroneDTO> getAllDrones() {
         return DroneMapper.toDTOList(droneRepository.findAll());
     }
 
     /**
-     * Loads a drone language grammar from a .g4 file and adds it to the repository.
+     * Registers a new drone programming language in the system by loading its grammar from a file.
+     * The grammar file must be in ANTLR4 (.g4) format.
      *
-     * @param language   the name of the programming language (e.g., "Python", "Java")
-     * @param version    the version of the drone language (e.g., "1.0")
-     * @param pluginFile the file path to the ANTLR grammar (.g4 file) representing the drone language
+     * @param language   The name of the programming language (e.g., "Python", "Java")
+     * @param version    The version of the language implementation (e.g., "1.0")
+     * @param pluginFile The absolute path to the ANTLR4 grammar file
+     * @return true if the language was successfully added, false if there was an error
+     * @throws IllegalArgumentException if the plugin file is null or invalid
      */
-
     public boolean addDroneLanguage(String language, String version, String pluginFile) {
         try {
             if (pluginFile == null) {
@@ -344,18 +382,20 @@ public class DroneController {
     }
 
     /**
-     * Gets all drone languages in the system.
+     * Retrieves all registered drone programming languages.
      *
-     * @return list of all drone languages
+     * @return A list of DroneLanguageDTO objects representing all supported languages.
+     * Returns an empty list if no languages are registered.
      */
     public List<DroneLanguageDTO> getAllDroneLanguages() {
         return DroneLanguageMapper.toDTOList(droneLanguageRepository.findAll());
     }
 
     /**
-     * Gets the names of all drone languages.
+     * Gets a list of names of all registered drone programming languages.
      *
-     * @return list of drone language names
+     * @return A list of language names (strings).
+     * Returns an empty list if no languages are registered.
      */
     public List<String> getDroneLanguagesNames() {
         return droneLanguageRepository.findAll().stream()
@@ -364,18 +404,20 @@ public class DroneController {
     }
 
     /**
-     * Gets the names of all drone types.
+     * Gets a list of all registered drone type names.
      *
-     * @return list of drone types names
+     * @return A list of drone type names (strings).
+     * Returns an empty list if no types are registered.
      */
     public List<String> getAllTypes() {
         return droneTypeRepository.findAllNames();
     }
 
     /**
-     * Gets the drones in maintenance.
+     * Retrieves all drones currently in maintenance status.
      *
-     * @return list of drones
+     * @return A list of DroneDTO objects representing drones in maintenance.
+     * Returns an empty list if no drones are currently in maintenance.
      */
     public List<DroneDTO> getAllDronesInMaintenance() {
         return DroneMapper.toDTOList(droneRepository.getAllInMaintenance());

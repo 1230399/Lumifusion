@@ -7,6 +7,19 @@ import java.util.Objects;
 
 /**
  * Value object representing the reason for removing a drone from inventory.
+ * <p>
+ * This value object captures the business justification when a drone is permanently
+ * removed from the active inventory. Common reasons might include:
+ * - Irreparable damage
+ * - End of service life
+ * - Obsolescence
+ * - Lost or destroyed
+ * <p>
+ * The removal reason is required when changing a drone's status to REMOVED and
+ * is stored along with the removal date for auditing and reporting purposes.
+ *
+ * @see Drone The entity that owns this removal reason
+ * @see DroneStatus.REMOVED The status indicating a removed drone
  */
 @Embeddable
 public class RemovalReason {

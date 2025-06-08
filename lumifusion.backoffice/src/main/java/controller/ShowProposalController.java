@@ -313,6 +313,16 @@ public class ShowProposalController {
         }
     }
 
+    /**
+     * Sends a show proposal to the customer by marking it as sent and saving the updated state.
+     * Also logs the action in the action history.
+     * <p>
+     * The proposal will not be sent if it is unmodifiable or associated with an irregular customer.
+     * </p>
+     *
+     * @param pID the unique identifier of the show proposal to be sent
+     * @return {@code true} if the proposal was successfully sent; {@code false} otherwise
+     */
     public boolean sendProposal(Long pID) {
         //Francisco implementa aqui
         try {
@@ -333,6 +343,17 @@ public class ShowProposalController {
         }
     }
 
+    /**
+     * Simulates the approval of a show proposal with the given proposal ID.
+     * <p>
+     * This method attempts to retrieve the show proposal by its ID, checks if it is modifiable
+     * and if the customer is regular, simulates the approval, saves the updated proposal,
+     * and logs the action. If any exception occurs during the process, an error notification is sent.
+     * </p>
+     *
+     * @param pID the unique identifier of the show proposal to simulate approval for
+     * @return {@code true} if the simulation was successful; {@code false} otherwise
+     */
     public boolean simulateProposal(Long pID) {
         try {
             ShowProposal show = showProposalRepository.findById(pID);
@@ -461,6 +482,12 @@ public class ShowProposalController {
         }
     }
 
+    /**
+     * Retrieves a show proposal by its ID.
+     *
+     * @param proposalId the ID of the proposal to retrieve
+     * @return a {@link ShowProposalDTO} representing the proposal, or null if not found
+     */
     public ShowProposalDTO getProposalById(Long proposalId) {
         return ShowProposalMapper.toDTO(showProposalRepository.findById(proposalId));
     }

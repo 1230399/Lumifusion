@@ -18,18 +18,34 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
 
     private final EntityManager entityManager = JPAUtil.getEntityManager();
 
-
+    /**
+     * Finds a ShowProposal by its ID.
+     *
+     * @param id the ID of the ShowProposal
+     * @return the ShowProposal if found, null otherwise
+     */
     @Override
     public ShowProposal findById(Long id) {
         return entityManager.find(ShowProposal.class, id);
     }
 
+    /**
+     * Retrieves all ShowProposals from the database.
+     *
+     * @return list of all ShowProposals
+     */
     @Override
     public List<ShowProposal> findAll() {
         String jpql = "SELECT sp FROM ShowProposal sp";
         return entityManager.createQuery(jpql, ShowProposal.class).getResultList();
     }
 
+    /**
+     * Saves or updates a ShowProposal in the database.
+     *
+     * @param proposal the ShowProposal to save
+     * @throws RuntimeException if there is an error during persistence
+     */
     @Override
     public void save(ShowProposal proposal) {
         try {
@@ -42,6 +58,12 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
         }
     }
 
+    /**
+     * Finds all ShowProposals associated with a specific customer.
+     *
+     * @param customerId the ID of the customer
+     * @return list of ShowProposals for the customer
+     */
     @Override
     public List<ShowProposal> findByCustomerId(Long customerId) {
         String jpql = "SELECT sp FROM ShowProposal sp WHERE sp.showRequest.customer.id = :customerId";
@@ -50,6 +72,13 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
                 .getResultList();
     }
 
+    /**
+     * Retrieves a list of {@link ShowProposal} entities associated with a specific customer
+     * that are currently waiting for an answer (i.e., have the status {@code ProposalStatus.SENT}).
+     *
+     * @param customerId the unique identifier of the customer whose show proposals are to be retrieved
+     * @return a list of {@link ShowProposal} entities for the given customer that are waiting for an answer
+     */
     @Override
     public List<ShowProposal> findByCustomerIdAndWaitingForAnswer(Long customerId) {
         String jpql = "SELECT sp FROM ShowProposal sp " +
@@ -62,6 +91,13 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
                 .getResultList();
     }
 
+    /**
+     * Retrieves a list of {@link ShowProposal} entities that are in production (i.e., have the status {@code APPROVED})
+     * for a specific customer.
+     *
+     * @param customerId the unique identifier of the customer whose show proposals are to be retrieved
+     * @return a list of {@link ShowProposal} objects associated with the given customer and in production status
+     */
     @Override
     public List<ShowProposal> findByCustomerIdInProduction(Long customerId) {
         String jpql = "SELECT sp FROM ShowProposal sp " +
@@ -74,6 +110,17 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
                 .getResultList();
     }
 
+    /**
+     * Retrieves the next available order number for show proposals scheduled in the specified year.
+     * <p>
+     * This method counts the number of {@code ShowProposal} entities with a schedule date in the given year,
+     * and returns the next order number by incrementing the count by one.
+     * </p>
+     * If an error occurs during the query, an error notification is sent and {@code 1} is returned as a fallback.
+     *
+     * @param year the year for which to determine the next order number
+     * @return the next order number for the specified year, or {@code 1} if an error occurs
+     */
     public int getNextOrderNumberForYear(int year) {
         try {
             TypedQuery<Long> query = entityManager.createQuery(

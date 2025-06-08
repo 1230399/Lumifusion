@@ -21,7 +21,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Controller for managing customers and their representatives.
+ * Controller for managing customers and their representatives in the system.
+ * This class handles all customer-related operations including:
+ * - Creating and managing customers
+ * - Managing customer representatives
+ * - Handling customer status changes
+ * - Managing customer representative contact information
+ * <p>
+ * The controller maintains audit logs for all significant operations and
+ * coordinates with the user management system for representative accounts.
  */
 public class CustomerController {
     private final CustomerRepository customerRepository;
@@ -30,7 +38,12 @@ public class CustomerController {
     private final ActionHistoryService actionHistoryService;
 
     /**
-     * Constructs a CustomerController and initializes repositories.
+     * Constructs a new CustomerController.
+     * Initializes the required repositories and services:
+     * - CustomerRepository for customer data persistence
+     * - UserRepository for user account management
+     * - UserManagementController for user operations
+     * - ActionHistoryService for audit logging
      */
     public CustomerController() {
         customerRepository = new CustomerRepository();
@@ -40,19 +53,20 @@ public class CustomerController {
     }
 
     /**
-     * Creates a new customer and saves it to the repository.
+     * Creates a new customer in the system with the specified details.
+     * The operation is logged in the action history.
      *
-     * @param type        the customer type
-     * @param status      the customer status
-     * @param vatNumber   the VAT number
-     * @param street      the street address
-     * @param city        the city
-     * @param country     the country
-     * @param zipCode     the zip code
-     * @param phoneNumber the phone number
-     * @param fname       first name
-     * @param lname       last name
-     * @return true if created successfully, false otherwise
+     * @param type        The type of customer (e.g., INDIVIDUAL, CORPORATE)
+     * @param status      The initial status of the customer
+     * @param vatNumber   The customer's VAT identification number
+     * @param street      The street address of the customer
+     * @param city        The city where the customer is located
+     * @param country     The country where the customer is located
+     * @param zipCode     The postal/zip code of the customer's address
+     * @param phoneNumber The contact phone number for the customer
+     * @param fname       The customer's first name
+     * @param lname       The customer's last name
+     * @return true if the customer was successfully created, false if there was an error
      */
     public boolean createCostumer(TypeCostumer type, StatusCostumer status, String vatNumber, String street, String city, String country, String zipCode, String phoneNumber, String fname, String lname) {
         try {
@@ -68,16 +82,19 @@ public class CustomerController {
     }
 
     /**
-     * Adds a representative to a customer and creates a corresponding user.
+     * Adds a new representative to an existing customer and creates a corresponding user account.
+     * The representative is associated with the customer and granted customer role permissions.
+     * The operation is logged in the action history.
      *
-     * @param cID         customer ID
-     * @param firstName   representative's first name
-     * @param lastName    representative's last name
-     * @param position    representative's position
-     * @param email       representative's email
-     * @param phoneNumber representative's phone number
-     * @param password    representative's password
-     * @return true if added successfully, false otherwise
+     * @param cID         The unique identifier of the customer
+     * @param firstName   The representative's first name
+     * @param lastName    The representative's last name
+     * @param position    The representative's position in the company
+     * @param email       The representative's email address (used for authentication)
+     * @param phoneNumber The representative's contact phone number
+     * @param password    The initial password for the representative's user account
+     * @return true if the representative was successfully added, false if there was an error
+     * or if the email is already in use
      */
     public boolean addCostumerRepresentative(long cID, String firstName, String lastName, String position, String email, String phoneNumber, String password) {
         try {
@@ -132,6 +149,14 @@ public class CustomerController {
         return !(customer.getStatus() == StatusCostumer.DELETED || customer.getStatus() == StatusCostumer.INFRINGEMENT);
     }
 
+    /**
+     * Updates the status of a customer and logs the change.
+     * Supports status changes to REGULARIZED, DELETED, and INFRINGEMENT.
+     *
+     * @param cID    The unique identifier of the customer
+     * @param status The new status to set for the customer
+     * @return true if the status was successfully updated, false if there was an error
+     */
     public boolean changeStatus(Long cID, StatusCostumer status) {
         try {
             Customer customer = customerRepository.findById(cID);
@@ -155,10 +180,11 @@ public class CustomerController {
     }
 
     /**
-     * Lists all representatives for a given customer.
+     * Retrieves a list of all representatives associated with a specific customer.
+     * Converts the domain objects to DTOs for safe data transfer.
      *
-     * @param cID customer ID
-     * @return list of RepresentativeDTO, or null if customer not found
+     * @param cID The unique identifier of the customer
+     * @return A List of RepresentativeDTO objects, or null if the customer is not found
      */
     public List<RepresentativeDTO> listCustomerRepresentatives(Long cID) {
         if (customerRepository.findById(cID) == null) {
@@ -169,11 +195,12 @@ public class CustomerController {
     }
 
     /**
-     * Deactivates a representative and disables the corresponding user.
+     * Deactivates a customer representative and disables their corresponding user account.
+     * The operation is logged in the action history.
      *
-     * @param cID   customer ID
-     * @param repID representative ID
-     * @return true if deactivated, false otherwise
+     * @param cID   The unique identifier of the customer
+     * @param repID The unique identifier of the representative
+     * @return true if the representative was successfully deactivated, false if there was an error
      */
     public boolean deativateRepresentative(Long cID, Long repID) {
         Representative r = customerRepository.getRepresentativeById(cID, repID);
@@ -190,12 +217,14 @@ public class CustomerController {
     }
 
     /**
-     * Changes the phone number of a representative and updates the user.
+     * Updates the phone number for a customer representative.
+     * Updates both the representative record and the corresponding user account.
+     * The operation is logged in the action history.
      *
-     * @param cID            customer ID
-     * @param repID          representative ID
-     * @param newPhoneNumber new phone number
-     * @return true if changed, false otherwise
+     * @param cID            The unique identifier of the customer
+     * @param repID          The unique identifier of the representative
+     * @param newPhoneNumber The new phone number to set
+     * @return true if the phone number was successfully updated, false if there was an error
      */
     public boolean changePhoneNumber(Long cID, Long repID, String newPhoneNumber) {
         Representative r = customerRepository.getRepresentativeById(cID, repID);
@@ -220,12 +249,14 @@ public class CustomerController {
     }
 
     /**
-     * Changes the email of a representative and updates the user.
+     * Updates the email address for a customer representative.
+     * Updates both the representative record and the corresponding user account.
+     * The operation is logged in the action history.
      *
-     * @param cID     customer ID
-     * @param repID   representative ID
-     * @param newMail new email
-     * @return true if changed, false otherwise
+     * @param cID     The unique identifier of the customer
+     * @param repID   The unique identifier of the representative
+     * @param newMail The new email address to set
+     * @return true if the email was successfully updated, false if there was an error
      */
     public boolean changeEmail(Long cID, Long repID, String newMail) {
         Representative r = customerRepository.getRepresentativeById(cID, repID);
@@ -250,10 +281,10 @@ public class CustomerController {
     }
 
     /**
-     * Finds a customer ID by VAT number.
+     * Retrieves a customer's unique identifier using their VAT number.
      *
-     * @param vatNumber the VAT number
-     * @return the customer ID, or null if not found
+     * @param vatNumber The VAT number of the customer to find
+     * @return The customer's unique identifier, or null if no customer is found with the given VAT number
      */
     public Long findCustomerByVat(String vatNumber) {
         Customer customer = customerRepository.findByVatNumber(vatNumber);
@@ -261,25 +292,32 @@ public class CustomerController {
     }
 
     /**
-     * Finds a customer DTO by ID.
+     * Retrieves a customer's information by their unique identifier.
+     * Converts the domain object to a DTO for safe data transfer.
      *
-     * @param id the customer ID
-     * @return the CustomerDTO, or null if not found
+     * @param id The unique identifier of the customer
+     * @return A CustomerDTO object containing the customer's information, or null if not found
      */
     public CustomerDTO findCustomerByID(Long id) {
         return CustomerMapper.toDTO(customerRepository.findById(id));
     }
 
     /**
-     * Checks if an email is already used by any user.
+     * Checks if an email address is already registered in the system.
      *
-     * @param text the email to check
-     * @return true if the email exists, false otherwise
+     * @param text The email address to verify
+     * @return true if the email is already in use, false otherwise
      */
     public boolean verifyEmail(String text) {
         return userRepository.findAll().stream().anyMatch(user -> user.getEmail().getEmail().equals(text));
     }
 
+    /**
+     * Marks a customer as deleted in the system.
+     * Updates the customer's status to DELETED and logs the operation.
+     *
+     * @param internID The unique identifier of the customer to delete
+     */
     public void deleteCustomer(Long internID) {
         Customer c = customerRepository.findById(internID);
         if (c == null) {

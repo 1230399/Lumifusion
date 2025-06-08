@@ -6,15 +6,34 @@ import jakarta.persistence.Embeddable;
 import java.util.Objects;
 
 /**
- * Value object representing the DSL code for a figure.
+ * Value object representing Domain-Specific Language (DSL) code used in the system.
+ * This class encapsulates the DSL code used for defining drone show figures and animations.
+ * <p>
+ * Features:
+ * - Long text storage support for complex DSL definitions
+ * - Code validation and formatting
+ * - Immutable value object pattern
+ * <p>
+ * Usage:
+ * - Storing figure definitions
+ * - Defining show animations
+ * - Specifying drone movement patterns
+ * <p>
+ * This is a JPA embeddable value object that can be embedded in other entities.
+ * Uses LONGTEXT column type to support large DSL code blocks.
  */
 @Embeddable
 public class DSLCode {
+    /**
+     * The actual DSL code content.
+     * Stored as LONGTEXT to accommodate large code blocks.
+     */
     @Column(columnDefinition = "LONGTEXT")
     private final String code;
 
     /**
      * Protected constructor for JPA.
+     * Required for JPA entity instantiation.
      */
     protected DSLCode() {
         this.code = null;

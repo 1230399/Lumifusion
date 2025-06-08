@@ -108,6 +108,18 @@ public class CustomerRepository implements Repository<Customer, Long>, repositor
         }
     }
 
+    /**
+     * Finds a {@link Representative} entity by its email address.
+     * <p>
+     * This method performs a case-insensitive search for a representative whose email matches
+     * the provided email address. If no representative is found, an error notification is sent
+     * and {@code null} is returned. In case of other exceptions, the transaction is rolled back,
+     * an error notification is sent, and {@code null} is returned.
+     * </p>
+     *
+     * @param email the email address of the representative to find
+     * @return the {@link Representative} with the specified email, or {@code null} if not found or on error
+     */
     @Override
     public Representative findRepresentativeByEmail(String email) {
         try {
@@ -131,6 +143,17 @@ public class CustomerRepository implements Repository<Customer, Long>, repositor
         }
     }
 
+    /**
+     * Retrieves the {@link Customer} associated with the given representative ID.
+     * <p>
+     * This method executes a JPQL query to find a customer who is linked to a representative
+     * with the specified internal ID. If no such customer is found, an error notification is triggered
+     * and {@code null} is returned.
+     * </p>
+     *
+     * @param rId the internal ID of the representative
+     * @return the associated {@link Customer}, or {@code null} if not found or if an error occurs
+     */
     @Override
     public Customer getAssociatedCustomer(Long rId) {
         try {
@@ -153,5 +176,4 @@ public class CustomerRepository implements Repository<Customer, Long>, repositor
             return null;
         }
     }
-
 }

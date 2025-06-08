@@ -145,6 +145,9 @@ public class ShowProposal {
      * @throws IllegalArgumentException if the association is null
      */
     public void addDroneModel(List<DroneModelQuantity> association) {
+        if (status == ProposalStatus.SENT || status == ProposalStatus.CUSTOMER_APPROVED || status == ProposalStatus.APPROVED || status == ProposalStatus.NOT_APPROVED) {
+            throw new IllegalArgumentException("Proposal not editable.");
+        }
         if (association == null) {
             throw new IllegalArgumentException("Model cannot be null and quantity must be > 0.");
         }
@@ -156,6 +159,9 @@ public class ShowProposal {
      * Clears all drone model quantities associated with the proposal.
      */
     public void clearAllDroneModelQuantities() {
+        if (status == ProposalStatus.SENT || status == ProposalStatus.CUSTOMER_APPROVED || status == ProposalStatus.APPROVED || status == ProposalStatus.NOT_APPROVED) {
+            throw new IllegalArgumentException("Proposal not editable.");
+        }
         this.droneModelQuantities.clear();
     }
 
@@ -172,18 +178,25 @@ public class ShowProposal {
     /**
      * Adds a {@link Figure} to the list of figures.
      * <p>
-     * This method enforces two validation rules:
+     * This method enforces the following validation rules:
      * <ul>
-     *   <li>The provided figure must not be {@code null}.</li>
-     *   <li>The figure must not be equal to the last figure in the list,
-     *       preventing consecutive repetitions.</li>
+     *   <li>The proposal must be in an editable state (not SENT, CUSTOMER_APPROVED, APPROVED, or NOT_APPROVED)</li>
+     *   <li>The provided list of associations cannot be null or empty</li>
+     *   <li>The figures cannot be placed consecutively if they have the same catalog code</li>
      * </ul>
      *
-     * @param association the {@code Figure and @code DroneModel} association
-     * @throws IllegalArgumentException if the figure is {@code null} or if it is equal
-     *                                  to the last figure in the list
+     * @param association the list of {@link AssociatedFigure} objects to add
+     * @throws IllegalArgumentException if:
+     *                                  <ul>
+     *                                    <li>The proposal is in a non-editable state</li>
+     *                                    <li>The association list is null or empty</li>
+     *                                    <li>A figure would be placed consecutively to an identical figure (same catalog code)</li>
+     *                                  </ul>
      */
     public void addFigure(List<AssociatedFigure> association) {
+        if (status == ProposalStatus.SENT || status == ProposalStatus.CUSTOMER_APPROVED || status == ProposalStatus.APPROVED || status == ProposalStatus.NOT_APPROVED) {
+            throw new IllegalArgumentException("Proposal not editable.");
+        }
         if (association == null || association.isEmpty()) {
             throw new IllegalArgumentException("Association cannot be null.");
         }
@@ -194,12 +207,13 @@ public class ShowProposal {
     }
 
     /**
-     * Checks if a figure with the same catalog code exists immediately before or after a given position.
-     * Used to prevent consecutive repetition of the same figure.
+     * Checks if a figure would create consecutive repetitions at the given position.
+     * A repetition occurs when the same figure (determined by catalog code) is placed
+     * immediately before or after the specified position.
      *
-     * @param centralPosition position to check around
-     * @param centralFigure   figure to check for repetition
-     * @return {@code true} if repeated consecutively; {@code false} otherwise
+     * @param centralPosition the position to check for adjacent figures
+     * @param centralFigure   the figure to compare against adjacent positions
+     * @return true if the same figure exists in adjacent positions, false otherwise
      */
     private boolean consecutiveFiguresExist(int centralPosition, Figure centralFigure) {
         String targetCode = centralFigure.getCatalogCode().getCcode();
@@ -214,6 +228,11 @@ public class ShowProposal {
         return false;
     }
 
+    /**
+     * Returns a list of all drone models used in this proposal.
+     *
+     * @return list of {@link DroneModel} objects
+     */
     public List<DroneModel> getDroneModels() {
         List<DroneModel> list = new ArrayList<>();
         for (DroneModelQuantity entry : droneModelQuantities) {
@@ -222,53 +241,121 @@ public class ShowProposal {
         return list;
     }
 
+    /**
+     * Marks the proposal as approved by changing its status.
+     */
     public void approveProposal() {
         this.status = ProposalStatus.APPROVED;
     }
 
+    /**
+     * Marks the proposal as not approved and records the rejection reason.
+     *
+     * @param reason the reason for rejection
+     */
     public void rejectProposal(String reason) {
         this.status = ProposalStatus.NOT_APPROVED;
         this.rejectionReason = reason;
     }
 
+    /**
+     * Marks the proposal as simulation approved by changing its status.
+     */
     public void simulateProposalApproved() {
         this.status = ProposalStatus.SIMULATION_APPROVED;
     }
 
+    /**
+     * Resets the proposal to not simulated state and clears simulation report.
+     */
     public void markAsNotSimulated() {
         this.status = ProposalStatus.NOT_SIMULATED;
         this.simulationReport = null;
     }
 
+    /**
+     * Marks the proposal as sent to customer by changing its status.
+     */
     public void markAsSent() {
         this.status = ProposalStatus.SENT;
     }
 
+    /**
+     * Marks the proposal as approved by the customer.
+     */
     public void customerApproval() {
         this.status = ProposalStatus.CUSTOMER_APPROVED;
     }
 
+    /**
+     * Marks the proposal's simulation as failed by changing its status.
+     */
     public void simulateProposalRejected() {
         this.status = ProposalStatus.SIMULATION_FAILED;
     }
 
+    /**
+     * Updates the proposal's video URL if the proposal is in an editable state.
+     *
+     * @param videoUrl the URL of the video to set
+     * @throws IllegalArgumentException if the proposal is not in an editable state
+     */
     public void updateVideoUrl(String videoUrl) {
+        if (status == ProposalStatus.SENT || status == ProposalStatus.CUSTOMER_APPROVED || status == ProposalStatus.APPROVED || status == ProposalStatus.NOT_APPROVED) {
+            throw new IllegalArgumentException("Proposal not editable.");
+        }
         this.video = new Video(videoUrl);
     }
 
+    /**
+     * Assigns a video object to the proposal if it is in an editable state.
+     *
+     * @param video the {@link Video} object to assign
+     * @throws IllegalArgumentException if the proposal is not in an editable state
+     */
     public void assignVideo(Video video) {
+        if (status == ProposalStatus.SENT || status == ProposalStatus.CUSTOMER_APPROVED || status == ProposalStatus.APPROVED || status == ProposalStatus.NOT_APPROVED) {
+            throw new IllegalArgumentException("Proposal not editable.");
+        }
         this.video = video;
     }
 
+    /**
+     * Assigns a simulation report to the proposal if it is in an editable state.
+     *
+     * @param report the {@link SimulationReport} to assign
+     * @throws IllegalArgumentException if the proposal is not in an editable state
+     */
     public void assignSimulationReport(SimulationReport report) {
+        if (status == ProposalStatus.SENT || status == ProposalStatus.CUSTOMER_APPROVED || status == ProposalStatus.APPROVED || status == ProposalStatus.NOT_APPROVED) {
+            throw new IllegalArgumentException("Proposal not editable.");
+        }
         this.simulationReport = report;
     }
 
+    /**
+     * Updates the show's DSL code if the proposal is in an editable state.
+     *
+     * @param showDSL the new {@link DSLCode} to set
+     * @throws IllegalArgumentException if the proposal is not in an editable state
+     */
     public void updateShowDSL(DSLCode showDSL) {
+        if (status == ProposalStatus.SENT || status == ProposalStatus.CUSTOMER_APPROVED || status == ProposalStatus.APPROVED || status == ProposalStatus.NOT_APPROVED) {
+            throw new IllegalArgumentException("Proposal not editable.");
+        }
         this.generatedShowDSL = showDSL;
     }
 
+    /**
+     * Updates the show's DSL version if the proposal is in an editable state.
+     *
+     * @param v the new {@link DSLVersion} to set
+     * @throws IllegalArgumentException if the proposal is not in an editable state
+     */
     public void updateVersion(DSLVersion v) {
+        if (status == ProposalStatus.SENT || status == ProposalStatus.CUSTOMER_APPROVED || status == ProposalStatus.APPROVED || status == ProposalStatus.NOT_APPROVED) {
+            throw new IllegalArgumentException("Proposal not editable.");
+        }
         this.versionShow = v;
     }
 

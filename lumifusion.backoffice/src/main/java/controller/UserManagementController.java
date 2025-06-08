@@ -14,21 +14,41 @@ import utils.NotificationService;
 
 import java.util.List;
 
+/**
+ * Controller responsible for user management operations in the system.
+ * This class handles:
+ * - User creation and account management
+ * - Role-based access management
+ * - User profile updates
+ * - Account status management (enable/disable)
+ * <p>
+ * All operations are logged through the ActionHistoryService for audit purposes.
+ */
 public class UserManagementController {
     private final UserRepository userRepository;
     private final ActionHistoryService actionHistoryService;
 
-
+    /**
+     * Constructs a new UserManagementController.
+     * Initializes the user repository and action history service for logging.
+     */
     public UserManagementController() {
         this.userRepository = new UserRepository();
         this.actionHistoryService = new ActionHistoryService();
     }
 
-    public List<UserDTO> getAllUsers() {
-        return UserMapper.toDTOSet(userRepository.findAll());
-    }
-
-    public boolean createUser(String password, String email, String name, String surname, String phoneNumber, List<Role> roles) {
+    /**
+     * Creates a new user in the system.
+     *
+     * @param password  The user's password (will be hashed before storage)
+     * @param email     The user's email address (used as username)
+     * @param firstName The user's first name
+     * @param lastName  The user's last name
+     * @param phone     The user's contact phone number
+     * @param roles     List of roles to assign to the user
+     * @return true if user was successfully created, false otherwise
+     */
+    public boolean createUser(String password, String email, String firstName, String lastName, String phone, List<Role> roles) {
         try {
             // if boolean b = true, emails has to have domain
             boolean b = true;
@@ -42,7 +62,7 @@ public class UserManagementController {
             }
 
 
-            User user = DomainFactory.createUser(password, email, name, surname, phoneNumber, b);
+            User user = DomainFactory.createUser(password, email, firstName, lastName, phone, b);
             if (user != null) {
                 for (Role role : roles) {
                     user.addRole(role);
@@ -58,6 +78,15 @@ public class UserManagementController {
             return false;
         }
 
+    }
+
+    /**
+     * Retrieves all users registered in the system.
+     *
+     * @return A list of UserDTO objects representing all users
+     */
+    public List<UserDTO> getAllUsers() {
+        return UserMapper.toDTOSet(userRepository.findAll());
     }
 
     public User getUserById(Long userId) {
@@ -197,6 +226,11 @@ public class UserManagementController {
                 .filter(userDTO -> userDTO.roles.contains(selectedRole)).toList();
     }
 
+    /**
+     * Deletes a user account from the system.
+     *
+     * @param email The email address of the user to delete
+     */
     public void deleteUser(String email) {
         userRepository.findByEmail(new Email(email)).ifPresent(userRepository::delete);
     }
