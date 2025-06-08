@@ -15,7 +15,7 @@ import domainDTO.mapper.CategoryMapper;
 import repository.CustomerRepository;
 import repository.FigureCategoryRepository;
 import repository.FigureRepository;
-import services.plugins.plugin.PluginController;
+import services.plugins.figureDSLAnalyser.PluginController;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -31,7 +31,7 @@ public abstract class BootstrapData {
     private static ShowRequestController showRequestController = new ShowRequestController();
     private static FigureCatalogueController catalogueController = new FigureCatalogueController();
     private static MaintenanceController maintenanceController = new MaintenanceController();
-    private static ProposalTemplateController proposalTemplateController = new ProposalTemplateController();
+    private static ShowProposalTemplateController showProposalTemplateController = new ShowProposalTemplateController();
     private static PluginController pluginController = new PluginController();
 
     public static void initialize() {
@@ -111,9 +111,9 @@ public abstract class BootstrapData {
     }
 
     public static void addTemplates() {
-        proposalTemplateController.loadTemplatesFromFiles("lumifusion.proposal/sample_DSL_ShowProposal1.txt", "Proposal 1", "First Sample recived from the DSL", "PT", "lumifusion.proposal/ProposalLanguageS3.g4");
-        proposalTemplateController.loadTemplatesFromFiles("lumifusion.proposal/sample_DSL_ShowProposal2.txt", "Proposal 2", "Second Sample recived from the DSL", "ENG", "lumifusion.proposal/ProposalLanguageS3.g4");
-        proposalTemplateController.loadTemplatesFromFiles("lumifusion.proposal/sample_DSL_ShowProposal3.txt", "Proposal 3", "Third Sample recived from the DSL", "ENG", "lumifusion.proposal/ProposalLanguageS4.g4");
+        showProposalTemplateController.loadTemplatesFromFiles("lumifusion.proposal/sample_DSL_ShowProposal1.txt", "Proposal 1", "First Sample recived from the DSL", "PT", "lumifusion.proposal/ProposalLanguageS3.g4");
+        showProposalTemplateController.loadTemplatesFromFiles("lumifusion.proposal/sample_DSL_ShowProposal2.txt", "Proposal 2", "Second Sample recived from the DSL", "ENG", "lumifusion.proposal/ProposalLanguageS3.g4");
+        showProposalTemplateController.loadTemplatesFromFiles("lumifusion.proposal/sample_DSL_ShowProposal3.txt", "Proposal 3", "Third Sample recived from the DSL", "ENG", "lumifusion.proposal/ProposalLanguageS3.g4");
     }
 
     protected static void addDroneTypes() {
@@ -718,6 +718,6 @@ public abstract class BootstrapData {
                         
                         
                         """);
-        pluginController.createPlugin(new DSLVersion("1.1.23"), g4);
+        pluginController.createFigurePlugin(new DSLVersion("1.1.23"), g4);
     }
 }

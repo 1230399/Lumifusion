@@ -8,7 +8,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Tooltip;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-import services.plugins.plugin.PluginController;
+import services.plugins.figureDSLAnalyser.PluginController;
 import utils.FileReader;
 import utils.NotificationService;
 
@@ -74,7 +74,7 @@ public class AddFigurePluginGUI {
             G4File g4File = new G4File(grammarName, grammarContent);
 
             // Create and save the plugin
-            pluginController.createPlugin(dslVersion, g4File);
+            pluginController.createFigurePlugin(dslVersion, g4File);
 
             NotificationService.info("Plugin created successfully!");
             closeWindow();

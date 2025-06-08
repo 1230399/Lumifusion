@@ -1,4 +1,4 @@
-package services.plugins.plugin;
+package services.plugins.figureDSLAnalyser;
 
 import domain.valueObjects.DSLVersion;
 import domain.valueObjects.G4File;
@@ -28,23 +28,13 @@ public class Plugin {
     }
 
     public Plugin(DSLVersion dslVersion, String name, G4File grammar) {
-        validateInputs(dslVersion, name, grammar);
+        if (dslVersion == null || grammar == null || name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Plugin fields cannot be null or empty.");
+        }
 
         this.dslVersion = dslVersion;
         this.name = name;
         this.grammar = grammar;
-    }
-
-    private void validateInputs(DSLVersion dslVersion, String name, G4File grammar) {
-        if (dslVersion == null) {
-            throw new IllegalArgumentException("DSL version cannot be null");
-        }
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Plugin name cannot be null or empty");
-        }
-        if (grammar == null) {
-            throw new IllegalArgumentException("Grammar file cannot be null");
-        }
     }
 
     public DSLVersion dslVersion() {

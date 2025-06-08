@@ -5,7 +5,7 @@ import domain.showProposal.ShowProposal;
 import domain.valueObjects.DSLCode;
 import repository.ShowProposalRepository;
 import services.ShowGenerationService;
-import services.plugins.plugin.PluginController;
+import services.plugins.figureDSLAnalyser.PluginController;
 
 /**
  * Controller responsible for generating drone shows based on proposals.

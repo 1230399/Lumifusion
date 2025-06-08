@@ -20,8 +20,8 @@ import java.util.Optional;
  * <p>
  * All operations include proper transaction management and error handling.
  */
+public class ShowProposalTemplateRepository implements Repository<Document, Long>, repository.interfaces.ShowProposalTemplateRepository {
 
-public class ProposalTemplateRepository implements Repository<Document, Long>, repository.interfaces.ShowProposalTemplateRepository {
     private final EntityManager entityManager = JPAUtil.getEntityManager();
 
     /**
@@ -114,4 +114,3 @@ public class ProposalTemplateRepository implements Repository<Document, Long>, r
         }
     }
 }
-

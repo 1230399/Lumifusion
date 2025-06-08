@@ -1,6 +1,6 @@
 package graphical;
 
-import controller.ProposalTemplateController;
+import controller.ShowProposalTemplateController;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
@@ -21,7 +21,7 @@ public class AddTemplateGUI {
     @FXML
     private TextField grammarPathField;
 
-    private final ProposalTemplateController controller = new ProposalTemplateController();
+    private final ShowProposalTemplateController controller = new ShowProposalTemplateController();
 
     @FXML
     private void handleCancel() {

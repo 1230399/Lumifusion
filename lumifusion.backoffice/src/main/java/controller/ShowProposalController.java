@@ -36,7 +36,7 @@ public class ShowProposalController {
     public FigureRepository figureRepository;
     public DroneModelRepository droneModelRepository;
     public DroneRepository droneRepository;
-    public ProposalTemplateController proposalTemplateController;
+    public ShowProposalTemplateController showProposalTemplateController;
     public CustomerController customerController;
     private final ActionHistoryService actionHistoryService;
 
@@ -49,7 +49,7 @@ public class ShowProposalController {
         figureRepository = new FigureRepository();
         droneModelRepository = new DroneModelRepository();
         droneRepository = new DroneRepository();
-        proposalTemplateController = new ProposalTemplateController();
+        showProposalTemplateController = new ShowProposalTemplateController();
         actionHistoryService = new ActionHistoryService();
         customerController = new CustomerController();
     }
@@ -88,7 +88,7 @@ public class ShowProposalController {
                                       double longitude, String version) {
 
         ShowRequest showRequest = showRequestRepository.findById(showRequestId);
-        Document template = proposalTemplateController.findById(templatedto.id);
+        Document template = showProposalTemplateController.findById(templatedto.id);
 
         if (showRequest == null || template == null) {
             return false;
@@ -150,7 +150,7 @@ public class ShowProposalController {
      * @return a list of {@link DocumentDTO} objects
      */
     public List<DocumentDTO> getDocumentDTOs() {
-        return ShowProposalTemplateMapper.toDTOList(proposalTemplateController.getAllTemplates());
+        return ShowProposalTemplateMapper.toDTOList(showProposalTemplateController.getAllTemplates());
     }
 
     /**

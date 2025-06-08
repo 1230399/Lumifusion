@@ -868,7 +868,7 @@ public class ShowsGUI implements Initializable {
     public TextField searchBarTemplates;
     @FXML
     public ListView<String> templateListView;
-    private static final ProposalTemplateController controller = new ProposalTemplateController();
+    private static final ShowProposalTemplateController controller = new ShowProposalTemplateController();
 
 
     public void addTemplateAction(ActionEvent actionEvent) throws IOException {

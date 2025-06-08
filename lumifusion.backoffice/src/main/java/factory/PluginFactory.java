@@ -3,11 +3,10 @@ package factory;
 import controller.FigureCatalogueController;
 import domain.droneLanguage.DroneLanguage;
 import domain.valueObjects.DSLVersion;
-import services.plugins.DSLValidatorFactory;
-import services.plugins.droneLanguageValidator.DroneLanguageAnalyzer;
-import services.plugins.droneLanguageValidator.DroneLanguageValidator;
-import services.plugins.plugin.Plugin;
-import services.plugins.plugin.PluginController;
+import services.plugins.droneLanguageValidator.DroneLanguagePlugin;
+import services.plugins.droneLanguageValidator.DroneLanguagePluginImpl;
+import services.plugins.figureDSLAnalyser.FigureDSLPlugin;
+import services.plugins.figureDSLAnalyser.PluginController;
 import utils.NotificationService;
 
 import java.io.FileWriter;
@@ -45,20 +44,23 @@ public class PluginFactory {
      *                   - Plugin initialization fails
      *                   - File system operations fail
      */
-    public static Plugin loadDroneLanguagePlugin(String fullFile, DroneLanguage language) {
-        try {
-            Plugin p = pluginController.createPlugin(new DSLVersion(language.getVersion()),language.getPluginCode());
-            DroneLanguageValidator validator = DSLValidatorFactory.createDroneLanguageValidator(language);
-
-            validator.validate(fullFile);
-
-            return p;
-        }catch (Exception e) {
-            NotificationService.error("Error loading plugin: " + e.getMessage());
-            return null;
+    public static DroneLanguagePlugin loadDroneLanguagePlugin(DroneLanguage language) throws Exception {
+        Path testDir = Paths.get("testPluginGrammarFiles");
+        if (!Files.exists(testDir)) {
+            Files.createDirectories(testDir);
         }
-    }
 
+        String grammarContent = language.getPluginCode().getCode();
+
+        String fileName = language.getPluginCode().getGrammarName() + ".g4";
+        Path g4Path = testDir.resolve(fileName);
+
+        try (FileWriter writer = new FileWriter(g4Path.toFile())) {
+            writer.write(grammarContent);
+        }
+
+        return new DroneLanguagePluginImpl(g4Path.toString());
+    }
 
     /**
      * Loads a FigureDSL plugin based on the DSL version specified in the input file.
@@ -71,10 +73,10 @@ public class PluginFactory {
      *                   - Plugin loading fails
      *                   - Invalid DSL content is provided
      */
-    public static Plugin loadFigureDSLPlugin(String fullFile) {
+    public static FigureDSLPlugin loadFigureDSLPlugin(String fullFile) throws Exception {
         try {
             String version = pluginController.extractDslVersion(fullFile);
-            Plugin plugin = pluginController.getPluginByVersion(new DSLVersion(version));
+            FigureDSLPlugin plugin = pluginController.getFigurePluginByVersion(new DSLVersion(version));
 
             if (plugin == null) {
                 NotificationService.error("No plugin found for version " + version);

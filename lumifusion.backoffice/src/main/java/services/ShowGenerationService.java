@@ -6,12 +6,12 @@ import domain.valueObjects.DSLCode;
 import domain.valueObjects.DSLVersion;
 import domain.valueObjects.Duration;
 import factory.DomainFactory;
-import services.plugins.DSLValidatorFactory;
-import services.plugins.figureDSL.FigureDSLAnalyzer;
-import services.plugins.plugin.Plugin;
-import services.plugins.plugin.PluginController;
+import services.plugins.figureDSLAnalyser.FigureDSLPlugin;
+import services.plugins.figureDSLAnalyser.PluginController;
 
-import java.util.*;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -51,7 +51,15 @@ public class ShowGenerationService {
         // Generate the show DSL code
         String showDSLCode = generateShowDSLCode(figures, showProposal.getVersionShow());
 
-        return DomainFactory.createShowDSL(new DSLCode(showDSLCode));
+        // Calculate total duration
+        Duration totalDuration = calculateTotalDuration(figures);
+
+        // Get DSL version from show proposal
+        domain.valueObjects.DSLVersion dslVersion = new domain.valueObjects.DSLVersion(showProposal.getVersionShow().getVersion());
+
+        return DomainFactory.createShowDSL(
+                new DSLCode(showDSLCode)
+        );
     }
 
     /**
@@ -100,10 +108,17 @@ public class ShowGenerationService {
             timeline.append("    execute ").append(figureName).append(";\n");
 
             // Extract pause from figure if exists
-            List<String> pauses = extractPausesFromFigure(figure);
-            if (!pauses.isEmpty()) {
-                // Add the first pause found
-                timeline.append("    pause(").append(pauses.get(0)).append(");\n");
+            FigureDSLPlugin plugin = pluginController.getFigurePluginByVersion(figure.getDslVersion());
+            if (plugin == null) {
+                throw new IllegalStateException("Plugin not found for version: " + figure.getDslVersion().getVersion());
+            }
+
+            List<String> mainStatements = plugin.getMainStatements(figure.getDslCode().getCode());
+            for (String statement : mainStatements) {
+                if (statement.trim().startsWith("pause(")) {
+                    timeline.append("    ").append(statement.trim()).append("\n");
+                    break; // Only add first pause found
+                }
             }
         }
 
@@ -118,13 +133,12 @@ public class ShowGenerationService {
         Set<String> allDroneTypes = new LinkedHashSet<>();
 
         for (Figure figure : figures) {
-            Plugin plugin = pluginController.getPluginByVersion(figure.getDslVersion());
+            FigureDSLPlugin plugin = pluginController.getFigurePluginByVersion(figure.getDslVersion());
             if (plugin == null) {
-                throw new IllegalStateException("Plugin not found for version: " + figure.getDslVersion().getVersion());
+                throw new IllegalStateException("Plugin not found for version  " + figure.getDslVersion().getVersion());
             }
 
-            FigureDSLAnalyzer analyzer = DSLValidatorFactory.createFigureDSLAnalyzer(plugin);
-            List<String> figureDroneTypes = analyzer.extractElements(figure.getDslCode().getCode(), "drones");
+            List<String> figureDroneTypes = plugin.getAllDrones(figure.getDslCode().getCode());
             allDroneTypes.addAll(figureDroneTypes);
         }
 
@@ -173,10 +187,10 @@ public class ShowGenerationService {
     /**
      * Adds all declarations (positions, velocities, distances, shapes) to the figure block.
      */
-    private void addDeclarations(StringBuilder figureContent, Figure figure) {
+    private void addDeclarations(StringBuilder figureContent, Figure figure) throws Exception {
         String figureDslCode = figure.getDslCode().getCode();
 
-        // Parse declarations directly from DSL code
+        // Parse declarations directly from DSL code instead of using plugin methods
         addPositionDeclarations(figureContent, figureDslCode);
         addVelocityDeclarations(figureContent, figureDslCode);
         addDistanceDeclarations(figureContent, figureDslCode);
@@ -246,127 +260,49 @@ public class ShowGenerationService {
     private void addStatements(StringBuilder figureContent, Figure figure) throws Exception {
         String figureDslCode = figure.getDslCode().getCode();
 
-        Plugin plugin = pluginController.getPluginByVersion(figure.getDslVersion());
+        FigureDSLPlugin plugin = pluginController.getFigurePluginByVersion(figure.getDslVersion());
         if (plugin == null) {
             throw new IllegalStateException("Plugin not found for version: " + figure.getDslVersion().getVersion());
         }
 
-        FigureDSLAnalyzer analyzer = DSLValidatorFactory.createFigureDSLAnalyzer(plugin);
-
-        // Extract blocks using the analyzer
-        Map<String, String> blocks = analyzer.extractKeyValueElements(figureDslCode, "blocks");
-
         // Add before statements first
-        addBlockStatements(figureContent, blocks, "before");
+        List<String> beforeStatements = plugin.getBeforeStatements(figureDslCode);
+        if (!beforeStatements.isEmpty()) {
+            for (String statement : beforeStatements) {
+                figureContent.append("    ").append(statement).append("\n");
+            }
+            figureContent.append("\n");
+        }
 
         // Add group statements
-        addGroupStatements(figureContent, blocks);
+        List<String> groupStatements = plugin.getGroupStatements(figureDslCode);
+        if (!groupStatements.isEmpty()) {
+            for (String statement : groupStatements) {
+                if (statement.trim().equals("group") || statement.trim().equals("endgroup")) {
+                    figureContent.append("    ").append(statement.trim()).append("\n");
+                } else {
+                    figureContent.append("    ").append(statement).append("\n");
+                }
+            }
+            figureContent.append("\n");
+        }
 
         // Add main statements (those not in before/after/group blocks)
-        addMainStatements(figureContent, figureDslCode, blocks);
+        List<String> mainStatements = plugin.getMainStatements(figureDslCode);
+        for (String statement : mainStatements) {
+            if (!statement.trim().equals("group") && !statement.trim().equals("endgroup")) {
+                figureContent.append("    ").append(statement.trim()).append("\n");
+            }
+        }
 
         // Add after statements last
-        addBlockStatements(figureContent, blocks, "after");
-    }
-
-    /**
-     * Adds statements from a specific block type (before/after).
-     */
-    private void addBlockStatements(StringBuilder figureContent, Map<String, String> blocks, String blockType) {
-        blocks.entrySet().stream()
-                .filter(entry -> entry.getKey().startsWith(blockType + "_"))
-                .forEach(entry -> {
-                    String[] statements = entry.getValue().split(";");
-                    for (String statement : statements) {
-                        String trimmed = statement.trim();
-                        if (!trimmed.isEmpty()) {
-                            figureContent.append("    ").append(trimmed).append(";\n");
-                        }
-                    }
-                    figureContent.append("\n");
-                });
-    }
-
-    /**
-     * Adds group statements with proper formatting.
-     */
-    private void addGroupStatements(StringBuilder figureContent, Map<String, String> blocks) {
-        blocks.entrySet().stream()
-                .filter(entry -> entry.getKey().startsWith("group_"))
-                .forEach(entry -> {
-                    figureContent.append("    group\n");
-                    String[] statements = entry.getValue().split(";");
-                    for (String statement : statements) {
-                        String trimmed = statement.trim();
-                        if (!trimmed.isEmpty()) {
-                            figureContent.append("    ").append(trimmed).append(";\n");
-                        }
-                    }
-                    figureContent.append("    endgroup\n\n");
-                });
-    }
-
-    /**
-     * Adds main statements that are not part of any block.
-     */
-    private void addMainStatements(StringBuilder figureContent, String figureDslCode, Map<String, String> blocks) {
-        // Get all statements that are not part of blocks
-        String[] lines = figureDslCode.split("\n");
-        boolean inBlock = false;
-
-        for (String line : lines) {
-            String trimmed = line.trim();
-
-            // Skip empty lines and declarations
-            if (trimmed.isEmpty() || isDeclaration(trimmed)) {
-                continue;
-            }
-
-            // Check if entering or exiting a block
-            if (trimmed.equals("before") || trimmed.equals("after") || trimmed.equals("group")) {
-                inBlock = true;
-                continue;
-            }
-            if (trimmed.equals("endbefore") || trimmed.equals("endafter") || trimmed.equals("endgroup")) {
-                inBlock = false;
-                continue;
-            }
-
-            // Add statement if not in a block
-            if (!inBlock && isStatement(trimmed)) {
-                figureContent.append("    ").append(trimmed).append("\n");
+        List<String> afterStatements = plugin.getAfterStatements(figureDslCode);
+        if (!afterStatements.isEmpty()) {
+            figureContent.append("\n");
+            for (String statement : afterStatements) {
+                figureContent.append("    ").append(statement).append("\n");
             }
         }
-    }
-
-    /**
-     * Checks if a line is a declaration.
-     */
-    private boolean isDeclaration(String line) {
-        return line.startsWith("Position ") || line.startsWith("Velocity ") ||
-               line.startsWith("Distance ") || line.startsWith("Line ") ||
-               line.startsWith("Rectangle ") || line.startsWith("Circle ") ||
-               line.startsWith("Circumference ");
-    }
-
-    /**
-     * Checks if a line is a statement (method call or pause).
-     */
-    private boolean isStatement(String line) {
-        return line.contains(".") || line.startsWith("pause(");
-    }
-
-    /**
-     * Extracts pauses from a figure using the analyzer.
-     */
-    private List<String> extractPausesFromFigure(Figure figure) throws Exception {
-        Plugin plugin = pluginController.getPluginByVersion(figure.getDslVersion());
-        if (plugin == null) {
-            return new ArrayList<>();
-        }
-
-        FigureDSLAnalyzer analyzer = DSLValidatorFactory.createFigureDSLAnalyzer(plugin);
-        return analyzer.extractElements(figure.getDslCode().getCode(), "pauses");
     }
 
     /**
@@ -381,5 +317,16 @@ public class ShowGenerationService {
             // Fallback to Figure + index
             return "Figure" + (index + 1);
         }
+    }
+
+    /**
+     * Calculates the total duration of the show by summing all figure durations.
+     */
+    private Duration calculateTotalDuration(List<Figure> figures) {
+        int totalSeconds = figures.stream()
+                .mapToInt(figure -> figure.getDuration().getSeconds())
+                .sum();
+
+        return new Duration(totalSeconds);
     }
 }

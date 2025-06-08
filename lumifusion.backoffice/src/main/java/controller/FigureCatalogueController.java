@@ -16,11 +16,8 @@ import factory.PluginFactory;
 import repository.FigureCategoryRepository;
 import repository.FigureRepository;
 import services.auditLog.ActionHistoryService;
-import services.plugins.DSLValidatorFactory;
-import services.plugins.figureDSL.FigureDSLAnalyzer;
-import services.plugins.figureDSL.FigureDSLValidator;
-import services.plugins.plugin.Plugin;
-import services.plugins.plugin.PluginController;
+import services.plugins.figureDSLAnalyser.FigureDSLPlugin;
+import services.plugins.figureDSLAnalyser.PluginController;
 import utils.FileReader;
 import utils.MecanograficCodeGenerator;
 import utils.NotificationService;
@@ -69,26 +66,19 @@ public class FigureCatalogueController {
             String strCatalogCode = MecanograficCodeGenerator.generateUpcomingMecanograficCode(figureCount, "FG");
             //String strCatalogCode = String.format("FG-%08d", figureCount + 1);
             String fullFile = FileReader.readCompleteFile(strDslCode);
-            Plugin plugin = PluginFactory.loadFigureDSLPlugin(fullFile);
+            FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin(fullFile);
             if (plugin == null) {
                 NotificationService.error("Error loading DSL plugin.");
                 return false;
             }
 
-            String versionDSL = plugin.dslVersion().getVersion();
+            String versionDSL = plugin.getVersionNumber(fullFile);
 
-            if (validateFigure(plugin, fullFile)) {
-                System.out.println("Invalid DSL code.");
-                throw new Exception("Invalid DSL code.");
-
-            }
             Figure figure = DomainFactory.createFigure(strCatalogCode, strVersion, figureType, strDescription, IntDuration, fullFile, versionDSL, listCategory1);
             if (figure == null) return false;
             figureRepository.save(figure);
             actionHistoryService.logAction("CREATE", "FIGURE", "Figure " + figure.getCatalogCode() + " created.");
             return true;
-
-
         } catch (Exception e) {
             NotificationService.error(e.getMessage());
             return false;
@@ -234,15 +224,14 @@ public class FigureCatalogueController {
                 DSLVersion dslVersion = new DSLVersion(strDslVersion);
 
                 // Tenta obter o plugin da base de dados
-                Plugin plugin = pluginController.getPluginByVersion(dslVersion);
+                FigureDSLPlugin plugin = pluginController.getFigurePluginByVersion(dslVersion);
                 if (plugin == null) {
                     NotificationService.error("Plugin for version  " + strDslVersion + " not registered.");
                     return false;
                 }
 
-
                 // Valida o DSL antes de guardar
-                if (validateFigure(plugin, dsl)) {
+                if (!plugin.analyze(dsl)) {
                     NotificationService.error("DSLCode has errors.");
                     return false;
                 }
@@ -250,6 +239,10 @@ public class FigureCatalogueController {
                 // Atualiza os campos
                 existingFigure.changeDSLCode(new DSLCode(dsl));
                 existingFigure.changeDSLVersion(dslVersion);
+                if (plugin == null) {
+                    NotificationService.error("Failed to load DSL plugin.");
+                    return false;
+                }
             }
 
             // Update the fields of the existing figure
@@ -284,7 +277,22 @@ public class FigureCatalogueController {
         Category a = figureCategoryRepository.findById(id);
         return FigureMapper.toDTOList(figureRepository.getFiguresByCategory(a));
     }
-    
+
+    public boolean analyzeFigureDescription(String figureCode) {
+        try {
+            boolean flag;
+            FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin(figureCode);
+            if (plugin == null) {
+                NotificationService.error("Failed to load DSL plugin.");
+                return false;
+            }
+            flag = (plugin.analyze(figureCode));
+            return flag;
+        } catch (Exception e) {
+            NotificationService.error("Error processing DSL: " + e.getMessage());
+            return false;
+        }
+    }
 
     /**
      * Finds all types of drones of a given figure.
@@ -294,30 +302,15 @@ public class FigureCatalogueController {
     public List<String> getAllFigureDroneTypes(Long fID) {
         try {
             String dslCode = figureRepository.findById(fID).getDslCode().getCode();
-            Plugin plugin = PluginFactory.loadFigureDSLPlugin(dslCode);
+            FigureDSLPlugin plugin = PluginFactory.loadFigureDSLPlugin(dslCode);
             if (plugin == null) {
                 NotificationService.error("Failed to load DSL plugin.");
                 return null;
             }
-
-            FigureDSLAnalyzer analyzer = DSLValidatorFactory.createFigureDSLAnalyzer(plugin);
-
-
-            return analyzer.extractElements(dslCode, "drones");
+            return plugin.getAllDrones(figureRepository.findById(fID).getDslCode().getCode());
         } catch (Exception e) {
             NotificationService.error("Error processing DSL: " + e.getMessage());
             return null;
-        }
-    }
-
-    public boolean validateFigure(Plugin plugin, String figureCode) {
-        try {
-            FigureDSLValidator validator = DSLValidatorFactory.createFigureDSLValidator(plugin);
-            return !validator.validate(figureCode);
-
-        } catch (Exception e) {
-            NotificationService.error("Error validating template: " + e.getMessage());
-            return true;
         }
     }
 }

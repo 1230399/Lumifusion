@@ -15,9 +15,9 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import services.plugins.plugin.PluginController;
-import services.plugins.plugin.PluginDTO;
-import services.plugins.plugin.PluginMapper;
+import services.plugins.figureDSLAnalyser.PluginController;
+import services.plugins.figureDSLAnalyser.PluginDTO;
+import services.plugins.figureDSLAnalyser.PluginMapper;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 

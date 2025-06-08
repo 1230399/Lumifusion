@@ -1,7 +1,7 @@
 package repository.interfaces;
 
 import domain.valueObjects.DSLVersion;
-import services.plugins.plugin.Plugin;
+import services.plugins.figureDSLAnalyser.Plugin;
 
 /**
  * Repository interface for managing DSL plugins.
