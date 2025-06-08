@@ -232,6 +232,14 @@ public class ShowProposalController {
         return FigureMapper.toDTOList(showProposalRepository.findById(showProposalId).getFigures());
     }
 
+    /**
+     * Configures the drone models and their quantities for a given show proposal.
+     *
+     * @param proposalId    the ID of the proposal to update
+     * @param droneModelIds a list of drone model IDs to associate with the proposal
+     * @param quantities    a list of quantities corresponding to each drone model
+     * @return {@code true} if the configuration was successful; {@code false} otherwise
+     */
     public boolean configureDroneModels(Long proposalId, List<Long> droneModelIds, List<Integer> quantities) {
         ShowProposal proposal = showProposalRepository.findById(proposalId);
         if (proposal == null) {
@@ -345,6 +353,13 @@ public class ShowProposalController {
         }
     }
 
+    /**
+     * Checks whether a show proposal is unmodifiable due to its status
+     * or if its customer is invalid or irregular.
+     *
+     * @param id the ID of the show proposal
+     * @return {@code true} if the show proposal cannot be modified or the customer is invalid; {@code false} otherwise
+     */
     public boolean isShowUnmodifiableOrIrregularCustomer(Long id) {
         try {
             ShowProposal proposal = showProposalRepository.findById(id);
@@ -361,6 +376,12 @@ public class ShowProposalController {
         }
     }
 
+    /**
+     * Approves a proposal based on customer's approval.
+     *
+     * @param proposalId the ID of the proposal to approve
+     * @return {@code true} if the proposal was approved successfully; {@code false} otherwise
+     */
     public boolean approveProposalByCustomer(Long proposalId) {
         ShowProposal proposal = showProposalRepository.findById(proposalId);
         if (proposal == null) {
@@ -380,6 +401,13 @@ public class ShowProposalController {
         }
     }
 
+    /**
+     * Rejects a proposal based on customer's rejection with a reason.
+     *
+     * @param proposalId the ID of the proposal to reject
+     * @param reason     the reason for rejection provided by the customer
+     * @return {@code true} if the proposal was rejected successfully; {@code false} otherwise
+     */
     public boolean rejectProposalByCustomer(Long proposalId, String reason) {
         ShowProposal proposal = showProposalRepository.findById(proposalId);
         if (proposal == null) {
@@ -400,6 +428,12 @@ public class ShowProposalController {
         }
     }
 
+    /**
+     * Approves a proposal internally after customer approval.
+     *
+     * @param proposalId the ID of the proposal to approve
+     * @return {@code true} if the proposal was approved successfully; {@code false} otherwise
+     */
     public boolean approveProposal(Long proposalId) {
         ShowProposal proposal = showProposalRepository.findById(proposalId);
         if (proposal == null) {

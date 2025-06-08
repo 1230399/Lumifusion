@@ -20,6 +20,13 @@ public class DroneModelQuantity {
     public DroneModelQuantity() {
     }
 
+    /**
+     * Constructs a new DroneModelQuantity with the specified drone model and quantity.
+     *
+     * @param droneModel the drone model (cannot be null)
+     * @param quantity   the quantity of drones (must be > 0)
+     * @throws IllegalArgumentException if droneModel is null or quantity is not positive
+     */
     public DroneModelQuantity(DroneModel droneModel, int quantity) {
         if (droneModel == null || quantity <= 0) {
             throw new IllegalArgumentException("Invalid drone model, quantity or proposal");

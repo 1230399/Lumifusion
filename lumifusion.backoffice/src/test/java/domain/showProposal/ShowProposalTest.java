@@ -9,6 +9,7 @@ import domain.droneLanguage.DroneLanguage;
 import domain.droneModel.*;
 import domain.figureCategory.Category;
 import domain.proposalTemplate.Document;
+import domain.representative.Representative;
 import domain.showRequest.*;
 import domain.valueObjects.*;
 import org.junit.jupiter.api.BeforeEach;
@@ -20,7 +21,9 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -49,7 +52,7 @@ class ShowProposalTest {
         PhoneNumber customerPhone = new PhoneNumber("123456789");
         VatNumber vat = new VatNumber("PT123456789");
         Address address = new Address(new Street("Rua das Flores 123"), new City("Lisboa"), new Country("Portugal"), new ZipCode("1200-450"));
-        List<domain.representative.Representative> reps = new java.util.ArrayList<>();
+        List<Representative> reps = new ArrayList<>();
         ShowRequestIdentifier id = new ShowRequestIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(1, LocalDate.now().getYear(), "SR"));
         customer = new Customer(TypeCostumer.REGULAR, StatusCostumer.CREATED, vat, address, customerPhone, customerName, reps);
 
@@ -176,8 +179,8 @@ class ShowProposalTest {
         Description desc = new Description("Basic circle formation");
         Duration dur = new Duration(10);
         DSLCode dslCode = new DSLCode("code");
-        domain.valueObjects.DSLVersion dslVersion = new domain.valueObjects.DSLVersion("1.0");
-        List<Category> categories = java.util.Collections.emptyList();
+        DSLVersion dslVersion = new DSLVersion("1.0");
+        List<Category> categories = Collections.emptyList();
         Figure figure = new Figure(catalogCode, version, type, desc, dur, dslCode, dslVersion, categories);
 
         // Create DroneTypeModel list
@@ -244,8 +247,8 @@ class ShowProposalTest {
         Description desc = new Description("Basic circle formation");
         Duration dur = new Duration(10);
         DSLCode dslCode = new DSLCode("code");
-        domain.valueObjects.DSLVersion dslVersion = new domain.valueObjects.DSLVersion("1.0");
-        List<Category> categories = java.util.Collections.emptyList();
+        DSLVersion dslVersion = new DSLVersion("1.0");
+        List<Category> categories = Collections.emptyList();
         Figure figure = new Figure(catalogCode, version, type, desc, dur, dslCode, dslVersion, categories);
 
         // Create DroneTypeModel list
@@ -277,8 +280,8 @@ class ShowProposalTest {
                 new Description("Basic circle formation"),
                 new Duration(10),
                 new DSLCode("code"),
-                new domain.valueObjects.DSLVersion("1.0"),
-                java.util.Collections.emptyList()
+                new DSLVersion("1.0"),
+                Collections.emptyList()
         );
         Figure figure2 = new Figure(
                 new CatalogCode("FG-00000002"),
@@ -287,8 +290,8 @@ class ShowProposalTest {
                 new Description("Basic square formation"),
                 new Duration(10),
                 new DSLCode("code"),
-                new domain.valueObjects.DSLVersion("1.0"),
-                java.util.Collections.emptyList()
+                new DSLVersion("1.0"),
+                Collections.emptyList()
         );
 
         // Create DroneTypeModel lists
@@ -321,8 +324,8 @@ class ShowProposalTest {
                 new Description("Basic circle formation"),
                 new Duration(10),
                 new DSLCode("code"),
-                new domain.valueObjects.DSLVersion("1.0"),
-                java.util.Collections.emptyList()
+                new DSLVersion("1.0"),
+                Collections.emptyList()
         );
         Figure figure2 = new Figure(
                 new CatalogCode("FG-00000002"),
@@ -331,8 +334,8 @@ class ShowProposalTest {
                 new Description("Basic square formation"),
                 new Duration(10),
                 new DSLCode("code"),
-                new domain.valueObjects.DSLVersion("1.0"),
-                java.util.Collections.emptyList()
+                new DSLVersion("1.0"),
+                Collections.emptyList()
         );
 
         // Create DroneTypeModel lists
@@ -485,8 +488,8 @@ class ShowProposalTest {
                 new Description("Basic circle formation"),
                 new Duration(10),
                 new DSLCode("code"),
-                new domain.valueObjects.DSLVersion("1.0"),
-                java.util.Collections.emptyList()
+                new DSLVersion("1.0"),
+                Collections.emptyList()
         );
 
         List<AssociatedFigure> associatedFigures = new ArrayList<>();
@@ -506,8 +509,8 @@ class ShowProposalTest {
                         new Description("Basic square formation"),
                         new Duration(10),
                         new DSLCode("code"),
-                        new domain.valueObjects.DSLVersion("1.0"),
-                        java.util.Collections.emptyList()
+                        new DSLVersion("1.0"),
+                        Collections.emptyList()
                 )
         ));
         assertThrows(UnsupportedOperationException.class, () -> figures.remove(0));
@@ -596,7 +599,7 @@ class ShowProposalTest {
         ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, new DSLVersion("1.1.1"));
 
         CatalogCode code = new CatalogCode("FG-34598762");
-        Figure figure = new Figure(code, new Version("1.0"), FigureType.PUBLIC, new Description("Duplicate"), new Duration(10), new DSLCode("code"), new domain.valueObjects.DSLVersion("1.0"), List.of());
+        Figure figure = new Figure(code, new Version("1.0"), FigureType.PUBLIC, new Description("Duplicate"), new Duration(10), new DSLCode("code"), new DSLVersion("1.0"), List.of());
 
         // Add first figure at position 0
         List<AssociatedFigure> first = List.of(new AssociatedFigure(droneModel, "LED", figure, 0));
@@ -619,9 +622,9 @@ class ShowProposalTest {
         ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, new DSLVersion("1.1.1"));
 
         CatalogCode code = new CatalogCode("FG-11111111");
-        Figure figure = new Figure(code, new Version("1.0"), FigureType.PUBLIC, new Description("Reused later"), new Duration(10), new DSLCode("code"), new domain.valueObjects.DSLVersion("1.0"), List.of());
+        Figure figure = new Figure(code, new Version("1.0"), FigureType.PUBLIC, new Description("Reused later"), new Duration(10), new DSLCode("code"), new DSLVersion("1.0"), List.of());
 
-        Figure otherFigure = new Figure(new CatalogCode("FG-78098847"), new Version("1.0"), FigureType.PUBLIC, new Description("Other"), new Duration(10), new DSLCode("code"), new domain.valueObjects.DSLVersion("1.0"), List.of());
+        Figure otherFigure = new Figure(new CatalogCode("FG-78098847"), new Version("1.0"), FigureType.PUBLIC, new Description("Other"), new Duration(10), new DSLCode("code"), new DSLVersion("1.0"), List.of());
 
         proposal.addFigure(List.of(new AssociatedFigure(droneModel, "LED", figure, 0)));
         proposal.addFigure(List.of(new AssociatedFigure(droneModel, "LED", otherFigure, 1)));
@@ -635,8 +638,8 @@ class ShowProposalTest {
         // Arrange
         ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, new DSLVersion("1.1.1"));
 
-        Figure figure1 = new Figure(new CatalogCode("FG-34299992"), new Version("1.0"), FigureType.PUBLIC, new Description("Figure A"), new Duration(10), new DSLCode("code"), new domain.valueObjects.DSLVersion("1.0"), List.of());
-        Figure figure2 = new Figure(new CatalogCode("FG-43000032"), new Version("1.0"), FigureType.PUBLIC, new Description("Figure B"), new Duration(10), new DSLCode("code"), new domain.valueObjects.DSLVersion("1.0"), List.of());
+        Figure figure1 = new Figure(new CatalogCode("FG-34299992"), new Version("1.0"), FigureType.PUBLIC, new Description("Figure A"), new Duration(10), new DSLCode("code"), new DSLVersion("1.0"), List.of());
+        Figure figure2 = new Figure(new CatalogCode("FG-43000032"), new Version("1.0"), FigureType.PUBLIC, new Description("Figure B"), new Duration(10), new DSLCode("code"), new DSLVersion("1.0"), List.of());
 
         // Add figure at position 0
         proposal.addFigure(List.of(new AssociatedFigure(droneModel, "LED", figure1, 0)));
@@ -644,5 +647,110 @@ class ShowProposalTest {
         // Add different figure at position 1 (consecutive, but allowed)
         assertDoesNotThrow(() -> proposal.addFigure(List.of(new AssociatedFigure(droneModel, "LED", figure2, 1))));
     }
+
+    @Test
+    void ensureGetDroneModelQuantityMapReturnsUnmodifiableMap() {
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, new DSLVersion("1.1.1"));
+
+        DroneModelQuantity d1 = new DroneModelQuantity(droneModel, 5);
+        proposal.addDroneModel(List.of(d1));
+
+        Map<DroneModel, Integer> map = proposal.getDroneModelQuantityMap();
+
+        assertEquals(1, map.size());
+        assertEquals(5, map.get(droneModel));
+
+        // Map should be unmodifiable
+        assertThrows(UnsupportedOperationException.class, () -> map.put(droneModel, 10));
+    }
+
+
+    @Test
+    void ensureAddDroneModelAddsEntries() {
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, new DSLVersion("1.1.1"));
+
+        DroneModelQuantity d1 = new DroneModelQuantity(droneModel, 3);
+        proposal.addDroneModel(List.of(d1));
+
+        List<DroneModelQuantity> quantities = proposal.getDroneModelQuantities();
+        assertEquals(1, quantities.size());
+        assertEquals(d1, quantities.get(0));
+    }
+
+    @Test
+    void ensureAddDroneModelNullThrowsException() {
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, new DSLVersion("1.1.1"));
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> proposal.addDroneModel(null)
+        );
+
+        assertEquals("Model cannot be null and quantity must be > 0.", exception.getMessage());
+    }
+
+    @Test
+    void ensureClearAllDroneModelQuantitiesEmptiesList() {
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, new DSLVersion("1.1.1"));
+
+        DroneModelQuantity d1 = new DroneModelQuantity(droneModel, 3);
+        proposal.addDroneModel(List.of(d1));
+
+        proposal.clearAllDroneModelQuantities();
+
+        assertTrue(proposal.getDroneModelQuantities().isEmpty());
+    }
+
+    @Test
+    void ensureGetDroneModelQuantitiesReturnsUnmodifiableList() {
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, new DSLVersion("1.1.1"));
+
+        DroneModelQuantity d1 = new DroneModelQuantity(droneModel, 3);
+        proposal.addDroneModel(List.of(d1));
+
+        List<DroneModelQuantity> quantities = proposal.getDroneModelQuantities();
+
+        assertThrows(UnsupportedOperationException.class, () -> quantities.add(d1));
+    }
+
+
+    @Test
+    void ensureMarkAsSentSetsStatus() {
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, new DSLVersion("1.1.1"));
+
+        proposal.markAsSent();
+
+        assertEquals(ProposalStatus.SENT, proposal.getProposalStatus());
+    }
+
+    @Test
+    void ensureCustomerApprovalSetsStatus() {
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, new DSLVersion("1.1.1"));
+
+        proposal.customerApproval();
+
+        assertEquals(ProposalStatus.CUSTOMER_APPROVED, proposal.getProposalStatus());
+    }
+
+    @Test
+    void ensureGetRejectionReasonReturnsCorrectValue() {
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, new DSLVersion("1.1.1"));
+
+        // Initially null
+        assertNull(proposal.getRejectionReason());
+
+        String reason = "Client rejected proposal";
+        proposal.rejectProposal(reason);
+
+        assertEquals(reason, proposal.getRejectionReason());
+    }
+
+    @Test
+    void ensureGetShowProposalIdentifierReturnsCorrectIdentifier() {
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, new DSLVersion("1.1.1"));
+
+        assertEquals(identifier, proposal.getShowProposalIdentifier());
+    }
+
 
 }

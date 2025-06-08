@@ -116,6 +116,11 @@ public class ShowProposal {
         this.rejectionReason = null;
     }
 
+    /**
+     * Returns an unmodifiable map of drone models to their respective quantities.
+     *
+     * @return map of {@link DroneModel} to quantity
+     */
     public Map<DroneModel, Integer> getDroneModelQuantityMap() {
         Map<DroneModel, Integer> map = new HashMap<>();
         for (DroneModelQuantity entry : droneModelQuantities) {
@@ -124,10 +129,21 @@ public class ShowProposal {
         return Collections.unmodifiableMap(map);
     }
 
+    /**
+     * Returns an unmodifiable list of {@link AssociatedFigure} representing the figures associated with this proposal.
+     *
+     * @return list of associated figures
+     */
     public List<AssociatedFigure> getTypeModelList() {
         return Collections.unmodifiableList(associatedFigures);
     }
 
+    /**
+     * Adds a list of {@link DroneModelQuantity} associations to the proposal.
+     *
+     * @param association list of drone model quantities to add (cannot be null)
+     * @throws IllegalArgumentException if the association is null
+     */
     public void addDroneModel(List<DroneModelQuantity> association) {
         if (association == null) {
             throw new IllegalArgumentException("Model cannot be null and quantity must be > 0.");
@@ -135,10 +151,19 @@ public class ShowProposal {
         droneModelQuantities.addAll(association);
     }
 
+
+    /**
+     * Clears all drone model quantities associated with the proposal.
+     */
     public void clearAllDroneModelQuantities() {
         this.droneModelQuantities.clear();
     }
 
+    /**
+     * Returns an unmodifiable list of {@link DroneModelQuantity} entries associated with this proposal.
+     *
+     * @return list of drone model quantities
+     */
     public List<DroneModelQuantity> getDroneModelQuantities() {
         return Collections.unmodifiableList(droneModelQuantities);
     }
@@ -169,16 +194,12 @@ public class ShowProposal {
     }
 
     /**
-     * Verifica se existe uma figura com o mesmo código de catálogo
-     * posicionada imediatamente antes ou depois da posição fornecida.
-     * <p>
-     * Esta função é utilizado para evitar a repetição de figuras
-     * idênticas em posições consecutivas dentro da proposta de espetáculo.
+     * Checks if a figure with the same catalog code exists immediately before or after a given position.
+     * Used to prevent consecutive repetition of the same figure.
      *
-     * @param centralPosition a posição central da figura a ser verificada
-     * @param centralFigure   a figura cuja repetição consecutiva se deseja evitar
-     * @return {@code true} se houver uma figura com o mesmo código imediatamente antes ou depois da posição fornecida;
-     * {@code false} caso contrário
+     * @param centralPosition position to check around
+     * @param centralFigure   figure to check for repetition
+     * @return {@code true} if repeated consecutively; {@code false} otherwise
      */
     private boolean consecutiveFiguresExist(int centralPosition, Figure centralFigure) {
         String targetCode = centralFigure.getCatalogCode().getCcode();
