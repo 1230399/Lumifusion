@@ -3,6 +3,7 @@ package controller;
 import domain.catalogue.Figure;
 import domain.droneModel.DroneModel;
 import domain.proposalTemplate.Document;
+import domain.showProposal.DroneModelQuantity;
 import domain.showProposal.ProposalStatus;
 import domain.showProposal.ShowProposal;
 import domain.showRequest.ShowRequest;
@@ -15,8 +16,13 @@ import domainDTO.mapper.FigureMapper;
 import domainDTO.mapper.ShowProposalMapper;
 import domainDTO.mapper.ShowProposalTemplateMapper;
 import factory.DomainFactory;
+import factory.PluginFactory;
+import graphical.master.GlobalGUIController;
 import repository.*;
+import services.AuthenticationService;
+import services.UserSessionService;
 import services.auditLog.ActionHistoryService;
+import services.plugins.strategy.ProposalStrategy;
 import utils.NotificationService;
 
 import java.time.LocalDate;
@@ -324,24 +330,148 @@ public class ShowProposalController {
      * @return {@code true} if the proposal was successfully sent; {@code false} otherwise
      */
     public boolean sendProposal(Long pID) {
-        //Francisco implementa aqui
         try {
             ShowProposal show = showProposalRepository.findById(pID);
             if (isShowUnmodifiableOrIrregularCustomer(pID)) return false;
 
+           /* String proposalContent = sendProposalHelper(show);
+            PluginFactory pluginFactory = new PluginFactory();
+            ProposalStrategy proposalStrategy = pluginFactory.getStrategy();
+
+            Falta implementar validar o proposal ou seja o plugin não ta feito
+            */
             show.markAsSent();
             showProposalRepository.save(show);
+
             actionHistoryService.logAction(
                     "UPDATE",
                     "SHOW PROPOSAL",
                     "Proposal " + show.getShowProposalIdentifier().getId() + " sent to the customer."
             );
+
             return true;
+
         } catch (Exception e) {
             NotificationService.error("Error sending proposal: " + e.getMessage());
             return false;
         }
     }
+
+    private String sendProposalHelper(ShowProposal show) {
+        try{
+            Document template = show.getTemplate();
+            if (template == null) {
+                NotificationService.error("Template not found for proposal ID: " + show.getId());
+                return null;
+            }
+
+            ShowRequest request = show.getShowRequest();
+            String language = template.getLanguage().toLowerCase(); // "pt" ou "en"
+            StringBuilder result = new StringBuilder();
+
+            // Dados comuns
+            String customerName = request.getCustomer().getName().getFullName();
+            String customerAddress = request.getCustomer().getAddress().toString();
+            String vat = request.getCustomer().getVatNumber().getVat();
+            String proposalNumber = show.getShowProposalIdentifier().getId();
+            String date = request.getSchedule().getDate().toString();
+            String time = request.getSchedule().getTime().toString();
+            String videoLink = show.getVideo().getVideoPath() != null ? show.getVideo().getVideoPath() : "https://videoshow/default.mp4";
+            double price = show.getPrice();
+            double insuranceValue = price * 0.1;
+            int duration = show.getDuration().getMinutes();
+
+
+            String crmName = GlobalGUIController.getAuthController().getCurrentUser().getEmail().getEmail();
+
+            String coordinates = String.format("%.6f, %.6f",
+                    request.getLocation().getLatitude(),
+                    request.getLocation().getLongitude()
+            );
+
+            // Cabeçalho
+            if (language.equals("pt")) {
+                result.append("Exmos. Senhores\n");
+            } else {
+                result.append("Dear Sirs,\n");
+            }
+            result.append(customerName).append("\n");
+            result.append(customerAddress).append("\n");
+            result.append(vat).append("\n\n");
+
+            result.append("Referência ").append(proposalNumber).append(" / ").append(date).append("\n");
+
+            // Corpo principal
+            if (language.equals("pt")) {
+                result.append("Proposta de Show\n\n")
+                        .append("A Shodrone tem o prazer de submeter à V/ apreciação uma proposta para execução de um show aéreo com drones, conforme descrição abaixo. ")
+                        .append("A Shodrone é uma empresa que dá prioridade à segurança, pelo que usa a mais avançada tecnologia de IA para apoiar o desenvolvimento dos seus shows, sendo que todos os shows são prévia e cuidadosamente testados/simulados com a tecnologia AI-Test© antes de serem apresentados ao cliente. ")
+                        .append("No link ").append(videoLink).append(" encontra-se um vídeo com a simulação do show proposto.\n\n")
+                        .append("Com a aplicação do AI-Test©, um exclusivo da Shodrone, temos a confiança de oferecer um seguro de responsabilidade civil no valor de ")
+                        .append(String.format("%.2f", insuranceValue)).append("€ para o show. Os dados detalhados do show são apresentados em anexo.\n\n")
+                        .append("Estando certos que seremos alvo da V/ preferência.\n\n")
+                        .append("Subscrevemo-nos ao dispor.\n\n")
+                        .append("Melhores cumprimentos,\n\n")
+                        .append(crmName).append("\nCRM Manager\n\n");
+            } else {
+                result.append("Show Proposal\n\n")
+                        .append("Shodrone is pleased to submit for your consideration a proposal for the execution of an aerial show with drones, as described below. ")
+                        .append("Shodrone is a company that prioritizes safety, which is why it uses the most advanced AI technology to support the development of its shows, with all shows being previously and carefully tested/simulated with AI-Test© technology before being presented to the client. ")
+                        .append("In the link ").append(videoLink).append(" there is a video with a simulation of the proposed show.\n\n")
+                        .append("With the application of AI-Test©, a Shodrone exclusive, we are confident in offering liability insurance in the amount of ")
+                        .append(String.format("%.2f", insuranceValue)).append("€ for the show. Detailed show data is presented in the attachment.\n\n")
+                        .append("Being certain that we will be the target of your preference.\n\n")
+                        .append("We subscribe at your disposal.\n\n")
+                        .append("Best regards,\n\n")
+                        .append(crmName).append("\nCRM Manager\n\n");
+            }
+
+            // Page break
+            result.append("[page break]\n\n");
+
+            // Anexo
+            if (language.equals("pt")) {
+                result.append("Anexo – Detalhes do Show ").append(proposalNumber).append("\n\n");
+                result.append("Local de realização – ").append(coordinates).append("\n");
+                result.append("Data – ").append(date).append("\n");
+                result.append("Hora – ").append(time).append("\n");
+                result.append("Duração – ").append(duration).append(" minutos\n\n");
+
+                result.append("#Lista de drones utilizados\n");
+            } else {
+                result.append("Attachment – Show Details ").append(proposalNumber).append("\n\n");
+                result.append("Location – ").append(coordinates).append("\n");
+                result.append("Date – ").append(date).append("\n");
+                result.append("Time – ").append(time).append("\n");
+                result.append("Duration – ").append(duration).append(" minutes\n\n");
+
+                result.append("#List of used drones\n");
+            }
+
+            for (DroneModelQuantity drone : show.getDroneModelQuantities()) {
+                result.append(drone.getDroneModel()).append(" – ").append(drone.getQuantity());
+                result.append(language.equals("pt") ? " unidades.\n" : " units.\n");
+            }
+
+            // Lista de figuras
+            if (language.equals("pt")) {
+                result.append("\n#Lista de figuras\n");
+            } else {
+                result.append("\n#List of figures\n");
+            }
+
+            int pos = 1;
+            for (Figure fig : show.getFigures()) {
+                result.append(pos++).append(" – ").append(fig.getCategory()).append("\n");
+            }
+
+            return result.toString();
+        }catch (Exception e) {
+            NotificationService.error("Error generating proposal content: " + e.getMessage());
+            return null;
+        }
+    }
+
 
     /**
      * Simulates the approval of a show proposal with the given proposal ID.
