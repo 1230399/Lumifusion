@@ -97,6 +97,12 @@ public class DroneGUI {
     private TextField searchBar;
 
     @FXML
+    private TextField searchBarDrones;
+
+    @FXML
+    private Button searchDrones;
+
+    @FXML
     private Button searchBtn;
 
     @FXML
@@ -118,6 +124,33 @@ public class DroneGUI {
                 .toList();
 
         droneModelsTable.getItems().setAll(filteredModels);
+    }
+
+    @FXML
+    void searchBarDronesAction(ActionEvent event) {
+        String query = searchBarDrones.getText().trim().toLowerCase();
+        if (query.isEmpty()) {
+            loadDroneModels();
+            loadDrones();
+            loadLanguages();
+            refreshTypesTable();
+            getDronesInMaintenance();
+            return;
+        }
+
+        List<DroneDTO> filtered = controller.getAllDrones().stream()
+                .filter(model ->
+                        (model.modelName != null && model.modelName.toLowerCase().contains(query)) ||
+                                (model.serialNumber != null && model.serialNumber.toLowerCase().contains(query)) ||
+                                (model.droneStatus != null && model.droneStatus.toLowerCase().contains(query)) ||
+                                (model.typeDesc != null && model.typeDesc.toLowerCase().contains(query)) ||
+                                (model.acquisitionDate != null && model.acquisitionDate.toString().toLowerCase().contains(query)) ||
+                                (model.removalDate != null && model.removalDate.toString().toLowerCase().contains(query)) ||
+                                (model.removalReason != null && model.removalReason.toLowerCase().contains(query))
+                )
+                .toList();
+
+        dronesTable.getItems().setAll(filtered);
     }
 
     @FXML

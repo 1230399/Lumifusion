@@ -8,7 +8,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Tooltip;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-import services.plugins.figureDSLAnalyser.PluginController;
 import utils.FileReader;
 import utils.NotificationService;
 
@@ -25,7 +24,6 @@ public class AddFigurePluginGUI {
     @FXML
     private Label grammarLabel;
 
-    private final PluginController pluginController = new PluginController();
 
 
     @FXML
@@ -73,8 +71,9 @@ public class AddFigurePluginGUI {
             String grammarContent = FileReader.readCompleteFile(grammarPath);
             G4File g4File = new G4File(grammarName, grammarContent);
 
-            // Create and save the plugin
-            pluginController.createFigurePlugin(dslVersion, g4File);
+            // ISTO NÃO É FEITO AQUI, É NO CONTROLLER DA FIGURA
+            //CORRIGIR
+            //pluginController.createFigurePlugin(dslVersion, g4File);
 
             NotificationService.info("Plugin created successfully!");
             closeWindow();

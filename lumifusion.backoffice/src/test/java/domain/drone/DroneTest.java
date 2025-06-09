@@ -7,6 +7,7 @@ import domain.valueObjects.Description;
 import domain.valueObjects.G4File;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import services.plugins.model.Plugin;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -31,7 +32,7 @@ class DroneTest {
                 new Description("Good drone"),
                 t,
                 new DroneType("Quadcopter", "Something"),
-                new DroneLanguage("EN", "2", new G4File())
+                new DroneLanguage("EN", "2", new Plugin())
         );
 
     }
@@ -101,7 +102,7 @@ class DroneTest {
                 new Description("New description"),
                 t,
                 new DroneType("Hexacopter", "coisa"),
-                new DroneLanguage("PT", "qualquer cpia", new G4File())
+                new DroneLanguage("PT", "qualquer cpia", new Plugin())
         );
         drone.changeDroneModel(newModel);
         assertEquals(newModel, drone.getDroneModel());

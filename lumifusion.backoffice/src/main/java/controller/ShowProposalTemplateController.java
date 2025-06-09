@@ -6,7 +6,6 @@ import domainDTO.mapper.ShowProposalTemplateMapper;
 import factory.DomainFactory;
 import repository.ShowProposalTemplateRepository;
 import services.auditLog.ActionHistoryService;
-import services.plugins.showProposalValidator.ShowProposalTemplatePluginImpl;
 import utils.FileReader;
 import utils.NotificationService;
 
@@ -71,9 +70,9 @@ public class ShowProposalTemplateController {
             }
             String pluginCode = FileReader.readCompleteFile(pluginFile);
             String grammarName = FileReader.readGrammarName(pluginFile);
-
-            ShowProposalTemplatePluginImpl plugin = new ShowProposalTemplatePluginImpl(pluginFile);
-            if (plugin.validate(pluginCode)) {
+//CORRIGIR
+            //ShowProposalTemplatePluginCompilerImpl plugin = new ShowProposalTemplatePluginCompilerImpl(pluginFile);
+            //if (plugin.validate(pluginCode)) {
                 String templateContent = FileReader.readCompleteFile(path);
 
                 Document template = DomainFactory.createTemplate(
@@ -86,7 +85,7 @@ public class ShowProposalTemplateController {
                 );
                 actionHistoryService.logAction("CREATE", "SHOW PROPOSAL TEMPLATE", "Proposal template " + name + " saved.");
                 templateRepository.save(template);
-            }
+            //}
         } catch (Exception e) {
             NotificationService.error("Error loading templates: " + e.getMessage());
         }
@@ -103,7 +102,7 @@ public class ShowProposalTemplateController {
      */
     public void createNewTemplate(String name, String description, String language, String contentPath, String pluginCodePath) {
         try {
-            ShowProposalTemplatePluginImpl plugin = new ShowProposalTemplatePluginImpl(pluginCodePath);
+            //ShowProposalTemplatePluginCompilerImpl plugin = new ShowProposalTemplatePluginCompilerImpl(pluginCodePath);
 
             String pluginCode = FileReader.readCompleteFile(pluginCodePath);
             String grammarName = FileReader.readGrammarName(pluginCodePath);
@@ -116,7 +115,7 @@ public class ShowProposalTemplateController {
             }
 
 
-            if (plugin.validate(content)) {
+            //if (plugin.validate(content)) {
                 Document template = DomainFactory.createTemplate(
                         name,
                         content,
@@ -127,7 +126,7 @@ public class ShowProposalTemplateController {
                 );
                 templateRepository.save(template);
 
-            }
+            //}
 
         } catch (Exception e) {
             NotificationService.error("Error creating new template: " + e.getMessage());

@@ -13,6 +13,7 @@ import domain.showRequest.*;
 import domain.valueObjects.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import services.plugins.model.Plugin;
 import utils.FileReader;
 import utils.MecanograficCodeGenerator;
 
@@ -81,7 +82,7 @@ class ShowProposalTest {
         windToleranceLevels.add(new WindToleranceLevel(249.0, 40.9));
         WindTolerance windTolerance = new WindTolerance(windToleranceLevels);
         DroneType droneType = new DroneType("name", "desc");
-        DroneLanguage droneLanguage = new DroneLanguage("G4", "3.2", new G4File());
+        DroneLanguage droneLanguage = new DroneLanguage("G4", "3.2",  new Plugin());
 
         // Create a sample DroneModel for testing
         droneModel = new DroneModel(modelName, droneDescription, windTolerance, droneType, droneLanguage);
@@ -732,7 +733,7 @@ class ShowProposalTest {
                 new Description("Professional drone"),
                 new WindTolerance(windToleranceLevels2), // Use mutable list
                 new DroneType("professional", "heavy duty"),
-                new DroneLanguage("G4", "3.2", new G4File())
+                new DroneLanguage("G4", "3.2",  new Plugin())
         );
 
         DroneModelQuantity d1 = new DroneModelQuantity(droneModel, 3);

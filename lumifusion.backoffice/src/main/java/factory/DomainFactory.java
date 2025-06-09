@@ -19,6 +19,8 @@ import domain.showProposal.*;
 import domain.showRequest.*;
 import domain.users.User;
 import domain.valueObjects.*;
+import services.plugins.model.Plugin;
+import services.plugins.model.PluginType;
 import utils.MecanograficCodeGenerator;
 import utils.NotificationService;
 
@@ -327,7 +329,8 @@ public abstract class DomainFactory {
                 return null;
             }
             G4File g4File = new G4File(grammarName, plugin);
-            return new DroneLanguage(language, version, g4File);
+            Plugin pluginCode = new Plugin(PluginType.DRONE_LANGUAGE, g4File);
+            return new DroneLanguage(language, version, pluginCode);
         } catch (Exception e) {
             NotificationService.error("Error creating drone language: " + e.getMessage());
             return null;

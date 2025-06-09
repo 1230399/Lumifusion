@@ -5,7 +5,6 @@ import domain.showProposal.ShowProposal;
 import domain.valueObjects.DSLCode;
 import repository.ShowProposalRepository;
 import services.ShowGenerationService;
-import services.plugins.figureDSLAnalyser.PluginController;
 
 /**
  * Controller responsible for generating drone shows based on proposals.
@@ -16,18 +15,18 @@ import services.plugins.figureDSLAnalyser.PluginController;
  * - Show generation service coordination
  */
 public class ShowGenerateController {
-    private final PluginController pluginController;
     private final ShowProposalRepository showProposalRepository;
-    private final ShowGenerationService showGenerationService;
+    //private final ShowGenerationService showGenerationService;
 
     /**
      * Constructs a new ShowGenerateController.
      * Initializes the required plugins, repositories and services for show generation.
      */
     public ShowGenerateController() {
-        this.pluginController = new PluginController();
+        //CORRIGIR
+        //this.pluginController = new PluginController();
         this.showProposalRepository = new ShowProposalRepository();
-        this.showGenerationService = new ShowGenerationService(pluginController);
+        //this.showGenerationService = new ShowGenerationService(pluginController);
     }
 
     /**
@@ -49,7 +48,8 @@ public class ShowGenerateController {
         }
 
         // 3. Generate the show DSL
-        DSLCode showDSL = showGenerationService.generateShowDSL(showProposal);
+        //DSLCode showDSL = showGenerationService.generateShowDSL(showProposal);
+        DSLCode showDSL = new DSLCode("a");
 
         // 4. Save the generated DSL to the show proposal
         showProposal.updateShowDSL(showDSL);

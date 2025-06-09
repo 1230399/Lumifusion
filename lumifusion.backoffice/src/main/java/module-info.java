@@ -37,9 +37,8 @@ module lumifusion.backoffice {
     opens domain.catalogue;
     opens domain.showProposal;
     opens services.auditLog;
-    opens services.plugins.droneLanguageValidator;
     opens factory;
     opens domain.proposalTemplate;
     opens domain.maintenance;
-    opens services.plugins.figureDSLAnalyser;
+    opens services.plugins.model;
 }

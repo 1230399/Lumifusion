@@ -6,8 +6,6 @@ import domain.valueObjects.DSLCode;
 import domain.valueObjects.DSLVersion;
 import domain.valueObjects.Duration;
 import factory.DomainFactory;
-import services.plugins.figureDSLAnalyser.FigureDSLPlugin;
-import services.plugins.figureDSLAnalyser.PluginController;
 
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -21,17 +19,17 @@ import java.util.regex.Pattern;
  * into a complete show description using the appropriate DSL version.
  */
 public class ShowGenerationService {
-
-    private final PluginController pluginController;
+//CORRIGIR CLASSE TODA
+    //private final PluginController pluginController;
 
     /**
      * Constructs a new ShowGenerationService with the specified plugin controller.
      *
      * @param pluginController the controller for managing DSL plugins
      */
-    public ShowGenerationService(PluginController pluginController) {
-        this.pluginController = pluginController;
-    }
+    //public ShowGenerationService(PluginController pluginController) {
+      //  this.pluginController = pluginController;
+    //}
 
     /**
      * Generates the high-level DSL description for a complete show from its constituent figures.
@@ -100,7 +98,7 @@ public class ShowGenerationService {
     private String generateTimelineBlock(List<Figure> figures) throws Exception {
         StringBuilder timeline = new StringBuilder();
         timeline.append("Timeline {\n");
-
+/*
         for (int i = 0; i < figures.size(); i++) {
             Figure figure = figures.get(i);
             String figureName = generateFigureName(figure, i);
@@ -121,7 +119,7 @@ public class ShowGenerationService {
                 }
             }
         }
-
+*/
         timeline.append("}");
         return timeline.toString();
     }
@@ -130,8 +128,9 @@ public class ShowGenerationService {
      * Generates the Fleet block with all drone types used across all figures.
      */
     private String generateFleetBlock(List<Figure> figures) throws Exception {
-        Set<String> allDroneTypes = new LinkedHashSet<>();
 
+        Set<String> allDroneTypes = new LinkedHashSet<>();
+/*
         for (Figure figure : figures) {
             FigureDSLPlugin plugin = pluginController.getFigurePluginByVersion(figure.getDslVersion());
             if (plugin == null) {
@@ -150,7 +149,8 @@ public class ShowGenerationService {
         }
 
         fleet.append("}");
-        return fleet.toString();
+        return fleet.toString();*/
+        return "missing correction";
     }
 
     /**
@@ -259,7 +259,7 @@ public class ShowGenerationService {
      */
     private void addStatements(StringBuilder figureContent, Figure figure) throws Exception {
         String figureDslCode = figure.getDslCode().getCode();
-
+/*
         FigureDSLPlugin plugin = pluginController.getFigurePluginByVersion(figure.getDslVersion());
         if (plugin == null) {
             throw new IllegalStateException("Plugin not found for version: " + figure.getDslVersion().getVersion());
@@ -303,6 +303,8 @@ public class ShowGenerationService {
                 figureContent.append("    ").append(statement).append("\n");
             }
         }
+
+ */
     }
 
     /**

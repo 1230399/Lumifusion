@@ -377,6 +377,7 @@ public class DroneController {
             return true;
         } catch (Exception e) {
             NotificationService.error("Error adding drone language: " + e.getMessage());
+            e.printStackTrace();
             return false;
         }
     }

@@ -16,7 +16,7 @@ public abstract class DroneLanguageMapper {
                 language.getId(),
                 language.getLanguageName(),
                 language.getVersion(),
-                language.getPluginCode().getCode()
+                language.getPluginCode().getG4File().getCode()
         );
     }
 

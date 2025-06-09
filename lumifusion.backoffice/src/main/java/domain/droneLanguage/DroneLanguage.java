@@ -2,6 +2,7 @@ package domain.droneLanguage;
 
 import domain.valueObjects.G4File;
 import jakarta.persistence.*;
+import services.plugins.model.Plugin;
 
 /**
  * Represents a drone programming language, identified by its name and version,
@@ -34,8 +35,8 @@ public class DroneLanguage {
      * The G4 grammar code associated with this drone language,
      * used to define its syntax and commands.
      */
-    @Column(nullable = false)
-    private G4File pluginCode;
+    @ManyToOne(cascade = CascadeType.PERSIST)
+    private Plugin pluginCode;
 
     /**
      * Constructs a new DroneLanguage with the specified name, version, and grammar code.
@@ -45,7 +46,7 @@ public class DroneLanguage {
      * @param pluginCode   the associated grammar plugin code; must not be null
      * @throws IllegalArgumentException if any parameter is invalid
      */
-    public DroneLanguage(String languageName, String version, G4File pluginCode) {
+    public DroneLanguage(String languageName, String version, Plugin pluginCode) {
         if (languageName == null || languageName.trim().isEmpty()) {
             throw new IllegalArgumentException("Language name cannot be empty");
         }
@@ -98,7 +99,7 @@ public class DroneLanguage {
      *
      * @return the plugin grammar code
      */
-    public G4File getPluginCode() {
+    public Plugin getPluginCode() {
         return pluginCode;
     }
 

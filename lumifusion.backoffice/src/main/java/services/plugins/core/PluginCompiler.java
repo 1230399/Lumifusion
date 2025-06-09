@@ -1,4 +1,4 @@
-package services.plugins;
+package services.plugins.core;
 
 import org.antlr.v4.Tool;
 import org.antlr.v4.runtime.*;
@@ -23,8 +23,7 @@ import java.util.List;
  * Abstract base class that provides common functionality for compilation
  * and dynamic loading of ANTLR grammars.
  */
-public abstract class BaseAntlrPlugin {
-
+public abstract class PluginCompiler {
     protected final String grammarFilePath;
     protected final File outputDir;
     protected final Class<?> parserClass;
@@ -37,7 +36,7 @@ public abstract class BaseAntlrPlugin {
      * @param tempDirPrefix   prefix for the temporary directory
      * @throws Exception if generation, compilation, or loading fails
      */
-    protected BaseAntlrPlugin(String grammarFilePath, String tempDirPrefix) throws Exception {
+    public PluginCompiler(String grammarFilePath, String tempDirPrefix) throws Exception {
         this.grammarFilePath = grammarFilePath;
         this.outputDir = Files.createTempDirectory(tempDirPrefix).toFile();
 
@@ -47,6 +46,48 @@ public abstract class BaseAntlrPlugin {
         String baseName = getGrammarName(grammarFilePath);
         this.lexerClass = loadClass(baseName + "Lexer");
         this.parserClass = loadClass(baseName + "Parser");
+    }
+
+    /**
+     * Creates instances of lexer and parser for the provided code.
+     *
+     * @param code source code to analyze
+     * @return array containing [lexer, parser]
+     * @throws Exception if instance creation fails
+     */
+    public Object[] createLexerAndParser(String code) throws Exception {
+        CharStream input = CharStreams.fromString(code);
+        Lexer lexer = (Lexer) lexerClass.getConstructor(CharStream.class).newInstance(input);
+        CommonTokenStream tokens = new CommonTokenStream(lexer);
+        Parser parser = (Parser) parserClass.getConstructor(TokenStream.class).newInstance(tokens);
+
+        return new Object[]{lexer, parser};
+    }
+
+    /**
+     * Returns the entry point name that will be used as the starting point
+     * for ANTLR grammar processing.
+     *
+     * @return entry point name in the generated parser
+     */
+    public abstract String getEntryPointMethodName();
+
+    /**
+     * Returns the lexer class of the grammar.
+     *
+     * @return the lexer Class
+     */
+    public Class<?> getLexerClass() {
+        return lexerClass;
+    }
+
+    /**
+     * Returns the parser class of the grammar.
+     *
+     * @return the parser Class
+     */
+    public Class<?> getParserClass() {
+        return parserClass;
     }
 
     /**
@@ -177,69 +218,5 @@ public abstract class BaseAntlrPlugin {
     private String getGrammarName(String path) {
         String fileName = new File(path).getName();
         return fileName.substring(0, fileName.indexOf(".g4"));
-    }
-
-    /**
-     * Creates instances of lexer and parser for the provided code.
-     *
-     * @param code source code to analyze
-     * @return array containing [lexer, parser]
-     * @throws Exception if instance creation fails
-     */
-    protected Object[] createLexerAndParser(String code) throws Exception {
-        CharStream input = CharStreams.fromString(code);
-        Lexer lexer = (Lexer) lexerClass.getConstructor(CharStream.class).newInstance(input);
-        CommonTokenStream tokens = new CommonTokenStream(lexer);
-        Parser parser = (Parser) parserClass.getConstructor(TokenStream.class).newInstance(tokens);
-
-        return new Object[]{lexer, parser};
-    }
-
-    /**
-     * Returns the entry point name that will be used as the starting point
-     * for ANTLR grammar processing.
-     *
-     * @return entry point name in the generated parser
-     */
-    protected abstract String getEntryPointMethodName();
-
-    /**
-     * Validates the syntax of the provided code using the generated parser.
-     *
-     * @param code source code to validate
-     * @return true if code is syntactically valid; false otherwise
-     */
-    public boolean validate(String code) {
-        try {
-            Object[] lexerParser = createLexerAndParser(code);
-            Parser parser = (Parser) lexerParser[1];
-
-            Method entryPoint = parserClass.getMethod(getEntryPointMethodName());
-            entryPoint.invoke(parser);
-
-            return parser.getNumberOfSyntaxErrors() == 0;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
-    }
-
-    /**
-     * Performs basic analysis of the provided code.
-     *
-     * @param code source code to analyze
-     * @return parse tree or null if error occurs
-     */
-    protected ParseTree analyzeAndGetTree(String code) {
-        try {
-            Object[] lexerParser = createLexerAndParser(code);
-            Parser parser = (Parser) lexerParser[1];
-
-            Method entryPoint = parserClass.getMethod(getEntryPointMethodName());
-            return (ParseTree) entryPoint.invoke(parser);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
     }
 }
