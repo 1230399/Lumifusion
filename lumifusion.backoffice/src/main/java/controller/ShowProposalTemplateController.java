@@ -131,7 +131,7 @@ public class ShowProposalTemplateController {
                 templateRepository.save(template);
                 actionHistoryService.logAction("CREATE", "SHOW PROPOSAL TEMPLATE", "Proposal template " + name + " saved.");
                 NotificationService.success("Template created successfully.");
-            }else {
+            } else {
                 NotificationService.error("Template validation failed.");
             }
 

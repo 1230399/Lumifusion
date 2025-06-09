@@ -1,8 +1,6 @@
 package graphical;
 
 import controller.FigureCatalogueController;
-import domain.valueObjects.DSLVersion;
-import domain.valueObjects.G4File;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;

@@ -74,7 +74,7 @@ class ShowProposalTest {
 
         G4File file = new G4File(grammarName, pluginCode);
 
-        template = new Document("template.pdf", templateContent, "desc", "EN", file);
+        template = new Document("template.pdf", templateContent, "desc", "EN", new Plugin());
 
         ModelName modelName = new ModelName("DJI Mini");
         Description droneDescription = new Description("Compact drone");
