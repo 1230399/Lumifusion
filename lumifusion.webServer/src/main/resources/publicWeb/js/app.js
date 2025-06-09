@@ -333,7 +333,6 @@ function logout() {
     document.getElementById('logoutBtn').style.display = 'none';
 
 
-
     // Limpar campos de login
     document.getElementById('username').value = '';
     document.getElementById('password').value = '';

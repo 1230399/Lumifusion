@@ -122,12 +122,14 @@ main {
     border-radius: 10px;
     box-shadow: 0 2px 16px 0 rgba(60, 60, 67, 0.06);
     min-width: 240px;
-    min-height: 240px;
+    height: 300px;
     border: 1px solid #ececec;
     margin-bottom: 2em;
     box-sizing: border-box;
     max-width: 100%;
     overflow-x: auto;
+    display: flex;
+    flex-direction: column;
 }
 
 .inbox {
@@ -566,7 +568,7 @@ body::-webkit-scrollbar-thumb {
 .calendar-list, #calendarContent {
     max-height: 340px;
     overflow-y: auto;
-    min-height: 120px;
+    min-height: 0px;
 }
 
 #proposalList {
@@ -666,7 +668,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 .calendar-modal-content {
-    max-width: 800px;
+    max-width: 400px;
     max-height: 80vh;
     overflow-y: auto;
 }
