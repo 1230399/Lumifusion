@@ -9,7 +9,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Tooltip;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-import services.plugins.model.PluginType;
 import utils.FileReader;
 import utils.NotificationService;
 
@@ -27,7 +26,6 @@ public class AddFigurePluginGUI {
     private Label grammarLabel;
 
     private final FigureCatalogueController controller = new FigureCatalogueController();
-
 
 
     @FXML

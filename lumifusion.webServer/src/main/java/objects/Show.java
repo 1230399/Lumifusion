@@ -5,10 +5,14 @@ package objects;
  * This class encapsulates the basic information about a show, including its date and location.
  */
 public class Show {
-    /** The date when the show is scheduled to take place */
+    /**
+     * The date when the show is scheduled to take place
+     */
     public String date;
-    
-    /** The city where the show will be performed */
+
+    /**
+     * The city where the show will be performed
+     */
     public String city;
 
     /**

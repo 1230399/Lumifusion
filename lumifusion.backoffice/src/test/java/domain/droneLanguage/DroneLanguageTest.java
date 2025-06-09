@@ -1,6 +1,5 @@
 package domain.droneLanguage;
 
-import domain.valueObjects.G4File;
 import org.junit.jupiter.api.Test;
 import services.plugins.model.Plugin;
 
@@ -35,7 +34,7 @@ class DroneLanguageTest {
     @Test
     void ensure_HashCodeIsEqualForSameLanguageAndVersion() {
         DroneLanguage lang1 = new DroneLanguage("Python", "3.9", new Plugin());
-        DroneLanguage lang2 = new DroneLanguage("Python", "3.9",new Plugin());
+        DroneLanguage lang2 = new DroneLanguage("Python", "3.9", new Plugin());
         assertEquals(lang1.hashCode(), lang2.hashCode());
     }
 

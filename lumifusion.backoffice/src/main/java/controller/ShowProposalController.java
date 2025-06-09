@@ -16,13 +16,8 @@ import domainDTO.mapper.FigureMapper;
 import domainDTO.mapper.ShowProposalMapper;
 import domainDTO.mapper.ShowProposalTemplateMapper;
 import factory.DomainFactory;
-import factory.PluginFactory;
-import graphical.master.GlobalGUIController;
 import repository.*;
-import services.AuthenticationService;
-import services.UserSessionService;
 import services.auditLog.ActionHistoryService;
-import services.plugins.strategy.ProposalStrategy;
 import utils.NotificationService;
 
 import java.time.LocalDate;
@@ -141,7 +136,7 @@ public class ShowProposalController {
             actionHistoryService.logAction(
                     "UPDATE",
                     "SHOW PROPOSAL",
-                    "Show Proposal video (associated to " + proposal.getShowRequest().getShowRequestIdentifier() + ") updated."
+                    "Show Proposal video (associated to " + proposal.getShowProposalIdentifier().getId() + ") updated."
             );
             return true;
         } catch (Exception e) {
@@ -209,7 +204,7 @@ public class ShowProposalController {
             actionHistoryService.logAction(
                     "UPDATE",
                     "SHOW PROPOSAL",
-                    "Show Proposal figure sequence (associated to " + proposal.getShowRequest().getShowRequestIdentifier() + ") updated."
+                    "Show Proposal figure sequence (associated to " + proposal.getShowProposalIdentifier().getId() + ") updated."
             );
             return true;
         } catch (Exception e) {
@@ -309,7 +304,7 @@ public class ShowProposalController {
                     "UPDATE",
                     "SHOW PROPOSAL",
                     "Show Proposal drones models updated successfully (ID: " +
-                            proposal.getShowRequest().getShowRequestIdentifier() + ")."
+                            proposal.getShowProposalIdentifier().getId() + ")."
             );
             return true;
 
@@ -358,7 +353,7 @@ public class ShowProposalController {
     }
 
     private String sendProposalHelper(ShowProposal show) {
-        try{
+        try {
             Document template = show.getTemplate();
             if (template == null) {
                 NotificationService.error("Template not found for proposal ID: " + show.getId());
@@ -382,7 +377,7 @@ public class ShowProposalController {
             int duration = show.getDuration().getMinutes();
 
 
-            String crmName = GlobalGUIController.getAuthController().getCurrentUser().getEmail().getEmail();
+            String crmName = AuthController.getCurrentUser().getEmail().getEmail();
 
             String coordinates = String.format("%.6f, %.6f",
                     request.getLocation().getLatitude(),
@@ -466,7 +461,7 @@ public class ShowProposalController {
             }
 
             return result.toString();
-        }catch (Exception e) {
+        } catch (Exception e) {
             NotificationService.error("Error generating proposal content: " + e.getMessage());
             return null;
         }
@@ -544,7 +539,7 @@ public class ShowProposalController {
             actionHistoryService.logAction(
                     "UPDATE",
                     "SHOW PROPOSAL",
-                    "Proposal " + proposalId + " approved by customer."
+                    "Proposal " + proposal.getShowProposalIdentifier().getId() + " approved by customer."
             );
             return true;
         } catch (Exception e) {
@@ -571,7 +566,7 @@ public class ShowProposalController {
             actionHistoryService.logAction(
                     "UPDATE",
                     "SHOW PROPOSAL",
-                    "Proposal " + proposalId + " not approved by customer."
+                    "Proposal " + proposal.getShowProposalIdentifier().getId() + " not approved by customer."
             );
             return true;
         } catch (Exception e) {
@@ -603,7 +598,7 @@ public class ShowProposalController {
             actionHistoryService.logAction(
                     "UPDATE",
                     "SHOW PROPOSAL",
-                    "Proposal " + proposalId + " marked as APPROVED."
+                    "Proposal " + proposal.getShowProposalIdentifier().getId() + " marked as APPROVED."
             );
             return true;
         } catch (Exception e) {

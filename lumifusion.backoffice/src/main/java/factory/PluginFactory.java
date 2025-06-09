@@ -42,7 +42,6 @@ public class PluginFactory {
      *   <li>{@link FigureDSLStrategy} - Manages figure DSL operations</li>
      *   <li>{@link ProposalStrategy} - Processes proposal-related plugins</li>
      * </ul>
-     *
      */
     private final List<ExecutionStrategy> strategies = List.of(
             new DroneLanguageStrategy(),
@@ -60,7 +59,6 @@ public class PluginFactory {
      * @param method the plugin for which to find a suitable execution strategy.
      *               Must not be null.
      * @return the {@link ExecutionStrategy} instance that supports the given plugin
-     *
      * @throws IllegalArgumentException if no strategy is found that supports the given plugin.
      *                                  This typically occurs when:
      *                                  <ul>
@@ -68,26 +66,20 @@ public class PluginFactory {
      *                                    <li>The plugin is null</li>
      *                                    <li>No strategy has been implemented for the plugin type</li>
      *                                  </ul>
-     *
-     *
-     * @see ExecutionStrategy#supports(Plugin)
-     * @see DroneLanguageStrategy
-     * @see FigureDSLStrategy
-     * @see ProposalStrategy
-     *
      * @apiNote This method is thread-safe as it only performs read operations on immutable data.
-     *
      * @implNote The strategy selection uses a linear search through the strategies list.
-     *           For better performance with a large number of strategies, consider using
-     *           a Map-based lookup in future versions.
-     *
-     * @example
-     * <pre>{@code
+     * For better performance with a large number of strategies, consider using
+     * a Map-based lookup in future versions.
+     * @example <pre>{@code
      * PluginFactory factory = new PluginFactory();
      * Plugin dronePlugin = new Plugin(PluginType.DRONE_LANGUAGE);
      * ExecutionStrategy strategy = factory.getStrategy(dronePlugin);
      * boolean isValid = strategy.validate(dronePlugin, "move forward 10");
      * }</pre>
+     * @see ExecutionStrategy#supports(Plugin)
+     * @see DroneLanguageStrategy
+     * @see FigureDSLStrategy
+     * @see ProposalStrategy
      */
     public ExecutionStrategy getStrategy(Plugin method) {
         return strategies.stream()

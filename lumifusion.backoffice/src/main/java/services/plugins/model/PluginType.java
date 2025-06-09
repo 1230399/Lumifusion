@@ -16,13 +16,12 @@ package services.plugins.model;
  * appropriate processing approach for each plugin, ensuring that validation
  * and execution logic matches the plugin's intended purpose.
  *
+ * @implNote This enum is designed to be extended with additional plugin types
+ * as the system evolves. New values can be added without breaking
+ * existing functionality.
  * @see services.plugins.model.Plugin
  * @see services.plugins.strategy.ExecutionStrategy
  * @see factory.PluginFactory
- *
- * @implNote This enum is designed to be extended with additional plugin types
- *           as the system evolves. New values can be added without breaking
- *           existing functionality.
  */
 public enum PluginType {
 
@@ -44,10 +43,9 @@ public enum PluginType {
      * Examples of drone language commands include movement instructions,
      * rotation commands, sensor operations, and mission planning directives.
      *
-     * @see services.plugins.strategy.DroneLanguageStrategy
-     *
      * @apiNote Drone language plugins should implement comprehensive validation
-     *          to ensure safe and valid command sequences before execution.
+     * to ensure safe and valid command sequences before execution.
+     * @see services.plugins.strategy.DroneLanguageStrategy
      */
     DRONE_LANGUAGE,
 
@@ -70,10 +68,9 @@ public enum PluginType {
      * Examples of figure DSL constructs include shape definitions, coordinate
      * specifications, transformation matrices, and rendering instructions.
      *
-     * @see services.plugins.strategy.FigureDSLStrategy
-     *
      * @apiNote Figure DSL plugins should validate both syntactic correctness
-     *          and geometric feasibility of the specified constructs.
+     * and geometric feasibility of the specified constructs.
+     * @see services.plugins.strategy.FigureDSLStrategy
      */
     FIGURE_DSL,
 
@@ -96,10 +93,9 @@ public enum PluginType {
      * Examples of proposal content include project specifications, budget
      * documents, technical requirements, and implementation plans.
      *
-     * @see services.plugins.strategy.ProposalStrategy
-     *
      * @apiNote Proposal plugins should implement thorough validation of both
-     *          document structure and business rule compliance.
+     * document structure and business rule compliance.
+     * @see services.plugins.strategy.ProposalStrategy
      */
     PROPOSAL
 }

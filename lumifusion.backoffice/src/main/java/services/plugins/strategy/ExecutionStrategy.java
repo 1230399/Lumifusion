@@ -4,7 +4,6 @@ import services.plugins.model.Plugin;
 import services.plugins.model.PluginType;
 
 import java.util.List;
-import java.util.Optional;
 
 import static java.util.Collections.emptyList;
 
@@ -29,15 +28,12 @@ import static java.util.Collections.emptyList;
  * and proposal processing, each handling their specific validation and
  * execution requirements.
  *
- *
+ * @implSpec Implementations must be thread-safe and should not maintain
+ * mutable state that could affect concurrent operations.
+ * @apiNote This interface is designed to be extended with additional methods
+ * as the plugin system evolves, while maintaining backward compatibility.
  * @see Plugin
  * @see PluginType
- *
- * @implSpec Implementations must be thread-safe and should not maintain
- *           mutable state that could affect concurrent operations.
- *
- * @apiNote This interface is designed to be extended with additional methods
- *          as the plugin system evolves, while maintaining backward compatibility.
  */
 public interface ExecutionStrategy {
 
@@ -55,19 +51,12 @@ public interface ExecutionStrategy {
      * @param method the plugin to evaluate for strategy compatibility.
      *               Must not be null.
      * @return {@code true} if this strategy can process the given plugin,
-     *         {@code false} otherwise
-     *
+     * {@code false} otherwise
      * @throws NullPointerException if the method parameter is null
-     *
-     * @see Plugin#getMethod()
-     * @see PluginType
-     *
      * @implNote Implementations should perform efficient type checking and
-     *           avoid expensive operations in this method as it may be called
-     *           frequently during strategy selection.
-     *
-     * @example
-     * <pre>{@code
+     * avoid expensive operations in this method as it may be called
+     * frequently during strategy selection.
+     * @example <pre>{@code
      * ExecutionStrategy strategy = new DroneLanguageStrategy();
      * Plugin dronePlugin = new Plugin(PluginType.DRONE_LANGUAGE);
      *
@@ -76,6 +65,8 @@ public interface ExecutionStrategy {
      *     boolean isValid = strategy.validate(dronePlugin, code);
      * }
      * }</pre>
+     * @see Plugin#getMethod()
+     * @see PluginType
      */
     boolean supports(Plugin method);
 
@@ -98,27 +89,19 @@ public interface ExecutionStrategy {
      * @param plugin the plugin containing validation rules and configuration.
      *               Must not be null and should be supported by this strategy
      *               (i.e., {@link #supports(Plugin)} should return {@code true}).
-     * @param text the content to validate. May be null or empty, depending on
-     *             the specific plugin requirements and validation rules.
+     * @param text   the content to validate. May be null or empty, depending on
+     *               the specific plugin requirements and validation rules.
      * @return {@code true} if the text is valid according to the plugin's rules,
-     *         {@code false} if validation fails or if validation is not implemented
-     *
-     * @throws NullPointerException if the plugin parameter is null
+     * {@code false} if validation fails or if validation is not implemented
+     * @throws NullPointerException     if the plugin parameter is null
      * @throws IllegalArgumentException if the plugin is not supported by this strategy
-     *
-     * @see #supports(Plugin)
-     * @see Plugin
-     *
      * @implNote Implementations should handle edge cases gracefully, such as
-     *           null or empty text, and provide consistent behavior across
-     *           different plugin types.
-     *
+     * null or empty text, and provide consistent behavior across
+     * different plugin types.
      * @apiNote The validation result is boolean for simplicity. Future versions
-     *          may include overloaded methods that return detailed validation
-     *          results with error messages and suggestions.
-     *
-     * @example
-     * <pre>{@code
+     * may include overloaded methods that return detailed validation
+     * results with error messages and suggestions.
+     * @example <pre>{@code
      * ExecutionStrategy strategy = new DroneLanguageStrategy();
      * Plugin dronePlugin = new Plugin(PluginType.DRONE_LANGUAGE);
      * String droneCode = "move forward 10\return right 90";
@@ -130,10 +113,12 @@ public interface ExecutionStrategy {
      *     System.out.println("Drone code contains errors");
      * }
      * }</pre>
+     * @see #supports(Plugin)
+     * @see Plugin
      */
     boolean validate(Plugin plugin, String text);
 
-    default List<String> getDroneTypes(Plugin plugin, String text){
+    default List<String> getDroneTypes(Plugin plugin, String text) {
         return emptyList();
     }
 }

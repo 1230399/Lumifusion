@@ -1,7 +1,7 @@
 package services.auditLog;
 
+import controller.AuthController;
 import factory.JPAUtil;
-import graphical.master.GlobalGUIController;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
 import utils.NotificationService;
@@ -48,7 +48,7 @@ public class ActionHistoryService {
 
         String email;
         try {
-            email = GlobalGUIController.getAuthController().getCurrentUser().getEmail().getEmail();
+            email = AuthController.getCurrentUser().getEmail().getEmail();
         } catch (UnauthorizedException a) {
             email = "none";
         }

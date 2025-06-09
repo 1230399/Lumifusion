@@ -5,16 +5,15 @@ import com.sun.net.httpserver.HttpHandler;
 import domain.representative.Representative;
 import domain.users.Role;
 import domain.valueObjects.Email;
-import graphical.master.GlobalGUIController;
 import repository.interfaces.CustomerRepository;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.Map;
 
 /**
  * LoginController handles HTTP authentication requests and manages user sessions.
@@ -22,12 +21,18 @@ import java.util.Map;
  * for authenticated users.
  */
 public class LoginController implements HttpHandler {
-    /** The ID of the currently logged-in user */
+    /**
+     * The ID of the currently logged-in user
+     */
     private static Long userId;
-    /** The ID of the current customer */
+    /**
+     * The ID of the current customer
+     */
     private static Long customerId;
 
-    /** Thread-safe map to store active user sessions */
+    /**
+     * Thread-safe map to store active user sessions
+     */
     private static final Map<String, Long> sessions = new ConcurrentHashMap<>();
 
     /**
@@ -53,18 +58,17 @@ public class LoginController implements HttpHandler {
 
         //System.out.println("Request body: " + body);
 
-        AuthController authController = GlobalGUIController.getAuthController();
         boolean isValid = false;
-        if (authController.login(new Email(username), password)) {
+        if (AuthController.login(new Email(username), password)) {
             try {
                 //System.out.println("Customer ID: " + customerId);
                 //System.out.println("User ID: " + userId);
 
-                for (Role a : authController.getCurrentUser().getRoles()) {
+                for (Role a : AuthController.getCurrentUser().getRoles()) {
                     if (a.equals(Role.CUSTOMER)) {
                         isValid = true;
                         CustomerRepository customerRepository = new repository.CustomerRepository();
-                        Representative x = customerRepository.findRepresentativeByEmail(authController.getCurrentUser().getEmail().getEmail());
+                        Representative x = customerRepository.findRepresentativeByEmail(AuthController.getCurrentUser().getEmail().getEmail());
                         userId = x.getInternID();
                         customerId = customerRepository.getAssociatedCustomer(x.getInternID()).getInternID();
                         break;
@@ -92,7 +96,7 @@ public class LoginController implements HttpHandler {
             os.write(response);
             os.close();
         } else {
-            authController.logout();
+            AuthController.logout();
             customerId = null;
             userId = null;
             String fail = "{\"status\":\"unauthorized\"}";
@@ -142,9 +146,9 @@ public class LoginController implements HttpHandler {
 
     /**
      * Extracts a value from the request body string based on a key.
-     * 
+     *
      * @param body the request body string
-     * @param key the key to search for in the body
+     * @param key  the key to search for in the body
      * @return the value associated with the key, or null if not found
      */
     private String extractValue(String body, String key) {

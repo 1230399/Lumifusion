@@ -32,15 +32,13 @@ import java.nio.file.Paths;
  * The strategy creates temporary grammar files in the "testPluginGrammarFiles"
  * directory and uses dynamic compilation to generate parsers for validation.
  *
- *
+ * @implNote This implementation creates temporary files and uses reflection
+ * for dynamic parser invocation. Consider cleanup mechanisms
+ * for production environments.
  * @see ExecutionStrategy
  * @see PluginCompiler
  * @see Plugin
  * @see PluginType#DRONE_LANGUAGE
- *
- * @implNote This implementation creates temporary files and uses reflection
- *           for dynamic parser invocation. Consider cleanup mechanisms
- *           for production environments.
  */
 public class DroneLanguageStrategy implements ExecutionStrategy {
 
@@ -54,19 +52,12 @@ public class DroneLanguageStrategy implements ExecutionStrategy {
      * @param method the plugin to check for compatibility with this strategy.
      *               Must not be null and must have a valid method type.
      * @return {@code true} if the plugin is of type {@link PluginType#DRONE_LANGUAGE},
-     *         {@code false} otherwise
-     *
+     * {@code false} otherwise
      * @throws NullPointerException if the method parameter is null or if
      *                              method.getMethod() returns null
-     *
-     * @see PluginType#DRONE_LANGUAGE
-     * @see ExecutionStrategy#supports(Plugin)
-     *
      * @apiNote This method is thread-safe as it only performs read operations
-     *          on the provided plugin object.
-     *
-     * @example
-     * <pre>{@code
+     * on the provided plugin object.
+     * @example <pre>{@code
      * Plugin dronePlugin = new Plugin(PluginType.DRONE_LANGUAGE);
      * DroneLanguageStrategy strategy = new DroneLanguageStrategy();
      * boolean canHandle = strategy.supports(dronePlugin); // returns true
@@ -74,6 +65,8 @@ public class DroneLanguageStrategy implements ExecutionStrategy {
      * Plugin figurePlugin = new Plugin(PluginType.FIGURE_DSL);
      * boolean canHandle2 = strategy.supports(figurePlugin); // returns false
      * }</pre>
+     * @see PluginType#DRONE_LANGUAGE
+     * @see ExecutionStrategy#supports(Plugin)
      */
     @Override
     public boolean supports(Plugin method) {
@@ -98,29 +91,20 @@ public class DroneLanguageStrategy implements ExecutionStrategy {
      * @param plugin the drone language plugin containing the ANTLR grammar specification.
      *               Must not be null, should be of type {@link PluginType#DRONE_LANGUAGE},
      *               and must contain a valid G4 file with grammar content.
-     * @param code the drone language code to validate. May be null or empty,
-     *             but validation behavior depends on the specific grammar rules.
+     * @param code   the drone language code to validate. May be null or empty,
+     *               but validation behavior depends on the specific grammar rules.
      * @return {@code true} if the code is syntactically valid according to the
-     *         plugin's grammar rules and contains no syntax errors,
-     *         {@code false} if validation fails or if any exception occurs
-     *         during the validation process
-     *
+     * plugin's grammar rules and contains no syntax errors,
+     * {@code false} if validation fails or if any exception occurs
+     * during the validation process
      * @throws RuntimeException if temporary file creation fails or if critical
-     *                         resources cannot be accessed
-     *
-     * @see #createTempDirAndFiles(Plugin)
-     * @see PluginCompiler
-     * @see ExecutionStrategy#validate(Plugin, String)
-     *
+     *                          resources cannot be accessed
      * @implNote This method creates temporary files in the file system and uses
-     *           reflection for dynamic method invocation. All exceptions are
-     *           caught and result in validation failure (false return).
-     *
+     * reflection for dynamic method invocation. All exceptions are
+     * caught and result in validation failure (false return).
      * @apiNote The method uses "program" as the hardcoded entry point method name.
-     *          Future versions may make this configurable per plugin.
-     *
-     * @example
-     * <pre>{@code
+     * Future versions may make this configurable per plugin.
+     * @example <pre>{@code
      * DroneLanguageStrategy strategy = new DroneLanguageStrategy();
      * Plugin dronePlugin = new Plugin(PluginType.DRONE_LANGUAGE);
      * // Assume plugin has valid G4 grammar file
@@ -135,6 +119,9 @@ public class DroneLanguageStrategy implements ExecutionStrategy {
      *     System.out.println("Drone commands are syntactically correct");
      * }
      * }</pre>
+     * @see #createTempDirAndFiles(Plugin)
+     * @see PluginCompiler
+     * @see ExecutionStrategy#validate(Plugin, String)
      */
     @Override
     public boolean validate(Plugin plugin, String code) {
@@ -177,29 +164,20 @@ public class DroneLanguageStrategy implements ExecutionStrategy {
      *               Must not be null and must contain a valid G4 file with
      *               grammar name and content.
      * @return the absolute path to the created grammar file as a String
-     *
-     * @throws RuntimeException if any I/O operation fails, including:
-     *                         <ul>
-     *                           <li>Directory creation failures</li>
-     *                           <li>File writing errors</li>
-     *                           <li>Access permission issues</li>
-     *                         </ul>
+     * @throws RuntimeException     if any I/O operation fails, including:
+     *                              <ul>
+     *                                <li>Directory creation failures</li>
+     *                                <li>File writing errors</li>
+     *                                <li>Access permission issues</li>
+     *                              </ul>
      * @throws NullPointerException if plugin, plugin.getG4File(), or required
      *                              G4 file properties are null
-     *
-     * @see Plugin#getG4File()
-     * @see Files#createDirectories(Path, java.nio.file.attribute.FileAttribute...)
-     * @see FileWriter
-     *
      * @implNote This method creates files in the current working directory under
-     *           "testPluginGrammarFiles". Consider using system temp directories
-     *           or configurable paths for production use.
-     *
+     * "testPluginGrammarFiles". Consider using system temp directories
+     * or configurable paths for production use.
      * @apiNote The method does not clean up previously created files. Implement
-     *          cleanup mechanisms if file accumulation becomes an issue.
-     *
-     * @example
-     * <pre>{@code
+     * cleanup mechanisms if file accumulation becomes an issue.
+     * @example <pre>{@code
      * Plugin plugin = new Plugin(PluginType.DRONE_LANGUAGE);
      * // Assume plugin has G4 file with grammar name "DroneLanguage"
      * DroneLanguageStrategy strategy = new DroneLanguageStrategy();
@@ -207,6 +185,9 @@ public class DroneLanguageStrategy implements ExecutionStrategy {
      * String grammarPath = strategy.createTempDirAndFiles(plugin);
      * // Returns something like: "testPluginGrammarFiles/DroneLanguage.g4"
      * }</pre>
+     * @see Plugin#getG4File()
+     * @see Files#createDirectories(Path, java.nio.file.attribute.FileAttribute...)
+     * @see FileWriter
      */
     private String createTempDirAndFiles(Plugin plugin) {
         try {

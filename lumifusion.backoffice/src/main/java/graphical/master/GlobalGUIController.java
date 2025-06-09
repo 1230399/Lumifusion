@@ -1,6 +1,5 @@
 package graphical.master;
 
-import controller.AuthController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -12,7 +11,6 @@ import java.util.Objects;
 
 public abstract class GlobalGUIController {
     private static Stage stage;
-    private static final AuthController authController = new AuthController();
 
     //private static Scene currentScene;
 
@@ -70,9 +68,5 @@ public abstract class GlobalGUIController {
         if (stage != null) {
             stage.setTitle(title);
         }
-    }
-
-    public static AuthController getAuthController() {
-        return authController;
     }
 }

@@ -28,7 +28,7 @@ public class ShowGenerationService {
      * @param pluginController the controller for managing DSL plugins
      */
     //public ShowGenerationService(PluginController pluginController) {
-      //  this.pluginController = pluginController;
+    //  this.pluginController = pluginController;
     //}
 
     /**

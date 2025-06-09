@@ -16,21 +16,17 @@ import utils.UnauthorizedException;
  * to provide a complete authentication and authorization solution.
  */
 public class AuthController {
-
-    private final UserSessionService userSessionService;
-    private final AuthorizationService authorizationService;
-    private final AuthenticationService authenticationService;
-    private final UserRepository userRepository;
+    private static final UserRepository userRepository = new UserRepository();
+    private static final AuthenticationService authenticationService = new AuthenticationService(userRepository);
+    private static final AuthorizationService authorizationService = new AuthorizationService(authenticationService);
+    private static final UserSessionService userSessionService = new UserSessionService(authenticationService, authorizationService);
 
     /**
      * Initializes a new instance of the AuthController.
      * Sets up the required services and repositories for authentication and authorization.
      */
     public AuthController() {
-        this.userRepository = new UserRepository();
-        this.authenticationService = new AuthenticationService(userRepository);
-        this.authorizationService = new AuthorizationService(authenticationService);
-        this.userSessionService = new UserSessionService(authenticationService, authorizationService);
+
     }
 
     /**
@@ -40,7 +36,7 @@ public class AuthController {
      * @param plainPassword The user's password in plain text
      * @return true if authentication is successful, false otherwise
      */
-    public boolean login(Email email, String plainPassword) {
+    public static boolean login(Email email, String plainPassword) {
         return authenticationService.authenticate(email, plainPassword);
     }
 
@@ -48,7 +44,7 @@ public class AuthController {
      * Logs out the currently authenticated user.
      * This will clear the current user session.
      */
-    public void logout() {
+    public static void logout() {
         userSessionService.logout();
     }
 
@@ -58,7 +54,7 @@ public class AuthController {
      * @return The currently authenticated User object
      * @throws UnauthorizedException if no user is currently authenticated
      */
-    public User getCurrentUser() throws UnauthorizedException {
+    public static User getCurrentUser() throws UnauthorizedException {
         return userSessionService.getCurrentUser();
     }
 
@@ -68,7 +64,7 @@ public class AuthController {
      * @param role The Role to check for
      * @return true if the current user has the specified role, false otherwise
      */
-    public boolean hasRole(Role role) {
+    public static boolean hasRole(Role role) {
         return authorizationService.hasRole(role);
     }
 
@@ -79,7 +75,7 @@ public class AuthController {
      * @param roles The roles to check for (varargs). The user must have at least one of these roles.
      * @throws UnauthorizedException if the user is not authenticated or lacks the required roles
      */
-    public void ensurePermission(Role... roles) throws UnauthorizedException {
+    public static void ensurePermission(Role... roles) throws UnauthorizedException {
         if (!isAuthenticated()) {
             throw new UnauthorizedException("No user is authenticated");
         }
@@ -102,7 +98,7 @@ public class AuthController {
      *
      * @return true if a user is authenticated, false otherwise
      */
-    public boolean isAuthenticated() {
+    public static boolean isAuthenticated() {
         return userSessionService.isAuthenticated();
     }
 
@@ -112,7 +108,7 @@ public class AuthController {
      * @param email The email address to check
      * @return true if the email does not exist in the system, false if it exists
      */
-    public boolean emailExists(Email email) {
+    public static boolean emailExists(Email email) {
         return !userRepository.exists(email);
     }
 
@@ -122,7 +118,7 @@ public class AuthController {
      * @param email The email address of the user to check
      * @return true if the user account exists and is active, false otherwise
      */
-    public boolean isActive(Email email) {
+    public static boolean isActive(Email email) {
         if (emailExists(email)) {
             return false;
         }

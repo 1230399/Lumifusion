@@ -30,6 +30,7 @@ import utils.NotificationService;
  * @see services.plugins.strategy.ExecutionStrategy
  * @see factory.PluginFactory
  */
+
 /**
  * Represents a plugin within the system, encapsulating its type, grammar file, and optional version.
  * <p>
@@ -86,7 +87,6 @@ public class Plugin {
     /**
      * The DSLVersion associated with this plugin.
      * In case the plugin has Versions
-     *
      */
     @Column
     private String version;
@@ -152,10 +152,10 @@ public class Plugin {
      * initialized plugin instance. If either method or grammar file is null,
      * an error notification is sent through the notification service.
      *
-     * @param method the type of plugin functionality. Should not be null
-     *               as it determines the execution strategy to be used.
-     * @param g4File the ANTLR grammar file containing parsing rules.
-     *               Should not be null as it defines the validation logic.
+     * @param method  the type of plugin functionality. Should not be null
+     *                as it determines the execution strategy to be used.
+     * @param g4File  the ANTLR grammar file containing parsing rules.
+     *                Should not be null as it defines the validation logic.
      * @param version the version of the plugin, which can be null
      * @implNote The constructor uses the notification service for error reporting
      * but does not throw exceptions, allowing plugin creation to proceed
@@ -228,5 +228,7 @@ public class Plugin {
         return g4File;
     }
 
-    public String getVersion(){ return version;}
+    public String getVersion() {
+        return version;
+    }
 }

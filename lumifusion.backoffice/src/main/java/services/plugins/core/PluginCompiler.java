@@ -2,7 +2,6 @@ package services.plugins.core;
 
 import org.antlr.v4.Tool;
 import org.antlr.v4.runtime.*;
-import org.antlr.v4.runtime.tree.ParseTree;
 
 import javax.tools.JavaCompiler;
 import javax.tools.JavaFileObject;
@@ -10,7 +9,6 @@ import javax.tools.StandardJavaFileManager;
 import javax.tools.ToolProvider;
 import java.io.File;
 import java.io.IOException;
-import java.lang.reflect.Method;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.file.Files;

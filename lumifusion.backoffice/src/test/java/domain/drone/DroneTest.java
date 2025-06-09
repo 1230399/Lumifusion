@@ -4,7 +4,6 @@ import domain.droneLanguage.DroneLanguage;
 import domain.droneModel.*;
 import domain.maintenance.MaintenanceType;
 import domain.valueObjects.Description;
-import domain.valueObjects.G4File;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import services.plugins.model.Plugin;

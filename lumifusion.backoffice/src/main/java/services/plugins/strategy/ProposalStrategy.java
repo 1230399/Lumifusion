@@ -19,13 +19,11 @@ import services.plugins.model.PluginType;
  * handle different types of plugins through a unified interface while
  * maintaining specific behavior for proposal processing.
  *
- *
+ * @implNote This is a concrete implementation of the ExecutionStrategy interface
+ * specifically designed for proposal processing workflows.
  * @see ExecutionStrategy
  * @see Plugin
  * @see PluginType#PROPOSAL
- *
- * @implNote This is a concrete implementation of the ExecutionStrategy interface
- *           specifically designed for proposal processing workflows.
  */
 public class ProposalStrategy implements ExecutionStrategy {
 
@@ -39,20 +37,12 @@ public class ProposalStrategy implements ExecutionStrategy {
      * @param method the plugin to check for compatibility with this strategy.
      *               Must not be null and must have a valid method type.
      * @return {@code true} if the plugin is of type {@link PluginType#PROPOSAL},
-     *         {@code false} otherwise
-     *
+     * {@code false} otherwise
      * @throws NullPointerException if the method parameter is null or if
      *                              method.getMethod() returns null
-     *
-     *
-     * @see PluginType#PROPOSAL
-     * @see ExecutionStrategy#supports(Plugin)
-     *
      * @apiNote This method is thread-safe as it only performs read operations
-     *          on the provided plugin object.
-     *
-     * @example
-     * <pre>{@code
+     * on the provided plugin object.
+     * @example <pre>{@code
      * Plugin proposalPlugin = new Plugin(PluginType.PROPOSAL);
      * ProposalStrategy strategy = new ProposalStrategy();
      * boolean canHandle = strategy.supports(proposalPlugin); // returns true
@@ -60,6 +50,8 @@ public class ProposalStrategy implements ExecutionStrategy {
      * Plugin dronePlugin = new Plugin(PluginType.DRONE_LANGUAGE);
      * boolean canHandle2 = strategy.supports(dronePlugin); // returns false
      * }</pre>
+     * @see PluginType#PROPOSAL
+     * @see ExecutionStrategy#supports(Plugin)
      */
     @Override
     public boolean supports(Plugin method) {
@@ -83,33 +75,24 @@ public class ProposalStrategy implements ExecutionStrategy {
      *
      * @param plugin the proposal plugin containing validation rules and configuration.
      *               Must not be null and should be of type {@link PluginType#PROPOSAL}.
-     * @param code the proposal content to validate. May be null or empty, but
-     *             validation behavior for such cases depends on implementation.
+     * @param code   the proposal content to validate. May be null or empty, but
+     *               validation behavior for such cases depends on implementation.
      * @return {@code false} always in the current implementation.
-     *         When implemented, will return {@code true} if the code is valid
-     *         according to the proposal plugin rules, {@code false} otherwise.
-     *
-     *
-     * @see ExecutionStrategy#validate(Plugin, String)
-     * @see PluginType#PROPOSAL
-     *
+     * When implemented, will return {@code true} if the code is valid
+     * according to the proposal plugin rules, {@code false} otherwise.
      * @apiNote This method is currently a stub implementation and should be
-     *          enhanced with actual validation logic in future versions.
-     *
+     * enhanced with actual validation logic in future versions.
      * @implNote Future implementations should consider:
-     *           <ul>
-     *             <li>Performance optimization for large proposal documents</li>
-     *             <li>Detailed error reporting and validation messages</li>
-     *             <li>Support for different proposal formats (JSON, XML, custom DSL)</li>
-     *             <li>Integration with external validation services if needed</li>
-     *           </ul>
-     *
+     * <ul>
+     *   <li>Performance optimization for large proposal documents</li>
+     *   <li>Detailed error reporting and validation messages</li>
+     *   <li>Support for different proposal formats (JSON, XML, custom DSL)</li>
+     *   <li>Integration with external validation services if needed</li>
+     * </ul>
      * @todo Implement actual proposal validation logic
      * @todo Add support for detailed validation error reporting
      * @todo Consider adding async validation for large documents
-     *
-     * @example
-     * <pre>{@code
+     * @example <pre>{@code
      * ProposalStrategy strategy = new ProposalStrategy();
      * Plugin proposalPlugin = new Plugin(PluginType.PROPOSAL);
      * String proposalContent = "{ \"title\": \"New Project Proposal\", ... }";
@@ -117,6 +100,8 @@ public class ProposalStrategy implements ExecutionStrategy {
      * // Currently always returns false
      * boolean isValid = strategy.validate(proposalPlugin, proposalContent);
      * }</pre>
+     * @see ExecutionStrategy#validate(Plugin, String)
+     * @see PluginType#PROPOSAL
      */
     @Override
     public boolean validate(Plugin plugin, String code) {

@@ -73,18 +73,18 @@ public class ShowProposalTemplateController {
 //CORRIGIR
             //ShowProposalTemplatePluginCompilerImpl plugin = new ShowProposalTemplatePluginCompilerImpl(pluginFile);
             //if (plugin.validate(pluginCode)) {
-                String templateContent = FileReader.readCompleteFile(path);
+            String templateContent = FileReader.readCompleteFile(path);
 
-                Document template = DomainFactory.createTemplate(
-                        name,
-                        templateContent,
-                        description,
-                        language,
-                        pluginCode,
-                        grammarName
-                );
-                actionHistoryService.logAction("CREATE", "SHOW PROPOSAL TEMPLATE", "Proposal template " + name + " saved.");
-                templateRepository.save(template);
+            Document template = DomainFactory.createTemplate(
+                    name,
+                    templateContent,
+                    description,
+                    language,
+                    pluginCode,
+                    grammarName
+            );
+            actionHistoryService.logAction("CREATE", "SHOW PROPOSAL TEMPLATE", "Proposal template " + name + " saved.");
+            templateRepository.save(template);
             //}
         } catch (Exception e) {
             NotificationService.error("Error loading templates: " + e.getMessage());
@@ -116,15 +116,15 @@ public class ShowProposalTemplateController {
 
 
             //if (plugin.validate(content)) {
-                Document template = DomainFactory.createTemplate(
-                        name,
-                        content,
-                        description,
-                        language,
-                        pluginCode,
-                        grammarName
-                );
-                templateRepository.save(template);
+            Document template = DomainFactory.createTemplate(
+                    name,
+                    content,
+                    description,
+                    language,
+                    pluginCode,
+                    grammarName
+            );
+            templateRepository.save(template);
 
             //}
 

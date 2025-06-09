@@ -284,7 +284,7 @@ public class FigureCatalogueController {
         return FigureMapper.toDTOList(figureRepository.getFiguresByCategory(a));
     }
 
-    public boolean validateFigureDescription(String figureCode, Plugin p) {
+    private boolean validateFigureDescription(String figureCode, Plugin p) {
         try {
             boolean flag;
             PluginFactory factory = new PluginFactory();

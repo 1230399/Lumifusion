@@ -649,13 +649,13 @@ body::-webkit-scrollbar-thumb {
     font-size: 14px;
     font-weight: 500;
     transition: all 0.2s ease;
-    box-shadow: 0 2px 4px rgba(0,123,255,0.2);
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.2);
 }
 
 .action-btn:hover {
     background-color: #0056b3;
     transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(0,123,255,0.3);
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
 }
 
 .action-btn:active {

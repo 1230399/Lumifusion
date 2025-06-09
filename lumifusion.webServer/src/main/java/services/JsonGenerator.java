@@ -18,9 +18,9 @@ public class JsonGenerator {
     /**
      * Generates a JSON string containing shows, proposals, and inbox messages.
      *
-     * @param shows List of Show objects to be included in the JSON
+     * @param shows     List of Show objects to be included in the JSON
      * @param proposals List of Proposal objects to be included in the JSON
-     * @param inbox List of InboxMessage objects to be included in the JSON
+     * @param inbox     List of InboxMessage objects to be included in the JSON
      * @return A JSON string representation of all provided objects
      */
     public static String generateJson(List<Show> shows, List<Proposal> proposals, List<InboxMessage> inbox) {

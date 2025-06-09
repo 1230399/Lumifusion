@@ -1,5 +1,6 @@
 package graphical;
 
+import controller.AuthController;
 import controller.FigureCatalogueController;
 import controller.FigureCategoryController;
 import domain.users.Role;
@@ -281,7 +282,7 @@ public class FiguresGUI implements Initializable {
     @FXML
     void logoutAction(ActionEvent event) {
         try {
-            GlobalGUIController.getAuthController().logout();
+            AuthController.logout();
             GlobalGUIController.changeScene(FileLocs.LOGIN);
         } catch (IOException e) {
             NotificationService.error(e.getMessage());
@@ -360,7 +361,7 @@ public class FiguresGUI implements Initializable {
         userBtn.setDisable(true);
         auditBtn.setDisable(true);
 
-        for (Role role : GlobalGUIController.getAuthController().getCurrentUser().getRoles()) {
+        for (Role role : AuthController.getCurrentUser().getRoles()) {
             switch (role) {
                 case ADMIN -> {
                     // ADMIN tem acesso total, ativa tudo

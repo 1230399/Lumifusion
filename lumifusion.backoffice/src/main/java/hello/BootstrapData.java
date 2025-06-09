@@ -15,7 +15,6 @@ import domainDTO.mapper.CategoryMapper;
 import repository.CustomerRepository;
 import repository.FigureCategoryRepository;
 import repository.FigureRepository;
-import services.plugins.model.PluginType;
 
 import java.time.LocalDate;
 import java.time.LocalTime;

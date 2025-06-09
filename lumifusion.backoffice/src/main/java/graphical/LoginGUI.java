@@ -1,5 +1,6 @@
 package graphical;
 
+import controller.AuthController;
 import domain.users.Role;
 import domain.users.User;
 import domain.valueObjects.Email;
@@ -86,15 +87,15 @@ public class LoginGUI {
                 return;
             }
 
-            boolean success = GlobalGUIController.getAuthController().login(email, passwordInput);
+            boolean success = AuthController.login(email, passwordInput);
 
             if (success) {
                 redirectToRoleMenu();
             } else {
                 // Check if email exists
-                if (GlobalGUIController.getAuthController().emailExists(email)) {
+                if (AuthController.emailExists(email)) {
                     NotificationService.error("Email not found.");
-                } else if ((!GlobalGUIController.getAuthController().isActive(email))) {
+                } else if ((!AuthController.isActive(email))) {
                     NotificationService.error("User is not active. Please contact the administrator.");
                 } else {
                     NotificationService.error("Incorrect password.");
@@ -108,7 +109,7 @@ public class LoginGUI {
     }
 
     private void redirectToRoleMenu() throws IOException, UnauthorizedException {
-        User user = GlobalGUIController.getAuthController().getCurrentUser();
+        User user = AuthController.getCurrentUser();
 
         if (user == null) {
             NotificationService.error("User not authenticated.");

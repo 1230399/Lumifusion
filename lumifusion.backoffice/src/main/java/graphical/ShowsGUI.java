@@ -575,7 +575,7 @@ public class ShowsGUI implements Initializable {
     @FXML
     void logoutAction(ActionEvent event) {
         try {
-            GlobalGUIController.getAuthController().logout();
+            AuthController.logout();
             GlobalGUIController.changeScene(FileLocs.LOGIN);
         } catch (IOException e) {
             NotificationService.error(e.getMessage());
@@ -677,7 +677,7 @@ public class ShowsGUI implements Initializable {
         auditBtn.setDisable(true);
         addModelProposalBtn.setDisable(true);
 
-        for (Role role : GlobalGUIController.getAuthController().getCurrentUser().getRoles()) {
+        for (Role role : AuthController.getCurrentUser().getRoles()) {
             switch (role) {
                 case ADMIN -> {
                     costumBtn.setDisable(false);

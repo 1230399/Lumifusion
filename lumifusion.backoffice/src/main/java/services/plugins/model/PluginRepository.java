@@ -77,6 +77,7 @@ public class PluginRepository implements Repository<Plugin, Long> {
             return null;
         }
     }
+
     public List<Plugin> findByType(PluginType pluginType) {
         try {
             return entityManager.createQuery(

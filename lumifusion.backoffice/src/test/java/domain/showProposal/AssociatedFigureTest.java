@@ -4,7 +4,6 @@ import domain.catalogue.Figure;
 import domain.droneLanguage.DroneLanguage;
 import domain.droneModel.*;
 import domain.valueObjects.Description;
-import domain.valueObjects.G4File;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import services.plugins.model.Plugin;
@@ -29,7 +28,7 @@ class AssociatedFigureTest {
         windToleranceLevels.add(new WindToleranceLevel(249.0, 40.9));
         WindTolerance windTolerance = new WindTolerance(windToleranceLevels);
         DroneType droneType = new DroneType("name", "dec");
-        DroneLanguage droneLanguage = new DroneLanguage("name", "3.4",  new Plugin());
+        DroneLanguage droneLanguage = new DroneLanguage("name", "3.4", new Plugin());
 
         droneModel = new DroneModel(modelName, droneDescription, windTolerance, droneType, droneLanguage);
         validType = "LED";
@@ -271,7 +270,7 @@ class AssociatedFigureTest {
         windToleranceLevels.add(new WindToleranceLevel(300.0, 50.0));
         WindTolerance differentWindTolerance = new WindTolerance(windToleranceLevels);
         DroneType differentDroneType = new DroneType("nameergsdf", "dec");
-        DroneLanguage differentDroneLanguage = new DroneLanguage("eurgoug4", "3.4",  new Plugin());
+        DroneLanguage differentDroneLanguage = new DroneLanguage("eurgoug4", "3.4", new Plugin());
 
         DroneModel differentDroneModel = new DroneModel(differentModelName, differentDescription,
                 differentWindTolerance, differentDroneType, differentDroneLanguage);
@@ -293,7 +292,7 @@ class AssociatedFigureTest {
         windToleranceLevels.add(new WindToleranceLevel(300.0, 50.0));
         WindTolerance differentWindTolerance = new WindTolerance(windToleranceLevels);
         DroneType differentDroneType = new DroneType("nameergsdf", "dec");
-        DroneLanguage differentDroneLanguage = new DroneLanguage("eurgoug4", "3.4",  new Plugin());
+        DroneLanguage differentDroneLanguage = new DroneLanguage("eurgoug4", "3.4", new Plugin());
 
         DroneModel differentDroneModel = new DroneModel(differentModelName, differentDescription,
                 differentWindTolerance, differentDroneType, differentDroneLanguage);

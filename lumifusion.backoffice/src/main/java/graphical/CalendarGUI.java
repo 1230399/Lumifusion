@@ -1,5 +1,6 @@
 package graphical;
 
+import controller.AuthController;
 import domain.users.Role;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
@@ -68,7 +69,7 @@ public class CalendarGUI implements Initializable {
     @FXML
     void logoutAction(ActionEvent event) {
         try {
-            GlobalGUIController.getAuthController().logout();
+            AuthController.logout();
             GlobalGUIController.changeScene(FileLocs.LOGIN);
         } catch (IOException e) {
             NotificationService.error(e.getMessage());
@@ -148,7 +149,7 @@ public class CalendarGUI implements Initializable {
         userBtn.setDisable(true);
         auditBtn.setDisable(true);
 
-        for (Role role : GlobalGUIController.getAuthController().getCurrentUser().getRoles()) {
+        for (Role role : AuthController.getCurrentUser().getRoles()) {
             switch (role) {
                 case ADMIN -> {
                     // ADMIN tem acesso total, ativa tudo

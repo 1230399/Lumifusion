@@ -4,7 +4,6 @@ package controller;
 import domain.showProposal.ShowProposal;
 import domain.valueObjects.DSLCode;
 import repository.ShowProposalRepository;
-import services.ShowGenerationService;
 
 /**
  * Controller responsible for generating drone shows based on proposals.

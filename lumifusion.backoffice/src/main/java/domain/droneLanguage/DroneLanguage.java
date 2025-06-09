@@ -1,6 +1,5 @@
 package domain.droneLanguage;
 
-import domain.valueObjects.G4File;
 import jakarta.persistence.*;
 import services.plugins.model.Plugin;
 
