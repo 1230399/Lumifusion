@@ -1,10 +1,7 @@
 package services.plugins.model;
 
 import domain.valueObjects.G4File;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import utils.NotificationService;
 
 /**
@@ -57,6 +54,7 @@ public class Plugin {
      * @see PluginType
      * @see jakarta.persistence.Column
      */
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private PluginType method;
 

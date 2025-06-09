@@ -35,7 +35,7 @@ public class DroneLanguage {
      * The G4 grammar code associated with this drone language,
      * used to define its syntax and commands.
      */
-    @ManyToOne(cascade = CascadeType.PERSIST)
+    @OneToOne(cascade = CascadeType.ALL)
     private Plugin pluginCode;
 
     /**
