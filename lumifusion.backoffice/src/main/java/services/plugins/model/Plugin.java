@@ -30,6 +30,19 @@ import utils.NotificationService;
  * @see services.plugins.strategy.ExecutionStrategy
  * @see factory.PluginFactory
  */
+/**
+ * Represents a plugin within the system, encapsulating its type, grammar file, and optional version.
+ * <p>
+ * This class serves as a JPA entity for managing plugin configurations, providing
+ * a structured way to define and persist plugin metadata used in execution strategies.
+ * <p>
+ * Plugins are created with a specific type and ANTLR grammar file, enabling
+ * type-specific processing and validation of domain-specific content.
+ *
+ * @see PluginType
+ * @see G4File
+ * @see services.plugins.strategy.ExecutionStrategy
+ */
 @Entity
 public class Plugin {
 
@@ -69,6 +82,14 @@ public class Plugin {
      */
     @Column(nullable = false)
     private G4File g4File;
+
+    /**
+     * The DSLVersion associated with this plugin.
+     * In case the plugin has Versions
+     *
+     */
+    @Column
+    private String version;
 
     /**
      * Default constructor required by JPA.
@@ -121,6 +142,35 @@ public class Plugin {
         }
         this.method = method;
         this.g4File = g4File;
+        this.version = null;
+    }
+
+    /**
+     * Creates a new plugin with the specified type, grammar file, and version.
+     * <p>
+     * This constructor validates the input parameters and creates a fully
+     * initialized plugin instance. If either method or grammar file is null,
+     * an error notification is sent through the notification service.
+     *
+     * @param method the type of plugin functionality. Should not be null
+     *               as it determines the execution strategy to be used.
+     * @param g4File the ANTLR grammar file containing parsing rules.
+     *               Should not be null as it defines the validation logic.
+     * @param version the version of the plugin, which can be null
+     * @implNote The constructor uses the notification service for error reporting
+     * but does not throw exceptions, allowing plugin creation to proceed
+     * even with invalid parameters.
+     * @see PluginType
+     * @see G4File
+     * @see NotificationService#error(String)
+     */
+    public Plugin(PluginType method, G4File g4File, String version) {
+        if (method == null || g4File == null) {
+            NotificationService.error("Error creating Plugin");
+        }
+        this.method = method;
+        this.g4File = g4File;
+        this.version = version;
     }
 
     /**
@@ -159,6 +209,7 @@ public class Plugin {
         return id;
     }
 
+
     /**
      * Returns the ANTLR grammar file associated with this plugin.
      * <p>
@@ -176,4 +227,6 @@ public class Plugin {
     public G4File getG4File() {
         return g4File;
     }
+
+    public String getVersion(){ return version;}
 }

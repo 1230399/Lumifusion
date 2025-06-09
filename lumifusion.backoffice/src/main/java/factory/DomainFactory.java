@@ -384,6 +384,7 @@ public abstract class DomainFactory {
             domain.valueObjects.DSLVersion dslVersion = new domain.valueObjects.DSLVersion(strDslVersion);
             return new Figure(catalogCode, version, figureType, description, duration, dslCode, dslVersion, listCategory);
         } catch (Exception e) {
+            System.out.println("Error creating figure: " + e.getMessage());
             NotificationService.error("Error creating figure: " + e.getMessage());
             return null;
         }

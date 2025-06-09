@@ -3,6 +3,11 @@ package services.plugins.strategy;
 import services.plugins.model.Plugin;
 import services.plugins.model.PluginType;
 
+import java.util.List;
+import java.util.Optional;
+
+import static java.util.Collections.emptyList;
+
 /**
  * Strategy interface for executing different types of plugin operations.
  * This interface defines the contract for implementing various execution strategies
@@ -116,7 +121,7 @@ public interface ExecutionStrategy {
      * <pre>{@code
      * ExecutionStrategy strategy = new DroneLanguageStrategy();
      * Plugin dronePlugin = new Plugin(PluginType.DRONE_LANGUAGE);
-     * String droneCode = "move forward 10\nturn right 90";
+     * String droneCode = "move forward 10\return right 90";
      *
      * boolean isValid = strategy.validate(dronePlugin, droneCode);
      * if (isValid) {
@@ -127,4 +132,8 @@ public interface ExecutionStrategy {
      * }</pre>
      */
     boolean validate(Plugin plugin, String text);
+
+    default List<String> getDroneTypes(Plugin plugin, String text){
+        return emptyList();
+    }
 }

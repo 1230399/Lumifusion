@@ -7,6 +7,7 @@ import domainDTO.CategoryDTO;
 import domainDTO.FigureDTO;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -15,6 +16,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import services.plugins.model.Plugin;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 
@@ -555,61 +557,57 @@ public class FiguresGUI implements Initializable {
     @FXML
     private Button searchPluginsBtn;
 
-    //CORRIGIR A PARTIR DAQUI
+    @FXML
+    private TableView<Plugin> pluginsDSLtable;
 
     @FXML
-    private TableView<?> pluginsDSLtable;
-
-    @FXML
-    private TableColumn<String, ?> pluginDesignationColumn;
+    private TableColumn<Plugin, String> pluginDesignationColumn;
 
     @FXML
     private Button addPluginDSLBtn;
 
     @FXML
-    private TableColumn<String, ?> pluginVersionColumn;
+    private TableColumn<String, Plugin> pluginVersionColumn;
 
     @FXML
     private TextArea pluginDSLviewer;
 
-    //private final static PluginController pluginController = new PluginController();
-
     @FXML
     void addPluginAction(ActionEvent event) throws IOException {
         GlobalGUIController.openNewScene(FileLocs.ADD_DSLPLUGIN, "Add New Plugin DSL");
-        //refreshPluginTableAndText();
+        refreshPluginTableAndText();
     }
 
     @FXML
     void searchPluginsAction(ActionEvent event) {
         String query = searchBarPlugins.getText().trim().toLowerCase();
-/*
-        PluginController controller = new PluginController();
-        List<PluginDTO> results = controller.getAllPlugins().stream()
-                .map(PluginMapper::toDTO)
-                .filter(dto -> dto.name.toLowerCase().contains(query)
-                        || dto.dslVersion.toLowerCase().contains(query)
-                        || dto.grammarName.toLowerCase().contains(query))
+
+
+        List<Plugin> results = catalogueController.getAllFigurePlugin().stream()
+                .filter(dto -> dto.getVersion().toLowerCase().contains(query)
+                        || dto.getG4File().getGrammarName().toLowerCase().contains(query)
+                        || dto.getMethod().name().toLowerCase().contains(query))
                 .toList();
 
         pluginsDSLtable.getItems().setAll(results);
         pluginDSLviewer.clear();
 
- */
-    }
-    private void refreshPluginTableAndText() {
+
     }
 
-/*
-    private void updatePluginTable(List<PluginDTO> plugins) {
-        ObservableList<PluginDTO> data = FXCollections.observableArrayList();
 
+    private void updatePluginTable(List<Plugin> plugins) {
+        ObservableList<Plugin> data = FXCollections.observableArrayList();
         data.addAll(plugins);
 
+        // Usando lambda para acessar o grammarName dentro de g4File
+        pluginDesignationColumn.setCellValueFactory(cellData -> {
+            Plugin plugin = cellData.getValue();
+            String grammarName = plugin.getG4File() != null ? plugin.getG4File().getGrammarName() : "";
+            return new ReadOnlyStringWrapper(grammarName);
+        });
 
-        pluginDesignationColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
-        pluginVersionColumn.setCellValueFactory(new PropertyValueFactory<>("dslVersion"));
-
+        pluginVersionColumn.setCellValueFactory(new PropertyValueFactory<>("version"));
 
         pluginsDSLtable.setItems(data);
     }
@@ -619,34 +617,32 @@ public class FiguresGUI implements Initializable {
         pluginDSLviewer.clear();
         pluginsDSLtable.getItems().clear();
 
-        PluginController pluginController = new PluginController();
-        List<PluginDTO> pluginDTOList = pluginController.getAllPluginsDTO();
+        List<Plugin> pluginDTOList = catalogueController.getAllFigurePlugin();
 
 
         updatePluginTable(pluginDTOList);
 
-    } */
+    }
 
 
     private void clearDSLText() {
-    /*
+
         pluginDSLviewer.setText("");
-        */
+
     }
 
     private void updateTextArea(Object newSelection) {
-    /*
-        if (newSelection instanceof PluginDTO selectedDTO) {
-            PluginController controller = new PluginController();
-            List<PluginDTO> allPlugins = controller.getAllPluginsDTO();
 
-            for (PluginDTO plugin : allPlugins) {
-                if (plugin.dslVersion.equals(selectedDTO.dslVersion)) {
-                    pluginDSLviewer.setText(plugin.grammar);
+        if (newSelection instanceof Plugin selectedDTO) {
+            List<Plugin> allPlugins = catalogueController.getAllFigurePlugin();
+
+            for (Plugin plugin : allPlugins) {
+                if (plugin.getVersion().equals(selectedDTO.getVersion())) {
+                    pluginDSLviewer.setText(plugin.getG4File().getCode());
                     return;
                 }
             }
             pluginDSLviewer.setText("Error: plugin not found in repository.");
-        } */
         }
+    }
 }

@@ -15,6 +15,7 @@ import domainDTO.mapper.CategoryMapper;
 import repository.CustomerRepository;
 import repository.FigureCategoryRepository;
 import repository.FigureRepository;
+import services.plugins.model.PluginType;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -31,10 +32,9 @@ public abstract class BootstrapData {
     private static FigureCatalogueController catalogueController = new FigureCatalogueController();
     private static MaintenanceController maintenanceController = new MaintenanceController();
     private static ShowProposalTemplateController showProposalTemplateController = new ShowProposalTemplateController();
-    //private static PluginController pluginController = new PluginController();
 
     public static void initialize() {
-        //addFigureTemplate();
+        addFigureTemplate();
         addTemplates();
         addCostumsAdnReps();
         addUsers();
@@ -559,7 +559,7 @@ public abstract class BootstrapData {
         }
     }
 
-    /*
+
     private static void addFigureTemplate() {
         G4File g4 = new G4File("DSL",
                 """
@@ -718,7 +718,7 @@ public abstract class BootstrapData {
                         
                         
                         """);
-        pluginController.createFigurePlugin(new DSLVersion("1.1.23"), g4);
+        catalogueController.createFigurePlugin(new DSLVersion("1.1.23"), g4);
     }
-     */
+
 }

@@ -1,6 +1,7 @@
 package domain.costumer;
 
 import domain.representative.Representative;
+import domain.valueObjects.Email;
 import domain.valueObjects.Name;
 import domain.valueObjects.PhoneNumber;
 import jakarta.persistence.*;
@@ -154,6 +155,14 @@ public class Customer {
      */
     public TypeCostumer getType() {
         return type;
+    }
+
+    public List<Email> getRepresentativeEmails() {
+        List<Email> emails = new ArrayList<>();
+        for (Representative rep : representatives) {
+            emails.add(rep.getEmail());
+        }
+        return emails;
     }
 
     public void removeCustomer(StatusCostumer statusCostumer) {

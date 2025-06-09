@@ -2,6 +2,7 @@ package services.plugins.model;
 
 import factory.JPAUtil;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 import repository.interfaces.Repository;
 import utils.NotificationService;
 
@@ -59,6 +60,33 @@ public class PluginRepository implements Repository<Plugin, Long> {
                 entityManager.getTransaction().rollback();
             }
             NotificationService.error(e.getMessage());
+        }
+    }
+
+    public Plugin findByTypeAndVersion(PluginType type, String version) {
+        try {
+            Plugin plugin = entityManager.createQuery(
+                            "SELECT p FROM Plugin p WHERE p.method = :type AND p.version = :version AND p.version IS NOT NULL",
+                            Plugin.class)
+                    .setParameter("type", type)
+                    .setParameter("version", version)
+                    .getSingleResult();
+            return plugin;
+        } catch (NoResultException e) {
+            NotificationService.error("Plugin not found: " + type + " " + version);
+            return null;
+        }
+    }
+    public List<Plugin> findByType(PluginType pluginType) {
+        try {
+            return entityManager.createQuery(
+                            "SELECT p FROM Plugin p WHERE p.method = :type",
+                            Plugin.class)
+                    .setParameter("type", pluginType)
+                    .getResultList();
+        } catch (Exception e) {
+            NotificationService.error("Error finding plugins by type: " + e.getMessage());
+            return null;
         }
     }
 }

@@ -3,6 +3,7 @@ package utils;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.Arrays;
 
 /**
  * Utility class for reading the contents of grammar (.g4) files.
@@ -35,5 +36,20 @@ public abstract class FileReader {
                 .map(line -> line.replaceFirst("grammar\\s+", "").replaceAll(";", "").trim())
                 .findFirst()
                 .orElse(null);
+    }
+
+    public static String readDslVersion(String dsl) {
+        try {
+            return Arrays.stream(dsl.split("\\R"))
+                    .map(String::trim)
+                    .filter(line -> line.startsWith("DSL version"))
+                    .map(line -> line.replaceFirst("DSL version\\s+", "").replaceAll(";", "").trim())
+                    .findFirst()
+                    .orElse(null);
+        } catch (Exception e) {
+            NotificationService.error("Error reading DSL version: " + e.getMessage());
+            System.out.println("Error reading DSL version: " + e.getMessage());
+            return null;
+        }
     }
 }

@@ -1,5 +1,6 @@
 package graphical;
 
+import controller.FigureCatalogueController;
 import domain.valueObjects.DSLVersion;
 import domain.valueObjects.G4File;
 import javafx.fxml.FXML;
@@ -8,6 +9,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Tooltip;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import services.plugins.model.PluginType;
 import utils.FileReader;
 import utils.NotificationService;
 
@@ -23,6 +25,8 @@ public class AddFigurePluginGUI {
     private Label dslVersionLabel;
     @FXML
     private Label grammarLabel;
+
+    private final FigureCatalogueController controller = new FigureCatalogueController();
 
 
 
@@ -71,9 +75,7 @@ public class AddFigurePluginGUI {
             String grammarContent = FileReader.readCompleteFile(grammarPath);
             G4File g4File = new G4File(grammarName, grammarContent);
 
-            // ISTO NÃO É FEITO AQUI, É NO CONTROLLER DA FIGURA
-            //CORRIGIR
-            //pluginController.createFigurePlugin(dslVersion, g4File);
+            controller.createFigurePlugin(dslVersion, g4File);
 
             NotificationService.info("Plugin created successfully!");
             closeWindow();
