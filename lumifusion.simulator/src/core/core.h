@@ -25,7 +25,6 @@ typedef struct {
     DroneStatus status;
     Position position;
     pid_t pid;
-    int c2p[2];              // pipe child->parent
 } Drone;
 
 extern int ***space;
