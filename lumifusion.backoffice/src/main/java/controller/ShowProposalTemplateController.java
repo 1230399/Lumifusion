@@ -4,8 +4,11 @@ import domain.proposalTemplate.Document;
 import domainDTO.DocumentDTO;
 import domainDTO.mapper.ShowProposalTemplateMapper;
 import factory.DomainFactory;
+import factory.PluginFactory;
 import repository.ShowProposalTemplateRepository;
 import services.auditLog.ActionHistoryService;
+import services.plugins.model.Plugin;
+import services.plugins.strategy.ExecutionStrategy;
 import utils.FileReader;
 import utils.NotificationService;
 
@@ -70,9 +73,7 @@ public class ShowProposalTemplateController {
             }
             String pluginCode = FileReader.readCompleteFile(pluginFile);
             String grammarName = FileReader.readGrammarName(pluginFile);
-//CORRIGIR
-            //ShowProposalTemplatePluginCompilerImpl plugin = new ShowProposalTemplatePluginCompilerImpl(pluginFile);
-            //if (plugin.validate(pluginCode)) {
+
             String templateContent = FileReader.readCompleteFile(path);
 
             Document template = DomainFactory.createTemplate(
@@ -83,9 +84,13 @@ public class ShowProposalTemplateController {
                     pluginCode,
                     grammarName
             );
-            actionHistoryService.logAction("CREATE", "SHOW PROPOSAL TEMPLATE", "Proposal template " + name + " saved.");
-            templateRepository.save(template);
-            //}
+
+            if (validateTemplate(template.getContent(), template.getPluginCode())) {
+                actionHistoryService.logAction("CREATE", "SHOW PROPOSAL TEMPLATE", "Proposal template " + name + " saved.");
+                templateRepository.save(template);
+            }
+
+
         } catch (Exception e) {
             NotificationService.error("Error loading templates: " + e.getMessage());
         }
@@ -102,7 +107,6 @@ public class ShowProposalTemplateController {
      */
     public void createNewTemplate(String name, String description, String language, String contentPath, String pluginCodePath) {
         try {
-            //ShowProposalTemplatePluginCompilerImpl plugin = new ShowProposalTemplatePluginCompilerImpl(pluginCodePath);
 
             String pluginCode = FileReader.readCompleteFile(pluginCodePath);
             String grammarName = FileReader.readGrammarName(pluginCodePath);
@@ -114,8 +118,6 @@ public class ShowProposalTemplateController {
                 return;
             }
 
-
-            //if (plugin.validate(content)) {
             Document template = DomainFactory.createTemplate(
                     name,
                     content,
@@ -124,9 +126,15 @@ public class ShowProposalTemplateController {
                     pluginCode,
                     grammarName
             );
-            templateRepository.save(template);
 
-            //}
+            if (validateTemplate(template.getContent(), template.getPluginCode())) {
+                templateRepository.save(template);
+                actionHistoryService.logAction("CREATE", "SHOW PROPOSAL TEMPLATE", "Proposal template " + name + " saved.");
+                NotificationService.success("Template created successfully.");
+            }else {
+                NotificationService.error("Template validation failed.");
+            }
+
 
         } catch (Exception e) {
             NotificationService.error("Error creating new template: " + e.getMessage());
@@ -141,5 +149,11 @@ public class ShowProposalTemplateController {
     public List<DocumentDTO> getAllTemplateDTOs() {
         List<Document> templates = getAllTemplates();
         return ShowProposalTemplateMapper.toDTOList(templates);
+    }
+
+    public boolean validateTemplate(String templateContent, Plugin pluginCode) {
+        PluginFactory pluginFactory = new PluginFactory();
+        ExecutionStrategy executionStrategy = pluginFactory.getStrategy(pluginCode);
+        return executionStrategy.validate(pluginCode, templateContent);
     }
 }

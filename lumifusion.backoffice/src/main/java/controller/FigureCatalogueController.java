@@ -322,9 +322,11 @@ public class FigureCatalogueController {
         }
     }
 
-    public void createFigurePlugin(DSLVersion dslVersion, G4File g4File) {
+    public void createFigurePlugin(String dslVersion, String grammarName, String grammarContent) {
         try {
-            Plugin p = new Plugin(PluginType.FIGURE_DSL, g4File, dslVersion.getVersion());
+            G4File g4File = new G4File(grammarName, grammarContent);
+
+            Plugin p = new Plugin(PluginType.FIGURE_DSL, g4File, dslVersion);
             pluginRepository.save(p);
 
         } catch (Exception e) {

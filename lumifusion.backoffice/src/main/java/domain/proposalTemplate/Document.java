@@ -1,7 +1,7 @@
 package domain.proposalTemplate;
 
-import domain.valueObjects.G4File;
 import jakarta.persistence.*;
+import services.plugins.model.Plugin;
 
 import java.time.LocalDateTime;
 
@@ -30,9 +30,12 @@ public class Document {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
-    @Column(nullable = false)
-    private G4File pluginCode;
-
+    /**
+     * The G4 grammar code associated with this Document,
+     * used to define its syntax and commands.
+     */
+    @OneToOne(cascade = CascadeType.ALL)
+    private Plugin pluginCode;
 
     // Construtor padrão
     public Document() {
@@ -40,7 +43,7 @@ public class Document {
     }
 
     // Construtor com parâmetros
-    public Document(String name, String content, String description, String language, G4File pluginCode) {
+    public Document(String name, String content, String description, String language, Plugin pluginCode) {
         this.name = name;
         this.content = content;
         this.description = description;
@@ -71,6 +74,9 @@ public class Document {
         return language;
     }
 
+    public Plugin getPluginCode() {
+        return pluginCode;
+    }
 
     public LocalDateTime getCreatedAt() {
         return createdAt;

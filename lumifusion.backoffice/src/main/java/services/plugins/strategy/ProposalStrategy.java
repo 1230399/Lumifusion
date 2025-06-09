@@ -1,7 +1,15 @@
 package services.plugins.strategy;
 
+import org.antlr.v4.runtime.Parser;
+import services.plugins.core.PluginCompiler;
 import services.plugins.model.Plugin;
 import services.plugins.model.PluginType;
+
+import java.io.FileWriter;
+import java.lang.reflect.Method;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 /**
  * Execution strategy implementation for proposal-related plugins.
@@ -105,6 +113,90 @@ public class ProposalStrategy implements ExecutionStrategy {
      */
     @Override
     public boolean validate(Plugin plugin, String code) {
-        return false;
+        try {
+            // Verificação básica do código de entrada
+            if (code == null || code.trim().isEmpty()) {
+                return false;
+            }
+
+            String grammarFilePath = createTempDirAndFiles(plugin);
+            PluginCompiler pluginCompiler = new PluginCompiler(grammarFilePath, "ProposalLanguageS3") {
+                @Override
+                public String getEntryPointMethodName() {
+                    return "proposta"; // Entry point baseado na gramática DSL fornecida
+                }
+            };
+
+            Object[] lexerParser = pluginCompiler.createLexerAndParser(code);
+            Parser parser = (Parser) lexerParser[1];
+
+            parser.removeErrorListeners(); // Remove listeners padrão
+            parser.addErrorListener(new org.antlr.v4.runtime.BaseErrorListener() {
+            });
+
+            Method entryPoint = pluginCompiler.getParserClass().getMethod(pluginCompiler.getEntryPointMethodName());
+            entryPoint.invoke(parser);
+
+            boolean hasErrors = parser.getNumberOfSyntaxErrors() > 0;
+
+            return !hasErrors;
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException("Failed to validate Proposal code", e);
+        }
+    }
+
+    /**
+     * Creates temporary directory and grammar files required for ANTLR compilation.
+     * <p>
+     * This method performs the following operations:
+     * <ol>
+     *   <li>Creates the "testPluginGrammarFiles" directory if it doesn't exist</li>
+     *   <li>Extracts the grammar content from the plugin's G4 file</li>
+     *   <li>Writes the grammar content to a temporary .g4 file</li>
+     *   <li>Returns the full path to the created grammar file</li>
+     * </ol>
+     * <p>
+     * The temporary files are created in a dedicated directory to avoid conflicts
+     * and enable proper resource management during the compilation process.
+     *
+     * @param plugin the plugin containing the G4 file with grammar specifications.
+     *               Must not be null and must contain a valid G4 file with
+     *               grammar name and content.
+     * @return the absolute path to the created grammar file as a String
+     * @throws RuntimeException     if any I/O operation fails, including:
+     *                              <ul>
+     *                                <li>Directory creation failures</li>
+     *                                <li>File writing errors</li>
+     *                                <li>Access permission issues</li>
+     *                              </ul>
+     * @throws NullPointerException if plugin, plugin.getG4File(), or required
+     *                              G4 file properties are null
+     * @implNote This method creates files in the current working directory under
+     * "testPluginGrammarFiles". Consider using system temp directories
+     * or configurable paths for production use.
+     * @apiNote The method does not clean up previously created files. Implement
+     * cleanup mechanisms if file accumulation becomes an issue.
+     */
+    private String createTempDirAndFiles(Plugin plugin) {
+        try {
+            Path testDir = Paths.get("testPluginGrammarFiles");
+            if (!Files.exists(testDir)) {
+                Files.createDirectories(testDir);
+            }
+
+            String grammarContent = plugin.getG4File().getCode();
+
+            String fileName = plugin.getG4File().getGrammarName() + ".g4";
+            Path g4Path = testDir.resolve(fileName);
+
+            try (FileWriter writer = new FileWriter(g4Path.toFile())) {
+                writer.write(grammarContent);
+            }
+
+            return g4Path.toString();
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to create temporary grammar files", e);
+        }
     }
 }

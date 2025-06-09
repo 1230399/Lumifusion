@@ -60,7 +60,6 @@ public class AddFigurePluginGUI {
         try {
             // Validate DSL version
             String dslVersionText = dslVersionField.getText().trim();
-            DSLVersion dslVersion = new DSLVersion(dslVersionText);
 
             // Validate grammar file
             String grammarPath = grammarPathField.getText().trim();
@@ -71,9 +70,8 @@ public class AddFigurePluginGUI {
 
             String grammarName = FileReader.readGrammarName(grammarPath);
             String grammarContent = FileReader.readCompleteFile(grammarPath);
-            G4File g4File = new G4File(grammarName, grammarContent);
 
-            controller.createFigurePlugin(dslVersion, g4File);
+            controller.createFigurePlugin(dslVersionText, grammarName, grammarContent);
 
             NotificationService.info("Plugin created successfully!");
             closeWindow();

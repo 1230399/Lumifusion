@@ -504,7 +504,8 @@ public abstract class DomainFactory {
     public static Document createTemplate(String name, String templateContent, String description, String language, String pluginCode, String grammarName) {
         try {
             G4File g4File = new G4File(grammarName, pluginCode);
-            return new Document(name, templateContent, description, language, g4File);
+            Plugin plugin = new Plugin(PluginType.PROPOSAL, g4File);
+            return new Document(name, templateContent, description, language, plugin);
         } catch (Exception e) {
             NotificationService.error("Error creating template: " + e.getMessage());
             return null;
