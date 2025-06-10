@@ -18,14 +18,12 @@ import java.util.ResourceBundle;
 
 public class EditMailGUI implements Initializable {
 
-    @FXML
-    private Label designationLabel;
-
-    @FXML
-    private TextField mailField;
-
     private static RepresentativeDTO rep = null;
     private static CustomerDTO customer = null;
+    @FXML
+    private Label designationLabel;
+    @FXML
+    private TextField mailField;
     private CustomerController controller;
 
 

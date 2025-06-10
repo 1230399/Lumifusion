@@ -20,21 +20,19 @@ import java.util.Objects;
 @Embeddable
 public class Email {
     /**
+     * The company's official email domain
+     */
+    private static final String COMPANY_DOMAIN = "shodrone.com";
+    /**
      * The local part of the email address
      */
     @Column
     private String email;
-
     /**
      * The domain part of the email address
      */
     @Column
     private String domain;
-
-    /**
-     * The company's official email domain
-     */
-    private static final String COMPANY_DOMAIN = "shodrone.com";
 
 
     /**

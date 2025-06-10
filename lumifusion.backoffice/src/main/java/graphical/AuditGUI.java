@@ -1,6 +1,7 @@
 package graphical;
 
 import controller.AuthController;
+import domain.auditObject.AuditLog;
 import domain.users.Role;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
@@ -10,7 +11,6 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import services.auditLog.ActionHistoryService;
-import domain.auditObject.AuditLog;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 

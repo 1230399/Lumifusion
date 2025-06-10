@@ -19,16 +19,13 @@ import java.util.stream.Collectors;
 
 public class CustomerStatusGUI implements Initializable {
 
+    private static CustomerDTO customerDTO;
     @FXML
     private Label designationLabel;
-
     @FXML
     private ComboBox<StatusCostumer> comboBoxStatus;
-
     // Assumindo que você tem referências para estes objetos
     private CustomerController controller;
-
-    private static CustomerDTO customerDTO;
 
     public static void setCustomerDTO(CustomerDTO customer) {
         customerDTO = customer;

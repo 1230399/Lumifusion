@@ -32,6 +32,7 @@ import java.util.Map;
  * and interacts with repositories, mappers, and utility services.
  */
 public class ShowProposalController {
+    private final ActionHistoryService actionHistoryService;
     public ShowProposalRepository showProposalRepository;
     public ShowRequestRepository showRequestRepository;
     public FigureRepository figureRepository;
@@ -39,7 +40,6 @@ public class ShowProposalController {
     public DroneRepository droneRepository;
     public ShowProposalTemplateController showProposalTemplateController;
     public CustomerController customerController;
-    private final ActionHistoryService actionHistoryService;
 
     /**
      * Constructs a new ShowProposalController and initializes all required repositories and services.

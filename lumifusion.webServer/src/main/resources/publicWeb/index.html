@@ -2,31 +2,31 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>LUMIFUSION</title>
-    <link rel="icon" type="image/png" href="assets/favicon.png"/>
-    <link rel="stylesheet" href="css/styles.css"/>
+    <link href="assets/favicon.png" rel="icon" type="image/png"/>
+    <link href="css/styles.css" rel="stylesheet"/>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
 <!-- Visual Alert -->
-<div id="visualAlert" class="visual-alert hidden"></div>
+<div class="visual-alert hidden" id="visualAlert"></div>
 <!-- Header -->
 <header>
     <div class="logo">
-        <img src="assets/logo.png" alt="LUMIFUSION" style="height:40px;">
+        <img alt="LUMIFUSION" src="assets/logo.png" style="height:40px;">
     </div>
     <div class="profile" id="profileArea">
         <span id="profileName"></span>
-        <span id="logoutBtn" class="logout-btn" style="display:none;" onclick="logout()">Logout</span>
+        <span class="logout-btn" id="logoutBtn" onclick="logout()" style="display:none;">Logout</span>
     </div>
 </header>
 <!-- Calendar Modal -->
-<div id="calendarModal" class="modal hidden">
+<div class="modal hidden" id="calendarModal">
     <div class="modal-content calendar-modal-content">
         <span class="close" onclick="closeCalendarModal()">&times;</span>
         <h3>Show Calendar</h3>
-        <div id="calendarView" class="calendar-view"></div>
+        <div class="calendar-view" id="calendarView"></div>
         <div class="modal-buttons">
             <button onclick="closeCalendarModal()">Close</button>
         </div>
@@ -34,11 +34,11 @@
 </div>
 
 <!-- Main Content -->
-<main id="mainContent" class="hidden">
+<main class="hidden" id="mainContent">
     <div class="main-top-row" style="display: flex; gap: 40px; flex: 1 1 auto; width: 100%;">
         <section class="calendar">
             <h3>Show Schedule</h3>
-            <div id="calendarContent" class="calendar-list"></div>
+            <div class="calendar-list" id="calendarContent"></div>
         </section>
         <section class="proposals">
             <h3>Proposals</h3>
@@ -47,28 +47,28 @@
     </div>
     <section class="inbox">
         <h3>Inbox</h3>
-        <ul id="inboxList" class="inbox-list">
+        <ul class="inbox-list" id="inboxList">
             <!-- Inbox messages will be injected here -->
         </ul>
     </section>
 </main>
 
 <!-- Login Modal -->
-<div id="loginModal" class="modal">
+<div class="modal" id="loginModal">
     <div class="modal-content login-modal-content">
         <h2>Login</h2>
-        <input type="text" id="username" placeholder="E-Mail" autocomplete="username"/>
-        <input type="password" id="password" placeholder="Password" autocomplete="current-password"/>
+        <input autocomplete="username" id="username" placeholder="E-Mail" type="text"/>
+        <input autocomplete="current-password" id="password" placeholder="Password" type="password"/>
         <button id="loginBtn" onclick="login()">
             <span id="loginBtnText">Sign in</span>
-            <span id="loginBtnSpinner" class="spinner hidden"
+            <span class="spinner hidden" id="loginBtnSpinner"
                   style="margin:0 auto;display:inline-block;vertical-align:middle;width:22px;height:22px;border-width:3px;"></span>
         </button>
     </div>
 </div>
 
 <!-- Proposal Details Modal -->
-<div id="proposalModal" class="modal hidden">
+<div class="modal hidden" id="proposalModal">
     <div class="modal-content">
         <span class="close" onclick="closeProposalModal()">&times;</span>
         <h3>Proposal Details</h3>
@@ -88,7 +88,7 @@
 </div>
 
 <!-- Message Modal -->
-<div id="messageModal" class="modal hidden">
+<div class="modal hidden" id="messageModal">
     <div class="modal-content">
         <span class="close" onclick="closeMessageModal()">&times;</span>
         <h3>Message</h3>

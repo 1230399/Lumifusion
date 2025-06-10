@@ -126,14 +126,14 @@ public class Country {
             this.name = name;
         }
 
-        public String getName() {
-            return name;
-        }
-
         public static Optional<CountryEnum> fromName(String name) {
             return Arrays.stream(values())
                     .filter(countryEnum -> countryEnum.name.equalsIgnoreCase(name))
                     .findFirst();
+        }
+
+        public String getName() {
+            return name;
         }
     }
 }

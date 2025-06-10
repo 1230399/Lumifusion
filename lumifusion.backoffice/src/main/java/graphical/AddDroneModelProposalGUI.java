@@ -22,42 +22,30 @@ import java.util.Optional;
 
 public class AddDroneModelProposalGUI {
 
+    private static ShowProposalDTO showProposal;
+    private final ObservableList<ModelQuantityItem> selectedItems = FXCollections.observableArrayList();
     @FXML
     private TableColumn<ModelQuantityItem, String> modelColumn;
-
     @FXML
     private TableColumn<ModelQuantityItem, Integer> quantityColumn;
-
     @FXML
     private Label tableTooltip;
-
     @FXML
     private Label modelTooltip;
-
     @FXML
     private TextField quantityLabel;
-
     @FXML
     private Label quantityTooltip;
-
     @FXML
     private Button addBtn;
-
     @FXML
     private Button removeBtn;
-
-
     @FXML
     private ComboBox<DroneModelDTO> modelComboBox;
-
     @FXML
     private TableView<ModelQuantityItem> resultsTable;
-
-    private static ShowProposalDTO showProposal;
     private DroneController droneController;
     private ShowProposalController showProposalController;
-    private final ObservableList<ModelQuantityItem> selectedItems = FXCollections.observableArrayList();
-
 
     public static void setProposalDto(ShowProposalDTO showProposalDTO) {
         showProposal = showProposalDTO;

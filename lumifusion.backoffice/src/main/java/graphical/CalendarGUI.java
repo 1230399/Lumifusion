@@ -29,54 +29,42 @@ import java.util.stream.Collectors;
 
 public class CalendarGUI implements Initializable {
     @FXML
+    private TableView<ShowProposalTableView> agendaTable;
+    @FXML
+    private Button droneBtn;
+    @FXML
+    private Button calendarBtn;
+    @FXML
+    private Button showBtn;
+    @FXML
+    private TableColumn<ShowProposalTableView, String> dateColumn;
+    @FXML
+    private TableColumn<ShowProposalTableView, String> customerColumn;
+    @FXML
+    private Button userBtn;
+    @FXML
+    private Pane pane;
+    @FXML
+    private Button costumBtn;
+    @FXML
+    private Button auditBtn;
+    @FXML
+    private Button figBtn;
+    @FXML
+    private TableColumn<ShowProposalTableView, String> descriptionColumn;
+    private CustomCalendarView calendarView;
+    private LocalDate selectedDate;
+    private ShowProposalRepository showProposalRepository;
+    private List<ShowProposal> allApprovedProposals;
+    private ShowDetailsPopup showDetailsPopup;
+
+    @FXML
     void clearSelectionAction(ActionEvent event) {
         selectedDate = null;
         calendarView.clearSelection();
         updateTable();
         NotificationService.info("Showing all proposals");
     }
-
-    @FXML
-    private TableView<ShowProposalTableView> agendaTable;
-
-    @FXML
-    private Button droneBtn;
-
-    @FXML
-    private Button calendarBtn;
-
-    @FXML
-    private Button showBtn;
-
-    @FXML
-    private TableColumn<ShowProposalTableView, String> dateColumn;
-
-    @FXML
-    private TableColumn<ShowProposalTableView, String> customerColumn;
-
-    @FXML
-    private Button userBtn;
-
-    @FXML
-    private Pane pane;
-
-    @FXML
-    private Button costumBtn;
-
-    @FXML
-    private Button auditBtn;
-
-    @FXML
-    private Button figBtn;
-
-    @FXML
-    private TableColumn<ShowProposalTableView, String> descriptionColumn;
-
-    private CustomCalendarView calendarView;
-    private LocalDate selectedDate;
-    private ShowProposalRepository showProposalRepository;
-    private List<ShowProposal> allApprovedProposals;
-    private ShowDetailsPopup showDetailsPopup;
 
     @FXML
     void prevMonthAction(ActionEvent event) {

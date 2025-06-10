@@ -2,9 +2,9 @@ package repository;
 
 import domain.costumer.Customer;
 import domain.representative.Representative;
-import persistenceFactory.JPAUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
+import persistenceFactory.JPAUtil;
 import repository.interfaces.Repository;
 import utils.NotificationService;
 

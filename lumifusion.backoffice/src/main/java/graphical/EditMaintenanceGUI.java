@@ -13,8 +13,8 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 public class EditMaintenanceGUI implements Initializable {
-    private final MaintenanceController maintenanceController = new MaintenanceController();
     private static MaintenaceTypeDTO maintenaceTypeDTO;
+    private final MaintenanceController maintenanceController = new MaintenanceController();
     @FXML
     private TextArea descriptionfield;
 
@@ -27,6 +27,10 @@ public class EditMaintenanceGUI implements Initializable {
     @FXML
     private Label nameLabel;
 
+    public static void setMaintenaceTypeDTO(MaintenaceTypeDTO dto) {
+        EditMaintenanceGUI.maintenaceTypeDTO = dto;
+    }
+
     @FXML
     private void handleCancelAction() {
         closeWindow();
@@ -34,10 +38,6 @@ public class EditMaintenanceGUI implements Initializable {
 
     private void closeWindow() {
         ((Stage) nameLabel.getScene().getWindow()).close();
-    }
-
-    public static void setMaintenaceTypeDTO(MaintenaceTypeDTO dto) {
-        EditMaintenanceGUI.maintenaceTypeDTO = dto;
     }
 
     @FXML

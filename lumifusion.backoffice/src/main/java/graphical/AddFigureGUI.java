@@ -18,24 +18,19 @@ import java.util.List;
 
 public class AddFigureGUI {
 
+    private final FigureCategoryController categoryController = new FigureCategoryController();
     @FXML
     private ComboBox<FigureType> typeComboBox;
-
     @FXML
     private TextField durationLabel;
-
     @FXML
     private TextField pathField;
-
     @FXML
     private TextField versionField;
-
     @FXML
     private ListView<CategoryDTO> categoriesListView;
-
     @FXML
     private TextArea descriptionLabel;
-
     //Labels
     @FXML
     private Label versionLabel;
@@ -49,11 +44,7 @@ public class AddFigureGUI {
     private Label dslCodeLabelHelper;
     @FXML
     private Label durationLabelHelper;
-
     private String txtFileSelected;
-
-
-    private final FigureCategoryController categoryController = new FigureCategoryController();
 
     @FXML
     private void initialize() {

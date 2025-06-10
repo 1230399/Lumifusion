@@ -23,6 +23,7 @@ import java.util.*;
 
 public class AddFigureProposalGUI implements Initializable {
 
+    private static ShowProposalDTO showProposal;
     @FXML
     private Label figureTooltip;
     @FXML
@@ -47,8 +48,6 @@ public class AddFigureProposalGUI implements Initializable {
     private TableColumn<AssociationRow, String> actionsColumn;
     @FXML
     private Button saveButton;
-
-    private static ShowProposalDTO showProposal;
     private FigureCatalogueController figureCatalogueController;
     private ShowProposalController showProposalController;
     private FigureDTO selectedFigure;

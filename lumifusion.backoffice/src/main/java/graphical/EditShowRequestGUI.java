@@ -24,6 +24,9 @@ import java.util.stream.Collectors;
 
 public class EditShowRequestGUI {
 
+    private static ShowRequestDTO currentShowRequest = null;
+    private final FigureCatalogueController figureCatalogueController = new FigureCatalogueController();
+    private final FigureRepository figureRepository = new FigureRepository();
     @FXML
     private TextField numberOfDronesField;
     @FXML
@@ -42,7 +45,6 @@ public class EditShowRequestGUI {
     private CheckBox hasNewFigureCheckBox;
     @FXML
     private TextArea newFigureDescriptionField;
-
     // Table for available figures
     @FXML
     private TableView<FigureDTO> availableFiguresTable;
@@ -50,7 +52,6 @@ public class EditShowRequestGUI {
     private TableColumn<FigureDTO, String> codeAvailableColumn;
     @FXML
     private TableColumn<FigureDTO, String> descAvailableColumn;
-
     // Table for selected figures
     @FXML
     private TableView<FigureDTO> selectedFiguresTable;
@@ -58,19 +59,17 @@ public class EditShowRequestGUI {
     private TableColumn<FigureDTO, String> codeSelectedColumn;
     @FXML
     private TableColumn<FigureDTO, String> descSelectedColumn;
-
     // Buttons for managing figures
     @FXML
     private Button addFigureButton;
     @FXML
     private Button removeFigureButton;
-
     private ObservableList<FigureDTO> availableFigures = FXCollections.observableArrayList();
     private ObservableList<FigureDTO> selectedFigures = FXCollections.observableArrayList();
 
-    private static ShowRequestDTO currentShowRequest = null;
-    private final FigureCatalogueController figureCatalogueController = new FigureCatalogueController();
-    private final FigureRepository figureRepository = new FigureRepository();
+    public static void setShowRequestDTO(ShowRequestDTO showRequestDTO) {
+        EditShowRequestGUI.currentShowRequest = showRequestDTO;
+    }
 
     @FXML
     private void initialize() {
@@ -163,10 +162,6 @@ public class EditShowRequestGUI {
     @FXML
     private void handleCancelAction(ActionEvent event) {
         ((Stage) numberOfDronesField.getScene().getWindow()).close();
-    }
-
-    public static void setShowRequestDTO(ShowRequestDTO showRequestDTO) {
-        EditShowRequestGUI.currentShowRequest = showRequestDTO;
     }
 
     @FXML

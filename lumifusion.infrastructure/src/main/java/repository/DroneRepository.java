@@ -4,8 +4,8 @@ import domain.drone.Drone;
 import domain.drone.DroneStatus;
 import domain.drone.SerialNumber;
 import domain.droneModel.DroneModel;
-import persistenceFactory.JPAUtil;
 import jakarta.persistence.EntityManager;
+import persistenceFactory.JPAUtil;
 import repository.interfaces.Repository;
 
 import java.util.ArrayList;

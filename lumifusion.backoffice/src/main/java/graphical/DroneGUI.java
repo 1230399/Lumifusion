@@ -105,6 +105,47 @@ public class DroneGUI {
 
     @FXML
     private Button searchBtn;
+    @FXML
+    private Button addLangBtn;
+    @FXML
+    private TextArea validatorPluginTextArea;
+    @FXML
+    private TableColumn<DroneLanguageDTO, String> langVersColumn;
+    @FXML
+    private TableColumn<DroneLanguageDTO, String> langdesignColumn;
+    @FXML
+    private TableView<DroneLanguageDTO> languagesTable;
+    // FOR MAINTENANCES
+    @FXML
+    private Button searchBtnMaintenance;
+    @FXML
+    private Button createTypeMaintenance;
+    @FXML
+    private Button editMaintenance;
+    @FXML
+    private TextField searchBarMaintenance;
+
+    /*
+    PARA AS LINGUAGENS
+    */
+    @FXML
+    private TableView<DroneDTO> maintenanceTable;
+    @FXML
+    private TableColumn<DroneDTO, String> serialNumberMaintenanceColumn;
+    @FXML
+    private TableColumn<DroneDTO, String> droneModelMaintenanceColumn;
+    @FXML
+    private TableColumn<DroneDTO, String> droneStatusMaintenanceColumn;
+    @FXML
+    private TableColumn<DroneDTO, String> maintenanceTypeColumn;
+    @FXML
+    private TableColumn<DroneDTO, String> maintenanceDescColumn;
+    @FXML
+    private TableColumn<MaintenaceTypeDTO, String> abbreviationColumn;
+    @FXML
+    private TableColumn<MaintenaceTypeDTO, String> typeDescColumn;
+    @FXML
+    private TableView<MaintenaceTypeDTO> typesTable;
 
     @FXML
     void searchAction(ActionEvent event) {
@@ -294,25 +335,6 @@ public class DroneGUI {
             getDronesInMaintenance();
         }
     }
-
-    /*
-    PARA AS LINGUAGENS
-    */
-
-    @FXML
-    private Button addLangBtn;
-
-    @FXML
-    private TextArea validatorPluginTextArea;
-
-    @FXML
-    private TableColumn<DroneLanguageDTO, String> langVersColumn;
-
-    @FXML
-    private TableColumn<DroneLanguageDTO, String> langdesignColumn;
-
-    @FXML
-    private TableView<DroneLanguageDTO> languagesTable;
 
     @FXML
     void addLangAction(ActionEvent event) throws IOException {
@@ -568,39 +590,6 @@ public class DroneGUI {
         Optional<String> result = dialog.showAndWait();
         return result.orElse(null);
     }
-
-    // FOR MAINTENANCES
-    @FXML
-    private Button searchBtnMaintenance;
-    @FXML
-    private Button createTypeMaintenance;
-    @FXML
-    private Button editMaintenance;
-    @FXML
-    private TextField searchBarMaintenance;
-
-    @FXML
-    private TableView<DroneDTO> maintenanceTable;
-
-    @FXML
-    private TableColumn<DroneDTO, String> serialNumberMaintenanceColumn;
-    @FXML
-    private TableColumn<DroneDTO, String> droneModelMaintenanceColumn;
-    @FXML
-    private TableColumn<DroneDTO, String> droneStatusMaintenanceColumn;
-    @FXML
-    private TableColumn<DroneDTO, String> maintenanceTypeColumn;
-    @FXML
-    private TableColumn<DroneDTO, String> maintenanceDescColumn;
-
-
-    @FXML
-    private TableColumn<MaintenaceTypeDTO, String> abbreviationColumn;
-    @FXML
-    private TableColumn<MaintenaceTypeDTO, String> typeDescColumn;
-    @FXML
-    private TableView<MaintenaceTypeDTO> typesTable;
-
 
     @FXML
     void createMaintenanceType(ActionEvent event) throws IOException {

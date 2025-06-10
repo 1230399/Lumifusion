@@ -15,6 +15,8 @@ import java.util.ResourceBundle;
 
 public class AddVideoGUI implements Initializable {
 
+    private static ShowProposalDTO showProposalDTO;
+    private static ShowProposalController controller;
     @FXML
     private TextField videoField;
     @FXML
@@ -22,18 +24,14 @@ public class AddVideoGUI implements Initializable {
     @FXML
     private Button cancelBtn;
 
-    private static ShowProposalDTO showProposalDTO;
-    private static ShowProposalController controller;
+    public static void setShowRequestDTO(ShowProposalDTO selectedItem) {
+        showProposalDTO = selectedItem;
+    }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         controller = new ShowProposalController();
     }
-
-    public static void setShowRequestDTO(ShowProposalDTO selectedItem) {
-        showProposalDTO = selectedItem;
-    }
-
 
     @FXML
     public void handleCancelAction(ActionEvent actionEvent) {

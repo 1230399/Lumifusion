@@ -10,6 +10,7 @@ import java.io.File;
 
 public class AddTemplateGUI {
 
+    private final ShowProposalTemplateController controller = new ShowProposalTemplateController();
     @FXML
     private TextField templateNameField;
     @FXML
@@ -20,8 +21,6 @@ public class AddTemplateGUI {
     private TextField contentPathField;
     @FXML
     private TextField grammarPathField;
-
-    private final ShowProposalTemplateController controller = new ShowProposalTemplateController();
 
     @FXML
     private void handleCancel() {

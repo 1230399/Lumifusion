@@ -22,6 +22,8 @@ import java.util.ResourceBundle;
 
 public class AddShowProposalGUI implements Initializable {
 
+    // Data
+    private static ShowRequestDTO selectedShowRequest;
     @FXML
     private Label showRequestIdLabel;
     @FXML
@@ -52,9 +54,6 @@ public class AddShowProposalGUI implements Initializable {
     private Button saveProposalBtn;
     @FXML
     private Button cancelBtn;
-
-    // Data
-    private static ShowRequestDTO selectedShowRequest;
     private ShowProposalController controller;
     private boolean isEditingRequest = false;
     private FigureCatalogueController figureCatalogueController;

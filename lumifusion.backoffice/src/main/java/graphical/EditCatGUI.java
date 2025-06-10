@@ -17,13 +17,11 @@ import java.util.ResourceBundle;
 
 public class EditCatGUI implements Initializable {
 
+    private static CategoryDTO cat = null;
     @FXML
     private Label designationLabel;
-
     @FXML
     private TextField desiField;
-
-    private static CategoryDTO cat = null;
     private FigureCategoryController categoryController;
 
 

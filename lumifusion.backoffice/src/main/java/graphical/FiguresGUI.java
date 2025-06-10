@@ -3,6 +3,7 @@ package graphical;
 import controller.AuthController;
 import controller.FigureCatalogueController;
 import controller.FigureCategoryController;
+import domain.plugin.Plugin;
 import domain.users.Role;
 import domainDTO.CategoryDTO;
 import domainDTO.FigureDTO;
@@ -17,7 +18,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import domain.plugin.Plugin;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 
@@ -116,14 +116,27 @@ public class FiguresGUI implements Initializable {
 
     @FXML
     private Button simulatebtn;
-
+    //FOR PLUGINS
+    @FXML
+    private TextField searchBarPlugins;
+    @FXML
+    private Button searchPluginsBtn;
+    @FXML
+    private TableView<Plugin> pluginsDSLtable;
+    @FXML
+    private TableColumn<Plugin, String> pluginDesignationColumn;
+    @FXML
+    private Button addPluginDSLBtn;
+    @FXML
+    private TableColumn<String, Plugin> pluginVersionColumn;
+    @FXML
+    private TextArea pluginDSLviewer;
 
     @FXML
     void addNewFigureAction(ActionEvent event) throws IOException {
         GlobalGUIController.openNewScene(FileLocs.ADD_FIGURE, "Create New Figure");
         refreshFigureTable();
     }
-
 
     @FXML
     void editFigureAction(ActionEvent event) throws IOException {
@@ -171,7 +184,6 @@ public class FiguresGUI implements Initializable {
         refreshFigureTable();
     }
 
-
     private void refreshFigureTable() {
         FigureCatalogueController controller = new FigureCatalogueController();
         List<FigureDTO> reps = controller.getFigureCatalogue();
@@ -180,7 +192,6 @@ public class FiguresGUI implements Initializable {
         figuresTable.getItems().setAll(reps);
         figureList = FXCollections.observableArrayList(reps);
     }
-
 
     @FXML
     void searchBarAction(ActionEvent event) {
@@ -402,7 +413,6 @@ public class FiguresGUI implements Initializable {
         }
     }
 
-
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try {
@@ -490,7 +500,6 @@ public class FiguresGUI implements Initializable {
         dslversionLabel.setText("nod");
     }
 
-
     private String normalize(String text) {
         String temp = Normalizer.normalize(text, Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "")   // remove os diacríticos (acentos)
@@ -549,29 +558,6 @@ public class FiguresGUI implements Initializable {
             figuresTable.scrollTo(0);
         }
     }
-
-
-    //FOR PLUGINS
-    @FXML
-    private TextField searchBarPlugins;
-
-    @FXML
-    private Button searchPluginsBtn;
-
-    @FXML
-    private TableView<Plugin> pluginsDSLtable;
-
-    @FXML
-    private TableColumn<Plugin, String> pluginDesignationColumn;
-
-    @FXML
-    private Button addPluginDSLBtn;
-
-    @FXML
-    private TableColumn<String, Plugin> pluginVersionColumn;
-
-    @FXML
-    private TextArea pluginDSLviewer;
 
     @FXML
     void addPluginAction(ActionEvent event) throws IOException {

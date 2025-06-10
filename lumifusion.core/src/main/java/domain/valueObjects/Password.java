@@ -79,17 +79,6 @@ public class Password {
     }
 
     /**
-     * Checks if the provided plain password matches the stored hash.
-     *
-     * @param plainPassword the plain password
-     * @return true if matches, false otherwise
-     */
-    public boolean checkPassword(String plainPassword) {
-        // Verifica se a senha fornecida corresponde ao hash armazenado
-        return hashedValue != null && BCrypt.checkpw(plainPassword, hashedValue);
-    }
-
-    /**
      * Validates the password according to security rules:
      * - At least 8 characters
      * - At least one uppercase letter
@@ -111,6 +100,17 @@ public class Password {
         boolean hasSpecial = HAS_SPECIAL.matcher(password).find();
 
         return hasUppercase && hasLowercase && hasNumber && hasSpecial;
+    }
+
+    /**
+     * Checks if the provided plain password matches the stored hash.
+     *
+     * @param plainPassword the plain password
+     * @return true if matches, false otherwise
+     */
+    public boolean checkPassword(String plainPassword) {
+        // Verifica se a senha fornecida corresponde ao hash armazenado
+        return hashedValue != null && BCrypt.checkpw(plainPassword, hashedValue);
     }
 
     /**

@@ -4,8 +4,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
-<BorderPane prefHeight="711.0" prefWidth="639.0" styleClass="root" stylesheets="@stylesheets/create-styles.css"
-            xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" prefHeight="711.0" prefWidth="639.0" styleClass="root"
+            stylesheets="@stylesheets/create-styles.css" xmlns="http://javafx.com/javafx/8"
             fx:controller="graphical.AddShowProposalGUI">
 
     <center>

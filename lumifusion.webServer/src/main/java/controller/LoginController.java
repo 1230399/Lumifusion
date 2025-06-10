@@ -22,6 +22,10 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class LoginController implements HttpHandler {
     /**
+     * Thread-safe map to store active user sessions
+     */
+    private static final Map<String, Long> sessions = new ConcurrentHashMap<>();
+    /**
      * The ID of the currently logged-in user
      */
     private static Long userId;
@@ -30,10 +34,40 @@ public class LoginController implements HttpHandler {
      */
     private static Long customerId;
 
-    /**
-     * Thread-safe map to store active user sessions
-     */
-    private static final Map<String, Long> sessions = new ConcurrentHashMap<>();
+    // Método utilitário para obter userId a partir do cookie de sessão
+    public static Long getUserIdFromSession(HttpExchange exchange) {
+        String cookie = exchange.getRequestHeaders().getFirst("Cookie");
+        if (cookie != null) {
+            for (String part : cookie.split(";")) {
+                String[] kv = part.trim().split("=", 2);
+                if (kv.length == 2 && kv[0].equals("SESSIONID")) {
+                    return sessions.get(kv[1]);
+                }
+            }
+        }
+        return null;
+    }
+
+    // Opcional: método para terminar sessão (logout)
+    public static void removeSession(HttpExchange exchange) {
+        String cookie = exchange.getRequestHeaders().getFirst("Cookie");
+        if (cookie != null) {
+            for (String part : cookie.split(";")) {
+                String[] kv = part.trim().split("=", 2);
+                if (kv.length == 2 && kv[0].equals("SESSIONID")) {
+                    sessions.remove(kv[1]);
+                }
+            }
+        }
+    }
+
+    public static Long getUID() {
+        return userId;
+    }
+
+    public static Long getCID() {
+        return customerId;
+    }
 
     /**
      * Handles incoming HTTP requests for login.
@@ -107,41 +141,6 @@ public class LoginController implements HttpHandler {
             os.write(response);
             os.close();
         }
-    }
-
-    // Método utilitário para obter userId a partir do cookie de sessão
-    public static Long getUserIdFromSession(HttpExchange exchange) {
-        String cookie = exchange.getRequestHeaders().getFirst("Cookie");
-        if (cookie != null) {
-            for (String part : cookie.split(";")) {
-                String[] kv = part.trim().split("=", 2);
-                if (kv.length == 2 && kv[0].equals("SESSIONID")) {
-                    return sessions.get(kv[1]);
-                }
-            }
-        }
-        return null;
-    }
-
-    // Opcional: método para terminar sessão (logout)
-    public static void removeSession(HttpExchange exchange) {
-        String cookie = exchange.getRequestHeaders().getFirst("Cookie");
-        if (cookie != null) {
-            for (String part : cookie.split(";")) {
-                String[] kv = part.trim().split("=", 2);
-                if (kv.length == 2 && kv[0].equals("SESSIONID")) {
-                    sessions.remove(kv[1]);
-                }
-            }
-        }
-    }
-
-    public static Long getUID() {
-        return userId;
-    }
-
-    public static Long getCID() {
-        return customerId;
     }
 
     /**

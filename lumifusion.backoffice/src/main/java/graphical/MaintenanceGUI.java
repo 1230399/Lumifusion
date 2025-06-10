@@ -19,19 +19,17 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 public class MaintenanceGUI implements Initializable {
+    private static DroneDTO droneDTO;
     private MaintenanceController maintenanceController;
     private DroneController controller;
-    private static DroneDTO droneDTO;
+    @FXML
+    private ComboBox<MaintenaceTypeDTO> comboBoxMaintenance;
+    @FXML
+    private Label designationLabel;
 
     public static void setDroneDTO(DroneDTO droneDTO) {
         MaintenanceGUI.droneDTO = droneDTO;
     }
-
-    @FXML
-    private ComboBox<MaintenaceTypeDTO> comboBoxMaintenance;
-
-    @FXML
-    private Label designationLabel;
 
     @FXML
     void handleCancelAction(ActionEvent event) {

@@ -1,8 +1,8 @@
 package repository;
 
 import domain.maintenance.MaintenanceType;
-import persistenceFactory.JPAUtil;
 import jakarta.persistence.EntityManager;
+import persistenceFactory.JPAUtil;
 import repository.interfaces.Repository;
 import utils.NotificationService;
 

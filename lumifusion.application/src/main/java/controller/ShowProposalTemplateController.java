@@ -1,5 +1,6 @@
 package controller;
 
+import domain.plugin.Plugin;
 import domain.proposalTemplate.Document;
 import domainDTO.DocumentDTO;
 import domainDTO.mapper.ShowProposalTemplateMapper;
@@ -7,7 +8,6 @@ import factory.DomainFactory;
 import factory.PluginFactory;
 import repository.ShowProposalTemplateRepository;
 import services.auditLog.ActionHistoryService;
-import domain.plugin.Plugin;
 import services.plugins.strategy.ExecutionStrategy;
 import utils.FileReader;
 import utils.NotificationService;

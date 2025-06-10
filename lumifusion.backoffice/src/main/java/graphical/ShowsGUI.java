@@ -28,139 +28,114 @@ import java.util.stream.Collectors;
 
 public class ShowsGUI implements Initializable {
 
-    @FXML
-    private Button droneBtn;
-
-    @FXML
-    private Button calendarBtn;
-
-    @FXML
-    private Button showBtn;
-
-    @FXML
-    private Label locationLabel;
-
-    @FXML
-    private Button userBtn;
-
-    @FXML
-    private Button auditBtn;
-
-    @FXML
-    private Button costumBtn;
-
-    @FXML
-    private TableView<ShowRequestDTO> tableShows;
-
-    @FXML
-    private TableColumn<ShowRequestDTO, String> idShowColumn;
-
-    @FXML
-    private TableColumn<ShowRequestDTO, String> customerShowColumn;
-
-    @FXML
-    private TableColumn<ShowRequestDTO, String> scheduleShowColumn;
-
-    @FXML
-    private ListView<String> showFiguresListView;
-
-    @FXML
-    private Label durationLabel;
-
-    @FXML
-    private Label numberOfDronesLabel;
-
-    @FXML
-    private Button search;
-
-    @FXML
-    private Button edit;
-
-    @FXML
-    private Button addVideo;
-
-    @FXML
-    private TextField searchBar;
-
-    @FXML
-    private TextField searchBarProposal;
-
-    @FXML
-    private Button figBtn;
-
-    @FXML
-    private Button ApproveBtn;
-
-    @FXML
-    private Button simulateBtn;
-
-    @FXML
-    private TableView<ShowProposalDTO> tableShowsProps;
-
-    @FXML
-    private TableColumn<ShowProposalDTO, String> idShowPropsColumn;
-
-    @FXML
-    private TableColumn<ShowProposalDTO, String> customerShowPropsColumn;
-
-    @FXML
-    private TableColumn<ShowProposalDTO, String> statusShowPropsColumn;
-
-    @FXML
-    private ListView<String> showPropsFiguresListView;
-
-    @FXML
-    private Label numberOfDronesLabelProps;
-
-    @FXML
-    private Label durationLabelProps;
-
-    @FXML
-    private Label locationLabelProps;
-
-    @FXML
-    private Label scheduleLabelProps;
-
-    @FXML
-    private Label videoLabelProps;
-
-    @FXML
-    private Label priceLabel;
-
-    @FXML
-    private Label rejectionLabelProps;
-
-    @FXML
-    private Label dslversionshowProps;
-
-    @FXML
-    private TreeView<String> modelQuantityAndTypeTreeView;
-
-    @FXML
-    private Label repLabelProps;
-
-    @FXML
-    private Button addModelProposalBtn;
-
-    @FXML
-    private Button sendProposalBtn;
-
-    @FXML
-    private Button searchProposal;
-
-    @FXML
-    private Button createProposal;
-
-    @FXML
-    private Button addFigureProps;
-
-    @FXML
-    private Button generateDslBtn;
-
+    private static final ShowProposalTemplateController controller = new ShowProposalTemplateController();
     private final ShowRequestController showRequestController = new ShowRequestController();
     private final CustomerController customerController = new CustomerController();
     private final FigureCatalogueController figuresController = new FigureCatalogueController();
     private final ShowProposalController showProposalController = new ShowProposalController();
+    //Template
+    @FXML
+    public TableColumn<DocumentDTO, String> templateDescriptionColumn;
+    @FXML
+    public TableColumn<DocumentDTO, String> templateLanguageColumn;
+    @FXML
+    public TableColumn<DocumentDTO, String> templateNameColumn;
+    @FXML
+    public TableView<DocumentDTO> tableTemplates;
+    @FXML
+    public Button searchTemplate;
+    @FXML
+    public Button addTemplate;
+    @FXML
+    public TextField searchBarTemplates;
+    @FXML
+    public ListView<String> templateListView;
+    @FXML
+    private Button droneBtn;
+    @FXML
+    private Button calendarBtn;
+    @FXML
+    private Button showBtn;
+    @FXML
+    private Label locationLabel;
+    @FXML
+    private Button userBtn;
+    @FXML
+    private Button auditBtn;
+    @FXML
+    private Button costumBtn;
+    @FXML
+    private TableView<ShowRequestDTO> tableShows;
+    @FXML
+    private TableColumn<ShowRequestDTO, String> idShowColumn;
+    @FXML
+    private TableColumn<ShowRequestDTO, String> customerShowColumn;
+    @FXML
+    private TableColumn<ShowRequestDTO, String> scheduleShowColumn;
+    @FXML
+    private ListView<String> showFiguresListView;
+    @FXML
+    private Label durationLabel;
+    @FXML
+    private Label numberOfDronesLabel;
+    @FXML
+    private Button search;
+    @FXML
+    private Button edit;
+    @FXML
+    private Button addVideo;
+    @FXML
+    private TextField searchBar;
+    @FXML
+    private TextField searchBarProposal;
+    @FXML
+    private Button figBtn;
+    @FXML
+    private Button ApproveBtn;
+    @FXML
+    private Button simulateBtn;
+    @FXML
+    private TableView<ShowProposalDTO> tableShowsProps;
+    @FXML
+    private TableColumn<ShowProposalDTO, String> idShowPropsColumn;
+    @FXML
+    private TableColumn<ShowProposalDTO, String> customerShowPropsColumn;
+    @FXML
+    private TableColumn<ShowProposalDTO, String> statusShowPropsColumn;
+    @FXML
+    private ListView<String> showPropsFiguresListView;
+    @FXML
+    private Label numberOfDronesLabelProps;
+    @FXML
+    private Label durationLabelProps;
+    @FXML
+    private Label locationLabelProps;
+    @FXML
+    private Label scheduleLabelProps;
+    @FXML
+    private Label videoLabelProps;
+    @FXML
+    private Label priceLabel;
+    @FXML
+    private Label rejectionLabelProps;
+    @FXML
+    private Label dslversionshowProps;
+    @FXML
+    private TreeView<String> modelQuantityAndTypeTreeView;
+    @FXML
+    private Label repLabelProps;
+    @FXML
+    private Button addModelProposalBtn;
+    @FXML
+    private Button sendProposalBtn;
+    @FXML
+    private Button searchProposal;
+    @FXML
+    private Button createProposal;
+    @FXML
+    private Button addFigureProps;
+    @FXML
+    private Button generateDslBtn;
 
     private void loadShowRequests() {
         ShowRequestController showRequestController1 = new ShowRequestController();
@@ -406,7 +381,6 @@ public class ShowsGUI implements Initializable {
         tableShowsProps.getSelectionModel().clearSelection();
     }
 
-
     @FXML
     void generateDslAction(ActionEvent event) throws Exception {
         ShowProposalDTO sel = tableShowsProps.getSelectionModel().getSelectedItem();
@@ -518,7 +492,6 @@ public class ShowsGUI implements Initializable {
         GlobalGUIController.openNewScene(FileLocs.ADD_VIDEO_PROPOSAL, "Add Video Proposal");
         loadShowProposals();
     }
-
 
     @FXML
     void searchBarProposalAction(ActionEvent event) {
@@ -665,7 +638,6 @@ public class ShowsGUI implements Initializable {
             NotificationService.error("Error approving proposal" + e.getMessage());
         }
     }
-
 
     public void disableByRole() throws UnauthorizedException {
         costumBtn.setDisable(true);
@@ -849,27 +821,6 @@ public class ShowsGUI implements Initializable {
             }
         });
     }
-
-
-    //Template
-    @FXML
-    public TableColumn<DocumentDTO, String> templateDescriptionColumn;
-    @FXML
-    public TableColumn<DocumentDTO, String> templateLanguageColumn;
-    @FXML
-    public TableColumn<DocumentDTO, String> templateNameColumn;
-    @FXML
-    public TableView<DocumentDTO> tableTemplates;
-    @FXML
-    public Button searchTemplate;
-    @FXML
-    public Button addTemplate;
-    @FXML
-    public TextField searchBarTemplates;
-    @FXML
-    public ListView<String> templateListView;
-    private static final ShowProposalTemplateController controller = new ShowProposalTemplateController();
-
 
     public void addTemplateAction(ActionEvent actionEvent) throws IOException {
         GlobalGUIController.openNewScene(FileLocs.ADD_TEMPLATE, "Add New Proposal Template");

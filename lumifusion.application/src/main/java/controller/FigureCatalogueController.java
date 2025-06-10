@@ -4,6 +4,8 @@ import domain.catalogue.Figure;
 import domain.catalogue.FigureType;
 import domain.catalogue.Version;
 import domain.figureCategory.Category;
+import domain.plugin.Plugin;
+import domain.plugin.PluginType;
 import domain.valueObjects.*;
 import domainDTO.CategoryDTO;
 import domainDTO.FigureDTO;
@@ -12,10 +14,8 @@ import factory.DomainFactory;
 import factory.PluginFactory;
 import repository.FigureCategoryRepository;
 import repository.FigureRepository;
-import services.auditLog.ActionHistoryService;
-import domain.plugin.Plugin;
 import repository.PluginRepository;
-import domain.plugin.PluginType;
+import services.auditLog.ActionHistoryService;
 import services.plugins.strategy.ExecutionStrategy;
 import utils.FileReader;
 import utils.MecanograficCodeGenerator;
@@ -30,8 +30,8 @@ import java.util.List;
 public class FigureCatalogueController {
     private final FigureRepository figureRepository;
     private final FigureCategoryRepository figureCategoryRepository;
-    private PluginRepository pluginRepository = new PluginRepository();
     private final ActionHistoryService actionHistoryService;
+    private PluginRepository pluginRepository = new PluginRepository();
 
     /**
      * Default constructor initializing the repository.

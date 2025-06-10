@@ -1,8 +1,8 @@
 package repository;
 
 import domain.droneModel.DroneModel;
-import persistenceFactory.JPAUtil;
 import jakarta.persistence.EntityManager;
+import persistenceFactory.JPAUtil;
 import repository.interfaces.Repository;
 
 import java.util.List;

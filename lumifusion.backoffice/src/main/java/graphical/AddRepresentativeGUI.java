@@ -15,51 +15,37 @@ import java.util.ResourceBundle;
 
 public class AddRepresentativeGUI implements Initializable {
 
-    private final CustomerController controller = new CustomerController();
+    private static final Border ERROR_BORDER = new Border(
+            new BorderStroke(Color.RED, BorderStrokeStyle.SOLID, new CornerRadii(3), new BorderWidths(2)));
     private static CustomerDTO customer;
+    private final CustomerController controller = new CustomerController();
+    @FXML
+    private TextField repFirstNameField;
+    @FXML
+    private TextField repLastNameField;
+    @FXML
+    private TextField repEmailField;
+    @FXML
+    private TextField repPhoneField;
+    @FXML
+    private TextField repPositionField;
+    @FXML
+    private PasswordField passwordFieldRep;
+    @FXML
+    private Label nameInfoLabel;
+    @FXML
+    private Label surnameInfoLabel;
+    @FXML
+    private Label emailInfoLabel;
+    @FXML
+    private Label phoneInfoLabel;
+    @FXML
+    private Label passwordInfoLabel;
 
     public static void setCustomer(CustomerDTO customer) {
         AddRepresentativeGUI.customer = customer;
         //System.out.println("Customer set: " + (customer != null ? customer.getInternID() : "null"));
     }
-
-
-    private static final Border ERROR_BORDER = new Border(
-            new BorderStroke(Color.RED, BorderStrokeStyle.SOLID, new CornerRadii(3), new BorderWidths(2)));
-
-    @FXML
-    private TextField repFirstNameField;
-
-    @FXML
-    private TextField repLastNameField;
-
-    @FXML
-    private TextField repEmailField;
-
-    @FXML
-    private TextField repPhoneField;
-
-    @FXML
-    private TextField repPositionField;
-
-    @FXML
-    private PasswordField passwordFieldRep;
-
-    @FXML
-    private Label nameInfoLabel;
-
-    @FXML
-    private Label surnameInfoLabel;
-
-    @FXML
-    private Label emailInfoLabel;
-
-    @FXML
-    private Label phoneInfoLabel;
-
-    @FXML
-    private Label passwordInfoLabel;
-
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {

@@ -2,9 +2,9 @@ package services.auditLog;
 
 import controller.AuthController;
 import domain.auditObject.AuditLog;
-import persistenceFactory.JPAUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
+import persistenceFactory.JPAUtil;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 

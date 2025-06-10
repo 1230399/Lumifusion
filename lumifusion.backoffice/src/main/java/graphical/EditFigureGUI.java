@@ -20,6 +20,8 @@ import java.util.stream.Collectors;
 
 public class EditFigureGUI {
 
+    private static FigureDTO figure = null;
+    private final FigureCategoryController categoryController = new FigureCategoryController();
     @FXML
     private Label typeHelpLabel;
     @FXML
@@ -32,31 +34,24 @@ public class EditFigureGUI {
     private Label versionhelp;
     @FXML
     private Label durationhelp;
-
-
     @FXML
     private TextField pathField;
-
     @FXML
     private ComboBox<FigureType> typeComboBox;
-
     @FXML
     private TextField durationLabel;
-
     @FXML
     private TextField versionField;
-
     @FXML
     private ListView<CategoryDTO> categoriesListView;
-
     @FXML
     private TextArea descriptionLabel;
-
-    private final FigureCategoryController categoryController = new FigureCategoryController();
     private FigureCatalogueController catalogueController = new FigureCatalogueController();
-
-    private static FigureDTO figure = null;
     private String txtFileSelected;
+
+    public static void setFigureToEdit(FigureDTO figureToEdit) {
+        figure = figureToEdit;
+    }
 
     @FXML
     private void initialize() {
@@ -103,10 +98,6 @@ public class EditFigureGUI {
                 categoriesListView.getSelectionModel().select(category);
             }
         }
-    }
-
-    public static void setFigureToEdit(FigureDTO figureToEdit) {
-        figure = figureToEdit;
     }
 
     @FXML

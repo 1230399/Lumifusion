@@ -1,9 +1,9 @@
 package repository;
 
 import domain.showRequest.ShowRequest;
-import persistenceFactory.JPAUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
+import persistenceFactory.JPAUtil;
 import repository.interfaces.Repository;
 import utils.NotificationService;
 

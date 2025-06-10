@@ -14,6 +14,7 @@ import java.io.File;
 
 public class AddFigurePluginGUI {
 
+    private final FigureCatalogueController controller = new FigureCatalogueController();
     @FXML
     private TextField dslVersionField;
     @FXML
@@ -22,9 +23,6 @@ public class AddFigurePluginGUI {
     private Label dslVersionLabel;
     @FXML
     private Label grammarLabel;
-
-    private final FigureCatalogueController controller = new FigureCatalogueController();
-
 
     @FXML
     private void initialize() {

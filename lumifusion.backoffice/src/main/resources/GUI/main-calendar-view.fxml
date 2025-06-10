@@ -5,9 +5,9 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
-<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="1202.0"
-            stylesheets="@stylesheets/calendar-styless.css" xmlns="http://javafx.com/javafx/8"
-            xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.CalendarGUI">
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0"
+            prefWidth="1202.0" stylesheets="@stylesheets/calendar-styless.css"
+            xmlns="http://javafx.com/javafx/8" fx:controller="graphical.CalendarGUI">
 
     <!-- Top Toolbar -->
     <top>

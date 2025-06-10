@@ -7,9 +7,9 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="472.0"
-            prefWidth="373.0" stylesheets="@stylesheets/auth-styles.css" xmlns="http://javafx.com/javafx/17.0.12"
-            xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.LoginGUI">
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
+            prefHeight="472.0" prefWidth="373.0" stylesheets="@stylesheets/auth-styles.css"
+            xmlns="http://javafx.com/javafx/17.0.12" fx:controller="graphical.LoginGUI">
     <center>
         <GridPane alignment="CENTER" prefHeight="167.0" prefWidth="431.0" vgap="10" BorderPane.alignment="CENTER">
             <padding>

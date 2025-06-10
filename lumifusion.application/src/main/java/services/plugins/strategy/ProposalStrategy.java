@@ -1,9 +1,9 @@
 package services.plugins.strategy;
 
-import org.antlr.v4.runtime.Parser;
-import services.plugins.core.PluginCompiler;
 import domain.plugin.Plugin;
 import domain.plugin.PluginType;
+import org.antlr.v4.runtime.Parser;
+import services.plugins.core.PluginCompiler;
 
 import java.io.FileWriter;
 import java.lang.reflect.Method;

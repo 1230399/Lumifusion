@@ -4,9 +4,9 @@ import domain.showProposal.ProposalStatus;
 import domain.showProposal.ShowProposal;
 import domain.users.Role;
 import domain.users.User;
-import persistenceFactory.JPAUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
+import persistenceFactory.JPAUtil;
 import repository.interfaces.Repository;
 import utils.NotificationService;
 

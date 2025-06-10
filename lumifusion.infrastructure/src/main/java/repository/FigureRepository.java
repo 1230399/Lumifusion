@@ -3,9 +3,9 @@ package repository;
 import domain.catalogue.Figure;
 import domain.catalogue.FigureType;
 import domain.figureCategory.Category;
-import persistenceFactory.JPAUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
+import persistenceFactory.JPAUtil;
 import repository.interfaces.Repository;
 import utils.NotificationService;
 

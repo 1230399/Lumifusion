@@ -18,14 +18,12 @@ import java.util.ResourceBundle;
 
 public class EditPhoneGUI implements Initializable {
 
-    @FXML
-    private Label designationLabel;
-
-    @FXML
-    private TextField phoneField;
-
     private static RepresentativeDTO rep = null;
     private static CustomerDTO customer = null;
+    @FXML
+    private Label designationLabel;
+    @FXML
+    private TextField phoneField;
     private CustomerController controller;
 
 
