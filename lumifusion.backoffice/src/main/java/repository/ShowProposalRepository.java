@@ -198,7 +198,7 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
                 NotificationService.error("User not found!");
                 return null;
             }
-            if (user.hasRole(Role.ADMIN)){
+            if (user.hasRole(Role.ADMIN)) {
                 return findAllApproved();
             }
             String jpql = "SELECT sp FROM ShowProposal sp " +

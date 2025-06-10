@@ -270,6 +270,12 @@ public class FigureCatalogueController {
         }
     }
 
+    /**
+     * Retrieves a FIGURE_DSL plugin matching the specified DSL version.
+     *
+     * @param strDslVersion the DSL version to search for
+     * @return the matching FIGURE_DSL plugin, or {@code null} if none is found
+     */
     private Plugin getFigurePlugin(String strDslVersion) {
         return pluginRepository.findByTypeAndVersion(PluginType.FIGURE_DSL, strDslVersion);
     }
@@ -322,6 +328,13 @@ public class FigureCatalogueController {
         }
     }
 
+    /**
+     * Creates and saves a new FIGURE_DSL plugin based on the provided DSL version, grammar name, and content.
+     *
+     * @param dslVersion     the version of the DSL
+     * @param grammarName    the name of the grammar file
+     * @param grammarContent the content of the grammar
+     */
     public void createFigurePlugin(String dslVersion, String grammarName, String grammarContent) {
         try {
             G4File g4File = new G4File(grammarName, grammarContent);
@@ -334,6 +347,11 @@ public class FigureCatalogueController {
         }
     }
 
+    /**
+     * Retrieves all plugins of type FIGURE_DSL from the repository.
+     *
+     * @return a list of plugins of type FIGURE_DSL
+     */
     public List<Plugin> getAllFigurePlugin() {
         return pluginRepository.findByType(PluginType.FIGURE_DSL);
     }

@@ -5,8 +5,6 @@ import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 
 import java.time.LocalDate;
 import java.time.YearMonth;
@@ -97,9 +95,9 @@ public class CustomCalendarView extends VBox {
         dayLabels.forEach(label -> {
             label.setText("");
             label.getStyleClass().removeAll("calendar-day-today", "calendar-day-past",
-                                          "calendar-day-future", "calendar-day-selected",
-                                          "calendar-day-past-single", "calendar-day-past-multiple",
-                                          "calendar-day-future-single", "calendar-day-future-multiple");
+                    "calendar-day-future", "calendar-day-selected",
+                    "calendar-day-past-single", "calendar-day-past-multiple",
+                    "calendar-day-future-single", "calendar-day-future-multiple");
             label.setOnMouseClicked(null);
         });
 
@@ -113,7 +111,7 @@ public class CustomCalendarView extends VBox {
         Set<LocalDate> datesWithProposals = approvedProposals.stream()
                 .map(proposal -> proposal.getSchedule().getDate())
                 .filter(date -> date.getMonth() == displayedDate.getMonth() &&
-                               date.getYear() == displayedDate.getYear())
+                        date.getYear() == displayedDate.getYear())
                 .collect(Collectors.toSet());
 
         // Fill calendar days

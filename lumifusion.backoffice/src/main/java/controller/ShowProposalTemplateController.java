@@ -89,8 +89,6 @@ public class ShowProposalTemplateController {
                 actionHistoryService.logAction("CREATE", "SHOW PROPOSAL TEMPLATE", "Proposal template " + name + " saved.");
                 templateRepository.save(template);
             }
-
-
         } catch (Exception e) {
             NotificationService.error("Error loading templates: " + e.getMessage());
         }
@@ -107,7 +105,6 @@ public class ShowProposalTemplateController {
      */
     public void createNewTemplate(String name, String description, String language, String contentPath, String pluginCodePath) {
         try {
-
             String pluginCode = FileReader.readCompleteFile(pluginCodePath);
             String grammarName = FileReader.readGrammarName(pluginCodePath);
 

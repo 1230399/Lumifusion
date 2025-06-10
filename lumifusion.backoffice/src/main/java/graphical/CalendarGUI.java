@@ -1,7 +1,6 @@
 package graphical;
 
 import controller.AuthController;
-import domain.showProposal.ProposalStatus;
 import domain.showProposal.ShowProposal;
 import domain.users.Role;
 import graphical.master.FileLocs;
@@ -331,10 +330,24 @@ public class CalendarGUI implements Initializable {
         }
 
         // Getters para JavaFX PropertyValueFactory
-        public String getDate() { return date; }
-        public String getDescription() { return description; }
-        public String getCustomer() { return customer; }
-        public String getLocation() { return location; }
-        public ShowProposal getOriginalProposal() { return originalProposal; }
+        public String getDate() {
+            return date;
+        }
+
+        public String getDescription() {
+            return description;
+        }
+
+        public String getCustomer() {
+            return customer;
+        }
+
+        public String getLocation() {
+            return location;
+        }
+
+        public ShowProposal getOriginalProposal() {
+            return originalProposal;
+        }
     }
 }

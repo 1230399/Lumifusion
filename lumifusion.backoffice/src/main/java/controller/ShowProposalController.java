@@ -188,6 +188,7 @@ public class ShowProposalController {
             ShowProposal proposal = showProposalRepository.findById(showProposalId);
 
             if (isShowUnmodifiableOrIrregularCustomer(proposal.getId())) return false;
+            if (!associationUsesAllDroneModels(association, proposal)) return false;
 
             Map<DroneModel, List<String>> asso = new HashMap<>();
             for (Long key : association.keySet()) {
@@ -211,6 +212,19 @@ public class ShowProposalController {
             NotificationService.error("Error adding figure: " + e.getMessage());
             return false;
         }
+    }
+
+    /**
+     * Checks if the provided association includes all drone models used in the given show proposal.
+     *
+     * @param association a mapping of drone model IDs to their associated command lists
+     * @param proposal    the show proposal containing the set of drone models
+     * @return {@code true} if the number of associated drone models matches the number in the proposal; {@code false} otherwise
+     */
+    private boolean associationUsesAllDroneModels(Map<Long, List<String>> association, ShowProposal proposal) {
+        int a = proposal.getDroneModels().size();
+        int b = association.size();
+        return a == b;
     }
 
     /**
