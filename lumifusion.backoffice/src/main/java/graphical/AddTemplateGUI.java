@@ -2,13 +2,18 @@ package graphical;
 
 import controller.ShowProposalTemplateController;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.net.URL;
+import java.util.ResourceBundle;
 
-public class AddTemplateGUI {
+public class AddTemplateGUI implements Initializable {
 
     private final ShowProposalTemplateController controller = new ShowProposalTemplateController();
     @FXML
@@ -21,6 +26,11 @@ public class AddTemplateGUI {
     private TextField contentPathField;
     @FXML
     private TextField grammarPathField;
+    @FXML
+    private Label templateFileTooltip;
+    @FXML
+    private Label grammarLabel;
+
 
     @FXML
     private void handleCancel() {
@@ -45,11 +55,19 @@ public class AddTemplateGUI {
         closeWindow();
     }
 
+    @FXML
+    private void initialize() {
+        Tooltip.install(templateFileTooltip, new Tooltip("Select the .txt file containing the show proposal template."));
+        Tooltip.install(grammarLabel, new Tooltip("Select the .g4 file containing the grammar rules."));
+    }
+
 
     @FXML
     private void handleBrowseTemplateFile() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Select Template File");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Template files (*.txt)", "*.txt"));
+
         File file = fileChooser.showOpenDialog(null);
         if (file != null) {
             contentPathField.setText(file.getAbsolutePath());
@@ -65,5 +83,10 @@ public class AddTemplateGUI {
         if (file != null) {
             grammarPathField.setText(file.getAbsolutePath());
         }
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        initialize();
     }
 }

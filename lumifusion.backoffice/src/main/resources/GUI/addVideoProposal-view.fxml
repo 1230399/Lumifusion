@@ -12,11 +12,10 @@
                 <Insets bottom="20" left="20" right="20" top="20"/>
             </padding>
             <children>
-                <!-- Drone Model Info -->
                 <Label text="Video URL:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
                 <TextField fx:id="videoField" promptText="https://www.example.com" styleClass="text-field-custom"
                            GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-                <Label fx:id="designationLabel" styleClass="info-icon" text="?" GridPane.columnIndex="2"
+                <Label fx:id="videoToolTip" styleClass="info-icon" text="?" GridPane.columnIndex="2"
                        GridPane.rowIndex="0"/>
 
                 <!-- Buttons -->

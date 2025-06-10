@@ -27,6 +27,8 @@ public class AddFigureProposalGUI implements Initializable {
     @FXML
     private Label figureTooltip;
     @FXML
+    private Label droneTypeTooltipT;
+    @FXML
     private ComboBox<FigureDTO> figureComboBox;
     @FXML
     private VBox associationSection;
@@ -66,7 +68,7 @@ public class AddFigureProposalGUI implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         figureCatalogueController = new FigureCatalogueController();
         showProposalController = new ShowProposalController();
-
+        setupTooltips();
         setupFigureComboBox();
         setupDroneTypesListView();
         setupDroneModelComboBox();
@@ -74,6 +76,22 @@ public class AddFigureProposalGUI implements Initializable {
 
         getAllFigures();
     }
+
+    private void setupTooltips() {
+        Tooltip figureTooltipInfo = new Tooltip("Select a figure to associate with drone types and models.\n" +
+                "Only active figures are listed.");
+        figureTooltipInfo.setShowDelay(javafx.util.Duration.millis(300));
+        figureTooltipInfo.setStyle("-fx-font-size: 12px;");
+        Tooltip.install(figureTooltip, figureTooltipInfo);
+
+        Tooltip droneTypeTooltip = new Tooltip("Select a drone type from the list to associate it with a drone model.\n" +
+                "You must select a drone type before proceeding.");
+        droneTypeTooltip.setShowDelay(javafx.util.Duration.millis(300));
+        droneTypeTooltip.setStyle("-fx-font-size: 12px;");
+        Tooltip.install(droneTypeTooltipT, droneTypeTooltip);
+
+    }
+
 
     private void setupFigureComboBox() {
         figureComboBox.setOnAction(event -> onFigureSelected());

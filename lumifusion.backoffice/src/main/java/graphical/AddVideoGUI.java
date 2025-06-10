@@ -6,7 +6,9 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.stage.Stage;
 import utils.NotificationService;
 
@@ -17,6 +19,7 @@ public class AddVideoGUI implements Initializable {
 
     private static ShowProposalDTO showProposalDTO;
     private static ShowProposalController controller;
+    public Label videoToolTip;
     @FXML
     private TextField videoField;
     @FXML
@@ -31,6 +34,8 @@ public class AddVideoGUI implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         controller = new ShowProposalController();
+        // Configure tooltips for fields
+        setupTooltips();
     }
 
     @FXML
@@ -59,6 +64,22 @@ public class AddVideoGUI implements Initializable {
             NotificationService.error("An error occurred while saving: " + e.getMessage());
         }
     }
+
+private void setupTooltips() {
+    // Configure tooltip for video URL field
+    Tooltip videoTooltipT = new Tooltip("Video URL must:\n" +
+            "- Start with 'http://' or 'https:// or 'www.'\n" +
+            "- Has a domain (.com, .org, .pt)");
+    videoTooltipT.setShowDelay(javafx.util.Duration.millis(300));
+    videoTooltipT.setStyle("-fx-font-size: 12px;");
+
+    // Apply tooltips to fields if info labels exist
+    if (videoToolTip != null) {
+        Tooltip.install(videoToolTip, videoTooltipT);
+    } else {
+        Tooltip.install(videoToolTip, videoTooltipT);
+    }
+}
 
     private void closeWindow() {
         Stage stage = (Stage) videoField.getScene().getWindow();

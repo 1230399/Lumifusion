@@ -27,7 +27,7 @@ public enum FileLocs {
     ADD_SHOW_PROPOSAL("/GUI/addShowProposal-view.fxml", 639, 711),
     ADD_VIDEO_PROPOSAL("/GUI/addVideoProposal-view.fxml", 455, 189),
     ADD_DRONE_LANGUAGE("/GUI/addLanguage-view.fxml", 503, 281),
-    ADD_FIGURE_PROPOSAL("/GUI/addFigureProposal-view.fxml", 700, 600),
+    ADD_FIGURE_PROPOSAL("/GUI/addFigureProposal-view.fxml", 800, 600),
     MAINTENANCE("/GUI/selectMaintenanceType-view.fxml", 466, 189),
     CUSTOMER_STATUS("/GUI/changeStatus-view.fxml", 466, 189),
     ADD_MAINTENANCE("/GUI/addMaintenanceType-view.fxml", 430, 263),

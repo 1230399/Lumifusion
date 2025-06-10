@@ -53,6 +53,8 @@ public class AddDroneModelProposalGUI {
 
     @FXML
     private void initialize() {
+        setupTooltips();
+        ;
         droneController = new DroneController();
         showProposalController = new ShowProposalController();
 
@@ -98,6 +100,13 @@ public class AddDroneModelProposalGUI {
         removeBtn.disableProperty().bind(
                 resultsTable.getSelectionModel().selectedItemProperty().isNull()
         );
+    }
+
+    private void setupTooltips() {
+        Tooltip.install(modelTooltip, new Tooltip("Select a drone model from the dropdown list."));
+        Tooltip.install(quantityTooltip, new Tooltip("Enter the quantity of the selected drone model. Must be a non-negative integer."));
+        Tooltip.install(tableTooltip, new Tooltip("This table shows the models added and their respective quantities. You can remove them."));
+
     }
 
     @FXML
