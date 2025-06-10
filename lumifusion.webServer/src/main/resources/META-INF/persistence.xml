@@ -19,7 +19,7 @@
         <class>domain.showProposal.ShowProposal</class>
         <class>domain.proposalTemplate.Document</class>
         <class>domain.catalogue.Figure</class>
-        <class>services.auditLog.AuditLog</class>
+        <class>domain.auditObject.AuditLog</class>
 
         <properties>
             <!-- Configuração do H2 - IMPORTANTE: mesmo caminho da base de dados -->

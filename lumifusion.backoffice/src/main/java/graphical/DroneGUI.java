@@ -562,7 +562,7 @@ public class DroneGUI {
         dialog.setHeaderText(null);
         dialog.setContentText(content);
         dialog.getDialogPane().getStylesheets().add(
-                Objects.requireNonNull(getClass().getResource("/GUI/stylesheets/alert-styles.css")).toExternalForm()
+                Objects.requireNonNull(NotificationService.class.getResource("/alert-styles.css")).toExternalForm()
         );
         dialog.getDialogPane().getStyleClass().add("alert-dialog");
         Optional<String> result = dialog.showAndWait();

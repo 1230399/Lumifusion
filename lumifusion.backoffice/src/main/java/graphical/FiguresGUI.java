@@ -17,7 +17,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import services.plugins.model.Plugin;
+import domain.plugin.Plugin;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 
@@ -152,7 +152,7 @@ public class FiguresGUI implements Initializable {
         confirmationAlert.setHeaderText(null);
         confirmationAlert.setContentText("Are you sure you want to remove the selected figure?");
         confirmationAlert.getDialogPane().getStylesheets().add(
-                Objects.requireNonNull(NotificationService.class.getResource("/GUI/stylesheets/alert-styles.css")).toExternalForm()
+                Objects.requireNonNull(NotificationService.class.getResource("/alert-styles.css")).toExternalForm()
         );
         confirmationAlert.getDialogPane().getStyleClass().add("alert-dialog");
         Optional<ButtonType> result = confirmationAlert.showAndWait();

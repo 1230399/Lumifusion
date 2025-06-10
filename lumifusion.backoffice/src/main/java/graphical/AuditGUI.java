@@ -10,7 +10,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import services.auditLog.ActionHistoryService;
-import services.auditLog.AuditLog;
+import domain.auditObject.AuditLog;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 

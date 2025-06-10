@@ -10,6 +10,10 @@
     <modules>
         <module>lumifusion.backoffice</module>
         <module>lumifusion.webServer</module>
+        <module>lumifusion.core</module>
+        <module>lumifusion.application</module>
+        <module>lumifusion.infrastructure</module>
+        <module>lumifusion.utilities</module>
     </modules>
     <version>0.1.0</version>
 

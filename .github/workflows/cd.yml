@@ -5,8 +5,8 @@ on:
     - cron: '0 5 * * *'  # Executa todos os dias às 5h da manhã UTC
 
 jobs:
-  build:
-    name: Build the artifacts
+  build-jars:
+    name: Build JAR Artifacts
     runs-on: ubuntu-latest
 
     steps:
@@ -20,21 +20,29 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Build with Maven
-        run: mvn clean package -Dmaven.test.skip=true
+      - name: Build all modules
+        run: mvn clean package -DskipTests
 
       - name: Run Tests
         run: mvn test
 
-      - name: Upload JAR Artifacts
+      - name: Upload Backoffice JAR
         uses: actions/upload-artifact@v4
         with:
-          name: project-jars
+          name: backoffice-jar
           path: |
             lumifusion.backoffice/target/*.jar
+            !lumifusion.backoffice/target/*sources.jar
+            !lumifusion.backoffice/target/*javadoc.jar
+
+      - name: Upload WebServer JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: webserver-jar
+          path: |
             lumifusion.webServer/target/*.jar
-            !**/*sources.jar
-            !**/*javadoc.jar
+            !lumifusion.webServer/target/*sources.jar
+            !lumifusion.webServer/target/*javadoc.jar
 
   c-compile:
     name: Build C code - Simulator
@@ -46,11 +54,11 @@ jobs:
       - name: Compile C code
         run: |
           cd lumifusion.simulator
-          make all c
+          make all
 
-      - name: Upload Program
+      - name: Upload Simulator Program
         uses: actions/upload-artifact@v4
         with:
-          name: project-c
+          name: simulator-c
           path: |
             lumifusion.simulator/simulator-service

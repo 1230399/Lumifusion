@@ -13,32 +13,15 @@ module lumifusion.backoffice {
     requires java.compiler;
     requires antlr.runtime;
     requires jdk.compiler;
+    requires lumifusion.application;
+    requires lumifusion.core;
+    requires lumifusion.utilities;
+    requires lumifusion.infrastructure;
 
     opens graphical to javafx.fxml;
     exports graphical;
     opens hello to javafx.fxml, org.hibernate.orm.core;
     exports hello;
-    opens repository;
-    opens utils;
-    opens domainDTO;
-    opens domain.drone;
-    opens domain.droneModel;
-    opens domain.droneLanguage;
-    opens domain.costumer;
-    opens domain.representative;
-    opens domain.users;
-    opens domain.valueObjects;
-    opens controller;
     exports graphical.master;
     opens graphical.master to javafx.fxml;
-    opens domain.figureCategory;
-    opens domain.showRequest;
-    opens repository.interfaces;
-    opens domain.catalogue;
-    opens domain.showProposal;
-    opens services.auditLog;
-    opens factory;
-    opens domain.proposalTemplate;
-    opens domain.maintenance;
-    opens services.plugins.model;
 }
