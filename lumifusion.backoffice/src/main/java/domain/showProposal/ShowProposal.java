@@ -433,6 +433,14 @@ public class ShowProposal {
         return showProposalIdentifier;
     }
 
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public Description getDescription() {
+        return description;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

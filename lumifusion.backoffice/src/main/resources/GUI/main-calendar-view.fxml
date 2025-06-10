@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
+
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
 <BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="1202.0"
-            stylesheets="@stylesheets/main-v-styles.css" xmlns="http://javafx.com/javafx/8"
+            stylesheets="@stylesheets/calendar-styless.css" xmlns="http://javafx.com/javafx/8"
             xmlns:fx="http://javafx.com/fxml/1" fx:controller="graphical.CalendarGUI">
+
+    <!-- Top Toolbar -->
     <top>
-        <ToolBar orientation="HORIZONTAL" styleClass="toolbar">
+        <ToolBar orientation="HORIZONTAL" stylesheets="@stylesheets/main-v-styles.css" styleClass="toolbar">
             <items>
                 <Button onAction="#logoutAction" styleClass="menu-btn-cstm">
                     <graphic>
@@ -86,51 +87,73 @@
             </items>
         </ToolBar>
     </top>
+
+    <!-- Main Content Area -->
     <center>
-        <HBox BorderPane.alignment="CENTER">
+        <HBox styleClass="calendar-main-container">
             <children>
-                <VBox prefHeight="664.0" prefWidth="505.0">
+                <!-- Table Section -->
+                <VBox styleClass="calendar-table-section">
                     <children>
-                        <Label text="Your Show's Agenda">
-                            <font>
-                                <Font name="System Bold" size="20.0"/>
-                            </font>
-                            <VBox.margin>
-                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
-                            </VBox.margin>
-                        </Label>
-                        <TableView fx:id="agendaTable" VBox.vgrow="ALWAYS">
+                        <HBox styleClass="calendar-table-header">
+                            <children>
+                                <Label styleClass="calendar-table-title" text="Your Show's Agenda"/>
+                                <Button onAction="#clearSelectionAction" styleClass="calendar-show-all-button"
+                                        text="Show All"/>
+                            </children>
+                        </HBox>
+
+                        <TableView fx:id="agendaTable" styleClass="calendar-table" VBox.vgrow="ALWAYS">
                             <columns>
-                                <TableColumn fx:id="dateColumn" editable="false" minWidth="-1.0" prefWidth="182.0"
+                                <TableColumn fx:id="dateColumn" editable="false" minWidth="-1.0" prefWidth="100.0"
                                              text="Date"/>
-                                <TableColumn fx:id="descriptionColumn" editable="false" prefWidth="323.0"
+                                <TableColumn fx:id="descriptionColumn" editable="false" prefWidth="227.0"
                                              text="Show description"/>
+                                <TableColumn fx:id="customerColumn" editable="false" prefWidth="176.0" text="Customer"/>
                             </columns>
                         </TableView>
+
                     </children>
                 </VBox>
-                <VBox HBox.hgrow="ALWAYS">
+
+                <!-- Calendar Section -->
+                <VBox styleClass="calendar-section" HBox.hgrow="ALWAYS">
                     <children>
-                        <HBox alignment="CENTER">
+                        <HBox styleClass="calendar-navigation">
                             <children>
-                                <Button mnemonicParsing="false" onAction="#prevMonthAction" styleClass="toolbar-button"
-                                        text="❮">
-                                    <HBox.margin>
-                                        <Insets left="20.0"/>
-                                    </HBox.margin>
-                                </Button>
-                                <Button mnemonicParsing="false" onAction="#nextMonthAction" styleClass="toolbar-button"
-                                        text="❯">
-                                    <HBox.margin>
-                                        <Insets left="20.0"/>
-                                    </HBox.margin>
-                                </Button>
+                                <Button onAction="#prevMonthAction" styleClass="calendar-nav-button" text="❮"/>
+                                <Button onAction="#nextMonthAction" styleClass="calendar-nav-button" text="❯"/>
                             </children>
-                            <VBox.margin>
-                                <Insets bottom="13.0" left="13.0" right="13.0" top="13.0"/>
-                            </VBox.margin>
                         </HBox>
-                        <Pane fx:id="pane" VBox.vgrow="ALWAYS"/>
+                        <Pane fx:id="pane" styleClass="calendar-pane" VBox.vgrow="ALWAYS"/>
+                        <!-- Legend Section -->
+                        <VBox styleClass="calendar-legend">
+                            <children>
+                                <Label styleClass="calendar-legend-title" text="Legend:"/>
+                                <HBox styleClass="calendar-legend-items">
+                                    <children>
+                                        <HBox styleClass="calendar-legend-item">
+                                            <children>
+                                                <Label styleClass="calendar-legend-color, calendar-legend-past"/>
+                                                <Label styleClass="calendar-legend-text" text="Past Shows"/>
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="calendar-legend-item">
+                                            <children>
+                                                <Label styleClass="calendar-legend-color, calendar-legend-today"/>
+                                                <Label styleClass="calendar-legend-text" text="Today's Shows"/>
+                                            </children>
+                                        </HBox>
+                                        <HBox styleClass="calendar-legend-item">
+                                            <children>
+                                                <Label styleClass="calendar-legend-color, calendar-legend-future"/>
+                                                <Label styleClass="calendar-legend-text" text="Future Shows"/>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
                     </children>
                 </VBox>
             </children>

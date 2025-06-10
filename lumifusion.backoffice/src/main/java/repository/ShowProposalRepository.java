@@ -2,12 +2,15 @@ package repository;
 
 import domain.showProposal.ProposalStatus;
 import domain.showProposal.ShowProposal;
+import domain.users.Role;
+import domain.users.User;
 import factory.JPAUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 import repository.interfaces.Repository;
 import utils.NotificationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -110,6 +113,59 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
                 .getResultList();
     }
 
+
+    /**
+     * Retrieves all ShowProposals with APPROVED status.
+     *
+     * @return list of approved ShowProposals
+     */
+    public List<ShowProposal> findAllApproved() {
+        String jpql = "SELECT sp FROM ShowProposal sp WHERE sp.status = :status";
+        return entityManager.createQuery(jpql, ShowProposal.class)
+                .setParameter("status", ProposalStatus.APPROVED)
+                .getResultList();
+    }
+
+    /**
+     * Retrieves ShowProposals with APPROVED status for a specific date range.
+     *
+     * @param startDate the start date of the range
+     * @param endDate   the end date of the range
+     * @return list of approved ShowProposals within the date range
+     */
+    public List<ShowProposal> findApprovedByDateRange(LocalDate startDate, LocalDate endDate) {
+        String jpql = "SELECT sp FROM ShowProposal sp " +
+                "WHERE sp.status = :status " +
+                "AND sp.schedule.date >= :startDate " +
+                "AND sp.schedule.date <= :endDate";
+
+        return entityManager.createQuery(jpql, ShowProposal.class)
+                .setParameter("status", ProposalStatus.APPROVED)
+                .setParameter("startDate", startDate)
+                .setParameter("endDate", endDate)
+                .getResultList();
+    }
+
+    /**
+     * Retrieves ShowProposals with APPROVED status for a specific month and year.
+     *
+     * @param year  the year
+     * @param month the month (1-12)
+     * @return list of approved ShowProposals for the specified month
+     */
+    public List<ShowProposal> findApprovedByMonth(int year, int month) {
+        String jpql = "SELECT sp FROM ShowProposal sp " +
+                "WHERE sp.status = :status " +
+                "AND FUNCTION('YEAR', sp.schedule.date) = :year " +
+                "AND FUNCTION('MONTH', sp.schedule.date) = :month";
+
+        return entityManager.createQuery(jpql, ShowProposal.class)
+                .setParameter("status", ProposalStatus.APPROVED)
+                .setParameter("year", year)
+                .setParameter("month", month)
+                .getResultList();
+    }
+
     /**
      * Retrieves the next available order number for show proposals scheduled in the specified year.
      * <p>
@@ -131,6 +187,32 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
         } catch (Exception e) {
             NotificationService.error("Erro ao contar ShowRequests do ano: " + e.getMessage());
             return 1;
+        }
+    }
+
+    public List<ShowProposal> findApprovedByUserId(Long currentUserId) {
+        UserRepository userRepository = new UserRepository();
+        try {
+            User user = userRepository.findById(currentUserId);
+            if (user == null) {
+                NotificationService.error("User not found!");
+                return null;
+            }
+            if (user.hasRole(Role.ADMIN)){
+                return findAllApproved();
+            }
+            String jpql = "SELECT sp FROM ShowProposal sp " +
+                    "WHERE sp.status = :status " +
+                    "AND sp.showRequest.customer.id = :customerId";
+            return entityManager.createQuery(jpql, ShowProposal.class)
+                    .setParameter("status", ProposalStatus.APPROVED)
+                    .setParameter("customerId", user.getId())
+                    .getResultList();
+
+
+        } catch (Exception e) {
+            NotificationService.error("Error Finding Proposals: " + e.getMessage());
+            return null;
         }
     }
 }

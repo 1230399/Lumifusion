@@ -1,27 +1,44 @@
 package graphical;
 
 import controller.AuthController;
+import domain.showProposal.ProposalStatus;
+import domain.showProposal.ShowProposal;
 import domain.users.Role;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
+import repository.ShowProposalRepository;
 import utils.NotificationService;
 import utils.UnauthorizedException;
 
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.ResourceBundle;
+import java.util.stream.Collectors;
 
 public class CalendarGUI implements Initializable {
     @FXML
-    private TableView<?> agendaTable;
+    void clearSelectionAction(ActionEvent event) {
+        selectedDate = null;
+        calendarView.clearSelection();
+        updateTable();
+        NotificationService.info("Showing all proposals");
+    }
+
+    @FXML
+    private TableView<ShowProposalTableView> agendaTable;
 
     @FXML
     private Button droneBtn;
@@ -33,7 +50,10 @@ public class CalendarGUI implements Initializable {
     private Button showBtn;
 
     @FXML
-    private TableColumn<?, ?> dateColumn;
+    private TableColumn<ShowProposalTableView, String> dateColumn;
+
+    @FXML
+    private TableColumn<ShowProposalTableView, String> customerColumn;
 
     @FXML
     private Button userBtn;
@@ -51,19 +71,24 @@ public class CalendarGUI implements Initializable {
     private Button figBtn;
 
     @FXML
-    private TableColumn<?, ?> descriptionColumn;
+    private TableColumn<ShowProposalTableView, String> descriptionColumn;
 
     private CustomCalendarView calendarView;
     private LocalDate selectedDate;
+    private ShowProposalRepository showProposalRepository;
+    private List<ShowProposal> allApprovedProposals;
+    private ShowDetailsPopup showDetailsPopup;
 
     @FXML
     void prevMonthAction(ActionEvent event) {
         calendarView.previousMonth();
+        updateTable();
     }
 
     @FXML
     void nextMonthAction(ActionEvent event) {
         calendarView.nextMonth();
+        updateTable();
     }
 
     @FXML
@@ -190,12 +215,87 @@ public class CalendarGUI implements Initializable {
         }
     }
 
+    private void loadApprovedProposals() {
+        try {
+            // Verifica se o usuário é Admin
+            boolean isAdmin = AuthController.getCurrentUser().getRoles().contains(Role.ADMIN);
+
+            if (isAdmin) {
+                // Admin vê todas as propostas aprovadas
+                allApprovedProposals = showProposalRepository.findAllApproved();
+            } else {
+                // Outros usuários veem apenas suas propostas aprovadas
+                Long currentUserId = AuthController.getCurrentUser().getId();
+                allApprovedProposals = showProposalRepository.findApprovedByUserId(currentUserId);
+            }
+        } catch (Exception e) {
+            NotificationService.error("Error loading Approved Shows: " + e.getMessage());
+            allApprovedProposals = List.of();
+        }
+    }
+
+    private void updateTable() {
+        List<ShowProposal> proposalsToShow;
+
+        if (selectedDate == null) {
+            // Se nenhuma data selecionada, mostra todas as propostas aprovadas
+            proposalsToShow = allApprovedProposals;
+        } else {
+            // Filtra as propostas para a data selecionada
+            proposalsToShow = allApprovedProposals.stream()
+                    .filter(proposal -> {
+                        LocalDate proposalDate = proposal.getSchedule().getDate();
+                        return proposalDate.equals(selectedDate);
+                    })
+                    .collect(Collectors.toList());
+        }
+
+        // Converte para objetos de visualização da tabela
+        ObservableList<ShowProposalTableView> tableData = FXCollections.observableArrayList();
+        for (ShowProposal proposal : proposalsToShow) {
+            tableData.add(new ShowProposalTableView(proposal));
+        }
+
+        agendaTable.setItems(tableData);
+    }
+
+    private void setupTable() {
+        // Configura as colunas da tabela
+        dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
+        descriptionColumn.setCellValueFactory(new PropertyValueFactory<>("description"));
+        customerColumn.setCellValueFactory(new PropertyValueFactory<>("customer"));
+
+        // Adiciona coloração das linhas baseada na data
+        agendaTable.setRowFactory(tv -> {
+            TableRow<ShowProposalTableView> row = new TableRow<>();
+
+
+            // Adiciona click handler para mostrar detalhes
+            row.setOnMouseClicked(event -> {
+                if (event.getClickCount() == 1 && row.getItem() != null) {
+                    showDetailsPopup.showDetails(row.getItem().getOriginalProposal(), event.getScreenX(), event.getScreenY());
+                }
+            });
+
+            return row;
+        });
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         try {
+            // Inicializa o repositório
+            showProposalRepository = new ShowProposalRepository();
+            showDetailsPopup = new ShowDetailsPopup();
+
             disableByRole();
+            setupTable();
+            loadApprovedProposals();
 
             calendarView = new CustomCalendarView();
+
+            // Passa as propostas aprovadas para o calendário para destacar os dias
+            calendarView.setApprovedProposals(allApprovedProposals);
 
             calendarView.prefWidthProperty().bind(pane.widthProperty());
             calendarView.prefHeightProperty().bind(pane.heightProperty());
@@ -204,11 +304,37 @@ public class CalendarGUI implements Initializable {
 
             calendarView.setOnDateSelected(selectedDate -> {
                 this.selectedDate = selectedDate;
-                // updateTable();
-                NotificationService.info("Data selecionada: " + selectedDate.toString());
+                updateTable();
             });
+
+            // Inicializa a tabela mostrando todas as propostas
+            updateTable();
         } catch (UnauthorizedException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    // Classe interna para representar os dados na tabela
+    public static class ShowProposalTableView {
+        private final String date;
+        private final String description;
+        private final String customer;
+        private final String location;
+        private final ShowProposal originalProposal;
+
+        public ShowProposalTableView(ShowProposal proposal) {
+            this.originalProposal = proposal;
+            this.date = proposal.getSchedule().getDate().toString(); // Assumindo formato adequado
+            this.description = proposal.getDescription().toString(); // Assumindo que Description tem toString()
+            this.customer = proposal.getCustomer().getName().getFullName(); // Assumindo que Customer tem getName()
+            this.location = proposal.getLocation().toString(); // Assumindo que Geolocation tem toString()
+        }
+
+        // Getters para JavaFX PropertyValueFactory
+        public String getDate() { return date; }
+        public String getDescription() { return description; }
+        public String getCustomer() { return customer; }
+        public String getLocation() { return location; }
+        public ShowProposal getOriginalProposal() { return originalProposal; }
     }
 }
