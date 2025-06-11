@@ -14,7 +14,6 @@ import domainDTO.ShowProposalDTO;
 import domainDTO.mapper.DroneModelMapper;
 import domainDTO.mapper.FigureMapper;
 import domainDTO.mapper.ShowProposalMapper;
-import domainDTO.mapper.ShowProposalTemplateMapper;
 import factory.DomainFactory;
 import repository.*;
 import services.auditLog.ActionHistoryService;
@@ -179,7 +178,10 @@ public class ShowProposalController {
             ShowProposal proposal = showProposalRepository.findById(showProposalId);
 
             if (isShowUnmodifiableOrIrregularCustomer(proposal.getId())) return false;
-            if (!associationUsesAllDroneModels(association, proposal)) return false;
+            if (!associationUsesAllDroneModels(association, proposal)) {
+                NotificationService.warning("Association doesn't use all drone models of the show.");
+                return false;
+            }
 
             Map<DroneModel, List<String>> asso = new HashMap<>();
             for (Long key : association.keySet()) {

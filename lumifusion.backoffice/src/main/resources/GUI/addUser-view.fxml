@@ -6,7 +6,8 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 <BorderPane xmlns:fx="http://javafx.com/fxml/1" prefHeight="300.0" prefWidth="400.0" styleClass="root"
-            stylesheets="@stylesheets/create-styles.css" xmlns="http://javafx.com/javafx/8" fx:controller="graphical.AddUserGUI">
+            stylesheets="@stylesheets/create-styles.css" xmlns="http://javafx.com/javafx/8"
+            fx:controller="graphical.AddUserGUI">
 
     <center>
         <GridPane alignment="CENTER" hgap="10" vgap="10" BorderPane.alignment="CENTER">

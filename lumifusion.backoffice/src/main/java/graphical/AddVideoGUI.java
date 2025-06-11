@@ -65,21 +65,21 @@ public class AddVideoGUI implements Initializable {
         }
     }
 
-private void setupTooltips() {
-    // Configure tooltip for video URL field
-    Tooltip videoTooltipT = new Tooltip("Video URL must:\n" +
-            "- Start with 'http://' or 'https:// or 'www.'\n" +
-            "- Has a domain (.com, .org, .pt)");
-    videoTooltipT.setShowDelay(javafx.util.Duration.millis(300));
-    videoTooltipT.setStyle("-fx-font-size: 12px;");
+    private void setupTooltips() {
+        // Configure tooltip for video URL field
+        Tooltip videoTooltipT = new Tooltip("Video URL must:\n" +
+                "- Start with 'http://' or 'https:// or 'www.'\n" +
+                "- Has a domain (.com, .org, .pt)");
+        videoTooltipT.setShowDelay(javafx.util.Duration.millis(300));
+        videoTooltipT.setStyle("-fx-font-size: 12px;");
 
-    // Apply tooltips to fields if info labels exist
-    if (videoToolTip != null) {
-        Tooltip.install(videoToolTip, videoTooltipT);
-    } else {
-        Tooltip.install(videoToolTip, videoTooltipT);
+        // Apply tooltips to fields if info labels exist
+        if (videoToolTip != null) {
+            Tooltip.install(videoToolTip, videoTooltipT);
+        } else {
+            Tooltip.install(videoToolTip, videoTooltipT);
+        }
     }
-}
 
     private void closeWindow() {
         Stage stage = (Stage) videoField.getScene().getWindow();

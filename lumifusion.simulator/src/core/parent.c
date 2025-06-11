@@ -12,7 +12,6 @@
 #include <asm-generic/signal-defs.h>
 #include "ipc.h"
 
-
 void executeMovementScript(int droneI, int timesteps, const char *shm_name);
 void handleCollisionSignal();
 
@@ -218,10 +217,10 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
             freeSpace();
             destroy_shared_memory(shm_name, shm_fd, shm_ptr, shm_size);
             
-            char resultMessage[100];
-            snprintf(resultMessage, sizeof(resultMessage), 
-                    "SIMULATION-RESULT: Failed (threshold exceeded) with %d collisions.", 
-                    final_collision_count);
+            //char resultMessage[100];
+            //snprintf(resultMessage, sizeof(resultMessage),
+              //      "SIMULATION-RESULT: Failed (threshold exceeded) with %d collisions.",
+                //    final_collision_count);
             //writeInLog(resultMessage);
             return 1;
         }
@@ -269,8 +268,8 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
     
     //writeInLog("INFO: Simulation Completed Successfully!");
 
-    char resultMessage[100];
-    snprintf(resultMessage, sizeof(resultMessage), "SIMULATION-RESULT: Passed with %d collisions.", collisionCount);
+    //char resultMessage[100];
+    //snprintf(resultMessage, sizeof(resultMessage), "SIMULATION-RESULT: Passed with %d collisions.", collisionCount);
     //writeInLog(resultMessage);
 
     return 0;
