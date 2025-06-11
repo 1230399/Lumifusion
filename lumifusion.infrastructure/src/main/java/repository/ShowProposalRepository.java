@@ -119,6 +119,7 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
      *
      * @return list of approved ShowProposals
      */
+    @Override
     public List<ShowProposal> findAllApproved() {
         String jpql = "SELECT sp FROM ShowProposal sp WHERE sp.status = :status";
         return entityManager.createQuery(jpql, ShowProposal.class)
@@ -133,6 +134,7 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
      * @param endDate   the end date of the range
      * @return list of approved ShowProposals within the date range
      */
+    @Override
     public List<ShowProposal> findApprovedByDateRange(LocalDate startDate, LocalDate endDate) {
         String jpql = "SELECT sp FROM ShowProposal sp " +
                 "WHERE sp.status = :status " +
@@ -153,6 +155,7 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
      * @param month the month (1-12)
      * @return list of approved ShowProposals for the specified month
      */
+    @Override
     public List<ShowProposal> findApprovedByMonth(int year, int month) {
         String jpql = "SELECT sp FROM ShowProposal sp " +
                 "WHERE sp.status = :status " +
@@ -177,6 +180,7 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
      * @param year the year for which to determine the next order number
      * @return the next order number for the specified year, or {@code 1} if an error occurs
      */
+    @Override
     public int getNextOrderNumberForYear(int year) {
         try {
             TypedQuery<Long> query = entityManager.createQuery(
@@ -185,11 +189,12 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
             Long count = query.getSingleResult();
             return count.intValue() + 1;
         } catch (Exception e) {
-            NotificationService.error("Erro ao contar ShowRequests do ano: " + e.getMessage());
+            NotificationService.error("Error counting proposals: " + e.getMessage());
             return 1;
         }
     }
 
+    @Override
     public List<ShowProposal> findApprovedByUserId(Long currentUserId) {
         UserRepository userRepository = new UserRepository();
         try {

@@ -442,7 +442,7 @@ public abstract class DomainFactory {
 
             Description newDescriptionObj = newFigureDescription != null && !newFigureDescription.isBlank() ? new Description(newFigureDescription) : null;
 
-            ShowRequestIdentifier i = new ShowRequestIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(order, LocalDate.now().getYear(), "SR"));
+            ShowRequestIdentifier i = new ShowRequestIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(order, schedule.getYear(), "SR"));
             //ShowRequestIdentifier i = ShowRequestIdentifier.generateCustomIdentifier(order, schedule.getYear());
 
             return new ShowRequest(
@@ -473,7 +473,7 @@ public abstract class DomainFactory {
      */
     public static ShowProposal createShowProposal(ShowRequest showRequest, int numberOfDrones, LocalDate date, LocalTime time, Document template1, int timex, double euro, double latitude, double longitude, String version, int order) {
         try {
-            ShowProposalIdentifier i = new ShowProposalIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(order, LocalDate.now().getYear(), "SP"));
+            ShowProposalIdentifier i = new ShowProposalIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(order, date.getYear(), "SP"));
 
             NumberOfDrones numberOfDrone = new NumberOfDrones(numberOfDrones);
             Schedule schedule = new Schedule(date, time);
