@@ -3,29 +3,86 @@ skinparam packageStyle rectangle
 skinparam shadowing false
 skinparam linetype polyline
 
+interface ExecutionStrategy {
+    + supports(plugin: Plugin): boolean
+    + validate(plugin: Plugin, code: String): boolean
+}
+
+class PluginFactory {
+    - strategies: List<ExecutionStrategy>
+    + getStrategy(plugin: Plugin): ExecutionStrategy
+}
+
+class DroneLanguageStrategy {
+    + supports(plugin: Plugin): boolean
+    + validate(plugin: Plugin, code: String): boolean
+    - createTempDirAndFiles(plugin: Plugin): String
+}
+
+class PluginCompiler {
+    - grammarFilePath: String
+    - grammarName: String
+    + createLexerAndParser(code: String): Object[]
+    + getParserClass(): Class
+    + getEntryPointMethodName(): String
+}
+
 class Plugin {
-    + analyse(program)
-    + validate(program)
+    - id: Long
+    - method: PluginType
+    - g4File: G4File
+    + getMethod(): PluginType
+    + getG4File(): G4File
 }
 
-class DroneLanguagePlugin {
-    + analyse(program)
-    + validate(program)
+class G4File {
+    - code: String
+    - grammarName: String
+    + getCode(): String
+    + getGrammarName(): String
 }
 
-class PluginManager {
-    + deploy(plugin)
-    + configure(plugin, config)
-    + getPlugin(language)
+enum PluginType {
+    DRONE_LANGUAGE
+    FIGURE
+    PROPOSAL
 }
 
-class DroneTech {
-    + deployPlugin(plugin)
-    + configurePlugin(plugin, config)
+class DroneLanguage {
+    - id: Long
+    - languageName: String
+    - version: String
+    - pluginCode: Plugin
+    + getLanguageName(): String
+    + getVersion(): String
+    + getPluginCode(): Plugin
 }
 
-DroneTech ..> PluginManager
-PluginManager o-- Plugin
-Plugin <|-- DroneLanguagePlugin
+class DroneController {
+    - droneLanguageRepository: DroneLanguageRepository
+    - actionHistoryService: ActionHistoryService
+    + addDroneLanguage(language: String, version: String, pluginFile: String): boolean
+    + getAllDroneLanguages(): List<DroneLanguageDTO>
+}
+
+class DroneLanguageRepository {
+    + save(droneLanguage: DroneLanguage): void
+    + findAll(): List<DroneLanguage>
+    + findByName(name: String): DroneLanguage
+}
+
+ExecutionStrategy <|.. DroneLanguageStrategy
+
+PluginFactory o-- ExecutionStrategy
+DroneLanguageStrategy ..> PluginCompiler
+DroneLanguageStrategy ..> Plugin : "uses"
+
+Plugin "1" *-- "1" G4File
+Plugin --> PluginType
+DroneLanguage "1" *-- "1" Plugin
+
+DroneController ..> DroneLanguageRepository
+DroneLanguageRepository ..> DroneLanguage
+DroneController ..> PluginFactory
 
 @enduml

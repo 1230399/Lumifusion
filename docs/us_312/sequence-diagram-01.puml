@@ -6,13 +6,13 @@ skinparam shadowing false
 actor "CRM Collaborator" as UI
 participant ":ShowProposalController" as CTRL
 participant ":FigureCatalogueController" as FIGCTRL
+participant ":CustomerController" as CUSTCTRL
 participant ":ActionHistoryService" as LOG
 participant ":DomainFactory" as FACTORY
 participant "showRepo:\nShowProposalRepository" as SHOWREPO
 participant "figureRepo:\nFigureRepository" as FIGREPO
 participant "modelRepo:\nDroneModelRepository" as MODELREPO
 participant "showProposal:\nShowProposal" as SHOWPROP
-
 
 activate UI
 
@@ -25,26 +25,75 @@ activate UI
         FIGCTRL --> UI : List<FigureDTO> 
     deactivate FIGCTRL
 
-
-
     UI -> CTRL : addFigure(figureId, proposalId, associations)
     activate CTRL
+        
         CTRL -> FIGREPO : findById(figureId)
-        CTRL -> SHOWREPO : findById(proposalId) 
+        activate FIGREPO
+        FIGREPO --> CTRL : figure
+        deactivate FIGREPO
         
-        loop for each model mapping
-            CTRL -> MODELREPO : findById(modelId)
+        CTRL -> SHOWREPO : findById(proposalId)
+        activate SHOWREPO
+        SHOWREPO --> CTRL : proposal
+        deactivate SHOWREPO
+        
+        CTRL -> CTRL : isShowUnmodifiableOrIrregularCustomer(proposalId)
+        activate CTRL
+            CTRL -> CUSTCTRL : isCustomerValidForOperations()
+            activate CUSTCTRL
+            CUSTCTRL --> CTRL : isValid
+            deactivate CUSTCTRL
+            CTRL --> CTRL : validationResult
+        deactivate CTRL
+        
+        alt proposal is modifiable and customer is valid
+            CTRL -> CTRL : associationUsesAllDroneModels(associations, proposal)
+            activate CTRL
+            CTRL --> CTRL : associationComplete
+            deactivate CTRL
+            
+            alt association is complete
+                loop for each model mapping
+                    CTRL -> MODELREPO : findById(modelId)
+                    activate MODELREPO
+                    MODELREPO --> CTRL : droneModel
+                    deactivate MODELREPO
+                end
+                
+                CTRL -> FACTORY : createFigureAssociation(associations, figure, index)
+                activate FACTORY
+                FACTORY --> CTRL : figureAssociation
+                deactivate FACTORY
+                
+                CTRL -> SHOWPROP : addFigure(figureAssociation)
+                activate SHOWPROP
+                    SHOWPROP -> SHOWPROP : validateFigureSequence()
+                    SHOWPROP --> CTRL : success
+                deactivate SHOWPROP
+                
+                CTRL -> SHOWPROP : markAsNotSimulated()
+                activate SHOWPROP
+                SHOWPROP --> CTRL : updated
+                deactivate SHOWPROP
+                
+                CTRL -> SHOWREPO : save(proposal)
+                activate SHOWREPO
+                SHOWREPO --> CTRL : saved
+                deactivate SHOWREPO
+                
+                CTRL -> LOG : logAction("UPDATE", "SHOW PROPOSAL", message)
+                activate LOG
+                LOG --> CTRL : logged
+                deactivate LOG
+                
+                CTRL --> UI : true
+            else association incomplete
+                CTRL --> UI : false (incomplete association)
+            end
+        else proposal not modifiable or customer invalid
+            CTRL --> UI : false (validation failed)
         end
-        
-        CTRL -> SHOWPROP : addFigure(figureAssoc)
-        activate SHOWPROP
-            SHOWPROP -> SHOWPROP : validateFigureSequence()
-            SHOWPROP --> CTRL : success
-        deactivate SHOWPROP
-        
-        CTRL -> SHOWREPO : save(proposal)
-        CTRL -> CTRL : logAction()
-        CTRL --> UI : success
     deactivate CTRL
     
 deactivate UI

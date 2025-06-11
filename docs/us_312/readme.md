@@ -44,105 +44,169 @@ The sequence for adding a figure to a proposal follows these steps:
 1. CRM Collaborator requests to add a figure
 2. System displays list of active figures
 3. Collaborator selects a figure
-4. System validates figure position (no consecutive duplicates)
-5. System prompts for drone type to model mapping
-6. Collaborator provides mapping
+4. System prompts for drone type to model mapping
+5. Collaborator provides mapping
+6. System validates figure position (no consecutive duplicates)
 7. System validates and stores the mapping
 8. System updates proposal status to NOT_SIMULATED
 
 ### 4.2. Figure Validation Rules
 
 When adding figures to a proposal:
-- Each figure must have valid drone type mappings
-- No consecutive duplicate figures allowed
-- Maximum of 10 figures per proposal
-- Figure sequence must maintain proper ordering
+- **Proposal Status Validation:** Proposal must be modifiable (not APPROVED, NOT_APPROVED, CUSTOMER_APPROVED, or SENT)
+- **Customer Validation:** Customer must be valid and not in infringement status
+- **Complete Mapping Validation:** All drone models in the proposal must be mapped in the association
+- **Figure Position Validation:** No consecutive duplicate figures allowed
+- **Drone Type Coverage:** Each figure must have valid drone type mappings to available drone models
+- **Maximum Limits:** Maximum of 10 figures per proposal (domain constraint)
+- **Sequential Indexing:** Figures are added with sequential index positions starting from 0
 
-### 4.3. Error Handling
+### 4.3. Enhanced Validation Mechanisms
+
+The system implements several layers of validation:
+
+1. **Pre-addition Checks:**
+   - Verify proposal exists and is modifiable
+   - Check customer status validity
+   - Validate complete drone model association coverage
+
+2. **Domain-level Validation:**
+   - Consecutive duplicate figure prevention
+   - Proper figure indexing
+   - Mapping consistency between drone types and models
+
+3. **Post-addition Actions:**
+   - Mark proposal as NOT_SIMULATED to trigger re-simulation
+   - Log action in audit history
+   - Persist changes to repository
+
+### 4.4. Error Handling
 
 The system handles the following error conditions:
-- Invalid figure selection
-- Duplicate consecutive positions
-- Invalid drone type mapping
-- Missing required mappings
-- Exceeded maximum figure limit
+- **Invalid Proposal State:** Proposal in non-modifiable status
+- **Customer Issues:** Deleted or irregular customer
+- **Incomplete Associations:** Missing drone model mappings
+- **Consecutive Duplicates:** Same figure in adjacent positions
+- **Repository Errors:** Database persistence failures
+- **Domain Constraint Violations:** Business rule violations
 
-### 4.4. Applied Patterns
-- **Aggregate Pattern:** Organizes related entities to maintain consistency.
-- **Ubiquitous Language:** Ensures consistent terminology across the design and implementation.
-- **Entity:** Represents concepts with a distinct identity and lifecycle.
-- **Value Object:** Represents immutable, descriptive concepts without identity.
-- **Repository Pattern:** An abstraction layer between domain model and data storage that provides collection-like access to domain objects.
+### 4.5. Applied Patterns
+- **Aggregate Pattern:** ShowProposal aggregates figures and maintains consistency
+- **Ubiquitous Language:** Ensures consistent terminology across the design and implementation
+- **Entity:** Represents concepts with a distinct identity and lifecycle
+- **Value Object:** Represents immutable, descriptive concepts without identity
+- **Repository Pattern:** Abstraction layer between domain model and data storage
+- **Factory Pattern:** DomainFactory creates figure associations with proper validation
+- **Service Layer:** ShowProposalController orchestrates the operation
 
-### 4.5. Acceptance Tests
+### 4.6. Updated Acceptance Tests
+
+The following unit tests were implemented for the `AssociatedFigure` class to ensure correctness, robustness, and compliance with domain rules:
+
+#### Constructor and Field Validation
+- **Valid Construction:** Ensures an `AssociatedFigure` is created successfully with valid parameters.
+- **Null Checks:** Throws `IllegalArgumentException` if `droneModel`, `type`, or `figure` is null.
+- **Index Validation:** Throws `IllegalArgumentException` for negative index positions; accepts zero and positive values.
+- **Type Field:** Accepts empty strings, various valid types, special characters, and long strings.
+
+#### Getter Methods
+- **Getters:** Validates that all getter methods return the correct values for each field.
+
+#### Default Constructor
+- **Default State:** Ensures the default constructor creates an object with null fields and index 0.
+
+#### Edge Cases
+- **Max Integer Index:** Handles `Integer.MAX_VALUE` as a valid index.
+- **Sequential Indexes:** Confirms multiple `AssociatedFigure` instances with sequential indexes are created correctly.
+
+
+### 4.6.1. GUI testing
 
 **Test 1:** *Add a single active figure to a show proposal.*
 
-**Given** a show proposal and a list of active figures,  
-**When** the CRM Collaborator selects an active figure and adds it to the proposal,  
-**Then** the figure is added to the proposal and the mapping between drone types and drone models is established.
+**Given** a modifiable show proposal with valid customer and configured drone models,  
+**When** the CRM Collaborator selects an active figure with complete drone type mappings,  
+**Then** the figure is added to the proposal with proper indexing and mapping validation.
 
 **Test 2:** *Add the same figure multiple times, but not consecutively.*
 
-**Given** a show proposal with a figure already added,  
-**When** the CRM Collaborator adds the same figure again, but not in consecutive positions,  
-**Then** the figure is added successfully.
+**Given** a show proposal with a figure at position 0,  
+**When** the CRM Collaborator adds the same figure at position 2 (with different figure at position 1),  
+**Then** the figure is added successfully with proper sequential indexing.
 
 **Test 3:** *Prevent consecutive duplicate figures.*
 
-**Given** a show proposal with a figure in the last position,  
-**When** the CRM Collaborator tries to add the same figure again consecutively,  
-**Then** the system rejects the addition and displays an error.
+**Given** a show proposal with figure X in the last position,  
+**When** the CRM Collaborator tries to add the same figure X consecutively,  
+**Then** the system rejects the addition through domain validation.
 
-**Test 4:** *Establish mapping between drone types and drone models.*
+**Test 4:** *Validate complete drone model association.*
 
-**Given** a figure with specific drone types and a show proposal with available drone models,  
-**When** the CRM Collaborator adds the figure,  
-**Then** the system prompts for and stores the mapping between each drone type in the figure and a drone model in the proposal.
+**Given** a show proposal with 3 drone models and a figure requiring drone type mappings,  
+**When** the CRM Collaborator provides mapping for only 2 drone models,  
+**Then** the system rejects the addition with "incomplete association" error.
 
-**Test 5:** *Validate and store the mapping.*
+**Test 5:** *Prevent modification of non-modifiable proposals.*
 
-**Given** a completed mapping between drone types and drone models,  
-**When** the mapping is submitted,  
-**Then** the system validates the mapping and stores it with the proposal.
+**Given** a show proposal in SENT status,  
+**When** the CRM Collaborator attempts to add a figure,  
+**Then** the system prevents modification and returns false.
+
+**Test 6:** *Handle invalid customer scenarios.*
+
+**Given** a show proposal associated with a deleted or irregular customer,  
+**When** the CRM Collaborator attempts to add a figure,  
+**Then** the system prevents modification due to customer status.
+
+**Test 7:** *Trigger proposal re-simulation.*
+
+**Given** a successfully added figure to a proposal,  
+**When** the operation completes,  
+**Then** the proposal status is marked as NOT_SIMULATED to ensure consistency.
 
 ## 5. Implementation
 
 - **Artifacts used/created:**
-  - **H2 Database:** For persistent storage of show proposals, figures, and mappings between drone types and models.
-  - **Java:** Implementation language for domain logic, persistence, and application services.
-  - **Entities and Value Objects:**
-    - **ShowProposal:** Represents a proposal for a drone show, containing a sequence of figures and associated mappings.
-    - **Figure:** Represents a figure that can be added to a show proposal.
-    - **DroneType:** Value object representing a type of drone required by a figure.
-    - **DroneModel:** Entity representing a specific drone model available for the show.
-    - **FigureOccurrence:** Value object representing an instance of a figure within a show proposal.
-    - **DroneTypeToModelMapping:** Value object representing the mapping between a drone type in a figure and a drone model in the proposal.
-  - **Repositories:**
-    - **ShowProposalRepository:** For storing and retrieving show proposals.
-    - **FigureRepository:** For accessing available (active) figures.
-    - **DroneModelRepository:** For accessing available drone models.
-  - **Services:**
-    - **ShowProposalService:** Application service for managing the addition of figures and enforcing business rules (e.g., no consecutive duplicates, mapping validation).
-  - **Supporting Value Objects:** `FigureId`, `ShowProposalId`, `DroneTypeId`, `DroneModelId`.
+  - **H2 Database:** For persistent storage of show proposals, figures, and associations
+  - **Java:** Implementation language for domain logic, persistence, and application services
+  - **Enhanced Entities and Value Objects:**
+    - **ShowProposal:** Manages figure sequences with validation rules
+    - **AssociatedFigure:** Represents figure-drone model associations with position indexing
+    - **Figure:** Contains drone type requirements for mapping
+    - **DroneModel:** Available models for association
+    - **DroneModelQuantity:** Quantities of each model in the proposal
+  - **Validation Services:**
+    - **Customer Validation:** Checks customer status and validity
+    - **Association Validation:** Ensures complete drone model coverage
+    - **Status Validation:** Prevents modification of finalized proposals
+  - **Enhanced Repositories:**
+    - **ShowProposalRepository:** Persistence with status tracking
+    - **FigureRepository:** Active figure retrieval
+    - **DroneModelRepository:** Model availability checking
+  - **Audit and Logging:**
+    - **ActionHistoryService:** Tracks all figure addition operations
+    - **NotificationService:** User feedback for validation failures
 
-- **Key Implementation Steps:**
-  1. **List Active Figures:** Retrieve and display all active figures for selection.
-  2. **Add Figure to Proposal:** Allow the CRM Collaborator to add a selected figure, enforcing that the same figure is not added in consecutive positions.
-  3. **Allow Multiple Occurrences:** Permit the same figure to be added more than once, provided they are not consecutive.
-  4. **Establish Mapping:** Prompt the user to map each drone type in the figure to a drone model available in the proposal.
-  5. **Validate and Store Mapping:** Ensure the mapping is valid (e.g., all drone types are mapped to available models) and persist the mapping with the proposal.
-  6. **Persistence:** Store updated show proposals, figures, and mappings in the H2 database.
-
+- **Key Implementation Enhancements:**
+  1. **Multi-layer Validation:** Controller, domain, and repository level checks
+  2. **Complete Association Verification:** `associationUsesAllDroneModels()` method
+  3. **Status-based Modification Control:** `isShowUnmodifiableOrIrregularCustomer()` method
+  4. **Automatic Status Updates:** Marking proposals as NOT_SIMULATED
+  5. **Comprehensive Error Handling:** Try-catch with specific error messages
+  6. **Audit Trail:** Complete action logging for compliance
+  7. **Transaction Safety:** Atomic operations with rollback capability
 
 ## 6. Integration/Demonstration
 
 - **Java Testing:**  
-  Unit and integration tests for business rules (e.g., no consecutive duplicates, mapping validation).
+  Enhanced unit tests covering all validation scenarios including edge cases for consecutive duplicates, incomplete associations, and invalid customer states.
 
-- **Practical Testing in the GUI:**  
-  GUI tests to verify user interactions for adding figures and establishing mappings.
+- **Repository Testing:**  
+  Validation of persistence operations and constraint enforcement.
+
+- **End-to-end Scenarios:**  
+  Complete workflow testing from figure selection through validation to persistence.
 
 ## 7. Observations
 
-*none*
+none.

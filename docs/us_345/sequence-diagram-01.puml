@@ -6,65 +6,124 @@ skinparam shadowing false
 autonumber
 
 actor "Drone Tech" as TECH
-participant ":DeployPluginUI" as UI
-participant ":DeployPluginController" as CTRL
-participant ":PluginManager" as PLUGIN_MANAGER
-participant "pluginRepository:\nPluginRepository" as PLUGIN_REPO
-participant "plugin\n:Plugin" as PLUGIN
+participant ":DroneController" as CTRL
+participant ":PluginFactory" as FACTORY
+participant ":DroneLanguageStrategy" as STRATEGY
+participant ":PluginCompiler" as COMPILER
+participant ":DomainFactory" as DOMAIN_FACTORY
+participant "droneLanguageRepo:\nDroneLanguageRepository" as LANG_REPO
+participant ":ActionHistoryService" as LOG
+participant "plugin:\nPlugin" as PLUGIN
 
 activate TECH
 
-    TECH -> UI : requests to deploy new plugin
-    activate UI
+    TECH -> CTRL : addDroneLanguage(language, version, pluginFile)
+    activate CTRL
 
-        UI -> CTRL : startDeployment()
+        CTRL -> CTRL : readCompleteFile(pluginFile)
         activate CTRL
-
-            CTRL -> PLUGIN_MANAGER : getAvailableLanguages()
-            activate PLUGIN_MANAGER
-
-                PLUGIN_MANAGER --> CTRL : languageList
-            deactivate PLUGIN_MANAGER
-
-            CTRL --> UI : languageList
+        CTRL --> CTRL : grammarContent
+        deactivate CTRL
+        
+        CTRL -> CTRL : readGrammarName(pluginFile)
+        activate CTRL
+        CTRL --> CTRL : grammarName
         deactivate CTRL
 
-        UI --> TECH : shows language list and asks to select one
-    deactivate UI
+        CTRL -> DOMAIN_FACTORY : createDroneLanguage(language, version, grammarContent, grammarName)
+        activate DOMAIN_FACTORY
+            DOMAIN_FACTORY -> DOMAIN_FACTORY : createPlugin(grammarContent, grammarName, DRONE_LANGUAGE)
+            activate DOMAIN_FACTORY
+            DOMAIN_FACTORY --> DOMAIN_FACTORY : plugin
+            deactivate DOMAIN_FACTORY
+            
+            DOMAIN_FACTORY -> DOMAIN_FACTORY : new DroneLanguage(language, version, plugin)
+            activate DOMAIN_FACTORY
+            DOMAIN_FACTORY --> DOMAIN_FACTORY : droneLanguage
+            deactivate DOMAIN_FACTORY
+            
+        DOMAIN_FACTORY --> CTRL : droneLanguage
+        deactivate DOMAIN_FACTORY
 
-    TECH -> UI : selects language and provides plugin file/config
-    activate UI
+        CTRL -> LANG_REPO : save(droneLanguage)
+        activate LANG_REPO
+        LANG_REPO --> CTRL : saved
+        deactivate LANG_REPO
 
-        UI -> CTRL : deployPlugin(language, pluginFile, config)
+        CTRL -> LOG : logAction("CREATE", "DRONE LANGUAGE", message)
+        activate LOG
+        LOG --> CTRL : logged
+        deactivate LOG
+
+        CTRL --> TECH : true
+    deactivate CTRL
+
+    note over TECH, PLUGIN : Later, during validation...
+
+    CTRL -> LANG_REPO : findByName(languageName)
+    activate CTRL
+    activate LANG_REPO
+    LANG_REPO --> CTRL : droneLanguage
+    deactivate LANG_REPO
+
+    CTRL -> CTRL : plugin = droneLanguage.getPluginCode()
+    activate CTRL
+    CTRL --> CTRL : plugin
+    deactivate CTRL
+
+    CTRL -> FACTORY : getStrategy(plugin)
+    activate FACTORY
+        FACTORY -> STRATEGY : supports(plugin)
+        activate STRATEGY
+        STRATEGY --> FACTORY : true
+        deactivate STRATEGY
+        FACTORY --> CTRL : droneLanguageStrategy
+    deactivate FACTORY
+
+    CTRL -> STRATEGY : validate(plugin, droneCode)
+    deactivate CTRL
+    activate STRATEGY
+
+        STRATEGY -> STRATEGY : createTempDirAndFiles(plugin)
+        activate STRATEGY
+            STRATEGY -> PLUGIN : getG4File().getCode()
+            activate PLUGIN
+            PLUGIN --> STRATEGY : grammarContent
+            deactivate PLUGIN
+            
+            STRATEGY -> PLUGIN : getG4File().getGrammarName()
+            activate PLUGIN
+            PLUGIN --> STRATEGY : grammarName
+            deactivate PLUGIN
+            
+        STRATEGY --> STRATEGY : grammarFilePath
+        deactivate STRATEGY
+
+        STRATEGY -> COMPILER : new PluginCompiler(grammarFilePath, grammarName)
+        activate COMPILER
+        COMPILER --> STRATEGY : pluginCompiler
+        deactivate COMPILER
+
+        STRATEGY -> COMPILER : createLexerAndParser(droneCode)
+        activate COMPILER
+        COMPILER --> STRATEGY : [lexer, parser]
+        deactivate COMPILER
+
+        STRATEGY -> STRATEGY : executeValidation()
+        activate STRATEGY
+            STRATEGY -> STRATEGY : removeErrorListeners()
+            STRATEGY -> STRATEGY : addCustomErrorListener()
+            STRATEGY -> STRATEGY : invokeEntryPoint()
+            STRATEGY -> STRATEGY : checkSyntaxErrors()
+        STRATEGY --> STRATEGY : validationResult
+        deactivate STRATEGY
+
+        STRATEGY --> CTRL : boolean result
+            deactivate STRATEGY
+
         activate CTRL
-
-            CTRL -> PLUGIN_MANAGER : validatePlugin(pluginFile, language)
-            activate PLUGIN_MANAGER
-
-                PLUGIN_MANAGER -> PLUGIN : loadAndValidate(pluginFile, config)
-                activate PLUGIN
-
-                    PLUGIN --> PLUGIN_MANAGER : validationResult
-                deactivate PLUGIN
-
-                PLUGIN_MANAGER --> CTRL : validationResult
-            deactivate PLUGIN_MANAGER
-
-            alt validationResult is valid
-                CTRL -> PLUGIN_REPO : savePlugin(pluginFile, language, config)
-                activate PLUGIN_REPO
-
-                    PLUGIN_REPO --> CTRL : pluginSaved
-                deactivate PLUGIN_REPO
-
-                CTRL --> UI : deploymentSuccess
-            else validationResult is invalid
-                CTRL --> UI : deploymentFailed(error)
-            end
-        deactivate CTRL
-
-        UI --> TECH : shows deployment result
-    deactivate UI
+    CTRL --> TECH : success
+    deactivate CTRL
 
 deactivate TECH
 
