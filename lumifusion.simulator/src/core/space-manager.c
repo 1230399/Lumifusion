@@ -56,7 +56,7 @@ void allocateDrones(int droneNumber) {
     for (int i = 0; i < droneNumber; i++) {
         drones[i].index = i;
         drones[i].id = get_drone_id_by_index_from_csv(i);
-        drones[i].status = UNVERIFIED;
+        //drones[i].status = UNVERIFIED;
     }
 
     writeInLog("INFO: Drones successfully allocated.");

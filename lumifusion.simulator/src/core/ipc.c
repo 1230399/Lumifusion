@@ -237,16 +237,22 @@ void *report_generation_thread(void *arg)
             pthread_cond_wait(&shm->cond_collision, &shm->mutex);
         }
 
+        shm_collision_t *collisions = get_collisions_array(shm);
+        shm_drone_t *drones = get_drones_array(shm);
+
         // Verificar se deve terminar
         if (shm->finished)
         {
-            logFinalStatus(shm->drone_count);
+            // Se o status for UNVERIFIED (0), marcar como SAFE (2)
+            if (!(shm->collision_count >= shm->max_collisions)) {
+                for (int i = 0; i < shm->drone_count; i++) {
+                    if (drones[i].status == 0) drones[i].status = 2;
+                }
+            }
+            logFinalStatus(shm->drone_count, shm);
             pthread_mutex_unlock(&shm->mutex);
             break;
         }
-
-        shm_collision_t *collisions = get_collisions_array(shm);
-        shm_drone_t *drones = get_drones_array(shm);
 
         // Processar todas as colisões novas
         while (shm->processed_collisions < shm->collision_count)
@@ -277,15 +283,17 @@ void *report_generation_thread(void *arg)
     return NULL;
 }
 
-void logFinalStatus(int droneNumber) {
+void logFinalStatus(int droneNumber, shm_data_t *shm) {
+    shm_drone_t *drones_array = get_drones_array(shm);
+
     // Log status of all drones before freeing resources
     char statusMsg[128];
     writeInLog("\nINFO: Final status of drones:");
     for (int i = 0; i < droneNumber; i++) {
         const char *statusStr;
-        if (drones[i].status == SAFE)
+        if (drones_array[i].status == 2)
             statusStr = "SAFE";
-        else if (drones[i].status == WARNING)
+        else if (drones_array[i].status == 1)
             statusStr = "WARNING";
         else
             statusStr = "UNVERIFIED";

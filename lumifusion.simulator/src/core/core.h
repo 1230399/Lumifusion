@@ -13,16 +13,16 @@ typedef struct {
     long timestamp;
 } Position;
 
-typedef enum {
-    SAFE,
-    UNVERIFIED,
-    WARNING
-} DroneStatus;
+//typedef enum {
+  //  SAFE,
+    //UNVERIFIED,
+    //WARNING
+//} DroneStatus;
 
 typedef struct {
     int index;
     char *id;                // String ID for the drone
-    DroneStatus status;
+    //DroneStatus status;
     Position position;
     pid_t pid;
 } Drone;

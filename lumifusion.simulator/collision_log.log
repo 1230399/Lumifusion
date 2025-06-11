@@ -1,26 +1,39 @@
 INFO: 3D matrix successfully allocated.
 INFO: Drones successfully allocated.
-COLLISION DETECTED: Drone alpha collided with Drone bravo at (10,20,5) at timestamp 0
-COLLISION DETECTED: Drone alpha collided with Drone delta at (10,20,5) at timestamp 0
-COLLISION DETECTED: Drone alpha collided with Drone foxtrot at (10,20,5) at timestamp 0
-COLLISION DETECTED: Drone bravo collided with Drone delta at (10,20,5) at timestamp 0
-COLLISION DETECTED: Drone bravo collided with Drone foxtrot at (10,20,5) at timestamp 0
-COLLISION DETECTED: Drone charlie collided with Drone echo at (12,18,7) at timestamp 0
-COLLISION DETECTED: Drone delta collided with Drone foxtrot at (10,20,5) at timestamp 0
-COLLISION DETECTED: Drone alpha collided with Drone echo at (11,21,6) at timestamp 1
-COLLISION DETECTED: Drone alpha collided with Drone echo at (12,22,7) at timestamp 2
-COLLISION DETECTED: Drone bravo collided with Drone foxtrot at (17,27,12) at timestamp 2
-COLLISION DETECTED: Drone alpha collided with Drone echo at (13,23,8) at timestamp 3
-COLLISION DETECTED: Drone alpha collided with Drone foxtrot at (13,23,8) at timestamp 3
-COLLISION DETECTED: Drone echo collided with Drone foxtrot at (13,23,8) at timestamp 3
+COLLISION DETECTED: Drone alpha collided with Drone delta at (17,27,12) at timestamp 7
 
 INFO: Final status of drones:
-- Drone alpha is UNVERIFIED.
-- Drone bravo is UNVERIFIED.
-- Drone charlie is UNVERIFIED.
-- Drone delta is UNVERIFIED.
-- Drone echo is UNVERIFIED.
-- Drone foxtrot is UNVERIFIED.
+- Drone alpha is WARNING.
+- Drone bravo is SAFE.
+- Drone charlie is SAFE.
+- Drone delta is WARNING.
+- Drone echo is SAFE.
+- Drone foxtrot is SAFE.
+- Drone golf is SAFE.
+- Drone hotel is SAFE.
+- Drone india is SAFE.
+- Drone juliet is SAFE.
+- Drone kilo is SAFE.
+- Drone lima is SAFE.
+- Drone mike is SAFE.
+- Drone november is SAFE.
+- Drone oscar is SAFE.
+- Drone papa is SAFE.
+- Drone quebec is SAFE.
+- Drone romeo is SAFE.
+- Drone sierra is SAFE.
+- Drone tango is SAFE.
+- Drone uniform is SAFE.
+- Drone victor is SAFE.
+- Drone whiskey is SAFE.
+- Drone xray is SAFE.
+- Drone yankee is SAFE.
+- Drone zulu is SAFE.
+- Drone alpha2 is SAFE.
+- Drone bravo2 is SAFE.
+- Drone charlie2 is SAFE.
+- Drone delta2 is SAFE.
 
 INFO: Drones successfully freed.
 INFO: 3D matrix successfully freed.
+ERROR: was not able to run the simulation

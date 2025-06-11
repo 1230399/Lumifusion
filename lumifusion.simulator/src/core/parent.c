@@ -12,7 +12,6 @@
 #include <asm-generic/signal-defs.h>
 #include "ipc.h"
 
-volatile sig_atomic_t sync_received = 0;
 
 void executeMovementScript(int droneI, int timesteps, const char *shm_name);
 void handleCollisionSignal();
@@ -171,8 +170,8 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
                   //      "WARNING: Drone %s tried to move out of bounds to (%d, %d, %d) [grid index: %d, %d, %d].", 
                     //    getDroneIdByIndex(i, droneNumber), drone->x, drone->y, drone->z, xi, yi, zi);
                 //writeInLog(outOfBoundsMsg);
-                drones[i].status = WARNING;
-                drone->status = WARNING;
+                drones_array[i].status = 1;
+                drone->status = 1;
             }
         }
         
@@ -256,9 +255,8 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
     pthread_mutex_lock(&shm_ptr->mutex);
     shm_drone_t *drones_array = get_drones_array(shm_ptr);
     for (int i = 0; i < droneNumber; i++) {
-        if (drones[i].status == UNVERIFIED) {
-            drones[i].status = SAFE;
-            drones_array[i].status = SAFE;
+        if (drones_array[i].status == 0) {
+            drones_array[i].status = 2;
         }
     }
     collisionCount = shm_ptr->collision_count;
