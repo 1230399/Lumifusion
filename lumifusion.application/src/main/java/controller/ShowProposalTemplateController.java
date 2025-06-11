@@ -38,15 +38,6 @@ public class ShowProposalTemplateController {
     }
 
     /**
-     * Retrieves all available show proposal templates.
-     *
-     * @return A list of Document objects representing all templates in the system
-     */
-    public List<Document> getAllTemplates() {
-        return templateRepository.findAll();
-    }
-
-    /**
      * Finds a specific template by its unique identifier.
      *
      * @param id The unique identifier of the template
@@ -144,7 +135,7 @@ public class ShowProposalTemplateController {
      * @return A list of DocumentDTO objects representing all templates
      */
     public List<DocumentDTO> getAllTemplateDTOs() {
-        List<Document> templates = getAllTemplates();
+        List<Document> templates = templateRepository.findAll();
         return ShowProposalTemplateMapper.toDTOList(templates);
     }
 

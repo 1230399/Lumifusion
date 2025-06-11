@@ -22,7 +22,7 @@
     <dependencies>
         <dependency>
             <groupId>lapr4</groupId>
-            <artifactId>lumifusion.backoffice</artifactId>
+            <artifactId>lumifusion.application</artifactId>
             <version>0.1.0</version>
             <scope>compile</scope>
         </dependency>

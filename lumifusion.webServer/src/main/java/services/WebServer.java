@@ -9,10 +9,7 @@ import controller.LoginController;
 import javax.net.ssl.KeyManagerFactory;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLEngine;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.OutputStream;
+import java.io.*;
 import java.net.InetSocketAddress;
 import java.nio.file.Files;
 import java.security.KeyStore;
@@ -31,14 +28,16 @@ public class WebServer {
     public static void start(int port) throws IOException {
         // --- HTTPS CONFIG START ---
         // Caminho para o keystore e password
-        String keystoreFilename = "lumifusion.webServer/src/main/resources/META-INF/lumifusion.jks";
+        InputStream keystoreStream = WebServer.class.getResourceAsStream("/META-INF/lumifusion.jks");
+        if (keystoreStream == null) {
+            throw new FileNotFoundException("lumifusion.jks não encontrado dentro do JAR!");
+        }
         char[] keystorePassword = "fourcorp".toCharArray(); // Troque para a sua password
 
         try {
             // Carregar o keystore
             KeyStore ks = KeyStore.getInstance("JKS");
-            FileInputStream fis = new FileInputStream(keystoreFilename);
-            ks.load(fis, keystorePassword);
+            ks.load(keystoreStream, keystorePassword);
 
             // Inicializar KeyManagerFactory
             KeyManagerFactory kmf = KeyManagerFactory.getInstance("SunX509");
@@ -69,14 +68,17 @@ public class WebServer {
             server.createContext("/", exchange -> {
                 String path = exchange.getRequestURI().getPath();
                 if (path.equals("/")) path = "/index.html";
-                File file = new File("lumifusion.webServer/src/main/resources/publicWeb", path);
 
-                if (!file.exists() || file.isDirectory()) {
+                // Corrige o caminho para acesso dentro do JAR
+                InputStream resource = WebServer.class.getResourceAsStream("/publicWeb" + path);
+
+                if (resource == null) {
                     exchange.sendResponseHeaders(404, -1);
+                    exchange.close();
                     return;
                 }
 
-                byte[] bytes = Files.readAllBytes(file.toPath());
+                byte[] bytes = resource.readAllBytes();
                 String contentType = guessContentType(path);
                 exchange.getResponseHeaders().set("Content-Type", contentType);
                 exchange.sendResponseHeaders(200, bytes.length);

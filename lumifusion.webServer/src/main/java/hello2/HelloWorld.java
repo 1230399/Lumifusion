@@ -2,8 +2,8 @@ package hello2;
 
 import services.WebServer;
 
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.logging.LogManager;
 
 /**
@@ -30,7 +30,8 @@ public class HelloWorld {
     private static void enableFileLogs() {
         // Este try catch serve para não mostrar alertas desnecessários do jakarta/db.
         try {
-            FileInputStream configFile = new FileInputStream("lumifusion.webServer/src/main/resources/logging.properties");
+            //FileInputStream configFile = new FileInputStream("lumifusion.webServer/src/main/resources/logging.properties");
+            InputStream configFile = HelloWorld.class.getResourceAsStream("/logging.properties");
             LogManager.getLogManager().readConfiguration(configFile);
         } catch (IOException ex) {
             System.out.println("Erro ao carregar configuração de logging: " + ex.getMessage());

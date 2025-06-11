@@ -2,6 +2,7 @@ package graphical;
 
 import controller.FigureCatalogueController;
 import controller.ShowProposalController;
+import controller.ShowProposalTemplateController;
 import domainDTO.DocumentDTO;
 import domainDTO.ShowRequestDTO;
 import javafx.event.ActionEvent;
@@ -128,7 +129,7 @@ public class AddShowProposalGUI implements Initializable {
 
     private void loadTemplates() {
         try {
-            List<DocumentDTO> templates = controller.getDocumentDTOs();
+            List<DocumentDTO> templates = new ShowProposalTemplateController().getAllTemplateDTOs();
             templateContent.getItems().clear();
             templateContent.getItems().addAll(templates);
         } catch (Exception e) {

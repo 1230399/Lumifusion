@@ -205,14 +205,14 @@ public class AddFigureProposalGUI implements Initializable {
         if (selectedDroneType != null && selectedDroneModel != null) {
             Long droneModelId = selectedDroneModel.id;
 
-            // Verificar se já existe associação - ISTO AQUI REQUER VALIDAÇÃO
-            //boolean alreadyAssociated = associations.values().stream()
-            //      .anyMatch(types -> types.contains(selectedDroneType));
+            // Verificar se já existe associação
+            boolean alreadyAssociated = associations.values().stream()
+                    .anyMatch(types -> types.contains(selectedDroneType));
 
-            //if (alreadyAssociated) {
-            // NotificationService.error("This drone type is already associated with another drone model!");
-            //  return;
-            //}
+            if (alreadyAssociated) {
+                NotificationService.error("This drone type is already associated with another drone model!");
+                return;
+            }
 
             // Adicionar à associação
             associations.computeIfAbsent(droneModelId, k -> new ArrayList<>()).add(selectedDroneType);

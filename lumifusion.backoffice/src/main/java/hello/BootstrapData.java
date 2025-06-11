@@ -20,6 +20,7 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public abstract class BootstrapData {
     private static CustomerController customerController = new CustomerController();
@@ -30,6 +31,7 @@ public abstract class BootstrapData {
     private static FigureCatalogueController catalogueController = new FigureCatalogueController();
     private static MaintenanceController maintenanceController = new MaintenanceController();
     private static ShowProposalTemplateController showProposalTemplateController = new ShowProposalTemplateController();
+    private static ShowProposalController showProposalController = new ShowProposalController();
 
     public static void initialize() {
         addFigureTemplate();
@@ -43,8 +45,163 @@ public abstract class BootstrapData {
         addCategories();
         addFigures();
         addShowRequests();
+        addProposals();
         addMaintenances();
+        addDronesToProposals();
+        addFiguresToProposals();
         invalidateCustomers();
+    }
+
+    private static void addFiguresToProposals() {
+        // Exemplo original
+        Map<Long, List<String>> association1 = new HashMap<>();
+        association1.put(
+                showProposalController.getDroneModelDTOs(showProposalController.getAllProposals().get(0).showProposalId).get(0).id,
+                List.of("typeA")
+        );
+        showProposalController.addFigure(
+                catalogueController.getFigureCatalogue().get(0).internID,
+                showProposalController.getAllProposals().get(0).showProposalId,
+                association1
+        );
+
+        // Novo exemplo 1
+        Map<Long, List<String>> association2 = new HashMap<>();
+        association2.put(
+                showProposalController.getDroneModelDTOs(showProposalController.getAllProposals().get(1).showProposalId).get(0).id,
+                List.of("typeB", "typeC")
+        );
+        showProposalController.addFigure(
+                catalogueController.getFigureCatalogue().get(1).internID,
+                showProposalController.getAllProposals().get(1).showProposalId,
+                association2
+        );
+
+        // Novo exemplo 2 - dois modelos de drone com tipos diferentes
+        Map<Long, List<String>> association3 = new HashMap<>();
+        List<Long> droneModels3 = showProposalController.getDroneModelDTOs(showProposalController.getAllProposals().get(2).showProposalId)
+                .stream()
+                .map(dto -> dto.id)
+                .toList();
+        if (droneModels3.size() >= 2) {
+            association3.put(droneModels3.get(0), List.of("typeD"));
+            association3.put(droneModels3.get(1), List.of("typeE"));
+        }
+        showProposalController.addFigure(
+                catalogueController.getFigureCatalogue().get(2).internID,
+                showProposalController.getAllProposals().get(2).showProposalId,
+                association3
+        );
+
+        // Novo exemplo 3 - mesmo tipo em dois drones
+        Map<Long, List<String>> association4 = new HashMap<>();
+        List<Long> droneModels4 = showProposalController.getDroneModelDTOs(showProposalController.getAllProposals().get(3).showProposalId)
+                .stream()
+                .map(dto -> dto.id)
+                .toList();
+        if (droneModels4.size() >= 2) {
+            association4.put(droneModels4.get(0), List.of("typeF"));
+            association4.put(droneModels4.get(1), List.of("typeG"));
+        }
+        showProposalController.addFigure(
+                catalogueController.getFigureCatalogue().get(3).internID,
+                showProposalController.getAllProposals().get(3).showProposalId,
+                association4
+        );
+    }
+
+    private static void addDronesToProposals() {
+        // Exemplo original
+        showProposalController.configureDroneModels(
+                showProposalController.getAllProposals().get(0).showProposalId,
+                List.of(droneController.getAllDroneModels().get(0).id),
+                List.of(2)
+        );
+
+        // Novo exemplo 1
+        showProposalController.configureDroneModels(
+                showProposalController.getAllProposals().get(1).showProposalId,
+                List.of(droneController.getAllDroneModels().get(1).id),
+                List.of(3)
+        );
+
+        // Novo exemplo 2 - múltiplos modelos de drones
+        showProposalController.configureDroneModels(
+                showProposalController.getAllProposals().get(2).showProposalId,
+                List.of(
+                        droneController.getAllDroneModels().get(0).id,
+                        droneController.getAllDroneModels().get(2).id
+                ),
+                List.of(1, 1)
+        );
+
+        // Novo exemplo 3 - mesma quantidade para múltiplos drones
+        showProposalController.configureDroneModels(
+                showProposalController.getAllProposals().get(3).showProposalId,
+                List.of(
+                        droneController.getAllDroneModels().get(1).id,
+                        droneController.getAllDroneModels().get(3).id
+                ),
+                List.of(2, 1)
+        );
+    }
+
+    private static void addProposals() {
+        // Exemplo original
+        showProposalController.createShowProposal(
+                new ShowRequestController().getAllShowRequests().get(0).id,
+                showProposalTemplateController.getAllTemplateDTOs().get(0),
+                4,
+                LocalDate.of(2026, 7, 3),
+                LocalTime.now(),
+                45,
+                300,
+                67.987643,
+                87.098478,
+                "3"
+        );
+
+        // Novo exemplo 1
+        showProposalController.createShowProposal(
+                new ShowRequestController().getAllShowRequests().get(1).id,
+                showProposalTemplateController.getAllTemplateDTOs().get(1),
+                3,
+                LocalDate.of(2026, 8, 10),
+                LocalTime.of(18, 30),
+                60,
+                400,
+                40.712776,
+                -74.005974,
+                "1"
+        );
+
+        // Novo exemplo 2
+        showProposalController.createShowProposal(
+                new ShowRequestController().getAllShowRequests().get(2).id,
+                showProposalTemplateController.getAllTemplateDTOs().get(1),
+                2,
+                LocalDate.of(2026, 9, 15),
+                LocalTime.of(20, 0),
+                90,
+                500,
+                34.052235,
+                -118.243683,
+                "2"
+        );
+
+        // Novo exemplo 3
+        showProposalController.createShowProposal(
+                new ShowRequestController().getAllShowRequests().get(3).id,
+                showProposalTemplateController.getAllTemplateDTOs().get(0),
+                5,
+                LocalDate.of(2026, 10, 5),
+                LocalTime.of(21, 15),
+                120,
+                750,
+                51.507351,
+                -0.127758,
+                "4"
+        );
     }
 
     private static void invalidateCustomers() {

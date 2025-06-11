@@ -9,6 +9,7 @@ import utils.NotificationService;
 
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.Objects;
 import java.util.logging.LogManager;
 
@@ -22,7 +23,8 @@ public class HelloWorld extends Application {
     private static void enableFileLogs() {
         // Este try catch serve para não mostrar alertas desnecessários do jakarta/db.
         try {
-            FileInputStream configFile = new FileInputStream("lumifusion.backoffice/src/main/resources/logging.properties");
+            InputStream configFile = HelloWorld.class.getResourceAsStream("/logging.properties");
+            //FileInputStream configFile = new FileInputStream("lumifusion.backoffice/src/main/resources/logging.properties");
             LogManager.getLogManager().readConfiguration(configFile);
         } catch (IOException ex) {
             NotificationService.error("Erro ao carregar configuração de logging: " + ex.getMessage());

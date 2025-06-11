@@ -33,13 +33,13 @@ import java.util.Map;
  */
 public class ShowProposalController {
     private final ActionHistoryService actionHistoryService;
-    public ShowProposalRepository showProposalRepository;
-    public ShowRequestRepository showRequestRepository;
-    public FigureRepository figureRepository;
-    public DroneModelRepository droneModelRepository;
-    public DroneRepository droneRepository;
-    public ShowProposalTemplateController showProposalTemplateController;
-    public CustomerController customerController;
+    private ShowProposalRepository showProposalRepository;
+    private ShowRequestRepository showRequestRepository;
+    private FigureRepository figureRepository;
+    private DroneModelRepository droneModelRepository;
+    private DroneRepository droneRepository;
+    private ShowProposalTemplateController showProposalTemplateController;
+    private CustomerController customerController;
 
     /**
      * Constructs a new ShowProposalController and initializes all required repositories and services.
@@ -143,15 +143,6 @@ public class ShowProposalController {
             NotificationService.error("Error updating video URL: " + e.getMessage());
             return false;
         }
-    }
-
-    /**
-     * Retrieves all available document templates as DTOs.
-     *
-     * @return a list of {@link DocumentDTO} objects
-     */
-    public List<DocumentDTO> getDocumentDTOs() {
-        return ShowProposalTemplateMapper.toDTOList(showProposalTemplateController.getAllTemplates());
     }
 
     /**
