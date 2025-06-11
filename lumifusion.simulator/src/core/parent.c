@@ -26,14 +26,14 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
     int shm_fd;
     shm_data_t *shm_ptr;
     const char *shm_name = "/lumifusion_shm";
-    if (create_shared_memory(shm_name, droneNumber, &shm_fd, &shm_ptr) != 0) {
+    if (create_shared_memory(shm_name, droneNumber, collisionThreshold, &shm_fd, &shm_ptr) != 0) {
         //writeInLog("ERROR: Failed to create shared memory region.");
         return 1;
     }
     //writeInLog("INFO: Shared memory created successfully.");
     
     // Calculate the actual shared memory size for cleanup
-    size_t shm_size = calculate_shm_size(droneNumber);
+    size_t shm_size = calculate_shm_size(droneNumber, collisionCount);
     
     shm_ptr->grid_size = gridSize;
     shm_ptr->collision_count = 0;
@@ -293,7 +293,7 @@ void executeMovementScript(int droneI, int timesteps, const char *shm_name) {
     }
     
     // Get the actual size and remap with correct size
-    size_t shm_size = calculate_shm_size(shm_base->drone_count);
+    size_t shm_size = calculate_shm_size(shm_base->drone_count, shm_base->max_collisions);
     munmap(shm_base, sizeof(shm_data_t));
     
     shm_data_t *shm = mmap(NULL, shm_size, PROT_READ | PROT_WRITE, MAP_SHARED, shm_fd, 0);

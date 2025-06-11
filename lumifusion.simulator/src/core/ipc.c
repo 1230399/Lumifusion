@@ -8,14 +8,14 @@ void logFinalStatus();
 char* getDroneIdByIndex(int index, int droneNumber);
 
 // Calculate total size needed for shared memory
-size_t calculate_shm_size(int drone_count)
+size_t calculate_shm_size(int drone_count, int thr)
 {
     // Tamanho base: estrutura principal da memória compartilhada
     size_t base_size = sizeof(shm_data_t);
     // Tamanho total para armazenar todos os drones
     size_t drones_size = drone_count * sizeof(shm_drone_t);
-    // Calcula o número máximo de colisões possíveis entre os drones: C(n,2) = n*(n-1)/2 - podia ser threshold, pensando na funcionalidade futura de não parar pelo threshold
-    int max_collisions = (drone_count * (drone_count - 1)) / 2;
+    // Número máximo de Colisões
+    int max_collisions = thr;
     // Tamanho total para armazenar todas as colisões possíveis
     size_t collisions_size = max_collisions * sizeof(shm_collision_t);
     // Retorna o tamanho total necessário: base + drones + colisões
@@ -37,9 +37,9 @@ shm_collision_t *get_collisions_array(shm_data_t *shm)
     return (shm_collision_t *)collisions_start;
 }
 
-int create_shared_memory(const char *name, int drone_count, int *fd, shm_data_t **ptr)
+int create_shared_memory(const char *name, int drone_count, int trh,  int *fd, shm_data_t **ptr)
 {
-    size_t total_size = calculate_shm_size(drone_count);
+    size_t total_size = calculate_shm_size(drone_count, trh);
 
     *fd = shm_open(name, O_CREAT | O_RDWR, 0666);
     if (*fd < 0)
@@ -67,7 +67,7 @@ int create_shared_memory(const char *name, int drone_count, int *fd, shm_data_t 
 
     // Initialize drone count and max collisions
     (*ptr)->drone_count = drone_count;
-    (*ptr)->max_collisions = (drone_count * (drone_count - 1)) / 2;
+    (*ptr)->max_collisions = trh;
 
     // Inicializar mutex e variáveis de condição para uso entre processos
     pthread_mutexattr_t mattr;
@@ -227,6 +227,8 @@ void *report_generation_thread(void *arg)
 {
     shm_data_t *shm = (shm_data_t *)arg;
 
+	writeGlobalInfo(shm->drone_count, shm->grid_size, shm->max_collisions);
+
     while (!shm->finished)
     {
         pthread_mutex_lock(&shm->mutex);
@@ -239,6 +241,7 @@ void *report_generation_thread(void *arg)
 
         shm_collision_t *collisions = get_collisions_array(shm);
         shm_drone_t *drones = get_drones_array(shm);
+        
 
         // Verificar se deve terminar
         if (shm->finished)
@@ -250,6 +253,16 @@ void *report_generation_thread(void *arg)
                 }
             }
             logFinalStatus(shm->drone_count, shm);
+                
+            char infoMsg[128];
+            if (!(shm->collision_count >= shm->max_collisions)) {
+                snprintf(infoMsg, sizeof(infoMsg), "\nINFO: Simulation passed without exceeding collision threshold, with %d collisions.", shm->collision_count);
+                writeInLog(infoMsg);
+            } else {
+                snprintf(infoMsg, sizeof(infoMsg), "\nERROR: Simulation failed due to exceeding collision threshold, with %d collisions.", shm->collision_count);
+                writeInLog(infoMsg);
+            }
+
             pthread_mutex_unlock(&shm->mutex);
             break;
         }

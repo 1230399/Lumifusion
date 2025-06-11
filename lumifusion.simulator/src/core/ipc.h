@@ -8,8 +8,8 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#include <core.h>
-#include <../utils/utils.h>
+#include "core.h"
+#include "../utils/utils.h"
 
 // Estrutura para posição do drone
 typedef struct {
@@ -44,13 +44,13 @@ typedef struct {
 } shm_data_t;
 
 // Funções auxiliares para criar/destroir memória partilhada e semáforos
-int create_shared_memory(const char *name, int drone_count, int *fd, shm_data_t **ptr);
+int create_shared_memory(const char *name, int drone_count, int max_collisions, int *fd, shm_data_t **ptr);
 int destroy_shared_memory(const char *name, int fd, shm_data_t *ptr, size_t size);
 
 // Funções auxiliares para acessar arrays dinâmicos
 shm_drone_t* get_drones_array(shm_data_t *shm);
 shm_collision_t* get_collisions_array(shm_data_t *shm);
-size_t calculate_shm_size(int drone_count);
+size_t calculate_shm_size(int drone_count, int max_collisions);
 
 // Funções para threads
 void* collision_detection_thread(void* arg);

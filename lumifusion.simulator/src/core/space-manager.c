@@ -32,7 +32,7 @@ void alocateSpace(int size) {
             memset(space[i][j], -1, gridSize * sizeof(int));
         }
     }
-    writeInLog("INFO: 3D matrix successfully allocated.");
+    //writeInLog("INFO: 3D matrix successfully allocated.");
 }
 
 void freeSpace() {
@@ -43,7 +43,7 @@ void freeSpace() {
         free(space[i]);
     }
     free(space);
-    writeInLog("INFO: 3D matrix successfully freed.");
+    //writeInLog("INFO: 3D matrix successfully freed.");
 }
 
 void allocateDrones(int droneNumber) {
@@ -59,12 +59,12 @@ void allocateDrones(int droneNumber) {
         //drones[i].status = UNVERIFIED;
     }
 
-    writeInLog("INFO: Drones successfully allocated.");
+    //writeInLog("INFO: Drones successfully allocated.");
 }
 
 void freeDrones() {
     free(drones);
-    writeInLog("\nINFO: Drones successfully freed.");
+    //writeInLog("\nINFO: Drones successfully freed.");
 }
 
 void cleanGrid() {

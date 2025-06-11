@@ -21,6 +21,6 @@ void writeGlobalInfo(int numDrones, int grid, int collisionThreshold) {
     time_t now = time(NULL);
     struct tm *t = localtime(&now);
 
-    strftime(buffer, sizeof(buffer), "- Simulation date and time: %Y-%m-%d %H:%M:%S", t);
+    strftime(buffer, sizeof(buffer), "- Simulation date and time: %Y-%m-%d %H:%M:%S\n", t);
     writeInLog(buffer);
 }
