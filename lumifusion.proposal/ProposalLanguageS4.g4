@@ -2,7 +2,7 @@ grammar ProposalLanguageS4;
 
 // ------------- PARSER RULES -------------
 
-email
+proposta
     : greeting contactSection referenceSection body closing NEWLINE* attachment
     ;
 
@@ -74,7 +74,7 @@ vatNumber      : PLACEHOLDER | VAT;
 
 // Conteúdo específico para cada campo
 nameContent    : (COMPANY_TOKEN | WS)+;
-companyContent : (COMPANY_TOKEN | WS)+;
+companyContent : (COMPANY_TOKEN | WS| NUMBER )+;
 addressContent : ( postalCode WS+ city | city WS+ postalCode )+;
 postalCode     : POSTAL_CODE;
 city           : COMPANY_TOKEN;
@@ -90,7 +90,7 @@ location       : PLACEHOLDER | GPS;
 time           : PLACEHOLDER | TIME;
 duration       : PLACEHOLDER | NUMBER;
 droneModel     : droneName ' – ' droneNumber ' units.';
-droneName      : PLACEHOLDER | (COMPANY_TOKEN | WS | NUMBER)+ ;
+droneName      : PLACEHOLDER | (COMPANY_TOKEN | WS | NUMBER | '+')+ ;
 droneNumber    : PLACEHOLDER | NUMBER;
 figureContent  : showTime' – ' figureName ;
 showTime       : PLACEHOLDER | NUMBER;
@@ -128,7 +128,7 @@ REFERENCE_CODE    : 'SP-' DIGIT+ '-' DIGIT+;
 POSTAL_CODE       : DIGIT DIGIT DIGIT DIGIT '-' DIGIT DIGIT DIGIT;
 CURRENCY          : DIGIT+ (',' DIGIT+)+;
 GPS               : DIGIT+ '.' DIGIT+ '°' WS* ('N' | 'S')? ',' WS* DIGIT+ '.' DIGIT+ '°' WS* ('E' | 'W')?;
-VAT               : 'PT' DIGIT DIGIT DIGIT DIGIT DIGIT DIGIT DIGIT DIGIT DIGIT;
+VAT               : LETTER LETTER DIGIT DIGIT DIGIT DIGIT DIGIT DIGIT DIGIT DIGIT DIGIT;
 DATE              : DIGIT DIGIT '/' DIGIT DIGIT '/' DIGIT DIGIT DIGIT DIGIT;
 TIME              : DIGIT DIGIT ':' DIGIT DIGIT;
 URL               : 'http' 's'? '://' (~[ \t\r\n])+;

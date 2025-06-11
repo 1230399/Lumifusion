@@ -120,7 +120,7 @@ public class ProposalStrategy implements ExecutionStrategy {
             }
 
             String grammarFilePath = createTempDirAndFiles(plugin);
-            PluginCompiler pluginCompiler = new PluginCompiler(grammarFilePath, "ProposalLanguageS3") {
+            PluginCompiler pluginCompiler = new PluginCompiler(grammarFilePath, plugin.getG4File().getGrammarName()) {
                 @Override
                 public String getEntryPointMethodName() {
                     return "proposta"; // Entry point baseado na gramática DSL fornecida
