@@ -1,6 +1,11 @@
 #include "ipc.h"
 #include <stdio.h>
 #include <string.h>
+#include "../utils/utils.h"
+#include "core.h"
+
+void logFinalStatus();
+char* getDroneIdByIndex(int index, int droneNumber);
 
 // Calculate total size needed for shared memory
 size_t calculate_shm_size(int drone_count)
@@ -132,6 +137,16 @@ void *collision_detection_thread(void *arg)
     {
         pthread_mutex_lock(&shm->mutex);
 
+        // Wait for position updates or simulation to start
+        while (!shm->finished && (!shm->simulation_started || shm->current_timestep == last_timestep)) {
+            pthread_cond_wait(&shm->cond_report, &shm->mutex);
+        }
+
+        if (shm->finished) {
+            pthread_mutex_unlock(&shm->mutex);
+            break;
+        }
+
         // Only check for collisions after simulation has started and when timestep changes
         if (shm->simulation_started && shm->current_timestep != last_timestep && shm->current_timestep >= 0)
         {
@@ -139,6 +154,8 @@ void *collision_detection_thread(void *arg)
 
             shm_drone_t *drones = get_drones_array(shm);
             shm_collision_t *collisions = get_collisions_array(shm);
+
+            //printf("DEBUG: Collision detection for timestep %d\n", last_timestep);
 
             // Verifica colisões entre todos os drones
             for (int i = 0; i < shm->drone_count; i++)
@@ -148,12 +165,18 @@ void *collision_detection_thread(void *arg)
                     shm_drone_t *drone1 = &drones[i];
                     shm_drone_t *drone2 = &drones[j];
 
+                    //printf("DEBUG: Checking collision between drone %d at (%d,%d,%d) and drone %d at (%d,%d,%d)\n",
+                          // i, drone1->x, drone1->y, drone1->z,
+                           //j, drone2->x, drone2->y, drone2->z);
+
                     // Verifica se os drones estão na mesma posição
                     if (drone1->x == drone2->x &&
                         drone1->y == drone2->y &&
                         drone1->z == drone2->z &&
                         drone1->timestamp == drone2->timestamp)
                     {
+                        //printf("DEBUG: COLLISION FOUND between drones %d and %d at (%d,%d,%d)\n",
+                          //     i, j, drone1->x, drone1->y, drone1->z);
 
                         // Registar colisão se ainda não foi registada para este timestep
                         int collision_exists = 0;
@@ -176,9 +199,13 @@ void *collision_detection_thread(void *arg)
                             collisions[shm->collision_count].y = drone1->y;
                             collisions[shm->collision_count].z = drone1->z;
                             collisions[shm->collision_count].timestamp = drone1->timestamp;
+                            
+                            //printf("DEBUG: Collision registered: drones %d,%d at (%d,%d,%d) timestamp %ld\n",
+                              //     i, j, drone1->x, drone1->y, drone1->z, drone1->timestamp);
+                            
                             shm->collision_count++;
-
-                            // Notificar thread de relatório
+                        
+                            // Notificar thread de relatório imediatamente após registar colisão
                             pthread_cond_signal(&shm->cond_collision);
                         }
                     }
@@ -188,8 +215,8 @@ void *collision_detection_thread(void *arg)
 
         pthread_mutex_unlock(&shm->mutex);
 
-        // Longer pause since we only check on timestep changes
-        usleep(10000); // estamos com erros em timedwait e wait, não processa todas as colisões
+        // Small pause to avoid busy waiting
+        usleep(1000);
     }
 
     return NULL;
@@ -204,8 +231,8 @@ void *report_generation_thread(void *arg)
     {
         pthread_mutex_lock(&shm->mutex);
 
-        // Aguarda sinal de colisão ou finalização
-        while (!shm->finished && shm->collision_count <= shm->processed_collisions)
+        // Aguarda sinal de colisão ou finalização - CONDIÇÃO CORRIGIDA
+        while (!shm->finished && shm->collision_count == shm->processed_collisions)
         {
             pthread_cond_wait(&shm->cond_collision, &shm->mutex);
         }
@@ -213,6 +240,7 @@ void *report_generation_thread(void *arg)
         // Verificar se deve terminar
         if (shm->finished)
         {
+            logFinalStatus(shm->drone_count);
             pthread_mutex_unlock(&shm->mutex);
             break;
         }
@@ -228,13 +256,12 @@ void *report_generation_thread(void *arg)
             // Log da colisão
             char collisionMsg[200];
             snprintf(collisionMsg, sizeof(collisionMsg),
-                     "COLLISION DETECTED: Drone %d collided with Drone %d at (%d,%d,%d) at timestamp %ld",
-                     collision->drone1, collision->drone2,
+                     "COLLISION DETECTED: Drone %s collided with Drone %s at (%d,%d,%d) at timestamp %ld",
+                     getDroneIdByIndex(collision->drone1, shm->drone_count), 
+                     getDroneIdByIndex(collision->drone2, shm->drone_count),
                      collision->x, collision->y, collision->z, collision->timestamp);
             writeInLog(collisionMsg);
-            // printf("COLLISION DETECTED: Drone %d collided with Drone %d at (%d,%d,%d) at timestamp %ld\n",
-            //      collision->drone1, collision->drone2,
-            //    collision->x, collision->y, collision->z, collision->timestamp);
+            fprintf(stderr, "\033[1;31m%s\033[0m\n", collisionMsg);
 
             // Atualizar status dos drones envolvidos
             drones[collision->drone1].status = 1; // WARNING
@@ -248,4 +275,26 @@ void *report_generation_thread(void *arg)
     }
 
     return NULL;
+}
+
+void logFinalStatus(int droneNumber) {
+    // Log status of all drones before freeing resources
+    char statusMsg[128];
+    writeInLog("\nINFO: Final status of drones:");
+    for (int i = 0; i < droneNumber; i++) {
+        const char *statusStr;
+        if (drones[i].status == SAFE)
+            statusStr = "SAFE";
+        else if (drones[i].status == WARNING)
+            statusStr = "WARNING";
+        else
+            statusStr = "UNVERIFIED";
+        snprintf(statusMsg, sizeof(statusMsg), "- Drone %s is %s.", getDroneIdByIndex(i, droneNumber), statusStr);
+        writeInLog(statusMsg);
+    }
+}
+
+char* getDroneIdByIndex(int index, int droneNumber) {
+    if (drones == NULL || index < 0 || index >= droneNumber) return NULL;
+    return drones[index].id;
 }

@@ -2,6 +2,7 @@ package services.plugins.strategy;
 
 import domain.plugin.Plugin;
 import domain.plugin.PluginType;
+import jakarta.transaction.NotSupportedException;
 
 import java.util.List;
 
@@ -118,7 +119,7 @@ public interface ExecutionStrategy {
      */
     boolean validate(Plugin plugin, String text);
 
-    default List<String> getDroneTypes(Plugin plugin, String text) {
-        return emptyList();
+    default List<String> getDroneTypes(Plugin plugin, String text) throws NotSupportedException {
+        throw new NotSupportedException("Not implemented for the current plugin.");
     }
 }

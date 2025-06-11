@@ -242,7 +242,6 @@ public class FigureDSLStrategy implements ExecutionStrategy {
     @Override
     public List<String> getDroneTypes(Plugin plugin, String code) {
         return extractDroneTypes(code);
-
     }
 
     private List<String> extractDroneTypes(String dslCode) {
