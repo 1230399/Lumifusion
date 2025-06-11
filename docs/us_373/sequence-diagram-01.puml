@@ -6,47 +6,114 @@ skinparam shadowing false
 autonumber
 
 actor "Customer" as CUSTOMER
-participant "Web UI" as WEBUI
+participant "Web Browser" as BROWSER
 participant "InformationController" as INFOCTRL
+participant "LoginController" as LOGINCTRL
 participant "ShowProposalController" as SHOWCTRL
 participant "ShowMapper" as SHOWMAPPER
-participant "ShowProposalDTO" as SHOWDTO
-participant "Show" as SHOW
+participant "ProposalMapper" as PROPOSALMAPPER
+participant "JsonGenerator" as JSONGENERATOR
 
 activate CUSTOMER
-CUSTOMER -> WEBUI : Selects show to view details
-activate WEBUI
 
-WEBUI -> INFOCTRL : HTTP GET /api/data (with session)
-activate INFOCTRL
+    CUSTOMER -> BROWSER : Navigate to customer portal
+    activate BROWSER
 
-INFOCTRL -> SHOWCTRL : getClientShowsAccepted(customerId)
-activate SHOWCTRL
+    BROWSER -> INFOCTRL : HTTP GET /api/data (with session cookie)
+    activate INFOCTRL
 
-SHOWCTRL -> SHOWDTO : fetch show proposals
-activate SHOWDTO
-SHOWDTO --> SHOWCTRL : list of ShowProposalDTO
-deactivate SHOWDTO
+        INFOCTRL -> LOGINCTRL : getUserIdFromSession(exchange)
+        activate LOGINCTRL
+        LOGINCTRL --> INFOCTRL : userId (or null if invalid)
+        deactivate LOGINCTRL
 
-SHOWCTRL --> INFOCTRL : list of ShowProposalDTO
-deactivate SHOWCTRL
+        alt valid session
+            INFOCTRL -> LOGINCTRL : getCID()
+            activate LOGINCTRL
+            LOGINCTRL --> INFOCTRL : customerId
+            deactivate LOGINCTRL
 
-INFOCTRL -> SHOWMAPPER : toList(list of ShowProposalDTO)
-activate SHOWMAPPER
+            INFOCTRL -> SHOWCTRL : getClientShowsAccepted(customerId)
+            activate SHOWCTRL
+            SHOWCTRL --> INFOCTRL : List<ShowProposalDTO> (accepted shows)
+            deactivate SHOWCTRL
 
-SHOWMAPPER -> SHOW : mapShow(ShowProposalDTO)
-activate SHOW
-SHOW --> SHOWMAPPER : Show
-deactivate SHOW
+            INFOCTRL -> SHOWCTRL : getClientShowsWaitingForAnswer(customerId)
+            activate SHOWCTRL
+            SHOWCTRL --> INFOCTRL : List<ShowProposalDTO> (pending proposals)
+            deactivate SHOWCTRL
 
-SHOWMAPPER --> INFOCTRL : list of Show
-deactivate SHOWMAPPER
+            INFOCTRL -> SHOWMAPPER : toList(acceptedShowDTOs)
+            activate SHOWMAPPER
+            SHOWMAPPER --> INFOCTRL : List<Show>
+            deactivate SHOWMAPPER
 
-INFOCTRL --> WEBUI : JSON with shows/proposals
-deactivate INFOCTRL
+            INFOCTRL -> PROPOSALMAPPER : toList(pendingProposalDTOs)
+            activate PROPOSALMAPPER
+            PROPOSALMAPPER --> INFOCTRL : List<Proposal>
+            deactivate PROPOSALMAPPER
 
-WEBUI -> CUSTOMER : Display show details (id, drones, duration, location, figures, models, status)
-deactivate WEBUI
+            INFOCTRL -> INFOCTRL : getInbox()
+            activate INFOCTRL
+            INFOCTRL --> INFOCTRL : List<InboxMessage>
+            deactivate INFOCTRL
+
+            INFOCTRL -> JSONGENERATOR : generateJson(shows, proposals, inbox)
+            activate JSONGENERATOR
+            JSONGENERATOR --> INFOCTRL : JSON response
+            deactivate JSONGENERATOR
+
+            INFOCTRL --> BROWSER : HTTP 200 + JSON (show details)
+        else invalid session
+            INFOCTRL --> BROWSER : HTTP 401 Unauthorized
+        end
+
+    deactivate INFOCTRL
+
+    BROWSER -> CUSTOMER : Display show information (ID, drones, duration, location, figures, models, status)
+    deactivate BROWSER
+
+    note over CUSTOMER, JSONGENERATOR : Later, customer takes action on proposal...
+
+    CUSTOMER -> BROWSER : Accept/Reject proposal
+    activate BROWSER
+
+    BROWSER -> INFOCTRL : HTTP POST /api/data (action: accept/reject, proposalId)
+    activate INFOCTRL
+
+        INFOCTRL -> LOGINCTRL : getUserIdFromSession(exchange)
+        activate LOGINCTRL
+        LOGINCTRL --> INFOCTRL : userId
+        deactivate LOGINCTRL
+
+        alt valid session
+            INFOCTRL -> INFOCTRL : findProposalById(proposalId)
+            activate INFOCTRL
+            INFOCTRL --> INFOCTRL : proposal
+            deactivate INFOCTRL
+
+            alt action is "accept"
+                INFOCTRL -> SHOWCTRL : approveProposalByCustomer(proposalId)
+                activate SHOWCTRL
+                SHOWCTRL --> INFOCTRL : success/failure
+                deactivate SHOWCTRL
+            else action is "reject"
+                INFOCTRL -> SHOWCTRL : rejectProposalByCustomer(proposalId, reason)
+                activate SHOWCTRL
+                SHOWCTRL --> INFOCTRL : success/failure
+                deactivate SHOWCTRL
+            end
+
+            INFOCTRL --> BROWSER : HTTP 200 + JSON response (success/failure)
+        else invalid session
+            INFOCTRL --> BROWSER : HTTP 401 Unauthorized
+        end
+
+    deactivate INFOCTRL
+
+    BROWSER -> CUSTOMER : Display action result
+    deactivate BROWSER
+
 deactivate CUSTOMER
 
 @enduml

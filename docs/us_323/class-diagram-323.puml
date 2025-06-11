@@ -1,0 +1,101 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+package "Domain Layer" {
+    class MaintenanceType {
+        - id: Long
+        - abbreviation: Designation
+        - description: Description
+        + MaintenanceType(abbreviation: Designation, description: Description)
+        + getId(): Long
+        + getAbbreviation(): Designation
+        + getDescription(): Description
+        + changeAbbreviation(newAbbreviation: Designation): void
+        + changeDescription(newDescription: Description): void
+    }
+
+    class Designation {
+        - designation: String
+        + Designation(designation: String)
+        + getDesignation(): String
+    }
+
+    class Description {
+        - text: String
+        + Description(text: String)
+        + getText(): String
+    }
+}
+
+package "Application Layer" {
+    class MaintenanceController {
+        - maintenanceRepository: MaintenanceRepository
+        - actionHistoryService: ActionHistoryService
+        + addMaintenanceType(designation: String, description: String): boolean
+        + editMaintenanceType(id: Long, name: String, description: String): boolean
+        + getMaintenanceTypes(): List<MaintenanceTypeDTO>
+        - isDesignationUnique(description: String): boolean
+    }
+
+    class MaintenanceTypeDTO {
+        + id: Long
+        + name: String
+        + description: String
+        + MaintenanceTypeDTO(id: Long, name: String, description: String)
+        + toString(): String
+    }
+
+    class MaintenanceTypeMapper {
+        + toDTO(domain: MaintenanceType): MaintenanceTypeDTO
+        + toDTOList(maintenanceTypes: List<MaintenanceType>): List<MaintenanceTypeDTO>
+    }
+
+    class ActionHistoryService {
+        + logAction(action: String, entity: String, message: String): void
+    }
+}
+
+package "Factory" {
+    class DomainFactory {
+        + createMaintenanceType(abbr: String, description: String): MaintenanceType
+    }
+}
+
+package "Repository Layer" {
+    interface MaintenanceRepository {
+        + save(maintenanceType: MaintenanceType): void
+        + findById(id: Long): MaintenanceType
+        + findAll(): List<MaintenanceType>
+    }
+}
+
+package "Utilities" {
+    class NotificationService {
+        + error(message: String): void
+        + warning(message: String): void
+        + info(message: String): void
+    }
+}
+
+MaintenanceType *-- Designation
+MaintenanceType *-- Description
+
+MaintenanceController ..> MaintenanceRepository
+MaintenanceController ..> ActionHistoryService
+MaintenanceController ..> DomainFactory
+MaintenanceController ..> MaintenanceTypeMapper
+MaintenanceController ..> NotificationService
+
+MaintenanceTypeMapper ..> MaintenanceType
+MaintenanceTypeMapper ..> MaintenanceTypeDTO
+
+DomainFactory ..> MaintenanceType
+DomainFactory ..> Designation
+DomainFactory ..> Description
+DomainFactory ..> NotificationService
+
+MaintenanceRepository ..> MaintenanceType
+
+@enduml

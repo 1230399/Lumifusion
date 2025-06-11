@@ -1,0 +1,135 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+actor "Drone Tech" as TECH
+participant ":UI" as UI
+participant ":MaintenanceController" as CTRL
+participant ":MaintenanceRepository" as REPO
+participant ":DomainFactory" as FACTORY
+participant ":ActionHistoryService" as LOG
+participant ":NotificationService" as NOTIFY
+participant "maintenanceType:\nMaintenanceType" as ENTITY
+
+activate TECH
+
+    TECH -> UI : Request to add maintenance type
+    activate UI
+
+    UI -> CTRL : addMaintenanceType(designation, description)
+    activate CTRL
+
+        CTRL -> CTRL : isDesignationUnique(designation)
+        activate CTRL
+            loop for each existing maintenance type
+                CTRL -> REPO : findAll()
+                activate REPO
+                REPO --> CTRL : List<MaintenanceType>
+                deactivate REPO
+            end
+            CTRL --> CTRL : uniquenessResult
+        deactivate CTRL
+
+        alt designation is unique
+            CTRL -> FACTORY : createMaintenanceType(designation, description)
+            activate FACTORY
+                FACTORY -> ENTITY** : new MaintenanceType(Designation, Description)
+                activate ENTITY
+                    note right of ENTITY : Validates abbreviation and description\nnot null in constructor
+                ENTITY --> FACTORY : maintenanceType
+                deactivate ENTITY
+                FACTORY --> CTRL : maintenanceType
+            deactivate FACTORY
+
+            alt creation successful
+                CTRL -> REPO : save(maintenanceType)
+                activate REPO
+                REPO --> CTRL : saved
+                deactivate REPO
+
+                CTRL -> LOG : logAction("CREATE", "MAINTENANCE TYPE", message)
+                activate LOG
+                LOG --> CTRL : logged
+                deactivate LOG
+
+                CTRL --> UI : true
+            else creation failed
+                CTRL --> UI : false
+            end
+
+        else designation not unique
+            CTRL -> NOTIFY : warning("Maintenance Type abbreviation must be unique.")
+            activate NOTIFY
+            NOTIFY --> CTRL : notified
+            deactivate NOTIFY
+            CTRL --> UI : false
+        end
+
+    deactivate CTRL
+
+    UI --> TECH : operation result
+    deactivate UI
+
+    note over TECH, ENTITY : Later, for editing maintenance type...
+
+    TECH -> UI : Request to edit maintenance type
+    activate UI
+
+    UI -> CTRL : editMaintenanceType(id, name, description)
+    activate CTRL
+
+        CTRL -> CTRL : isDesignationUnique(name)
+        activate CTRL
+        CTRL --> CTRL : uniquenessResult
+        deactivate CTRL
+
+        alt designation is unique
+            CTRL -> REPO : findById(id)
+            activate REPO
+            REPO --> CTRL : existingMaintenanceType
+            deactivate REPO
+
+            alt maintenance type exists
+                CTRL -> ENTITY : changeAbbreviation(new Designation(name))
+                activate ENTITY
+                ENTITY --> CTRL : updated
+                deactivate ENTITY
+
+                CTRL -> ENTITY : changeDescription(new Description(description))
+                activate ENTITY
+                ENTITY --> CTRL : updated
+                deactivate ENTITY
+
+                CTRL -> REPO : save(maintenanceType)
+                activate REPO
+                REPO --> CTRL : saved
+                deactivate REPO
+
+                CTRL -> LOG : logAction("UPDATE", "MAINTENANCE TYPE", message)
+                activate LOG
+                LOG --> CTRL : logged
+                deactivate LOG
+
+                CTRL --> UI : true
+            else maintenance type not found
+                CTRL --> UI : false
+            end
+        else designation not unique
+            CTRL -> NOTIFY : warning("Maintenance Type abbreviation must be unique.")
+            activate NOTIFY
+            NOTIFY --> CTRL : notified
+            deactivate NOTIFY
+            CTRL --> UI : false
+        end
+
+    deactivate CTRL
+
+    UI --> TECH : operation result
+    deactivate UI
+
+deactivate TECH
+
+@enduml

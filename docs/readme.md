@@ -37,6 +37,8 @@ Welcome to the central README for all the User Stories (US). This document serve
 
 ### SPRINT 3
 - [User Story 312](./us_312/readme.md)
+- [User Story 321](./us_321/readme.md)
+- [User Story 323](./us_323/readme.md)
 - [User Story 345](./us_345/readme.md)
 - [User Story 373](./us_373/readme.md)
 

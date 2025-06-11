@@ -3,29 +3,100 @@ skinparam packageStyle rectangle
 skinparam shadowing false
 skinparam linetype polyline
 
-' Only use the classes provided in your codebase (Proposal, Show, Figure, DroneModel, Location, etc.)
+package "Web Server Module" {
+    class InformationController {
+        + handle(exchange: HttpExchange): void
+        - getShows(): List<Show>
+        - getProposals(): List<Proposal>
+        - getInbox(): List<InboxMessage>
+        - acceptProposal(proposal: Proposal): boolean
+        - rejectProposal(proposal: Proposal, reason: String): boolean
+        - findProposalById(proposalId: long): Proposal
+    }
 
-class Proposal {
-    + id : int
-    + proposalId : Long
-    + showProposalIdentifier : String
-    + title : String
-    + location : String
-    + date : String
-    + payment : double
-    + duration : double
-    + video : String
-    + report : String
-    + numberDrones : String
-    + dronesModels : List<String>
-    + figures : List<String>
+    class LoginController {
+        + getUserIdFromSession(exchange: HttpExchange): Long
+        + getCID(): Long
+    }
+
+    class ShowMapper {
+        + toList(proposals: List<ShowProposalDTO>): List<Show>
+    }
+
+    class ProposalMapper {
+        + toList(proposals: List<ShowProposalDTO>): List<Proposal>
+    }
+
+    class JsonGenerator {
+        + generateJson(shows: List<Show>, proposals: List<Proposal>, inbox: List<InboxMessage>): String
+    }
 }
 
-class Show {
-    + date : String
-    + city : String
+package "Web Objects" {
+    class Show {
+        + date: String
+        + city: String
+    }
+
+    class Proposal {
+        + id: int
+        + proposalId: Long
+        + showProposalIdentifier: String
+        + title: String
+        + location: String
+        + date: String
+        + payment: double
+        + duration: double
+        + video: String
+        + report: String
+        + numberDrones: String
+        + dronesModels: List<String>
+        + figures: List<String>
+    }
+
+    class InboxMessage {
+        + message: String
+        + timestamp: String
+    }
 }
 
-Proposal "1" o-- "1" Show : schedules
+package "Application Module" {
+    class ShowProposalController {
+        + getClientShowsAccepted(customerId: Long): List<ShowProposalDTO>
+        + getClientShowsWaitingForAnswer(customerId: Long): List<ShowProposalDTO>
+        + approveProposalByCustomer(proposalId: Long): boolean
+        + rejectProposalByCustomer(proposalId: Long, reason: String): boolean
+    }
+
+    class ShowProposalDTO {
+        + id: Long
+        + showProposalIdentifier: String
+        + numberDrones: int
+        + duration: int
+        + location: String
+        + figures: List<FigureDTO>
+        + droneModels: List<DroneModelDTO>
+        + status: String
+    }
+}
+
+interface HttpHandler {
+    + handle(exchange: HttpExchange): void
+}
+
+HttpHandler <|.. InformationController
+InformationController ..> LoginController
+InformationController ..> ShowProposalController
+InformationController ..> ShowMapper
+InformationController ..> ProposalMapper
+InformationController ..> JsonGenerator
+
+ShowMapper ..> Show
+ProposalMapper ..> Proposal
+ShowProposalController ..> ShowProposalDTO
+
+InformationController ..> Show
+InformationController ..> Proposal
+InformationController ..> InboxMessage
 
 @enduml

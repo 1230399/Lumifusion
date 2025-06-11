@@ -1,0 +1,111 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+actor "Drone Tech" as TECH
+participant ":UI" as UI
+participant ":MaintenanceController" as CTRL
+participant ":MaintenanceRepository" as REPO
+participant ":MaintenanceRecordRepository" as RECORDREPO
+participant ":ActionHistoryService" as LOG
+participant ":NotificationService" as NOTIFY
+participant "maintenanceType:\nMaintenanceType" as ENTITY
+
+activate TECH
+
+    TECH -> UI : Request to edit maintenance type
+    activate UI
+
+    UI -> CTRL : editMaintenanceType(id, name, description)
+    activate CTRL
+
+        CTRL -> REPO : findById(id)
+        activate REPO
+        REPO --> CTRL : existingMaintenanceType
+        deactivate REPO
+
+        alt maintenance type exists
+            CTRL -> RECORDREPO : hasMaintenanceRecords(maintenanceTypeId)
+            activate RECORDREPO
+            RECORDREPO --> CTRL : hasRecords
+            deactivate RECORDREPO
+
+            alt no existing maintenance records
+                CTRL -> CTRL : isDesignationUniqueForEdit(name, id)
+                activate CTRL
+                    loop for each other maintenance type
+                        CTRL -> REPO : findAll()
+                        activate REPO
+                        REPO --> CTRL : List<MaintenanceType>
+                        deactivate REPO
+                        note right of CTRL : Exclude current maintenance type from uniqueness check
+                    end
+                    CTRL --> CTRL : uniquenessResult
+                deactivate CTRL
+
+                alt designation is unique
+                    CTRL -> ENTITY : changeAbbreviation(new Designation(name))
+                    activate ENTITY
+                        note right of ENTITY : Validates new abbreviation\nnot null in domain method
+                    ENTITY --> CTRL : updated
+                    deactivate ENTITY
+
+                    CTRL -> ENTITY : changeDescription(new Description(description))
+                    activate ENTITY
+                        note right of ENTITY : Validates new description\nnot null in domain method
+                    ENTITY --> CTRL : updated
+                    deactivate ENTITY
+
+                    CTRL -> REPO : save(maintenanceType)
+                    activate REPO
+                    REPO --> CTRL : saved
+                    deactivate REPO
+
+                    CTRL -> LOG : logAction("UPDATE", "MAINTENANCE TYPE", message)
+                    activate LOG
+                    LOG --> CTRL : logged
+                    deactivate LOG
+
+                    CTRL --> UI : true
+
+                else designation not unique
+                    CTRL -> NOTIFY : warning("Maintenance Type abbreviation must be unique.")
+                    activate NOTIFY
+                    NOTIFY --> CTRL : notified
+                    deactivate NOTIFY
+                    CTRL --> UI : false
+                end
+
+            else maintenance records exist
+                CTRL -> NOTIFY : error("Cannot edit maintenance type with existing maintenance records.")
+                activate NOTIFY
+                NOTIFY --> CTRL : notified
+                deactivate NOTIFY
+                
+                CTRL -> LOG : logAction("EDIT_DENIED", "MAINTENANCE TYPE", "Edit denied due to existing records")
+                activate LOG
+                LOG --> CTRL : logged
+                deactivate LOG
+                
+                CTRL --> UI : false
+            end
+
+        else maintenance type not found
+            CTRL -> NOTIFY : error("Maintenance type not found.")
+            activate NOTIFY
+            NOTIFY --> CTRL : notified
+            deactivate NOTIFY
+            CTRL --> UI : false
+        end
+
+    deactivate CTRL
+
+    UI --> TECH : operation result
+    deactivate UI
+
+deactivate TECH
+
+@enduml
