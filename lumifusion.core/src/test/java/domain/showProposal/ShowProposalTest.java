@@ -107,7 +107,7 @@ class ShowProposalTest {
         assertEquals(location, proposal.getLocation());
         assertEquals(description, proposal.getShowRequest().getDescription());
         assertEquals(template, proposal.getTemplate());
-        assertEquals(price.getPrice(), proposal.getPrice());
+        assertEquals(price, proposal.getPrice());
         assertEquals(ProposalStatus.NOT_SIMULATED, proposal.getProposalStatus());
         assertNotNull(proposal.getVideo());
         assertTrue(proposal.getFigures().isEmpty());
