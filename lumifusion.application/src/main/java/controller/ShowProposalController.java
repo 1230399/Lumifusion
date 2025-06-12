@@ -383,8 +383,8 @@ public class ShowProposalController {
 
             Files.write(Paths.get(outputFile), filledContent.getBytes(StandardCharsets.UTF_8));
 
-            // **Atualização aqui:** criar e setar o objeto de domínio StringProposal
-            StringProposal proposalVO = new StringProposal(filledContent);
+
+            show.setStringProposal(new StringProposal(filledContent));
 
             show.markAsSent();
             showProposalRepository.save(show);

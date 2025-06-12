@@ -12,6 +12,7 @@ import domain.showRequest.ShowRequest;
 import domain.valueObjects.DSLCode;
 import domain.valueObjects.Description;
 import domain.valueObjects.Duration;
+import domain.valueObjects.StringProposal;
 import jakarta.persistence.*;
 
 import java.util.*;
@@ -81,6 +82,8 @@ public class ShowProposal {
     @Column
     private String rejectionReason;
 
+    @Column
+    private StringProposal stringProposal;
 
     /**
      * Default constructor for JPA.
@@ -114,6 +117,7 @@ public class ShowProposal {
         this.droneModelQuantities = new ArrayList<>();
         this.associatedFigures = new ArrayList<>();
         this.rejectionReason = null;
+        this.stringProposal = null;
     }
 
     /**
@@ -430,6 +434,9 @@ public class ShowProposal {
         return plugin;
     }
 
+    public void setStringProposal(StringProposal stringProposal) {
+        this.stringProposal = stringProposal;
+    }
 
     @Override
     public boolean equals(Object o) {
