@@ -6,6 +6,7 @@ import domain.proposalTemplate.Document;
 import domain.showProposal.ProposalStatus;
 import domain.showProposal.ShowProposal;
 import domain.showRequest.ShowRequest;
+import domain.valueObjects.StringProposal;
 import domainDTO.DocumentDTO;
 import domainDTO.DroneModelDTO;
 import domainDTO.FigureDTO;
@@ -25,6 +26,7 @@ import services.plugins.core.PluginCompiler;
 import domain.plugin.Plugin;
 import repository.ShowProposalTemplateRepository;
 
+import java.io.File;
 import java.io.FileWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -340,16 +342,6 @@ public class ShowProposalController {
         }
     }
 
-    /**
-     * Sends a show proposal to the customer by marking it as sent and saving the updated state.
-     * Also logs the action in the action history.
-     * <p>
-     * The proposal will not be sent if it is unmodifiable or associated with an irregular customer.
-     * </p>
-     *
-     * @param pID the unique identifier of the show proposal to be sent
-     * @return {@code true} if the proposal was successfully sent; {@code false} otherwise
-     */
     public boolean sendProposal(Long pID) {
         try {
             ShowProposal show = showProposalRepository.findById(pID);
@@ -357,7 +349,7 @@ public class ShowProposalController {
 
             String templateContent = show.getTemplate().getContent();
 
-            // Obter o plugin de proposta associado ao template (ajuste conforme sua arquitetura)
+            // Obter o plugin de proposta associado ao template
             ShowProposalTemplateRepository templateRepo = new ShowProposalTemplateRepository();
             Plugin proposalPlugin = show.getTemplate().getPluginCode();
 
@@ -375,13 +367,13 @@ public class ShowProposalController {
 
             PluginFactory pluginFactory = new PluginFactory();
             ExecutionStrategy executionStrategy = pluginFactory.getStrategy(proposalPlugin);
-            if(!executionStrategy.validate(proposalPlugin, filledContent)){
+            if (!executionStrategy.validate(proposalPlugin, filledContent)) {
                 System.out.println("Não verificado");
             }
 
             // Caminho de saída do ficheiro gerado
-            String outputDir = "C:\\Users\\Joana\\OneDrive - Instituto Superior de Engenharia do Porto\\Documents\\ISEP\\2º ano\\sem4pi-2024-2025-sem4pi_2024_2025_g36";
-            String outputFile = String.format("%s\\ShowProposal_%s.txt", outputDir, show.getShowProposalIdentifier().getId());
+            String outputDir = System.getProperty("user.dir");
+            String outputFile = String.format("%s%sShowProposal_%s.txt", outputDir, File.separator, show.getShowProposalIdentifier().getId());
 
             // Garante que o diretório existe
             Path outputPath = Paths.get(outputFile).getParent();
@@ -390,6 +382,9 @@ public class ShowProposalController {
             }
 
             Files.write(Paths.get(outputFile), filledContent.getBytes(StandardCharsets.UTF_8));
+
+            // **Atualização aqui:** criar e setar o objeto de domínio StringProposal
+            StringProposal proposalVO = new StringProposal(filledContent);
 
             show.markAsSent();
             showProposalRepository.save(show);
@@ -408,6 +403,7 @@ public class ShowProposalController {
             return false;
         }
     }
+
 
     /**
      * Creates temporary directory and grammar files required for ANTLR compilation.
