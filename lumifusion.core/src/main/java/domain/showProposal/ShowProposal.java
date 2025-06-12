@@ -393,8 +393,8 @@ public class ShowProposal {
         return template;
     }
 
-    public double getPrice() {
-        return price.getPrice();
+    public Price getPrice() {
+        return price;
     }
 
     public Duration getDuration() {

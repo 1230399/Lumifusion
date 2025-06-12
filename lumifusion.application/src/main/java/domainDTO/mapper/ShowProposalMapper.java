@@ -31,7 +31,7 @@ public abstract class ShowProposalMapper {
             a.put(DroneModelMapper.toDTO(entry.getKey()), entry.getValue());
         }
 
-        double price = sr.getPrice();
+        double price = sr.getPrice().getPrice();
 
         String videoUrl;
         if (sr.getVideo() != null) {

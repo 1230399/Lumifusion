@@ -8,7 +8,7 @@ import org.antlr.v4.runtime.Parser;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.ParseTreeWalker;
 import repository.ShowProposalRepository;
-import services.listeners.FigureAnalysisListener;
+import services.plugins.visitors.FigureAnalysisListener;
 import services.plugins.core.PluginCompiler;
 import services.plugins.strategy.ExecutionStrategy;
 

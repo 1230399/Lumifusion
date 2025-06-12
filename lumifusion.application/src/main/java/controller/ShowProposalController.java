@@ -3,7 +3,6 @@ package controller;
 import domain.catalogue.Figure;
 import domain.droneModel.DroneModel;
 import domain.proposalTemplate.Document;
-import domain.showProposal.DroneModelQuantity;
 import domain.showProposal.ProposalStatus;
 import domain.showProposal.ShowProposal;
 import domain.showRequest.ShowRequest;
@@ -15,11 +14,22 @@ import domainDTO.mapper.DroneModelMapper;
 import domainDTO.mapper.FigureMapper;
 import domainDTO.mapper.ShowProposalMapper;
 import factory.DomainFactory;
+import factory.PluginFactory;
 import repository.*;
 import services.auditLog.ActionHistoryService;
+import services.plugins.strategy.ExecutionStrategy;
 import utils.FileReader;
 import utils.NotificationService;
+import services.plugins.visitors.ProposalTemplateFillerVisitor;
+import services.plugins.core.PluginCompiler;
+import domain.plugin.Plugin;
+import repository.ShowProposalTemplateRepository;
 
+import java.io.FileWriter;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.HashMap;
@@ -123,7 +133,7 @@ public class ShowProposalController {
                     "Show Proposal (associated to " + proposal.getShowRequest().getShowRequestIdentifier() + ") created."
             );
             return true;
-        }catch (Exception e){
+        } catch (Exception e) {
             NotificationService.error("Error creating show proposal: " + e.getMessage());
             return false;
         }
@@ -345,12 +355,42 @@ public class ShowProposalController {
             ShowProposal show = showProposalRepository.findById(pID);
             if (isShowUnmodifiableOrIrregularCustomer(pID)) return false;
 
-           /* String proposalContent = sendProposalHelper(show);
-            PluginFactory pluginFactory = new PluginFactory();
-            ProposalStrategy proposalStrategy = pluginFactory.getStrategy();
+            String templateContent = show.getTemplate().getContent();
 
-            Falta implementar validar o proposal ou seja o plugin não ta feito
-            */
+            // Obter o plugin de proposta associado ao template (ajuste conforme sua arquitetura)
+            ShowProposalTemplateRepository templateRepo = new ShowProposalTemplateRepository();
+            Plugin proposalPlugin = show.getTemplate().getPluginCode();
+
+            // Usar PluginCompiler para obter as classes de listener
+            PluginCompiler compiler = new PluginCompiler(createTempDirAndFiles(proposalPlugin), proposalPlugin.getG4File().getGrammarName()) {
+                @Override
+                public String getEntryPointMethodName() {
+                    return "proposal";
+                }
+            };
+
+            // Visitor para preencher o template
+            ProposalTemplateFillerVisitor visitor = new ProposalTemplateFillerVisitor(compiler);
+            String filledContent = visitor.fillTemplate(templateContent, show);
+
+            PluginFactory pluginFactory = new PluginFactory();
+            ExecutionStrategy executionStrategy = pluginFactory.getStrategy(proposalPlugin);
+            if(!executionStrategy.validate(proposalPlugin, filledContent)){
+                System.out.println("Não verificado");
+            }
+
+            // Caminho de saída do ficheiro gerado
+            String outputDir = "C:\\Users\\Joana\\OneDrive - Instituto Superior de Engenharia do Porto\\Documents\\ISEP\\2º ano\\sem4pi-2024-2025-sem4pi_2024_2025_g36";
+            String outputFile = String.format("%s\\ShowProposal_%s.txt", outputDir, show.getShowProposalIdentifier().getId());
+
+            // Garante que o diretório existe
+            Path outputPath = Paths.get(outputFile).getParent();
+            if (outputPath != null && !Files.exists(outputPath)) {
+                Files.createDirectories(outputPath);
+            }
+
+            Files.write(Paths.get(outputFile), filledContent.getBytes(StandardCharsets.UTF_8));
+
             show.markAsSent();
             showProposalRepository.save(show);
 
@@ -363,123 +403,74 @@ public class ShowProposalController {
             return true;
 
         } catch (Exception e) {
+            e.printStackTrace();
             NotificationService.error("Error sending proposal: " + e.getMessage());
             return false;
         }
     }
 
-    private String sendProposalHelper(ShowProposal show) {
+    /**
+     * Creates temporary directory and grammar files required for ANTLR compilation.
+     * <p>
+     * This method performs the following operations:
+     * <ol>
+     *   <li>Creates the "testPluginGrammarFiles" directory if it doesn't exist</li>
+     *   <li>Extracts the grammar content from the plugin's G4 file</li>
+     *   <li>Writes the grammar content to a temporary .g4 file</li>
+     *   <li>Returns the full path to the created grammar file</li>
+     * </ol>
+     * <p>
+     * The temporary files are created in a dedicated directory to avoid conflicts
+     * and enable proper resource management during the compilation process.
+     *
+     * @param plugin the plugin containing the G4 file with grammar specifications.
+     *               Must not be null and must contain a valid G4 file with
+     *               grammar name and content.
+     * @return the absolute path to the created grammar file as a String
+     * @throws RuntimeException     if any I/O operation fails, including:
+     *                              <ul>
+     *                                <li>Directory creation failures</li>
+     *                                <li>File writing errors</li>
+     *                                <li>Access permission issues</li>
+     *                              </ul>
+     * @throws NullPointerException if plugin, plugin.getG4File(), or required
+     *                              G4 file properties are null
+     * @implNote This method creates files in the current working directory under
+     * "testPluginGrammarFiles". Consider using system temp directories
+     * or configurable paths for production use.
+     * @apiNote The method does not clean up previously created files. Implement
+     * cleanup mechanisms if file accumulation becomes an issue.
+     * @example <pre>{@code
+     * Plugin plugin = new Plugin(PluginType.DRONE_LANGUAGE);
+     * // Assume plugin has G4 file with grammar name "DroneLanguage"
+     * DroneLanguageStrategy strategy = new DroneLanguageStrategy();
+     *
+     * String grammarPath = strategy.createTempDirAndFiles(plugin);
+     * // Returns something like: "testPluginGrammarFiles/DroneLanguage.g4"
+     * }</pre>
+     * @see Plugin#getG4File()
+     * @see Files#createDirectories(Path, java.nio.file.attribute.FileAttribute...)
+     * @see FileWriter
+     */
+    private String createTempDirAndFiles(Plugin plugin) {
         try {
-            Document template = show.getTemplate();
-            if (template == null) {
-                NotificationService.error("Template not found for proposal ID: " + show.getId());
-                return null;
+            Path testDir = Paths.get("testPluginGrammarFiles");
+            if (!Files.exists(testDir)) {
+                Files.createDirectories(testDir);
             }
 
-            ShowRequest request = show.getShowRequest();
-            String language = template.getLanguage().toLowerCase(); // "pt" ou "en"
-            StringBuilder result = new StringBuilder();
+            String grammarContent = plugin.getG4File().getCode();
 
-            // Dados comuns
-            String customerName = request.getCustomer().getName().getFullName();
-            String customerAddress = request.getCustomer().getAddress().toString();
-            String vat = request.getCustomer().getVatNumber().getVat();
-            String proposalNumber = show.getShowProposalIdentifier().getId();
-            String date = request.getSchedule().getDate().toString();
-            String time = request.getSchedule().getTime().toString();
-            String videoLink = show.getVideo().getVideoPath() != null ? show.getVideo().getVideoPath() : "https://videoshow/default.mp4";
-            double price = show.getPrice();
-            double insuranceValue = price * 0.1;
-            int duration = show.getDuration().getMinutes();
+            String fileName = plugin.getG4File().getGrammarName() + ".g4";
+            Path g4Path = testDir.resolve(fileName);
 
-
-            String crmName = AuthController.getCurrentUser().getEmail().getEmail();
-
-            String coordinates = String.format("%.6f, %.6f",
-                    request.getLocation().getLatitude(),
-                    request.getLocation().getLongitude()
-            );
-
-            // Cabeçalho
-            if (language.equals("pt")) {
-                result.append("Exmos. Senhores\n");
-            } else {
-                result.append("Dear Sirs,\n");
-            }
-            result.append(customerName).append("\n");
-            result.append(customerAddress).append("\n");
-            result.append(vat).append("\n\n");
-
-            result.append("Referência ").append(proposalNumber).append(" / ").append(date).append("\n");
-
-            // Corpo principal
-            if (language.equals("pt")) {
-                result.append("Proposta de Show\n\n")
-                        .append("A Shodrone tem o prazer de submeter à V/ apreciação uma proposta para execução de um show aéreo com drones, conforme descrição abaixo. ")
-                        .append("A Shodrone é uma empresa que dá prioridade à segurança, pelo que usa a mais avançada tecnologia de IA para apoiar o desenvolvimento dos seus shows, sendo que todos os shows são prévia e cuidadosamente testados/simulados com a tecnologia AI-Test© antes de serem apresentados ao cliente. ")
-                        .append("No link ").append(videoLink).append(" encontra-se um vídeo com a simulação do show proposto.\n\n")
-                        .append("Com a aplicação do AI-Test©, um exclusivo da Shodrone, temos a confiança de oferecer um seguro de responsabilidade civil no valor de ")
-                        .append(String.format("%.2f", insuranceValue)).append("€ para o show. Os dados detalhados do show são apresentados em anexo.\n\n")
-                        .append("Estando certos que seremos alvo da V/ preferência.\n\n")
-                        .append("Subscrevemo-nos ao dispor.\n\n")
-                        .append("Melhores cumprimentos,\n\n")
-                        .append(crmName).append("\nCRM Manager\n\n");
-            } else {
-                result.append("Show Proposal\n\n")
-                        .append("Shodrone is pleased to submit for your consideration a proposal for the execution of an aerial show with drones, as described below. ")
-                        .append("Shodrone is a company that prioritizes safety, which is why it uses the most advanced AI technology to support the development of its shows, with all shows being previously and carefully tested/simulated with AI-Test© technology before being presented to the client. ")
-                        .append("In the link ").append(videoLink).append(" there is a video with a simulation of the proposed show.\n\n")
-                        .append("With the application of AI-Test©, a Shodrone exclusive, we are confident in offering liability insurance in the amount of ")
-                        .append(String.format("%.2f", insuranceValue)).append("€ for the show. Detailed show data is presented in the attachment.\n\n")
-                        .append("Being certain that we will be the target of your preference.\n\n")
-                        .append("We subscribe at your disposal.\n\n")
-                        .append("Best regards,\n\n")
-                        .append(crmName).append("\nCRM Manager\n\n");
+            try (FileWriter writer = new FileWriter(g4Path.toFile())) {
+                writer.write(grammarContent);
             }
 
-            // Page break
-            result.append("[page break]\n\n");
-
-            // Anexo
-            if (language.equals("pt")) {
-                result.append("Anexo – Detalhes do Show ").append(proposalNumber).append("\n\n");
-                result.append("Local de realização – ").append(coordinates).append("\n");
-                result.append("Data – ").append(date).append("\n");
-                result.append("Hora – ").append(time).append("\n");
-                result.append("Duração – ").append(duration).append(" minutos\n\n");
-
-                result.append("#Lista de drones utilizados\n");
-            } else {
-                result.append("Attachment – Show Details ").append(proposalNumber).append("\n\n");
-                result.append("Location – ").append(coordinates).append("\n");
-                result.append("Date – ").append(date).append("\n");
-                result.append("Time – ").append(time).append("\n");
-                result.append("Duration – ").append(duration).append(" minutes\n\n");
-
-                result.append("#List of used drones\n");
-            }
-
-            for (DroneModelQuantity drone : show.getDroneModelQuantities()) {
-                result.append(drone.getDroneModel()).append(" – ").append(drone.getQuantity());
-                result.append(language.equals("pt") ? " unidades.\n" : " units.\n");
-            }
-
-            // Lista de figuras
-            if (language.equals("pt")) {
-                result.append("\n#Lista de figuras\n");
-            } else {
-                result.append("\n#List of figures\n");
-            }
-
-            int pos = 1;
-            for (Figure fig : show.getFigures()) {
-                result.append(pos++).append(" – ").append(fig.getCategory()).append("\n");
-            }
-
-            return result.toString();
+            return g4Path.toString();
         } catch (Exception e) {
-            NotificationService.error("Error generating proposal content: " + e.getMessage());
-            return null;
+            throw new RuntimeException(e);
         }
     }
 

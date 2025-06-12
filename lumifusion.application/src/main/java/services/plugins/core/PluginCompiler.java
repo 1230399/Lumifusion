@@ -26,6 +26,8 @@ public abstract class PluginCompiler {
     protected final File outputDir;
     protected final Class<?> parserClass;
     protected final Class<?> lexerClass;
+    protected final Class<?> baseListenerClass;
+    protected final Class<?> listenerClass;
 
     /**
      * Base constructor that initializes the ANTLR grammar.
@@ -44,6 +46,8 @@ public abstract class PluginCompiler {
         String baseName = getGrammarName(grammarFilePath);
         this.lexerClass = loadClass(baseName + "Lexer");
         this.parserClass = loadClass(baseName + "Parser");
+        this.baseListenerClass = loadClass(baseName + "BaseListener");
+        this.listenerClass = loadClass(baseName + "Listener");
     }
 
     /**
@@ -86,6 +90,24 @@ public abstract class PluginCompiler {
      */
     public Class<?> getParserClass() {
         return parserClass;
+    }
+
+    /**
+     * Returns the listener class of the grammar.
+     *
+     * @return the listener Class
+     */
+    public Class<?> getListenerClass() {
+        return listenerClass;
+    }
+
+    /**
+     * Returns the base listener class of the grammar.
+     *
+     * @return the base listener Class
+     */
+    public Class<?> getBaseListenerClass() {
+        return baseListenerClass;
     }
 
     /**
