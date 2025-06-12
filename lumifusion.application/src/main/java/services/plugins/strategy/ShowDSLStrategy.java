@@ -2,7 +2,6 @@ package services.plugins.strategy;
 
 import domain.plugin.Plugin;
 import domain.plugin.PluginType;
-import jakarta.transaction.NotSupportedException;
 import org.antlr.v4.runtime.BaseErrorListener;
 import org.antlr.v4.runtime.Parser;
 import org.antlr.v4.runtime.RecognitionException;
@@ -57,7 +56,7 @@ public class ShowDSLStrategy implements ExecutionStrategy {
 
         @Override
         public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol,
-                              int line, int charPositionInLine, String msg, RecognitionException e) {
+                                int line, int charPositionInLine, String msg, RecognitionException e) {
             hasErrors = true;
             errors.add(String.format("Line %d:%d - %s", line, charPositionInLine, msg));
         }
@@ -81,11 +80,11 @@ public class ShowDSLStrategy implements ExecutionStrategy {
      * @param method the plugin to check for compatibility with this strategy.
      *               Must not be null and must have a valid method type.
      * @return {@code true} if the plugin is of type {@link PluginType#SHOW_DSL},
-     *         {@code false} otherwise
+     * {@code false} otherwise
      * @throws NullPointerException if the method parameter is null or if
      *                              method.getMethod() returns null
      * @apiNote This method is thread-safe as it only performs read operations
-     *          on the provided plugin object.
+     * on the provided plugin object.
      */
     @Override
     public boolean supports(Plugin method) {
@@ -112,13 +111,13 @@ public class ShowDSLStrategy implements ExecutionStrategy {
      * @param code   the drone show choreography code to validate. Should not be null
      *               or empty for successful validation.
      * @return {@code true} if the code is syntactically and semantically valid
-     *         according to the DSLSHOW grammar, {@code false} otherwise
+     * according to the DSLSHOW grammar, {@code false} otherwise
      * @throws RuntimeException if validation process fails due to compilation
-     *                         or reflection errors
+     *                          or reflection errors
      * @apiNote This method creates temporary files for grammar compilation.
-     *          Consider cleanup mechanisms for production use.
+     * Consider cleanup mechanisms for production use.
      * @implNote The method uses reflection to invoke the parser's entry point
-     *           method dynamically based on the grammar definition.
+     * method dynamically based on the grammar definition.
      */
     @Override
     public boolean validate(Plugin plugin, String code) {
@@ -138,6 +137,18 @@ public class ShowDSLStrategy implements ExecutionStrategy {
 
             Object[] lexerParser = pluginCompiler.createLexerAndParser(code);
             Parser parser = (Parser) lexerParser[1];
+
+            parser.removeErrorListeners();
+            // Adiciona um listener silencioso
+            parser.addErrorListener(new org.antlr.v4.runtime.BaseErrorListener() {
+                @Override
+                public void syntaxError(org.antlr.v4.runtime.Recognizer<?, ?> recognizer,
+                                        Object offendingSymbol,
+                                        int line, int charPositionInLine,
+                                        String msg, org.antlr.v4.runtime.RecognitionException e) {
+                    // Não faz nada: 100% silencioso
+                }
+            });
 
             // Set up custom error listener
             ValidationErrorListener errorListener = new ValidationErrorListener();
@@ -170,7 +181,6 @@ public class ShowDSLStrategy implements ExecutionStrategy {
     }
 
 
-
     /**
      * Creates temporary directory and grammar files required for ANTLR compilation.
      * <p>
@@ -198,10 +208,10 @@ public class ShowDSLStrategy implements ExecutionStrategy {
      * @throws NullPointerException if plugin, plugin.getG4File(), or required
      *                              G4 file properties are null
      * @implNote This method creates files in the current working directory under
-     *           "testPluginGrammarFiles". Consider using system temp directories
-     *           or configurable paths for production use.
+     * "testPluginGrammarFiles". Consider using system temp directories
+     * or configurable paths for production use.
      * @apiNote The method does not clean up previously created files. Implement
-     *          cleanup mechanisms if file accumulation becomes an issue.
+     * cleanup mechanisms if file accumulation becomes an issue.
      */
     private String createTempDirAndFiles(Plugin plugin) {
         try {

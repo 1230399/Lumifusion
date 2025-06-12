@@ -25,6 +25,7 @@ import java.util.List;
  * All operations are logged through the ActionHistoryService for audit purposes.
  */
 public class ShowProposalTemplateController {
+
     private final ShowProposalTemplateRepository templateRepository;
     private final ActionHistoryService actionHistoryService;
 
@@ -45,48 +46,6 @@ public class ShowProposalTemplateController {
      */
     public Document findById(Long id) {
         return templateRepository.findById(id);
-    }
-
-    /**
-     * Loads template content from files and creates new templates in the system.
-     * This method processes template definitions from external files.
-     *
-     * @param path        The path to the template content file
-     * @param name        The name to assign to the template
-     * @param description A description of the template's purpose
-     * @param language    The programming language used in the template
-     * @param pluginFile  The path to the plugin grammar file for validation
-     */
-    public void loadTemplatesFromFiles(String path, String name, String description, String language, String pluginFile) {
-        try {
-            if (pluginFile == null) {
-                throw new IllegalArgumentException("Plugin file is null.");
-            }
-            String pluginCode = FileReader.readCompleteFile(pluginFile);
-            String grammarName = FileReader.readGrammarName(pluginFile);
-
-            String templateContent = FileReader.readCompleteFile(path);
-
-            Document template = DomainFactory.createTemplate(
-                    name,
-                    templateContent,
-                    description,
-                    language,
-                    pluginCode,
-                    grammarName
-            );
-
-            if(template == null) {
-                throw new IllegalArgumentException("Template is null.");
-            }
-
-            if (validateTemplate(template.getContent(), template.getPluginCode())) {
-                actionHistoryService.logAction("CREATE", "SHOW PROPOSAL TEMPLATE", "Proposal template " + name + " saved.");
-                templateRepository.save(template);
-            }
-        } catch (Exception e) {
-            NotificationService.error("Error loading templates: " + e.getMessage());
-        }
     }
 
     /**
