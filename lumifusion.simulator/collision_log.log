@@ -1,12 +1,14 @@
-INFO: 3D matrix successfully allocated.
-INFO: Drones successfully allocated.
-COLLISION DETECTED: Drone alpha collided with Drone delta at (17,27,12) at timestamp 7
+INFO: Global Information:
+- Total number of drones: 26
+- Threshold: 1000
+- Grid size: 111*111*111
+- Simulation date and time: 2025-06-12 14:53:05
 
 INFO: Final status of drones:
-- Drone alpha is WARNING.
+- Drone alpha is SAFE.
 - Drone bravo is SAFE.
 - Drone charlie is SAFE.
-- Drone delta is WARNING.
+- Drone delta is SAFE.
 - Drone echo is SAFE.
 - Drone foxtrot is SAFE.
 - Drone golf is SAFE.
@@ -29,11 +31,5 @@ INFO: Final status of drones:
 - Drone xray is SAFE.
 - Drone yankee is SAFE.
 - Drone zulu is SAFE.
-- Drone alpha2 is SAFE.
-- Drone bravo2 is SAFE.
-- Drone charlie2 is SAFE.
-- Drone delta2 is SAFE.
 
-INFO: Drones successfully freed.
-INFO: 3D matrix successfully freed.
-ERROR: was not able to run the simulation
+INFO: Simulation passed without exceeding collision threshold, with 0 collisions.

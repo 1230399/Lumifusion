@@ -188,7 +188,7 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
             //writeInLog("ERROR: Collision threshold exceeded. Terminating simulation.");
             
             // Store collision count before cleaning up
-            int final_collision_count = current_collisions;
+            //int final_collision_count = current_collisions;
             pthread_mutex_lock(&shm_ptr->mutex);
             shm_ptr->finished = 1;
             pthread_cond_broadcast(&shm_ptr->cond_collision);

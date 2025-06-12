@@ -56,7 +56,6 @@ public class FigureCatalogueController {
      */
     public boolean createFigure(String strVersion, FigureType figureType, String strDescription, int IntDuration, String strDslCode, List<CategoryDTO> listCategory) {
         try {
-
             List<Category> listCategory1 = new ArrayList<>();
             for (CategoryDTO categoryDTO : listCategory) {
                 listCategory1.add(figureCategoryRepository.findById(categoryDTO.internID));
@@ -75,16 +74,12 @@ public class FigureCatalogueController {
                 throw new IllegalArgumentException("Plugin not found.");
             }
 
-
             if (validateFigureDescription(fullFile, plugin)) {
-                System.out.println("Figura não válida");
                 throw new IllegalArgumentException("Invalid figure description.");
             }
 
-
             Figure figure = DomainFactory.createFigure(strCatalogCode, strVersion, figureType, strDescription, IntDuration, fullFile, strDslVersion, listCategory1);
             if (figure == null) {
-                System.out.println("Figura não válida");
                 return false;
             }
             figureRepository.save(figure);

@@ -162,7 +162,7 @@ public class ShowDSLStrategy implements ExecutionStrategy {
             // For example: validate that all executed figures exist,
             // all declared drone types are used, etc.
 
-            return true;
+            return !hasSyntaxErrors;
         } catch (Exception e) {
             e.printStackTrace();
             throw new RuntimeException("Failed to validate Show DSL code", e);

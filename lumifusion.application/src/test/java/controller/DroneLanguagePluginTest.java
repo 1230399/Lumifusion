@@ -61,7 +61,7 @@ public class DroneLanguagePluginTest {
         // The method returns true if successful, false if there's an error
         // Since we don't have a valid file, this will likely return false
         // In a real test, you'd provide a valid grammar file
-        assertNotNull(result);
+        assertFalse(result);
     }
 
     @Test

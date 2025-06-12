@@ -282,8 +282,8 @@ public abstract class BootstrapData {
         droneController.addDroneLanguage("JavaScript", "1.0", "testPluginGrammarFiles/DroneJS.g4");
         droneController.addDroneLanguage("C#", "1.0", "testPluginGrammarFiles/DroneCSharp.g4");
         droneController.addDroneLanguage("PHP", "1.0", "testPluginGrammarFiles/DronePHP.g4");
-        droneController.addDroneLanguage("DroneOne", "1.0", "testPluginGrammarFiles/DroneOne.g4");
-        droneController.addDroneLanguage("DroneTwo", "1.0", "testPluginGrammarFiles/DroneTwo.g4");
+        droneController.addDroneLanguage("DroneOne", "1.0", "lumifusion.DroneLanguage/DroneOne.g4");
+        droneController.addDroneLanguage("DroneTwo", "1.0", "lumifusion.DroneLanguage/DroneTwo.g4");
     }
 
     protected static void addDroneModel() {

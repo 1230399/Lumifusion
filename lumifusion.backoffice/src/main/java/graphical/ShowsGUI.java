@@ -1,6 +1,5 @@
 package graphical;
 
-
 import controller.*;
 import domain.users.Role;
 import domainDTO.*;
