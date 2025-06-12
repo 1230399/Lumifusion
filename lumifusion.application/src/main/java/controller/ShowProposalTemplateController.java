@@ -76,6 +76,10 @@ public class ShowProposalTemplateController {
                     grammarName
             );
 
+            if(template == null) {
+                throw new IllegalArgumentException("Template is null.");
+            }
+
             if (validateTemplate(template.getContent(), template.getPluginCode())) {
                 actionHistoryService.logAction("CREATE", "SHOW PROPOSAL TEMPLATE", "Proposal template " + name + " saved.");
                 templateRepository.save(template);

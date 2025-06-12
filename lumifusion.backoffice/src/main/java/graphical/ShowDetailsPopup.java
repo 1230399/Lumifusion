@@ -1,6 +1,6 @@
 package graphical;
 
-import domain.showProposal.ShowProposal;
+import domainDTO.ShowProposalDTO;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -35,7 +35,7 @@ public class ShowDetailsPopup {
         });
     }
 
-    public void showDetails(ShowProposal proposal, double screenX, double screenY) {
+    public void showDetails(ShowProposalDTO proposal, double screenX, double screenY) {
         if (isShowing) {
             hideDetails();
         }
@@ -81,7 +81,7 @@ public class ShowDetailsPopup {
                 """);
     }
 
-    private VBox createContent(ShowProposal proposal) {
+    private VBox createContent(ShowProposalDTO proposal) {
         VBox container = new VBox();
         container.getStyleClass().add("show-details-popup");
         container.setAlignment(Pos.TOP_LEFT);
@@ -115,7 +115,7 @@ public class ShowDetailsPopup {
         return container;
     }
 
-    private VBox createHeaderSection(ShowProposal proposal) {
+    private VBox createHeaderSection(ShowProposalDTO proposal) {
         VBox header = new VBox(8);
         header.setAlignment(Pos.CENTER_LEFT);
 
@@ -127,11 +127,11 @@ public class ShowDetailsPopup {
         HBox dateTimeBox = new HBox(15);
         dateTimeBox.setAlignment(Pos.CENTER_LEFT);
 
-        Label dateLabel = new Label(proposal.getSchedule().getDate().format(DateTimeFormatter.ofPattern("dd MMM yyyy")));
+        Label dateLabel = new Label(proposal.proposalDate.format(DateTimeFormatter.ofPattern("dd MMM yyyy")));
         dateLabel.getStyleClass().add("show-details-date");
 
-        Label timeLabel = new Label(proposal.getSchedule().getTime() != null ?
-                proposal.getSchedule().getTime().toString() : "Time TBD");
+        Label timeLabel = new Label(proposal.proposalDate != null ?
+                proposal.startTime.toString() : "Time TBD");
         timeLabel.getStyleClass().add("show-details-time");
 
         dateTimeBox.getChildren().addAll(dateLabel, timeLabel);
@@ -140,27 +140,27 @@ public class ShowDetailsPopup {
         return header;
     }
 
-    private VBox createDetailsSection(ShowProposal proposal) {
+    private VBox createDetailsSection(ShowProposalDTO proposal) {
         VBox details = new VBox(10);
         details.setAlignment(Pos.TOP_LEFT);
 
         // Customer
-        VBox customerBox = createFieldBox("Customer", proposal.getCustomer().getName().getFullName());
+        VBox customerBox = createFieldBox("Customer", proposal.costumerName);
 
         // Location
         VBox locationBox = createFieldBox("Location", proposal.getLocation().toString());
 
         // Description
-        VBox descriptionBox = createFieldBox("Description", proposal.getDescription().toString());
+        VBox descriptionBox = createFieldBox("Description", proposal.description);
 
         // Duration
-        VBox durationBox = createFieldBox("Duration", proposal.getDuration().getMinutes() + " minutes");
+        VBox durationBox = createFieldBox("Duration", proposal.duration + " minutes");
 
         details.getChildren().addAll(customerBox, locationBox, descriptionBox, durationBox);
         return details;
     }
 
-    private VBox createFooterSection(ShowProposal proposal) {
+    private VBox createFooterSection(ShowProposalDTO proposal) {
         VBox footer = new VBox(5);
         footer.setAlignment(Pos.CENTER_LEFT);
 
@@ -169,7 +169,7 @@ public class ShowDetailsPopup {
         statusBox.setAlignment(Pos.CENTER_LEFT);
 
         // Determine status based on date
-        LocalDate showDate = proposal.getSchedule().getDate();
+        LocalDate showDate = proposal.proposalDate;
         LocalDate today = LocalDate.now();
 
         String statusText;

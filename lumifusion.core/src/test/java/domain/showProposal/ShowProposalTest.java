@@ -8,6 +8,7 @@ import domain.costumer.*;
 import domain.droneLanguage.DroneLanguage;
 import domain.droneModel.*;
 import domain.plugin.Plugin;
+import domain.plugin.PluginType;
 import domain.proposalTemplate.Document;
 import domain.representative.Representative;
 import domain.showRequest.*;
@@ -40,7 +41,7 @@ class ShowProposalTest {
     private Document template;
     private Description description;
     private DroneModel droneModel;
-    private DSLVersion version;
+    private Plugin plugin;
 
     @BeforeEach
     void setUp() throws IOException {
@@ -63,7 +64,6 @@ class ShowProposalTest {
         duration = new Duration(60);
         price = new Price(1000.0);
         location = new Geolocation(40.7128, -74.0060); // New York coordinates
-        version = new DSLVersion("1.1.1");
 
         String path = "../lumifusion.proposal/sample_DSL_ShowProposal1.txt";
         String pluginFile = "../lumifusion.proposal/ProposalLanguageS3.g4";
@@ -84,6 +84,9 @@ class ShowProposalTest {
         DroneType droneType = new DroneType("name", "desc");
         DroneLanguage droneLanguage = new DroneLanguage("G4", "3.2", new Plugin());
 
+        G4File pl = new G4File(FileReader.readGrammarName("../lumifusion.dsl/show/DSLSHOW.g4"),FileReader.readCompleteFile("../lumifusion.dsl/show/DSLSHOW.g4"));
+        plugin = new Plugin(PluginType.SHOW_DSL,pl);
+
         // Create a sample DroneModel for testing
         droneModel = new DroneModel(modelName, droneDescription, windTolerance, droneType, droneLanguage);
 
@@ -93,7 +96,7 @@ class ShowProposalTest {
     @Test
     void ensureValidShowProposalIsCreatedSuccessfully() {
         // Act
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         // Assert
         assertEquals(showRequest, proposal.getShowRequest());
@@ -106,7 +109,6 @@ class ShowProposalTest {
         assertEquals(template, proposal.getTemplate());
         assertEquals(price.getPrice(), proposal.getPrice());
         assertEquals(ProposalStatus.NOT_SIMULATED, proposal.getProposalStatus());
-        assertEquals(version, proposal.getVersionShow());
         assertNotNull(proposal.getVideo());
         assertTrue(proposal.getFigures().isEmpty());
         assertTrue(proposal.getDroneModelQuantities().isEmpty());
@@ -120,7 +122,7 @@ class ShowProposalTest {
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new ShowProposal(identifier, null, numberOfDrones, schedule, duration, price, location, template, version)
+                () -> new ShowProposal(identifier, null, numberOfDrones, schedule, duration, price, location, template, plugin)
         );
 
         assertTrue(exception.getMessage().contains("Proposal must include request, drones, schedule and template"));
@@ -131,7 +133,7 @@ class ShowProposalTest {
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new ShowProposal(identifier, showRequest, null, schedule, duration, price, location, template, version)
+                () -> new ShowProposal(identifier, showRequest, null, schedule, duration, price, location, template, plugin)
         );
 
         assertTrue(exception.getMessage().contains("Proposal must include request, drones, schedule and template"));
@@ -142,7 +144,7 @@ class ShowProposalTest {
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new ShowProposal(identifier, showRequest, numberOfDrones, null, duration, price, location, template, version)
+                () -> new ShowProposal(identifier, showRequest, numberOfDrones, null, duration, price, location, template, plugin)
         );
 
         assertTrue(exception.getMessage().contains("Proposal must include request, drones, schedule and template"));
@@ -153,7 +155,7 @@ class ShowProposalTest {
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, null, version)
+                () -> new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, null, plugin)
         );
 
         assertTrue(exception.getMessage().contains("Proposal must include request, drones, schedule and template"));
@@ -164,7 +166,7 @@ class ShowProposalTest {
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new ShowProposal(identifier, null, null, null, duration, price, location, null, version)
+                () -> new ShowProposal(identifier, null, null, null, duration, price, location, null, plugin)
         );
 
         assertTrue(exception.getMessage().contains("Proposal must include request, drones, schedule and template"));
@@ -172,7 +174,7 @@ class ShowProposalTest {
 
     @Test
     void ensureNullDroneModelThrowsIllegalArgumentException() {
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
@@ -184,7 +186,7 @@ class ShowProposalTest {
     @Test
     void ensureFigureCanBeAddedSuccessfully() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         Figure figure = createValidFigure("FG-00000001", "Basic circle formation");
         List<AssociatedFigure> associatedFigures = new ArrayList<>();
@@ -202,7 +204,7 @@ class ShowProposalTest {
     @Test
     void ensureMultipleFiguresCanBeAddedToSamePosition() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         Figure figure = createValidFigure("FG-00000001", "Multi-drone formation");
 
@@ -233,7 +235,7 @@ class ShowProposalTest {
     @Test
     void ensureNullDroneTypeModelListThrowsIllegalArgumentException() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
@@ -247,7 +249,7 @@ class ShowProposalTest {
     @Test
     void ensureEmptyDroneTypeModelListThrowsIllegalArgumentException() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         // Act & Assert
         IllegalArgumentException exception = assertThrows(
@@ -261,7 +263,7 @@ class ShowProposalTest {
     @Test
     void ensureConsecutiveIdenticalFiguresThrowIllegalArgumentException() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         Figure figure = createValidFigure("FG-00000001", "Basic circle formation");
 
@@ -286,7 +288,7 @@ class ShowProposalTest {
     @Test
     void ensureConsecutiveIdenticalFiguresAtPositionMinusOneThrowsException() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         Figure figure = createValidFigure("FG-00000001", "Circle formation");
 
@@ -311,7 +313,7 @@ class ShowProposalTest {
     @Test
     void ensureDifferentFiguresCanBeAddedConsecutively() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         Figure figure1 = createValidFigure("FG-00000001", "Basic circle formation");
         Figure figure2 = createValidFigure("FG-00000002", "Basic square formation");
@@ -335,7 +337,7 @@ class ShowProposalTest {
     @Test
     void ensureSameFigureCanBeAddedAfterDifferentFigure() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         Figure figure1 = createValidFigure("FG-00000001", "Basic circle formation");
         Figure figure2 = createValidFigure("FG-00000002", "Basic square formation");
@@ -364,7 +366,7 @@ class ShowProposalTest {
     @Test
     void ensureSameFigureCanBeAddedWithGapBetweenPositions() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         Figure figure1 = createValidFigure("FG-00000001", "Reusable formation");
         Figure figure2 = createValidFigure("FG-00000002", "Different formation");
@@ -385,7 +387,7 @@ class ShowProposalTest {
     @Test
     void ensureStatusCanBeChangedSuccessfully() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
         assertEquals(ProposalStatus.NOT_SIMULATED, proposal.getProposalStatus());
 
         // Act
@@ -398,7 +400,7 @@ class ShowProposalTest {
     @Test
     void ensureAllStatusTransitionsWork() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         // Test all status transitions
         assertEquals(ProposalStatus.NOT_SIMULATED, proposal.getProposalStatus());
@@ -419,7 +421,7 @@ class ShowProposalTest {
     @Test
     void ensureAlternativeStatusTransitionsWork() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         // Test rejection paths
         proposal.simulateProposalRejected();
@@ -437,7 +439,7 @@ class ShowProposalTest {
     @Test
     void ensureChangingToNotSimulatedClearsSimulationReport() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
         SimulationReport report = new SimulationReport("Simulation successful");
         proposal.assignSimulationReport(report);
         assertNotNull(proposal.getSimulationReport());
@@ -453,7 +455,7 @@ class ShowProposalTest {
     @Test
     void ensureVideoUrlCanBeUpdated() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
         String videoUrl = "https://www.example.com/video.mp4";
 
         // Act
@@ -467,7 +469,7 @@ class ShowProposalTest {
     @Test
     void ensureVideoCanBeAssigned() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
         Video newVideo = new Video("example.com/new-video");
 
         // Act
@@ -480,7 +482,7 @@ class ShowProposalTest {
     @Test
     void ensureSimulationReportCanBeAssigned() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
         SimulationReport report = new SimulationReport("Simulation completed successfully");
 
         // Act
@@ -493,7 +495,7 @@ class ShowProposalTest {
     @Test
     void ensureDSLCodeCanBeUpdated() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
         DSLCode dslCode = new DSLCode("updated DSL code");
 
         // Act
@@ -503,23 +505,11 @@ class ShowProposalTest {
         assertEquals(dslCode, proposal.getGeneratedShowDSL());
     }
 
-    @Test
-    void ensureDSLVersionCanBeUpdated() {
-        // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
-        DSLVersion newVersion = new DSLVersion("2.0.0");
-
-        // Act
-        proposal.updateVersion(newVersion);
-
-        // Assert
-        assertEquals(newVersion, proposal.getVersionShow());
-    }
 
     @Test
     void ensureProposalCannotBeEditedWhenSent() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
         proposal.markAsSent();
 
         // Act & Assert
@@ -527,7 +517,6 @@ class ShowProposalTest {
         assertThrows(IllegalArgumentException.class, () -> proposal.assignVideo(new Video("new-video")));
         assertThrows(IllegalArgumentException.class, () -> proposal.assignSimulationReport(new SimulationReport("report")));
         assertThrows(IllegalArgumentException.class, () -> proposal.updateShowDSL(new DSLCode("code")));
-        assertThrows(IllegalArgumentException.class, () -> proposal.updateVersion(new DSLVersion("2.0")));
         assertThrows(IllegalArgumentException.class, () -> proposal.addDroneModel(List.of(new DroneModelQuantity(droneModel, 5))));
         assertThrows(IllegalArgumentException.class, () -> proposal.clearAllDroneModelQuantities());
         assertThrows(IllegalArgumentException.class, () -> proposal.addFigure(List.of(new AssociatedFigure(droneModel, "LED", createValidFigure("FG-12345678", "Test"), 0))));
@@ -536,7 +525,7 @@ class ShowProposalTest {
     @Test
     void ensureProposalCannotBeEditedWhenCustomerApproved() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
         proposal.customerApproval();
 
         // Act & Assert
@@ -548,7 +537,7 @@ class ShowProposalTest {
     @Test
     void ensureProposalCannotBeEditedWhenApproved() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
         proposal.approveProposal();
 
         // Act & Assert
@@ -560,7 +549,7 @@ class ShowProposalTest {
     @Test
     void ensureProposalCannotBeEditedWhenNotApproved() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
         proposal.rejectProposal("Not suitable");
 
         // Act & Assert
@@ -572,7 +561,7 @@ class ShowProposalTest {
     @Test
     void ensureEditableOperationsWorkInEditableStates() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         // Test editable states: NOT_SIMULATED, SIMULATION_APPROVED, SIMULATION_FAILED
         ProposalStatus[] editableStates = {
@@ -596,14 +585,13 @@ class ShowProposalTest {
             assertDoesNotThrow(() -> proposal.assignVideo(new Video("www.video-" + status)));
             assertDoesNotThrow(() -> proposal.assignSimulationReport(new SimulationReport("report-" + status)));
             assertDoesNotThrow(() -> proposal.updateShowDSL(new DSLCode("code-" + status)));
-            assertDoesNotThrow(() -> proposal.updateVersion(new DSLVersion("1.0." + status.ordinal())));
         }
     }
 
     @Test
     void ensureFiguresListIsUnmodifiable() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         Figure figure = createValidFigure("FG-00000001", "Basic circle formation");
         List<AssociatedFigure> associatedFigures = new ArrayList<>();
@@ -623,7 +611,7 @@ class ShowProposalTest {
     @Test
     void ensureTypeModelListIsUnmodifiable() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         Figure figure = createValidFigure("FG-00000001", "Basic circle formation");
         List<AssociatedFigure> associatedFigures = new ArrayList<>();
@@ -643,8 +631,8 @@ class ShowProposalTest {
     @Test
     void ensureTwoProposalsWithSameIdAreEqual() {
         // Arrange
-        ShowProposal proposal1 = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
-        ShowProposal proposal2 = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal1 = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
+        ShowProposal proposal2 = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         // Act & Assert
         assertEquals(proposal1, proposal2);
@@ -654,8 +642,8 @@ class ShowProposalTest {
     @Test
     void ensureTwoProposalsWithSameShowRequestAreEqual() {
         // Arrange
-        ShowProposal proposal1 = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
-        ShowProposal proposal2 = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal1 = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
+        ShowProposal proposal2 = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         // Act & Assert
         assertEquals(proposal1, proposal2);
@@ -665,7 +653,7 @@ class ShowProposalTest {
     @Test
     void ensureProposalIsEqualToItself() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         // Act & Assert
         assertEquals(proposal, proposal);
@@ -674,7 +662,7 @@ class ShowProposalTest {
     @Test
     void ensureProposalIsNotEqualToNull() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         // Act & Assert
         assertNotEquals(proposal, null);
@@ -683,7 +671,7 @@ class ShowProposalTest {
     @Test
     void ensureProposalIsNotEqualToDifferentClass() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
         String otherObject = "Not a ShowProposal";
 
         // Act & Assert
@@ -692,7 +680,7 @@ class ShowProposalTest {
 
     @Test
     void ensureGetDroneModelQuantityMapReturnsUnmodifiableMap() {
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         DroneModelQuantity d1 = new DroneModelQuantity(droneModel, 5);
         proposal.addDroneModel(List.of(d1));
@@ -710,7 +698,7 @@ class ShowProposalTest {
 
     @Test
     void ensureGetDroneModelsReturnsCorrectList() {
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         DroneModelQuantity d1 = new DroneModelQuantity(droneModel, 5);
         proposal.addDroneModel(List.of(d1));
@@ -722,7 +710,7 @@ class ShowProposalTest {
 
     @Test
     void ensureMultipleDroneModelsCanBeAdded() {
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         // Create a mutable list instead of using List.of()
         List<WindToleranceLevel> windToleranceLevels2 = new ArrayList<>();
@@ -751,7 +739,7 @@ class ShowProposalTest {
 
     @Test
     void ensureAddDroneModelAddsEntries() {
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         DroneModelQuantity d1 = new DroneModelQuantity(droneModel, 3);
         proposal.addDroneModel(List.of(d1));
@@ -763,7 +751,7 @@ class ShowProposalTest {
 
     @Test
     void ensureAddDroneModelNullThrowsException() {
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
@@ -775,7 +763,7 @@ class ShowProposalTest {
 
     @Test
     void ensureClearAllDroneModelQuantitiesEmptiesList() {
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         DroneModelQuantity d1 = new DroneModelQuantity(droneModel, 3);
         proposal.addDroneModel(List.of(d1));
@@ -789,7 +777,7 @@ class ShowProposalTest {
 
     @Test
     void ensureGetDroneModelQuantitiesReturnsUnmodifiableList() {
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         DroneModelQuantity d1 = new DroneModelQuantity(droneModel, 3);
         proposal.addDroneModel(List.of(d1));
@@ -803,7 +791,7 @@ class ShowProposalTest {
 
     @Test
     void ensureMarkAsSentSetsStatus() {
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         proposal.markAsSent();
 
@@ -812,7 +800,7 @@ class ShowProposalTest {
 
     @Test
     void ensureCustomerApprovalSetsStatus() {
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         proposal.customerApproval();
 
@@ -821,7 +809,7 @@ class ShowProposalTest {
 
     @Test
     void ensureGetRejectionReasonReturnsCorrectValue() {
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         // Initially null
         assertNull(proposal.getRejectionReason());
@@ -835,14 +823,14 @@ class ShowProposalTest {
 
     @Test
     void ensureGetShowProposalIdentifierReturnsCorrectIdentifier() {
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         assertEquals(identifier, proposal.getShowProposalIdentifier());
     }
 
     @Test
     void ensureGetFiguresHandlesDuplicatesCorrectly() {
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         Figure figure = createValidFigure("FG-00000001", "Formation");
 
@@ -859,7 +847,7 @@ class ShowProposalTest {
     @Test
     void ensureHashCodeConsistency() {
         // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, version);
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
 
         // Act
         int hashCode1 = proposal.hashCode();

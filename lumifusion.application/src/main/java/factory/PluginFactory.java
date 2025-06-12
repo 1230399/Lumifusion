@@ -1,10 +1,7 @@
 package factory;
 
 import domain.plugin.Plugin;
-import services.plugins.strategy.DroneLanguageStrategy;
-import services.plugins.strategy.ExecutionStrategy;
-import services.plugins.strategy.FigureDSLStrategy;
-import services.plugins.strategy.ProposalStrategy;
+import services.plugins.strategy.*;
 
 import java.util.List;
 
@@ -30,6 +27,7 @@ import java.util.List;
  * @see DroneLanguageStrategy
  * @see FigureDSLStrategy
  * @see ProposalStrategy
+ * @see ShowDSLStrategy
  * @see Plugin
  */
 public class PluginFactory {
@@ -41,12 +39,14 @@ public class PluginFactory {
      *   <li>{@link DroneLanguageStrategy} - Handles drone language processing</li>
      *   <li>{@link FigureDSLStrategy} - Manages figure DSL operations</li>
      *   <li>{@link ProposalStrategy} - Processes proposal-related plugins</li>
+     *   <li>{@link ShowDSLStrategy} - Processes show choreography DSL</li>
      * </ul>
      */
     private final List<ExecutionStrategy> strategies = List.of(
             new DroneLanguageStrategy(),
             new FigureDSLStrategy(),
-            new ProposalStrategy()
+            new ProposalStrategy(),
+            new ShowDSLStrategy()
     );
 
     /**
@@ -80,6 +80,7 @@ public class PluginFactory {
      * @see DroneLanguageStrategy
      * @see FigureDSLStrategy
      * @see ProposalStrategy
+     * @see ShowDSLStrategy
      */
     public ExecutionStrategy getStrategy(Plugin method) {
         return strategies.stream()

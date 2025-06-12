@@ -17,6 +17,7 @@ import domainDTO.mapper.ShowProposalMapper;
 import factory.DomainFactory;
 import repository.*;
 import services.auditLog.ActionHistoryService;
+import utils.FileReader;
 import utils.NotificationService;
 
 import java.time.LocalDate;
@@ -85,7 +86,7 @@ public class ShowProposalController {
                                       int duration,
                                       double price,
                                       double latitude,
-                                      double longitude, String version) {
+                                      double longitude) {
 
         ShowRequest showRequest = showRequestRepository.findById(showRequestId);
         Document template = showProposalTemplateController.findById(templatedto.id);
@@ -101,23 +102,31 @@ public class ShowProposalController {
 
         int order = showProposalRepository.getNextOrderNumberForYear(date.getYear());
 
+        try {
+            String name = FileReader.readGrammarName("lumifusion.dsl/show/DSLSHOW.g4");
+            String content = FileReader.readCompleteFile("lumifusion.dsl/show/DSLSHOW.g4");
 
-        ShowProposal proposal = DomainFactory.createShowProposal(
-                showRequest, numberDrones, date, time,
-                template, duration, price, latitude, longitude, version, order
-        );
 
-        if (proposal == null) {
+            ShowProposal proposal = DomainFactory.createShowProposal(
+                    showRequest, numberDrones, date, time,
+                    template, duration, price, latitude, longitude, order, name, content
+            );
+
+            if (proposal == null) {
+                return false;
+            }
+
+            showProposalRepository.save(proposal);
+            actionHistoryService.logAction(
+                    "CREATE",
+                    "SHOW PROPOSAL",
+                    "Show Proposal (associated to " + proposal.getShowRequest().getShowRequestIdentifier() + ") created."
+            );
+            return true;
+        }catch (Exception e){
+            NotificationService.error("Error creating show proposal: " + e.getMessage());
             return false;
         }
-
-        showProposalRepository.save(proposal);
-        actionHistoryService.logAction(
-                "CREATE",
-                "SHOW PROPOSAL",
-                "Show Proposal (associated to " + proposal.getShowRequest().getShowRequestIdentifier() + ") created."
-        );
-        return true;
     }
 
     /**

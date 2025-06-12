@@ -3,13 +3,13 @@ package domain.showProposal;
 import domain.catalogue.Figure;
 import domain.costumer.Customer;
 import domain.droneModel.DroneModel;
+import domain.plugin.Plugin;
 import domain.proposalTemplate.Document;
 import domain.showRequest.Geolocation;
 import domain.showRequest.NumberOfDrones;
 import domain.showRequest.Schedule;
 import domain.showRequest.ShowRequest;
 import domain.valueObjects.DSLCode;
-import domain.valueObjects.DSLVersion;
 import domain.valueObjects.Description;
 import domain.valueObjects.Duration;
 import jakarta.persistence.*;
@@ -75,8 +75,8 @@ public class ShowProposal {
     @Embedded
     private DSLCode generatedShowDSL;
 
-    @Embedded
-    private DSLVersion versionShow;
+    @OneToOne(cascade = CascadeType.ALL)
+    private Plugin plugin;
 
     @Column
     private String rejectionReason;
@@ -94,7 +94,7 @@ public class ShowProposal {
     public ShowProposal(ShowProposalIdentifier showProposalIdentifier, ShowRequest showRequest,
                         NumberOfDrones numberOfDrones,
                         Schedule schedule, Duration duration, Price price, Geolocation location,
-                        Document template, DSLVersion version) {
+                        Document template, Plugin plugin) {
         if (showRequest == null || numberOfDrones == null || schedule == null || template == null) {
             throw new IllegalArgumentException("Proposal must include request, drones, schedule and template.");
         }
@@ -107,7 +107,7 @@ public class ShowProposal {
         this.location = location;
         this.description = showRequest.getDescription();
         this.template = template;
-        this.versionShow = version;
+        this.plugin = plugin;
         this.video = new Video();
         this.price = price;
         this.status = ProposalStatus.NOT_SIMULATED;
@@ -346,18 +346,6 @@ public class ShowProposal {
         this.generatedShowDSL = showDSL;
     }
 
-    /**
-     * Updates the show's DSL version if the proposal is in an editable state.
-     *
-     * @param v the new {@link DSLVersion} to set
-     * @throws IllegalArgumentException if the proposal is not in an editable state
-     */
-    public void updateVersion(DSLVersion v) {
-        if (status == ProposalStatus.SENT || status == ProposalStatus.CUSTOMER_APPROVED || status == ProposalStatus.APPROVED || status == ProposalStatus.NOT_APPROVED) {
-            throw new IllegalArgumentException("Proposal not editable.");
-        }
-        this.versionShow = v;
-    }
 
     public Long getId() {
         return id;
@@ -421,9 +409,6 @@ public class ShowProposal {
         return generatedShowDSL;
     }
 
-    public DSLVersion getVersionShow() {
-        return versionShow;
-    }
 
     public String getRejectionReason() {
         return rejectionReason;
@@ -440,6 +425,11 @@ public class ShowProposal {
     public Description getDescription() {
         return description;
     }
+
+    public Plugin getPlugin(){
+        return plugin;
+    }
+
 
     @Override
     public boolean equals(Object o) {

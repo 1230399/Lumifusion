@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import javafx.stage.Stage;
 import utils.NotificationService;
 
@@ -29,6 +30,15 @@ public class CustomerStatusGUI implements Initializable {
 
     public static void setCustomerDTO(CustomerDTO customer) {
         customerDTO = customer;
+    }
+
+    private void setupTooltips() {
+        Tooltip statusTooltip = new Tooltip("Choose the customer status:\n" +
+                "REGULARIZED - Customer is OK\n" +
+                "INFRINGEMENT - Customer is in infringement to the company");
+        statusTooltip.setShowDelay(javafx.util.Duration.millis(300));
+        statusTooltip.setStyle("-fx-font-size: 12px;");
+        Tooltip.install(designationLabel, statusTooltip);
     }
 
     @FXML
@@ -67,5 +77,6 @@ public class CustomerStatusGUI implements Initializable {
                         .filter(status -> status != StatusCostumer.CREATED && status != StatusCostumer.DELETED)
                         .collect(Collectors.toList())
         ));
+        setupTooltips();
     }
 }

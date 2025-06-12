@@ -1,9 +1,8 @@
 package graphical;
 
+
 import controller.*;
 import domain.users.Role;
-import domain.valueObjects.DSLCode;
-import domain.valueObjects.DSLVersion;
 import domainDTO.*;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
@@ -20,7 +19,6 @@ import utils.NotificationService;
 import utils.UnauthorizedException;
 
 import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URL;
 import java.util.*;
@@ -119,8 +117,6 @@ public class ShowsGUI implements Initializable {
     @FXML
     private Label rejectionLabelProps;
     @FXML
-    private Label dslversionshowProps;
-    @FXML
     private TreeView<String> modelQuantityAndTypeTreeView;
     @FXML
     private Label repLabelProps;
@@ -198,7 +194,6 @@ public class ShowsGUI implements Initializable {
             priceLabel.setText(proposal.price + " €");
             repLabelProps.setText(proposal.reportId != null ? (proposal.reportId) : "N/A");
             rejectionLabelProps.setText(proposal.rejectReason != null ? (proposal.rejectReason) : "N/A");
-            dslversionshowProps.setText(proposal.dslV);
 
             List<String> figures = proposal.figures.stream()
                     .map(figure -> figure.catalogCode + ": " + figure.description)
@@ -381,6 +376,8 @@ public class ShowsGUI implements Initializable {
         tableShowsProps.getSelectionModel().clearSelection();
     }
 
+    // Updated methods for ShowGUI class
+
     @FXML
     void generateDslAction(ActionEvent event) throws Exception {
         ShowProposalDTO sel = tableShowsProps.getSelectionModel().getSelectedItem();
@@ -390,13 +387,12 @@ public class ShowsGUI implements Initializable {
 
         try {
             ShowGenerateController showGenerateController = new ShowGenerateController();
-            DSLCode showDSL = showGenerateController.generateShowDescription(sel.showProposalId);
-            DSLVersion version = new DSLVersion(sel.dslV);
+
+            // Generate the DSL code for the selected proposal
+            String showDSL = showGenerateController.generateShowDescription(sel.showProposalId);
 
             if (showDSL != null) {
-                exportDSLToFile(showDSL, version, sel.showProposalId);
-            } else {
-                NotificationService.error("Failed to generate DSL for the selected proposal.");
+                exportDSLToFile(sel.showProposalId, showDSL);
             }
         } catch (Exception e) {
             NotificationService.error("Error generating DSL: " + e.getMessage());
@@ -406,7 +402,7 @@ public class ShowsGUI implements Initializable {
         tableShowsProps.getSelectionModel().clearSelection();
     }
 
-    private void exportDSLToFile(DSLCode showDSL, DSLVersion version, Long proposalId) {
+    private void exportDSLToFile(Long proposalId, String dslContent) {
         DirectoryChooser directoryChooser = new DirectoryChooser();
         directoryChooser.setTitle("Select Export Directory");
         directoryChooser.setInitialDirectory(new File(System.getProperty("user.home")));
@@ -415,21 +411,23 @@ public class ShowsGUI implements Initializable {
         File selectedDirectory = directoryChooser.showDialog(stage);
 
         if (selectedDirectory != null) {
-            String fileName = "show-dsl-proposal-" + proposalId + ".txt";
+            String fileName = "proposalDescription_" + proposalId + ".txt";
+            File exportFile = new File(selectedDirectory, fileName);
 
             try {
-                File exportFile = new File(selectedDirectory, fileName);
-                String dslContent = generateDSLContent(showDSL, version);
-
-                try (FileWriter writer = new FileWriter(exportFile)) {
+                // Write the content to the file
+                try (java.io.FileWriter writer = new java.io.FileWriter(exportFile)) {
                     writer.write(dslContent);
                 }
+                NotificationService.info("DSL code exported to file successfully.");
 
-                NotificationService.info("DSL exported successfully to: " + exportFile.getAbsolutePath());
 
-            } catch (IOException e) {
-                NotificationService.error("Error exporting DSL file: " + e.getMessage());
+            } catch (java.io.IOException e) {
+                throw new RuntimeException(e);
             }
+        } else {
+            NotificationService.warning("Export cancelled.");
+
         }
     }
 
@@ -437,32 +435,6 @@ public class ShowsGUI implements Initializable {
         modelQuantityAndTypeTreeView.setRoot(null);
     }
 
-    private String generateDSLContent(DSLCode showDSL, DSLVersion dslVersion) {
-        if (showDSL == null) {
-            return "// No DSL data available";
-        }
-
-        StringBuilder content = new StringBuilder();
-
-        // Add header with version information
-        content.append("// Show DSL Export\n");
-        content.append("// Generated on: ").append(java.time.LocalDateTime.now()).append("\n");
-
-        if (showDSL.getCode() != null) {
-            content.append("// DSL Version: ").append(dslVersion.getVersion()).append("\n");
-        }
-
-        content.append("\n");
-
-        // Add the actual DSL code
-        if (showDSL.getCode() != null) {
-            content.append(showDSL.getCode());
-        } else {
-            content.append("// No DSL code available");
-        }
-
-        return content.toString();
-    }
 
     @FXML
     void simulateProposalAction(ActionEvent event) {
@@ -780,7 +752,7 @@ public class ShowsGUI implements Initializable {
 
                 createProposal.setDisable(isProposalFinalized);
                 addVideo.setDisable(isProposalFinalized);
-                generateDslBtn.setDisable(isProposalFinalized);
+                generateDslBtn.setDisable(!hasFigures || !hasDrones);
                 simulateBtn.setDisable(isProposalFinalized);
 
                 // ADD FIGURE: precisa ter drones E não estar finalizada

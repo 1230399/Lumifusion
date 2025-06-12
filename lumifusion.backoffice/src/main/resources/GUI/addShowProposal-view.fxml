@@ -157,18 +157,9 @@
                                                            styleClass="text-field"/>
                                             </children>
                                         </VBox>
-                                        <!-- Version Field -->
-                                        <VBox styleClass="field-group" GridPane.columnIndex="0" GridPane.hgrow="NEVER"
-                                              GridPane.rowIndex="1" GridPane.vgrow="NEVER">
-                                            <children>
-                                                <Label styleClass="field-label" text="Version"/>
-                                                <TextField fx:id="versionField" promptText="Enter Version"
-                                                           styleClass="text-field"/>
-                                            </children>
-                                        </VBox>
 
                                         <!-- Template Selection - Full Width -->
-                                        <VBox styleClass="field-group" GridPane.columnSpan="2" GridPane.rowIndex="2">
+                                        <VBox styleClass="field-group" GridPane.columnSpan="2" GridPane.rowIndex="1">
                                             <children>
                                                 <Label styleClass="field-label" text="Template Selection"/>
                                                 <ComboBox fx:id="templateContent" promptText="Choose a template"

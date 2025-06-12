@@ -74,6 +74,7 @@ public enum PluginType {
      */
     FIGURE_DSL,
 
+    SHOW_DSL,
     /**
      * Plugin type for proposal document processing.
      * <p>

@@ -157,8 +157,7 @@ public abstract class BootstrapData {
                 45,
                 300,
                 67.987643,
-                87.098478,
-                "3"
+                87.098478
         );
 
         // Novo exemplo 1
@@ -171,8 +170,7 @@ public abstract class BootstrapData {
                 60,
                 400,
                 40.712776,
-                -74.005974,
-                "1"
+                -74.005974
         );
 
         // Novo exemplo 2
@@ -185,8 +183,7 @@ public abstract class BootstrapData {
                 90,
                 500,
                 34.052235,
-                -118.243683,
-                "2"
+                -118.243683
         );
 
         // Novo exemplo 3
@@ -199,8 +196,7 @@ public abstract class BootstrapData {
                 120,
                 750,
                 51.507351,
-                -0.127758,
-                "4"
+                -0.127758
         );
     }
 

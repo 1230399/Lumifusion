@@ -42,8 +42,6 @@ public class AddShowProposalGUI implements Initializable {
     @FXML
     private TextField latitudeField;
     @FXML
-    private TextField versionField;
-    @FXML
     private TextArea descriptionField;
     @FXML
     private Button editRequestBtn;
@@ -208,12 +206,11 @@ public class AddShowProposalGUI implements Initializable {
                 double latitude = Double.parseDouble(latitudeField.getText().trim());
                 double longitude = Double.parseDouble(longitudeField.getText().trim());
                 double price = Double.parseDouble(priceField.getText().trim());
-                String version = versionField.getText();
 
                 boolean proposal = controller.createShowProposal(
                         selectedShowRequest.id,
                         documentDTO, numberOfDrones, scheduleDate, scheduleTime,
-                        duration, price, latitude, longitude, version
+                        duration, price, latitude, longitude
                 );
 
                 if (!proposal) {
@@ -299,9 +296,7 @@ public class AddShowProposalGUI implements Initializable {
         if (priceField.getText().trim().isEmpty()) {
             errors.add("Price is required.");
         }
-        if (versionField.getText().isEmpty()) {
-            errors.add("Version is required.");
-        } else {
+         else {
             try {
                 double price = Double.parseDouble(priceField.getText().trim());
                 if (price <= 0) {

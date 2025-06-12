@@ -294,11 +294,7 @@
                                                                GridPane.columnIndex="1" GridPane.rowIndex="3"/>
                                                         <Label text="Duration:" wrapText="true" GridPane.columnIndex="2"
                                                                GridPane.columnSpan="2"/>
-                                                        <Label text="DSL Version:" wrapText="true"
-                                                               GridPane.columnIndex="2" GridPane.rowIndex="3"/>
-                                                        <Label fx:id="dslversionshowProps" text="nod" wrapText="true"
-                                                               GridPane.columnIndex="3" GridPane.rowIndex="3"/>
-                                                    </children>
+                                                        </children>
                                                     <columnConstraints>
                                                         <ColumnConstraints hgrow="SOMETIMES" maxWidth="144.0"
                                                                            minWidth="10.0" prefWidth="144.0"/>

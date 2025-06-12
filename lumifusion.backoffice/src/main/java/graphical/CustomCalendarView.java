@@ -1,6 +1,6 @@
 package graphical;
 
-import domain.showProposal.ShowProposal;
+import domainDTO.ShowProposalDTO;
 import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
@@ -21,7 +21,7 @@ public class CustomCalendarView extends VBox {
     private final GridPane calendarGrid;
     private LocalDate displayedDate;
     private Consumer<LocalDate> onDateSelected;
-    private List<ShowProposal> approvedProposals = new ArrayList<>();
+    private List<ShowProposalDTO> approvedProposals = new ArrayList<>();
 
     public CustomCalendarView() {
         this.displayedDate = LocalDate.now();
@@ -109,7 +109,7 @@ public class CustomCalendarView extends VBox {
 
         // Get dates with proposals
         Set<LocalDate> datesWithProposals = approvedProposals.stream()
-                .map(proposal -> proposal.getSchedule().getDate())
+                .map(proposal -> proposal.proposalDate)
                 .filter(date -> date.getMonth() == displayedDate.getMonth() &&
                         date.getYear() == displayedDate.getYear())
                 .collect(Collectors.toSet());
@@ -131,7 +131,7 @@ public class CustomCalendarView extends VBox {
                 }
             } else if (hasProposals) {
                 long proposalCount = approvedProposals.stream()
-                        .filter(proposal -> proposal.getSchedule().getDate().equals(currentDayDate))
+                        .filter(proposal -> proposal.proposalDate.equals(currentDayDate))
                         .count();
 
                 if (currentDayDate.isBefore(LocalDate.now())) {
@@ -170,7 +170,7 @@ public class CustomCalendarView extends VBox {
         this.onDateSelected = onDateSelected;
     }
 
-    public void setApprovedProposals(List<ShowProposal> approvedProposals) {
+    public void setApprovedProposals(List<ShowProposalDTO> approvedProposals) {
         this.approvedProposals = approvedProposals != null ? approvedProposals : new ArrayList<>();
         updateCalendarView();
     }
@@ -190,9 +190,9 @@ public class CustomCalendarView extends VBox {
         updateCalendarView();
     }
 
-    public List<ShowProposal> getProposalsForDate(LocalDate date) {
+    public List<ShowProposalDTO> getProposalsForDate(LocalDate date) {
         return approvedProposals.stream()
-                .filter(proposal -> proposal.getSchedule().getDate().equals(date))
+                .filter(proposal -> proposal.proposalDate.equals(date))
                 .collect(Collectors.toList());
     }
 }

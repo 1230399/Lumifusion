@@ -1,158 +1,156 @@
 grammar ProposalLanguageS3;
 
-proposta: introducao corpoConteudo secaoInformacaoTecnica EOF;
+// ------------- PARSER RULES -------------
 
-// =============================================
-// 1. Introdução (Cabeçalho)
-// =============================================
-// A introdução inclui saudação, nome da empresa, morada e NIF
-introducao:
-    linhaSaudacao
-    linhaEmpresa
-    linhaMorada
-    linhaNIF
-    (NEWLINE)+;
+proposta
+    : greeting contactSection referenceSection body closing NEWLINE* attachment
+    ;
 
-// Linha com saudação (ex: "Caro cliente,")
-linhaSaudacao: saudacao NEWLINE;
-// Nome da empresa
-linhaEmpresa: nomeEmpresa NEWLINE;
-// Morada da empresa
-linhaMorada: morada NEWLINE;
-// Número de identificação fiscal
-linhaNIF: numeroNIF NEWLINE;
+greeting
+    : DEAR NEWLINE*
+    ;
 
-// Saudação pode ser texto normal ou um placeholder
-saudacao: PLACEHOLDER | TEXT;
+contactSection
+    : company NEWLINE* address NEWLINE* vatNumber NEWLINE*
+    ;
 
-// =============================================
-// 2. Corpo do Conteúdo
-// =============================================
-// Parte principal com referência, título, texto, assinatura e quebra de página
-corpoConteudo:
-    blocoReferencia
-    blocoTitulo
-    blocoInformacao
-    blocoAssinatura
-    quebraPagina;
+referenceSection
+    : REFERENCE referenceCode WS* ' / ' date NEWLINE* SHOW_PROPOSAL
+    ;
 
-// Linha com referência da proposta (ex: "Referência ABC123 / 01-01-2025")
-blocoReferencia: linhaReferencia (NEWLINE)+;
-// Título da proposta
-blocoTitulo: textoTitulo (NEWLINE)+;
+body
+    : NEWLINE* introParagraph NEWLINE* techParagraph NEWLINE* insuranceParagraph NEWLINE* closingLine NEWLINE*
+    ;
 
-linhaReferencia: ('Referência ' | 'Reference ') WS* numeroProposta WS* ' / ' WS* data;
-numeroProposta: PLACEHOLDER | TEXT;
-data: PLACEHOLDER | TEXT;
+closing
+    : NEWLINE* managerName NEWLINE* CRM_MANAGER NEWLINE* pageBreak NEWLINE*
+    ;
 
-// Texto fixo para o título da proposta
-textoTitulo: 'Proposta de Show' | 'Show Proposal';
+attachment
+    : ATTACHMENT WS* referenceCode NEWLINE*
+      LOCATION WS* location NEWLINE*
+      DATE_LABEL WS* date NEWLINE*
+      TIME_LABEL WS* time NEWLINE*
+      DURATION WS* duration ' minutes' NEWLINE*
+      USED_DRONES NEWLINE* droneList NEWLINE*
+      FIGURES NEWLINE* figureList NEWLINE*
+    ;
 
-// Texto do corpo pode ser parágrafos ou apenas cumprimento direto
-blocoInformacao: Cumprimentos | paragrafo+;
+introParagraph
+    : company WS* VIP_PARAGRAPH
+    ;
 
-// Um parágrafo contém uma ou mais linhas de conteúdo
-paragrafo: linhaConteudo (NEWLINE)*;
+techParagraph
+    : TECH_PARAGRAPH link WS* TECH_PARAGRAPH_PART2
+    ;
 
-// Cada linha de conteúdo tem uma sequência de elementos
-linhaConteudo: conteudo+;
+insuranceParagraph
+    : WS* INSURANCE_PARAGRAPH amount WS* INSURANCE_PARAGRAPH_PART2
+    ;
 
-// Elementos possíveis de conteúdo: links, valores, texto livre, etc.
-conteudo:
-    LINK
-    | VALOR_SEGURO
-    | PLACEHOLDER
-    | TEXT
-    | WS;
+closingLine
+    : CLOSING_LINE NEWLINE* CLOSING_LINE_PART2 NEWLINE* BEST_REGARDS NEWLINE*
+    ;
 
-// Bloco de assinatura
-blocoAssinatura:
-    ('Best regards,' | 'Melhores cumprimentos,') (NEWLINE)+
-    nomeCRM (NEWLINE)+ 'CRM Manager' (NEWLINE)+;
+pageBreak
+    : PAGE_BREAK? NEWLINE*
+    ;
 
-// Marca uma quebra de página
-quebraPagina: '[page break]' (NEWLINE)+;
+droneList
+    : (droneModel NEWLINE*)+ pontos
+    ;
 
-// =============================================
-// 3. Informação Técnica (Anexo)
-// =============================================
-secaoInformacaoTecnica:
-    linhaCabecalhoTecnico
-    NEWLINE*
-    linhasDetalheTecnico;
+figureList
+    : (figureContent NEWLINE*)+ pontos
+    ;
 
-// Cabeçalho do anexo (ex: "Anexo – Detalhes do Show ABC123")
-linhaCabecalhoTecnico:
-    ANEXO WS* numeroProposta;
+// ------------- SUB-RULES (USANDO MÚLTIPLOS TOKENS) -------------
 
-// Detalhes técnicos: local, data, hora, drones, figuras, etc.
-linhasDetalheTecnico:
-    linhaLocal
-    linhaData
-    linhaHora
-    linhaDuracao
-    cabecalhoListaDrones
-    entradaDrone+
-    pontos
-    cabecalhoListaFiguras
-    entradaFigura+
-    pontos;
+// Permite múltiplas palavras/tokens até encontrar NEWLINE
+name           : PLACEHOLDER | nameContent;
+company        : PLACEHOLDER | companyContent;
+address        : PLACEHOLDER | addressContent;
+vatNumber      : PLACEHOLDER | VAT;
 
-// Linhas com dados técnicos básicos
-linhaLocal: LOCAL WS* local (NEWLINE)+;
-linhaData: DATA WS* dataInfo (NEWLINE)+;
-linhaHora: HORA WS* hora (NEWLINE)+;
-linhaDuracao: DURACAO WS* duracao WS* MINUTOS (NEWLINE)+;
+// Conteúdo específico para cada campo
+nameContent    : (COMPANY_TOKEN | WS)+;
+companyContent : (COMPANY_TOKEN | WS| NUMBER)+;
+addressContent : ( postalCode WS+ city | city WS+ postalCode )+;
+postalCode     : POSTAL_CODE;
+city           : COMPANY_TOKEN;
 
-// Drones utilizados no show
-entradaDrone: modelo WS* ESPACO WS* quantidade WS* UNIDADES (NEWLINE)+;
-// Figuras exibidas no show
-entradaFigura: posicao WS* ESPACO WS* nomeFigura (NEWLINE)+;
+referenceCode  : PLACEHOLDER | REFERENCE_CODE;
+date           : PLACEHOLDER | DATE;
+link           : PLACEHOLDER | URL;
+amount         : PLACEHOLDER | (MONEY value) | (value MONEY);
+value          : CURRENCY;
+managerName    : PLACEHOLDER | managerContent;
+managerContent : (COMPANY_TOKEN | WS)+;
+location       : PLACEHOLDER | GPS;
+time           : PLACEHOLDER | TIME;
+duration       : PLACEHOLDER | NUMBER;
+droneModel     : droneName ' – ' droneNumber ' units.';
+droneName      : PLACEHOLDER | (COMPANY_TOKEN | WS | NUMBER | '+')+ ;
+droneNumber    : PLACEHOLDER | NUMBER;
+figureContent  : showTime' – ' figureName ;
+showTime       : PLACEHOLDER | NUMBER;
+figureName     : PLACEHOLDER | (COMPANY_TOKEN | WS)+;
+pontos         : '...'? NEWLINE*;
 
-// Cabeçalhos das listas
-cabecalhoListaDrones: LISTA_DRONES (NEWLINE)*;
-cabecalhoListaFiguras: LISTA_FIGURAS (NEWLINE)*;
+// ------------- LEXER RULES -------------
 
-pontos: PONTOS (NEWLINE)*;
+// Palavras-chave específicas PRIMEIRO
+DEAR              : 'Dear Sirs,';
+REFERENCE         : 'Reference ';
+SHOW_PROPOSAL     : 'Show Proposal';
+BEST_REGARDS      : 'Best regards,';
+CRM_MANAGER       : 'CRM Manager';
+ATTACHMENT        : 'Attachment – Show Details';
+LOCATION          : 'Location –';
+DATE_LABEL        : 'Date –';
+TIME_LABEL        : 'Time –';
+DURATION          : 'Duration –';
+USED_DRONES       : '#List of used drones';
+FIGURES           : '#List of figures';
+VIP_PARAGRAPH     : ' is pleased to submit for your consideration a proposal for the execution of an aerial show with drones, as described below.';
+TECH_PARAGRAPH    : 'Shodrone is a company that prioritizes safety, which is why it uses the most advanced AI technology to support the development of its shows, with all shows being previously and carefully tested/simulated with AI-Test© technology before being presented to the client. In the link ';
+TECH_PARAGRAPH_PART2: 'there is a video with a simulation of the proposed show.';
+INSURANCE_PARAGRAPH: 'With the application of AI-Test©, a Shodrone exclusive, we are confident in offering liability insurance in the amount of ';
+INSURANCE_PARAGRAPH_PART2: ' for the show. Detailed show data is presented in the attachment.';
+CLOSING_LINE      : 'Being certain that we will be the target of your preference.';
+CLOSING_LINE_PART2: 'We subscribe at your disposal.';
+PAGE_BREAK        : '[page break]';
 
-// =============================================
 // Placeholders
-// =============================================
-nomeEmpresa: PLACEHOLDER | TEXT;
-morada: PLACEHOLDER | TEXT;
-numeroNIF: PLACEHOLDER | TEXT;
+PLACEHOLDER       : '[' ~[\r\n\]]+ ']';
 
-local: PLACEHOLDER;
-dataInfo: PLACEHOLDER;
-hora: PLACEHOLDER;
-duracao: PLACEHOLDER;
-modelo: PLACEHOLDER;
-quantidade: PLACEHOLDER;
-posicao: PLACEHOLDER;
-nomeFigura: PLACEHOLDER;
+// Tokens com formato específico
+REFERENCE_CODE    : 'SP-' DIGIT+ '-' DIGIT+;
+POSTAL_CODE       : DIGIT DIGIT DIGIT DIGIT '-' DIGIT DIGIT DIGIT;
+CURRENCY          : DIGIT+ (',' DIGIT+)+;
+GPS               : DIGIT+ '.' DIGIT+ '°' WS* ('N' | 'S')? ',' WS* DIGIT+ '.' DIGIT+ '°' WS* ('E' | 'W')?;
+VAT               : LETTER LETTER DIGIT DIGIT DIGIT DIGIT DIGIT DIGIT DIGIT DIGIT DIGIT;
+DATE              : DIGIT DIGIT '/' DIGIT DIGIT '/' DIGIT DIGIT DIGIT DIGIT;
+TIME              : DIGIT DIGIT ':' DIGIT DIGIT;
+URL               : 'http' 's'? '://' (~[ \t\r\n])+;
+MONEY             : '€' | '$' | '£' | '¥' | '₿';
+NUMBER            : DIGIT+;
 
-nomeCRM: PLACEHOLDER;
+// Tokens específicos para diferentes contextos
+COMPANY_TOKEN     : WORD | NUMBER | PUNCTUATION;
 
-// =============================================
-// Tokens
-// =============================================
-LINK: 'link';
-VALOR_SEGURO: 'amount of' | 'valor do seguro';
-Cumprimentos: 'Best regards,' | 'Melhores cumprimentos,';
-ANEXO: 'Anexo – Detalhes do Show ' | 'Attachment – Show Details ';
-LOCAL: 'Local de realização – ' | 'Location – ';
-DATA: 'Data – ' | 'Date – ';
-HORA: 'Hora – ' | 'Time – ';
-DURACAO: 'Duração – ' | 'Duration – ';
-MINUTOS: ' minutos' | ' minutes';
-UNIDADES: ' unidades.' | ' units.';
-ESPACO: (' – ' | ' - ');
-LISTA_DRONES: '#Lista de drones utilizados' | '#List of used drones';
-LISTA_FIGURAS: '#Lista de figuras' | '#List of figures';
-PONTOS: '...';
 
-// Regras léxicas comuns
-PLACEHOLDER: '[' (~[\]] | '\\]')+ ']';
-NEWLINE: '\r'? '\n';
-WS: [ \t]+;
-TEXT: ~[\r\n[\]]+;
+// Token base para palavras
+WORD              : (LETTER | ACCENT_CHAR | '-')+;
+
+// Pontuação comum
+PUNCTUATION       : [.,;:()&@#_|/\\-];
+
+// Whitespace
+WS                : [ \t]+;
+NEWLINE           : [\r\n]+;
+
+// Fragments
+fragment LETTER      : [a-zA-Z];
+fragment ACCENT_CHAR : [áàãâéèêíìîóòõôúùûçÁÀÃÂÉÈÊÍÌÎÓÒÕÔÚÙÛÇ];
+fragment DIGIT       : [0-9];

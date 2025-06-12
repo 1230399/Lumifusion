@@ -40,9 +40,9 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
     @Override
     public List<ShowProposal> findAll() {
         String jpql = "SELECT sp FROM ShowProposal sp";
-        return entityManager.createQuery(jpql, ShowProposal.class).getResultList();
+        TypedQuery<ShowProposal> query = entityManager.createQuery(jpql, ShowProposal.class);
+        return query.getResultList();
     }
-
     /**
      * Saves or updates a ShowProposal in the database.
      *

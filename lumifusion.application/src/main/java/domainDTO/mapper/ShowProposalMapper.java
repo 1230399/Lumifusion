@@ -70,7 +70,8 @@ public abstract class ShowProposalMapper {
                 price,
                 simulationReport,
                 sr.getRejectionReason(),
-                sr.getVersionShow().getVersion()
+                sr.getDescription().getText(),
+                sr.getCustomer().getName().getFullName()
         );
 
     }

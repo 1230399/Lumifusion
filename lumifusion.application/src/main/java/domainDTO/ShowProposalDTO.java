@@ -30,12 +30,13 @@ public class ShowProposalDTO {
     public double price;
     public String reportId;
     public String rejectReason;
-    public String dslV;
+    public String description;
+    public String costumerName;
 
     public ShowProposalDTO(Long showProposalId, String showProposalIdentifier, ShowRequestDTO requestDTO, int numberOfDrones, int duration,
                            double longitude, double latitude, LocalDate proposalDate, LocalTime startTime,
                            ProposalStatus status, List<FigureDTO> figureIds, Map<DroneModelDTO, Integer> modelQuantity, List<AssociatedFigureDTO> association, String templateName, String videoUrl,
-                           double price, String reportId, String rejectReason, String dslVersion) {
+                           double price, String reportId, String rejectReason,  String description, String costumerName) {
         this.showProposalId = showProposalId;
         this.showProposalIdentifier = showProposalIdentifier;
         this.requestDTO = requestDTO;
@@ -54,7 +55,8 @@ public class ShowProposalDTO {
         this.price = price;
         this.reportId = reportId;
         this.rejectReason = rejectReason;
-        this.dslV = dslVersion;
+        this.description = description;
+        this.costumerName = costumerName;
     }
 
     public String getLocation() {

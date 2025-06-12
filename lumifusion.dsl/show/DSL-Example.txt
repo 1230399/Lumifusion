@@ -1,4 +1,3 @@
-DSL version 2.2.1;
 
 Timeline {
     execute Opening;

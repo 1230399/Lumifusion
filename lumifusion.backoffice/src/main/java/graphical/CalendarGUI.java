@@ -1,8 +1,9 @@
 package graphical;
 
 import controller.AuthController;
-import domain.showProposal.ShowProposal;
 import domain.users.Role;
+import domainDTO.ShowProposalDTO;
+import domainDTO.mapper.ShowProposalMapper;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
 import javafx.collections.FXCollections;
@@ -23,6 +24,7 @@ import utils.UnauthorizedException;
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.stream.Collectors;
@@ -55,7 +57,7 @@ public class CalendarGUI implements Initializable {
     private CustomCalendarView calendarView;
     private LocalDate selectedDate;
     private ShowProposalRepository showProposalRepository;
-    private List<ShowProposal> allApprovedProposals;
+    private List<ShowProposalDTO> allApprovedProposals;
     private ShowDetailsPopup showDetailsPopup;
 
     @FXML
@@ -209,11 +211,11 @@ public class CalendarGUI implements Initializable {
 
             if (isAdmin) {
                 // Admin vê todas as propostas aprovadas
-                allApprovedProposals = showProposalRepository.findAllApproved();
+                allApprovedProposals = ShowProposalMapper.toDTOList(showProposalRepository.findAllApproved());
             } else {
                 // Outros usuários veem apenas suas propostas aprovadas
                 Long currentUserId = AuthController.getCurrentUser().getId();
-                allApprovedProposals = showProposalRepository.findApprovedByUserId(currentUserId);
+                allApprovedProposals = ShowProposalMapper.toDTOList(showProposalRepository.findApprovedByUserId(currentUserId));
             }
         } catch (Exception e) {
             NotificationService.error("Error loading Approved Shows: " + e.getMessage());
@@ -222,7 +224,7 @@ public class CalendarGUI implements Initializable {
     }
 
     private void updateTable() {
-        List<ShowProposal> proposalsToShow;
+        List<ShowProposalDTO> proposalsToShow;
 
         if (selectedDate == null) {
             // Se nenhuma data selecionada, mostra todas as propostas aprovadas
@@ -231,7 +233,7 @@ public class CalendarGUI implements Initializable {
             // Filtra as propostas para a data selecionada
             proposalsToShow = allApprovedProposals.stream()
                     .filter(proposal -> {
-                        LocalDate proposalDate = proposal.getSchedule().getDate();
+                        LocalDate proposalDate = proposal.proposalDate;
                         return proposalDate.equals(selectedDate);
                     })
                     .collect(Collectors.toList());
@@ -239,7 +241,7 @@ public class CalendarGUI implements Initializable {
 
         // Converte para objetos de visualização da tabela
         ObservableList<ShowProposalTableView> tableData = FXCollections.observableArrayList();
-        for (ShowProposal proposal : proposalsToShow) {
+        for (ShowProposalDTO proposal : proposalsToShow) {
             tableData.add(new ShowProposalTableView(proposal));
         }
 
@@ -307,14 +309,14 @@ public class CalendarGUI implements Initializable {
         private final String description;
         private final String customer;
         private final String location;
-        private final ShowProposal originalProposal;
+        private final ShowProposalDTO originalProposal;
 
-        public ShowProposalTableView(ShowProposal proposal) {
+        public ShowProposalTableView(ShowProposalDTO proposal) {
             this.originalProposal = proposal;
-            this.date = proposal.getSchedule().getDate().toString(); // Assumindo formato adequado
-            this.description = proposal.getDescription().toString(); // Assumindo que Description tem toString()
-            this.customer = proposal.getCustomer().getName().getFullName(); // Assumindo que Customer tem getName()
-            this.location = proposal.getLocation().toString(); // Assumindo que Geolocation tem toString()
+            this.date = proposal.proposalDate.format(DateTimeFormatter.ofPattern("dd-MM-yyyy")); // Assumindo formato adequado
+            this.description = proposal.description; // Assumindo que Description tem toString()
+            this.customer = proposal.costumerName; // Assumindo que Customer tem getName()
+            this.location = proposal.getLocation(); // Assumindo que Geolocation tem toString()
         }
 
         // Getters para JavaFX PropertyValueFactory
@@ -334,7 +336,7 @@ public class CalendarGUI implements Initializable {
             return location;
         }
 
-        public ShowProposal getOriginalProposal() {
+        public ShowProposalDTO getOriginalProposal() {
             return originalProposal;
         }
     }

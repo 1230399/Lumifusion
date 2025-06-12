@@ -471,7 +471,7 @@ public abstract class DomainFactory {
      * @param longitude      the longitude coordinate of the show's location
      * @return a fully constructed {@link ShowProposal} object, or {@code null} if an error occurred during creation
      */
-    public static ShowProposal createShowProposal(ShowRequest showRequest, int numberOfDrones, LocalDate date, LocalTime time, Document template1, int timex, double euro, double latitude, double longitude, String version, int order) {
+    public static ShowProposal createShowProposal(ShowRequest showRequest, int numberOfDrones, LocalDate date, LocalTime time, Document template1, int timex, double euro, double latitude, double longitude,int order, String grammarName, String grammarContent) {
         try {
             ShowProposalIdentifier i = new ShowProposalIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(order, date.getYear(), "SP"));
 
@@ -481,9 +481,10 @@ public abstract class DomainFactory {
             Duration duration = new Duration(timex);
             Price price = new Price(euro);
             Geolocation geolocation = new Geolocation(latitude, longitude);
-            DSLVersion v = new DSLVersion(version);
+            G4File g4 = new G4File(grammarName, grammarContent);
+            Plugin plugin = new Plugin(PluginType.SHOW_DSL, g4);
 
-            return new ShowProposal(i, showRequest, numberOfDrone, schedule, duration, price, geolocation, template, v);
+            return new ShowProposal(i, showRequest, numberOfDrone, schedule, duration, price, geolocation, template, plugin);
 
         } catch (Exception e) {
             NotificationService.error("Error creating show proposal: " + e.getMessage());
