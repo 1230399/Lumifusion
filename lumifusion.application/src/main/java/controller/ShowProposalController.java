@@ -2,41 +2,34 @@ package controller;
 
 import domain.catalogue.Figure;
 import domain.droneModel.DroneModel;
+import domain.plugin.Plugin;
 import domain.proposalTemplate.Document;
 import domain.showProposal.ProposalStatus;
 import domain.showProposal.ShowProposal;
 import domain.showRequest.ShowRequest;
 import domain.valueObjects.StringProposal;
-import domainDTO.DocumentDTO;
-import domainDTO.DroneModelDTO;
-import domainDTO.FigureDTO;
-import domainDTO.ShowProposalDTO;
+import domainDTO.*;
 import domainDTO.mapper.DroneModelMapper;
 import domainDTO.mapper.FigureMapper;
+import domainDTO.mapper.ProposalSummaryMapper;
 import domainDTO.mapper.ShowProposalMapper;
 import factory.DomainFactory;
 import factory.PluginFactory;
 import repository.*;
 import services.auditLog.ActionHistoryService;
+import services.plugins.core.PluginCompiler;
 import services.plugins.strategy.ExecutionStrategy;
+import services.plugins.visitors.ProposalTemplateFillerVisitor;
 import utils.FileReader;
 import utils.NotificationService;
-import services.plugins.visitors.ProposalTemplateFillerVisitor;
-import services.plugins.core.PluginCompiler;
-import domain.plugin.Plugin;
-import repository.ShowProposalTemplateRepository;
 
-import java.io.File;
 import java.io.FileWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Controller class responsible for managing Show Proposals.
@@ -372,20 +365,19 @@ public class ShowProposalController {
             }
 
             // Caminho de saída do ficheiro gerado
-            String outputDir = System.getProperty("user.dir");
-            String outputFile = String.format("%s%sShowProposal_%s.txt", outputDir, File.separator, show.getShowProposalIdentifier().getId());
+            //String outputDir = System.getProperty("user.dir");
+            //String outputFile = String.format("%s%sShowProposal_%s.txt", outputDir, File.separator, show.getShowProposalIdentifier().getId());
 
             // Garante que o diretório existe
-            Path outputPath = Paths.get(outputFile).getParent();
-            if (outputPath != null && !Files.exists(outputPath)) {
-                Files.createDirectories(outputPath);
-            }
+            //Path outputPath = Paths.get(outputFile).getParent();
+            //if (outputPath != null && !Files.exists(outputPath)) {
+            //  Files.createDirectories(outputPath);
+            //}
 
-            Files.write(Paths.get(outputFile), filledContent.getBytes(StandardCharsets.UTF_8));
+            //Files.write(Paths.get(outputFile), filledContent.getBytes(StandardCharsets.UTF_8));
 
 
-            show.setStringProposal(new StringProposal(filledContent));
-
+            show.changeSummaryDocument(new StringProposal(filledContent));
             show.markAsSent();
             showProposalRepository.save(show);
 
@@ -618,5 +610,28 @@ public class ShowProposalController {
      */
     public ShowProposalDTO getProposalById(Long proposalId) {
         return ShowProposalMapper.toDTO(showProposalRepository.findById(proposalId));
+    }
+
+    /**
+     * Retrieves a list of proposal summary messages for a specific customer.
+     * <p>
+     * This method queries the {@code showProposalRepository} for all {@link ShowProposal} entries
+     * associated with the given customer ID that are waiting for an answer. It then maps each proposal's
+     * summary document to a {@link ProposalSummaryDTO} and returns the resulting list.
+     * </p>
+     *
+     * @param customerId the ID of the customer whose messages are to be retrieved
+     * @return a list of {@link ProposalSummaryDTO} objects representing the customer's proposal summaries
+     */
+    public List<ProposalSummaryDTO> getMessagesOfCustomer(Long customerId) {
+        List<ShowProposal> listAll = showProposalRepository.findByCustomerId(customerId);
+        List<ProposalSummaryDTO> list = new ArrayList<>();
+        for (ShowProposal showProposal : listAll) {
+            if (showProposal.getSummaryDocument() != null) {
+                list.add(ProposalSummaryMapper.toDTO(showProposal.getSummaryDocument(), showProposal.getShowProposalIdentifier().getId() + " " + showProposal.getShowRequest().getDescription()));
+            }
+        }
+        Collections.reverse(list);
+        return list;
     }
 }

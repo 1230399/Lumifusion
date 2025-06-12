@@ -3,6 +3,7 @@ package controller;
 import com.google.gson.Gson;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
+import mappers.InboxMapper;
 import mappers.ProposalMapper;
 import mappers.ShowMapper;
 import objects.InboxMessage;
@@ -129,7 +130,8 @@ public class InformationController implements HttpHandler {
      * @return List of InboxMessage objects
      */
     private List<InboxMessage> getInbox() {
-        return new ArrayList<>();
+        ShowProposalController controller = new ShowProposalController();
+        return InboxMapper.toList(controller.getMessagesOfCustomer(LoginController.getCID()));
     }
 
     /**

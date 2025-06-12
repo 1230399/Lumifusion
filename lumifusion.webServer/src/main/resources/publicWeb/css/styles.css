@@ -92,8 +92,8 @@ header {
 main {
     display: flex;
     flex-direction: column;
-    gap: 1.5em; /* Reduzido o gap vertical */
-    padding: 3em 2vw 0 2vw;
+    gap: 1.5em;
+    padding: 2em max(2vw, 20px);
     flex: 1;
     justify-content: flex-start;
     align-items: stretch;
@@ -103,28 +103,31 @@ main {
     box-sizing: border-box;
     max-width: 100vw;
     overflow-x: hidden;
+    margin: 0 auto;
+    width: 100%;
 }
 
 /* Agrupa as secções superiores lado a lado */
 .main-top-row {
     display: flex;
-    gap: 2.5em;
+    gap: clamp(1.5em, 4vw, 2.5em);
     width: 100%;
     flex: 1 1 auto;
-    margin-bottom: 0.5em; /* Reduzido o espaço antes da inbox */
+    margin-bottom: 1em;
+    flex-wrap: wrap;
 }
 
 /* Section containers */
 .calendar, .proposals {
-    flex: 1 1 320px;
+    flex: 1;
     background: #f9f9f9;
-    padding: 2em 1.5em;
+    padding: clamp(1em, 3vw, 2em) clamp(1em, 2.5vw, 1.5em);
     border-radius: 10px;
     box-shadow: 0 2px 16px 0 rgba(60, 60, 67, 0.06);
-    min-width: 240px;
-    height: 300px;
+    min-width: 0;
+    min-height: 180px;
     border: 1px solid #ececec;
-    margin-bottom: 2em;
+    margin-bottom: 0;
     box-sizing: border-box;
     max-width: 100%;
     overflow-x: auto;
@@ -135,7 +138,7 @@ main {
 .inbox {
     width: 100%;
     background: #f9f9f9;
-    padding: 2em 1.5em;
+    padding: clamp(1em, 3vw, 2em) clamp(1em, 2.5vw, 1.5em);
     border-radius: 10px;
     box-shadow: 0 2px 16px 0 rgba(60, 60, 67, 0.06);
     border: 1px solid #ececec;
@@ -271,8 +274,8 @@ li:hover, li:focus {
 
 .modal-content {
     background: #fff;
-    padding: 32px 28px 22px 28px;
-    width: 420px;
+    padding: clamp(20px, 4vw, 32px) clamp(16px, 3vw, 28px) clamp(16px, 3vw, 22px) clamp(16px, 3vw, 28px);
+    width: min(420px, 90vw);
     border-radius: 18px;
     position: relative;
     box-shadow: 0 8px 32px 0 rgba(60, 60, 67, 0.18);
@@ -281,10 +284,12 @@ li:hover, li:focus {
     flex-direction: column;
     gap: 12px;
     border: 1px solid #ececec;
+    max-height: 90vh;
+    overflow-y: auto;
 }
 
 .login-modal-content {
-    width: 340px;
+    width: min(340px, 85vw);
     align-items: center;
     text-align: center;
     gap: 0;
@@ -490,33 +495,136 @@ textarea {
     }
 }
 
+@media (max-width: 1200px) {
+    .main-top-row {
+        gap: 1.5em;
+    }
+    
+    .calendar, .proposals {
+        min-width: 0;
+    }
+}
+
 @media (max-width: 900px) {
     main {
+        padding: 1.5em max(3vw, 16px);
+        gap: 1.2em;
+    }
+
+    .main-top-row {
         flex-direction: column;
-        gap: 1em;
-        padding: 1em 2vw;
-        align-items: stretch;
-        max-width: 100vw;
-        overflow-x: hidden;
+        gap: 1.2em;
+        margin-bottom: 1.2em;
     }
 
-    .calendar, .proposals, .inbox {
+    .calendar, .proposals {
         min-width: unset;
-        min-height: 180px;
-        padding: 1em 0.5em;
         width: 100%;
-        max-width: 100vw;
-        box-sizing: border-box;
+        min-height: 160px;
+        flex: none;
     }
 
-    .modal-content, .login-modal-content {
-        width: 95vw;
-        min-width: 0;
-        max-width: 420px;
+    .inbox {
+        min-height: 200px;
+    }
+
+    .modal-content {
+        width: min(95vw, 420px);
+        margin: 20px;
+    }
+
+    .login-modal-content {
+        width: min(90vw, 340px);
+    }
+
+    .message-modal-content {
+        width: min(95vw, 750px);
+        max-width: min(750px, 95vw);
     }
 
     .profile {
-        right: 10px;
+        right: max(2vw, 10px);
+    }
+
+    header {
+        padding: 12px max(2vw, 10px) 8px max(2vw, 10px);
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 1em max(4vw, 12px);
+        gap: 1em;
+    }
+
+    .calendar, .proposals, .inbox {
+        padding: 1.2em 1em;
+        min-height: 140px;
+    }
+
+    .calendar h3, .proposals h3, .inbox h3 {
+        font-size: 1.1em;
+        margin-bottom: 16px;
+    }
+
+    .modal-content {
+        padding: 20px 16px;
+        border-radius: 14px;
+    }
+
+    .message-modal-content {
+        width: min(95vw, 600px);
+        max-width: min(600px, 95vw);
+    }
+
+    .message-modal-content #messageContent {
+        max-height: min(200px, 35vh);
+        font-size: 13px;
+    }
+
+    .close {
+        top: 14px;
+        right: 16px;
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 400px) {
+    main {
+        padding: 0.8em max(3vw, 8px);
+    }
+
+    .calendar, .proposals, .inbox {
+        padding: 1em 0.8em;
+    }
+
+    .modal-content {
+        padding: 16px 12px;
+        width: calc(100vw - 20px);
+        margin: 10px;
+    }
+
+    .message-modal-content {
+        width: calc(100vw - 20px);
+        max-width: calc(100vw - 20px);
+    }
+
+    .message-modal-content #messageContent {
+        max-height: min(150px, 30vh);
+        padding: 12px;
+    }
+
+    .profile {
+        right: 8px;
+        gap: 8px;
+    }
+
+    #profileName {
+        font-size: 12px;
+    }
+
+    .logout-btn {
+        font-size: 12px;
     }
 }
 
@@ -600,18 +708,22 @@ body::-webkit-scrollbar-thumb {
     word-break: break-word;
     white-space: pre-line;
     margin-bottom: 0em;
-    line-height: 1.0;
+    line-height: 1.4;
+    max-height: min(400px, 60vh);
+    overflow-y: auto;
+    padding-right: 10px;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    padding: 16px;
+    background: #f9f9f9;
+    margin-top: 8px;
 }
 
-#proposalDetails br {
-    line-height: 1.0;
-    margin: 0;
-}
-
-#proposalDetails strong {
-    margin-bottom: 0.1em;
-    display: inline;
-    font-weight: 600;
+#proposalDetails {
+    background: #fff;
+    border: none;
+    padding: 0;
+    margin-top: 0;
 }
 
 /* Permitir wrap em todos os itens das listas principais */
@@ -625,6 +737,7 @@ body::-webkit-scrollbar-thumb {
     word-break: break-word;
     max-width: 100%;
     display: block;
+    line-height: 1.4;
 }
 
 .action-buttons {
@@ -668,9 +781,43 @@ body::-webkit-scrollbar-thumb {
 }
 
 .calendar-modal-content {
-    max-width: 400px;
+    max-width: min(400px, 90vw);
     max-height: 80vh;
     overflow-y: auto;
+}
+
+.message-modal-content {
+    max-width: min(800px, 95vw);
+    width: min(95vw, 800px);
+    max-height: 70vh;
+}
+
+.message-modal-content #messageContent {
+    max-height: min(250px, 40vh);
+    overflow-y: auto;
+    padding: 16px;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    background: #f9f9f9;
+    margin-top: 8px;
+    word-break: break-word;
+    white-space: pre-line;
+    line-height: 1.4;
+    font-size: 14px;
+}
+
+.message-modal-content #messageContent::-webkit-scrollbar {
+    width: 6px;
+}
+
+.message-modal-content #messageContent::-webkit-scrollbar-thumb {
+    background: #c7c7cc;
+    border-radius: 3px;
+}
+
+.message-modal-content #messageContent::-webkit-scrollbar-track {
+    background: #f2f2f7;
+    border-radius: 3px;
 }
 
 .calendar-view {
@@ -722,4 +869,40 @@ body::-webkit-scrollbar-thumb {
 
 .show-status.past {
     color: #ffc107;
+}
+
+/* Enhanced scrollbar styling for better responsiveness */
+.calendar-list, #calendarContent,
+#proposalList,
+.inbox-list, #inboxList {
+    max-height: clamp(200px, 40vh, 340px);
+    overflow-y: auto;
+    min-height: 60px;
+    padding-right: 8px;
+}
+
+.calendar-list::-webkit-scrollbar,
+#calendarContent::-webkit-scrollbar,
+#proposalList::-webkit-scrollbar,
+.inbox-list::-webkit-scrollbar,
+#inboxList::-webkit-scrollbar {
+    width: 6px;
+}
+
+.calendar-list::-webkit-scrollbar-thumb,
+#calendarContent::-webkit-scrollbar-thumb,
+#proposalList::-webkit-scrollbar-thumb,
+.inbox-list::-webkit-scrollbar-thumb,
+#inboxList::-webkit-scrollbar-thumb {
+    background: #c7c7cc;
+    border-radius: 3px;
+}
+
+.calendar-list::-webkit-scrollbar-track,
+#calendarContent::-webkit-scrollbar-track,
+#proposalList::-webkit-scrollbar-track,
+.inbox-list::-webkit-scrollbar-track,
+#inboxList::-webkit-scrollbar-track {
+    background: #f2f2f7;
+    border-radius: 3px;
 }

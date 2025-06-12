@@ -434,8 +434,12 @@ public class ShowProposal {
         return plugin;
     }
 
-    public void setStringProposal(StringProposal stringProposal) {
+    public void changeSummaryDocument(StringProposal stringProposal) {
         this.stringProposal = stringProposal;
+    }
+
+    public StringProposal getSummaryDocument() {
+        return stringProposal;
     }
 
     @Override
