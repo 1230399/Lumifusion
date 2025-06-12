@@ -20,20 +20,122 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Build all modules
-        run: mvn clean package -DskipTests
+      - name: Build and install all modules
+        run: mvn clean install -DskipTests
 
       - name: Run Tests
         run: mvn test
 
-      - name: Upload Backoffice JAR
+      - name: Create Backoffice Fat JAR
+        run: |
+          cd lumifusion.backoffice
+          mvn package -Pfat-jar
+
+      - name: Download JavaFX Runtime
+        run: |
+          # Download JavaFX SDK for different platforms
+          mkdir -p lumifusion.backoffice/target/javafx-runtime
+          cd lumifusion.backoffice/target/javafx-runtime
+          
+          # Download JavaFX 17 for different platforms
+          wget -q https://download2.gluonhq.com/openjfx/17.0.2/openjfx-17.0.2_windows-x64_bin-sdk.zip
+          wget -q https://download2.gluonhq.com/openjfx/17.0.2/openjfx-17.0.2_linux-x64_bin-sdk.zip
+          wget -q https://download2.gluonhq.com/openjfx/17.0.2/openjfx-17.0.2_osx-x64_bin-sdk.zip
+          
+          # Create separate directories for each platform
+          mkdir -p javafx-windows javafx-linux javafx-mac
+          
+          # Extract JavaFX runtimes to separate directories
+          unzip -o -q openjfx-17.0.2_windows-x64_bin-sdk.zip -d javafx-windows-temp
+          unzip -o -q openjfx-17.0.2_linux-x64_bin-sdk.zip -d javafx-linux-temp  
+          unzip -o -q openjfx-17.0.2_osx-x64_bin-sdk.zip -d javafx-mac-temp
+          
+          # Move the contents to the final directories
+          mv javafx-windows-temp/javafx-sdk-17.0.2/* javafx-windows/
+          mv javafx-linux-temp/javafx-sdk-17.0.2/* javafx-linux/
+          mv javafx-mac-temp/javafx-sdk-17.0.2/* javafx-mac/
+          
+          # Clean up temporary directories and zip files
+          rm -rf javafx-*-temp *.zip
+
+      - name: Create portable distribution packages
+        run: |
+          cd lumifusion.backoffice/target
+          
+          # Create Windows package
+          mkdir -p backoffice-windows
+          cp lumifusion.backoffice-fat.jar backoffice-windows/
+          cp -r javafx-runtime/javafx-windows backoffice-windows/javafx
+          
+          cat > backoffice-windows/run-backoffice.bat << 'EOF'
+          @echo off
+          setlocal
+          set JAVAFX_PATH=%~dp0javafx\lib
+          java --module-path "%JAVAFX_PATH%" --add-modules javafx.controls,javafx.fxml,javafx.graphics,javafx.base -jar lumifusion.backoffice-fat.jar
+          if %ERRORLEVEL% NEQ 0 (
+              echo Application failed to start
+              pause
+          )
+          EOF
+          
+          # Create Linux package
+          mkdir -p backoffice-linux
+          cp lumifusion.backoffice-fat.jar backoffice-linux/
+          cp -r javafx-runtime/javafx-linux backoffice-linux/javafx
+          
+          cat > backoffice-linux/run-backoffice.sh << 'EOF'
+          #!/bin/bash
+          SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+          JAVAFX_PATH="$SCRIPT_DIR/javafx/lib"
+          java --module-path "$JAVAFX_PATH" --add-modules javafx.controls,javafx.fxml,javafx.graphics,javafx.base -jar "$SCRIPT_DIR/lumifusion.backoffice-fat.jar"
+          EOF
+          chmod +x backoffice-linux/run-backoffice.sh
+          
+          # Create Mac package
+          mkdir -p backoffice-mac
+          cp lumifusion.backoffice-fat.jar backoffice-mac/
+          cp -r javafx-runtime/javafx-mac backoffice-mac/javafx
+          
+          cat > backoffice-mac/run-backoffice.sh << 'EOF'
+          #!/bin/bash
+          SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+          JAVAFX_PATH="$SCRIPT_DIR/javafx/lib"
+          java --module-path "$JAVAFX_PATH" --add-modules javafx.controls,javafx.fxml,javafx.graphics,javafx.base -jar "$SCRIPT_DIR/lumifusion.backoffice-fat.jar"
+          EOF
+          chmod +x backoffice-mac/run-backoffice.sh
+          
+          # Create README
+          cat > README.txt << 'EOF'
+          LUMIFUSION Backoffice - Portable Distribution
+          
+          This package includes everything needed to run the application:
+          - Java JAR file with all dependencies
+          - JavaFX runtime libraries
+          - Platform-specific launcher scripts
+          
+          To run:
+          - Windows: Double-click run-backoffice.bat
+          - Linux/Mac: Run ./run-backoffice.sh in terminal
+          
+          Requirements: Java 17 or later installed on your system
+          EOF
+          
+          cp README.txt backoffice-windows/
+          cp README.txt backoffice-linux/
+          cp README.txt backoffice-mac/
+          
+          # Create zip packages
+          zip -r backoffice-windows.zip backoffice-windows/
+          tar -czf backoffice-linux.tar.gz backoffice-linux/
+          tar -czf backoffice-mac.tar.gz backoffice-mac/
+
+      - name: Upload Backoffice Portable Packages
         uses: actions/upload-artifact@v4
         with:
-          name: backoffice-jar
+          name: backoffice-portable
           path: |
-            lumifusion.backoffice/target/*.jar
-            !lumifusion.backoffice/target/*sources.jar
-            !lumifusion.backoffice/target/*javadoc.jar
+            lumifusion.backoffice/target/backoffice-*.zip
+            lumifusion.backoffice/target/backoffice-*.tar.gz
 
       - name: Upload WebServer JAR
         uses: actions/upload-artifact@v4
