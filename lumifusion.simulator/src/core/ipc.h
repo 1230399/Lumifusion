@@ -29,6 +29,7 @@ typedef struct {
 typedef struct {
     // Dynamic arrays will be allocated after this structure
     int drone_count;
+    char *refrence;
     int max_collisions;  // Maximum collisions based on drone count
     int collision_count;
     int processed_collisions;  // Track how many collisions have been processed/reported
@@ -44,7 +45,7 @@ typedef struct {
 } shm_data_t;
 
 // Funções auxiliares para criar/destroir memória partilhada e semáforos
-int create_shared_memory(const char *name, int drone_count, int max_collisions, int *fd, shm_data_t **ptr);
+int create_shared_memory(const char *name, char* referencia,  int drone_count, int max_collisions, int *fd, shm_data_t **ptr);
 int destroy_shared_memory(const char *name, int fd, shm_data_t *ptr, size_t size);
 
 // Funções auxiliares para acessar arrays dinâmicos

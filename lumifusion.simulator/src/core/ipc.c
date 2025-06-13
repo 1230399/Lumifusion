@@ -37,7 +37,7 @@ shm_collision_t *get_collisions_array(shm_data_t *shm)
     return (shm_collision_t *)collisions_start;
 }
 
-int create_shared_memory(const char *name, int drone_count, int trh,  int *fd, shm_data_t **ptr)
+int create_shared_memory(const char *name, char* referencia, int drone_count, int trh,  int *fd, shm_data_t **ptr)
 {
     size_t total_size = calculate_shm_size(drone_count, trh);
 
@@ -68,6 +68,7 @@ int create_shared_memory(const char *name, int drone_count, int trh,  int *fd, s
     // Initialize drone count and max collisions
     (*ptr)->drone_count = drone_count;
     (*ptr)->max_collisions = trh;
+    (*ptr)->refrence = referencia;
 
     // Inicializar mutex e variáveis de condição para uso entre processos
     pthread_mutexattr_t mattr;
@@ -227,7 +228,7 @@ void *report_generation_thread(void *arg)
 {
     shm_data_t *shm = (shm_data_t *)arg;
 
-	writeGlobalInfo(shm->drone_count, shm->grid_size, shm->max_collisions);
+	writeGlobalInfo(shm->refrence, shm->drone_count, shm->grid_size, shm->max_collisions);
 
     while (!shm->finished)
     {

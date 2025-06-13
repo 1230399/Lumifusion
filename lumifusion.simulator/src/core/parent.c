@@ -12,10 +12,14 @@
 #include <asm-generic/signal-defs.h>
 #include "ipc.h"
 
+#define BUFFER_SIZE 256
+
+
+
 void executeMovementScript(int droneI, int timesteps, const char *shm_name);
 void handleCollisionSignal();
 
-int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, int maxTimesteps) {
+int initializeSimulation(char *referencia, int numDrones, int gridSize, int collisionThreshold, int maxTimesteps) {
     int collisionCount = 0;
     int droneNumber = numDrones;
     int treshold = collisionThreshold;
@@ -25,7 +29,7 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
     int shm_fd;
     shm_data_t *shm_ptr;
     const char *shm_name = "/lumifusion_shm";
-    if (create_shared_memory(shm_name, droneNumber, collisionThreshold, &shm_fd, &shm_ptr) != 0) {
+    if (create_shared_memory(shm_name, referencia,  droneNumber, collisionThreshold, &shm_fd, &shm_ptr) != 0) {
         //writeInLog("ERROR: Failed to create shared memory region.");
         return 1;
     }
@@ -188,7 +192,7 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
             //writeInLog("ERROR: Collision threshold exceeded. Terminating simulation.");
             
             // Store collision count before cleaning up
-            //int final_collision_count = current_collisions;
+            int final_collision_count = current_collisions;
             pthread_mutex_lock(&shm_ptr->mutex);
             shm_ptr->finished = 1;
             pthread_cond_broadcast(&shm_ptr->cond_collision);
@@ -217,10 +221,10 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
             freeSpace();
             destroy_shared_memory(shm_name, shm_fd, shm_ptr, shm_size);
             
-            //char resultMessage[100];
-            //snprintf(resultMessage, sizeof(resultMessage),
-              //      "SIMULATION-RESULT: Failed (threshold exceeded) with %d collisions.",
-                //    final_collision_count);
+            char resultMessage[100];
+            snprintf(resultMessage, sizeof(resultMessage), 
+                    "SIMULATION-RESULT: Failed (threshold exceeded) with %d collisions.", 
+                    final_collision_count);
             //writeInLog(resultMessage);
             return 1;
         }
@@ -268,8 +272,8 @@ int initializeSimulation(int numDrones, int gridSize, int collisionThreshold, in
     
     //writeInLog("INFO: Simulation Completed Successfully!");
 
-    //char resultMessage[100];
-    //snprintf(resultMessage, sizeof(resultMessage), "SIMULATION-RESULT: Passed with %d collisions.", collisionCount);
+    char resultMessage[100];
+    snprintf(resultMessage, sizeof(resultMessage), "SIMULATION-RESULT: Passed with %d collisions.", collisionCount);
     //writeInLog(resultMessage);
 
     return 0;

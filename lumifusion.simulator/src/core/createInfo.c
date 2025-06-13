@@ -5,7 +5,7 @@
 
 #include <time.h>
 
-void writeGlobalInfo(int numDrones, int grid, int collisionThreshold) {
+void writeGlobalInfo(char *reference, int numDrones, int grid, int collisionThreshold) {
     writeInLog("INFO: Global Information:");
     char buffer[100];
 
@@ -17,10 +17,13 @@ void writeGlobalInfo(int numDrones, int grid, int collisionThreshold) {
 
     snprintf(buffer, sizeof(buffer), "- Grid size: %d*%d*%d", grid, grid, grid);
     writeInLog(buffer);
+    
+    snprintf(buffer, sizeof(buffer), "- Show reference: %s", reference);
+    writeInLog(buffer);
 
     time_t now = time(NULL);
     struct tm *t = localtime(&now);
 
-    strftime(buffer, sizeof(buffer), "- Simulation date and time: %Y-%m-%d %H:%M:%S", t);
+    strftime(buffer, sizeof(buffer), "- Simulation date and time: %Y-%m-%d %H:%M:%S\n", t);
     writeInLog(buffer);
 }
