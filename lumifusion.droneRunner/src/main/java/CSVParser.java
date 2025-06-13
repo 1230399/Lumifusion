@@ -7,11 +7,18 @@ public class CSVParser {
 
     public CSVParser(String filePath) throws IOException {
         data = new ArrayList<>();
-        loadCSV(filePath);
+        loadCSV(new FileReader(filePath));
     }
 
-    private void loadCSV(String filePath) throws IOException {
-        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+    // Novo construtor para InputStream
+    public CSVParser(InputStream inputStream) throws IOException {
+        data = new ArrayList<>();
+        loadCSV(new InputStreamReader(inputStream));
+    }
+
+    // Alterar para aceitar Reader
+    private void loadCSV(Reader reader) throws IOException {
+        try (BufferedReader br = new BufferedReader(reader)) {
             String line;
             boolean isFirstLine = true;
 

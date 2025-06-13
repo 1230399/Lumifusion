@@ -9,9 +9,9 @@
 
 void writeInLog(char* s);
 void flushFile();
-int get_num_drones_from_csv(const char *filename);
-int get_max_coordinate_from_csv(const char *filename);
-int get_max_timesteps_from_csv(const char *filename);
+int get_num_drones_from_csv();
+int get_max_coordinate_from_csv();
+int get_max_timesteps_from_csv();
 char* get_drone_id_by_index_from_csv(int index);
 Position get_drone_position_by_index_and_timestep(int drone_index, int timestep);
 int send_result_to_server(int result, const char *showid);

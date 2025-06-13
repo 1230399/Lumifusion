@@ -11,37 +11,36 @@ int main(int argc, char *argv[])
 {
     flushFile();
 
-    if (argc < 3)
+    if (argc < 2)
     {
-        writeInLog("ERROR: provide the CSV file and the threshold as arguments!");
+        printf("\033[1;31mERROR: provide the threshold as a command line argument!\033[0m");
         return 1;
     }
 
-    char *csvFile = argv[1];
-    int treshold = atoi(argv[2]);
+    int treshold = atoi(argv[1]);
 
     if (treshold <= 0)
     {
-        writeInLog("ERROR: the threshold must be a positive integer!");
+        printf("\033[1;31mERROR: the threshold must be a positive integer!\033[0m");
         return 1;
     }
 
-    int droneNumber = get_num_drones_from_csv(csvFile);
+    int droneNumber = get_num_drones_from_csv();
     if (droneNumber <= 0)
     {
-        writeInLog("ERROR: the CSV file is empty or invalid!");
+        printf("\033[1;31mERROR: the CSV file is empty or invalid!\033[0m");
         return 1;
     }
-    int gridSize = get_max_coordinate_from_csv(csvFile);
+    int gridSize = get_max_coordinate_from_csv();
     if (gridSize <= 0)
     {
-        writeInLog("ERROR: the CSV file is empty or invalid!");
+        printf("\033[1;31mERROR: the CSV file is empty or invalid!\033[0m");
         return 1;
     }
-    int maxTimesteps = get_max_timesteps_from_csv(csvFile);
+    int maxTimesteps = get_max_timesteps_from_csv();
     if (maxTimesteps <= 0)
     {
-        writeInLog("ERROR: the CSV file is empty or invalid!");
+        printf("\033[1;31mERROR: the CSV file is empty or invalid!\033[0m");
         return 1;
     }
 
@@ -56,7 +55,7 @@ int main(int argc, char *argv[])
         // 1. Espera até receber referência e ShowID pelo socket (bloqueante)
         if (receive_showid_from_socket(referencia, sizeof(referencia), showid, sizeof(showid)))
         {
-            printf("No proposals available or connection failed. Retrying in 5 seconds...\n");
+            printf("\033[1;31mERROR: No proposals available or connection failed. Retrying in 5 seconds...\033[0m\n");
             sleep(5); // Wait 5 seconds before retrying
             continue; // Volta a escutar
         }
@@ -70,7 +69,7 @@ int main(int argc, char *argv[])
     // 3. Envia resultado (1=sucesso, 0=insucesso) + ShowID de volta ao servidor
     if (send_result_to_server(simulation_result == 0 ? 1 : 0, showid))
     {
-        writeInLog("ERROR: failed to send result to server");
+        printf("\033[1;31mERROR: failed to send result to server\033[0m");
     }
 
     return 0;

@@ -1,6 +1,7 @@
 import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.URL;
 import java.util.Objects;
 
 public class Main {
@@ -9,7 +10,11 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
         try {
-            csv = new CSVParser(Objects.requireNonNull(Main.class.getResource("drone-movements.csv")).toString());
+            InputStream csvStream = Main.class.getResourceAsStream("/drones-movements4.csv");
+            if (csvStream == null) {
+                throw new FileNotFoundException("Resource '/drone-movements.csv' not found.");
+            }
+            csv = new CSVParser(csvStream); // Corrigido aqui
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
