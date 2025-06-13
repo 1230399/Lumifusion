@@ -385,6 +385,10 @@ public class ShowProposal {
         return Collections.unmodifiableList(result);
     }
 
+    public void waitingForSimulation() {
+        this.status = ProposalStatus.WAITING_SIMULATION;
+    }
+
     public Video getVideo() {
         return video;
     }
@@ -453,4 +457,5 @@ public class ShowProposal {
     public int hashCode() {
         return Objects.hash(id, showRequest);
     }
+
 }

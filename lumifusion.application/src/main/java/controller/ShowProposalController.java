@@ -479,6 +479,8 @@ public class ShowProposalController {
             ShowProposal show = showProposalRepository.findById(pID);
             if (isShowUnmodifiableOrIrregularCustomer(pID)) return false;
 
+            show.waitingForSimulation();
+
             show.simulateProposalApproved();
             showProposalRepository.save(show);
             //ReportToPDF.generateReport("simulate-show-" + System.currentTimeMillis() + ".pdf");
