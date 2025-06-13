@@ -74,15 +74,15 @@ vatNumber      : PLACEHOLDER | VAT;
 
 // Conteúdo específico para cada campo
 nameContent    : (COMPANY_TOKEN | WS)+;
-companyContent : (COMPANY_TOKEN | WS| NUMBER )+;
+companyContent : (COMPANY_TOKEN | WS| NUMBER | PUNCTUATION )+;
 addressContent : ( postalCode WS+ city | city WS+ postalCode )+;
 postalCode     : POSTAL_CODE;
 city           : COMPANY_TOKEN;
 
 referenceCode  : PLACEHOLDER | REFERENCE_CODE;
 date           : PLACEHOLDER | DATE;
-link           : PLACEHOLDER | URL;
-amount         : PLACEHOLDER | (MONEY value) | (value MONEY);
+link           : PLACEHOLDER | 'N/A' | URL;
+amount         : PLACEHOLDER | value;
 value          : CURRENCY;
 managerName    : PLACEHOLDER | managerContent;
 managerContent : (COMPANY_TOKEN | WS)+;
@@ -124,23 +124,23 @@ PAGE_BREAK        : '[page break]';
 PLACEHOLDER       : '[' ~[\r\n\]]+ ']';
 
 // Tokens com formato específico
-REFERENCE_CODE    : 'SP-' DIGIT+ '-' DIGIT+;
-POSTAL_CODE       : DIGIT DIGIT DIGIT DIGIT '-' DIGIT DIGIT DIGIT;
-CURRENCY          : DIGIT+ (',' DIGIT+)+;
-GPS               : DIGIT+ '.' DIGIT+ '°' WS* ('N' | 'S')? ',' WS* DIGIT+ '.' DIGIT+ '°' WS* ('E' | 'W')?;
+REFERENCE_CODE    : 'SP-' DIGIT+ '/' DIGIT+;
+POSTAL_CODE       : DIGIT DIGIT DIGIT DIGIT ('-' DIGIT DIGIT DIGIT)? | DIGIT DIGIT DIGIT DIGIT DIGIT ('-' DIGIT DIGIT DIGIT DIGIT)?;
 VAT               : LETTER LETTER DIGIT DIGIT DIGIT DIGIT DIGIT DIGIT DIGIT DIGIT DIGIT;
 DATE              : DIGIT DIGIT '/' DIGIT DIGIT '/' DIGIT DIGIT DIGIT DIGIT;
 TIME              : DIGIT DIGIT ':' DIGIT DIGIT;
-URL               : 'http' 's'? '://' (~[ \t\r\n])+;
+COMPANY_TOKEN     : WORD ;
+
+GPS               : ('-')? DIGIT+ '.' DIGIT DIGIT DIGIT  WS* ',' WS*  ('-')? DIGIT+ '.' DIGIT DIGIT DIGIT WS*;
+CURRENCY          : MONEY WS* DIGIT+ ('.' DIGIT+)+| DIGIT+ ('.' DIGIT+)+ WS* MONEY;
+URL               : ('http' 's'? '://' | 'www.')? (DIGIT|LETTER|'/')+ ('.' (DIGIT|LETTER)+);
 MONEY             : '€' | '$' | '£' | '¥' | '₿';
 NUMBER            : DIGIT+;
 
 // Tokens específicos para diferentes contextos
-COMPANY_TOKEN     : WORD | NUMBER | PUNCTUATION;
-
 
 // Token base para palavras
-WORD              : (LETTER | ACCENT_CHAR | '-')+;
+WORD              : (LETTER | ACCENT_CHAR )+;
 
 // Pontuação comum
 PUNCTUATION       : [.,;:()&@#_|/\\-];

@@ -3,6 +3,7 @@ package domain.showRequest;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
+import java.util.Locale;
 import java.util.Objects;
 
 /**
@@ -61,7 +62,7 @@ public class Geolocation {
     }
 
     @Override
-    public String toString() {
-        return latitude+'º' + " , " + longitude+'º';
+public String toString() {
+    return String.format(Locale.US, "%.3f , %.3f", latitude, longitude);
     }
 }

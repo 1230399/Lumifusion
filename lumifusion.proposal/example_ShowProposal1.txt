@@ -3,13 +3,13 @@ TechCorp Solutions Lda.
 Porto 4615-380
 PT123456789
 
-Referência SP-2024-001 / 15/03/2024
+Referência SP-2024/001 / 15/03/2024
 Proposta de Show
 
 A Shodrone tem o prazer de submeter à V/ apreciação uma proposta para execução de um show aéreo com drones, conforme descrição abaixo.
-A Shodrone é uma empresa que dá prioridade à segurança, pelo que usa a mais avançada tecnologia de IA para apoiar o desenvolvimento dos seus shows, sendo que todos os shows são prévia e cuidadosamente testados/simulados com a tecnologia AI-Test© antes de serem apresentados ao cliente. No link https://shodrone.com/simulation/sp-2024-001 encontra-se um vídeo com a simulação do show proposto.
+A Shodrone é uma empresa que dá prioridade à segurança, pelo que usa a mais avançada tecnologia de IA para apoiar o desenvolvimento dos seus shows, sendo que todos os shows são prévia e cuidadosamente testados/simulados com a tecnologia AI-Test© antes de serem apresentados ao cliente. No link https://shodrone.com encontra-se um vídeo com a simulação do show proposto.
 
-Com a aplicação do AI-Test©, um exclusivo da Shodrone, temos a confiança de oferecer um seguro de responsabilidade civil no valor de €50,000 para o show. Os dados detalhados do show são apresentados em anexo.
+Com a aplicação do AI-Test©, um exclusivo da Shodrone, temos a confiança de oferecer um seguro de responsabilidade civil no valor de €50.000 para o show. Os dados detalhados do show são apresentados em anexo.
 
 Estando certos que seremos alvo da V/ preferência.
 
@@ -22,9 +22,9 @@ CRM Manager
 
 [page break]
 
-Anexo – Detalhes do Show SP-2024-001
+Anexo – Detalhes do Show SP-2024/001
 
-Local de realização – 41.1496°N, 8.6109°W
+Local de realização – 41.149 , 8.610
 Data – 25/04/2024
 Hora – 21:30
 Duração – 15 minutos

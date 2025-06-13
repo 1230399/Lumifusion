@@ -1,15 +1,18 @@
 package services.plugins.visitors;
 
 import controller.AuthController;
-import domain.showProposal.ShowProposal;
-import domain.showProposal.DroneModelQuantity;
 import domain.catalogue.Figure;
+import domain.showProposal.DroneModelQuantity;
+import domain.showProposal.ShowProposal;
 import services.plugins.core.PluginCompiler;
 import utils.UnauthorizedException;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.*;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -94,7 +97,7 @@ public class ProposalTemplateFillerVisitor {
         matcher.appendTail(sb);
         String result = sb.toString();
 
-        result = replaceListPlaceholder(result, "[model] – [quantity]", buildDroneList(show.getDroneModelQuantities()));
+        result = replaceDroneListBlock(result, show.getDroneModelQuantities());
         result = replaceListPlaceholder(result, "[position in show] – [figure name]", buildFigureList(show.getFigures()));
 
         matcher = pattern.matcher(result);
@@ -191,20 +194,26 @@ public class ProposalTemplateFillerVisitor {
         return text.replace(placeholder, list.isEmpty() ? "" : list);
     }
 
-    /**
-     * Builds a string representation of the drone model quantities list.
-     *
-     * @param droneModelQuantities the list of drone model quantities
-     * @return the formatted list as a string
-     */
-    private String buildDroneList(List<DroneModelQuantity> droneModelQuantities) {
-        if (droneModelQuantities == null || droneModelQuantities.isEmpty()) return "";
-        StringBuilder sb = new StringBuilder();
+
+    private String replaceDroneListBlock(String template, List<DroneModelQuantity> droneModelQuantities) {
+        // Detecta a linha de repetição (ex: "[model] – [quantity] units.", "[model] – [quantity] unidades.")
+        Pattern linePattern = Pattern.compile("(?m)^.*\\[model\\].*\\[quantity\\].*?(units\\.|unidades\\.).*?$", Pattern.CASE_INSENSITIVE);
+        Matcher matcher = linePattern.matcher(template);
+
+        if (!matcher.find()) return template; // Não encontrou o bloco, retorna igual
+
+        String lineTemplate = matcher.group(0); // ex: "[model] – [quantity] units."
+        StringBuilder lista = new StringBuilder();
+
         for (DroneModelQuantity dmq : droneModelQuantities) {
-            sb.append(safe(dmq.getDroneModel().getName().getName()))
-              .append(" – ").append(dmq.getQuantity()).append("\n");
+            String linha = lineTemplate
+                    .replace("[model]", safe(dmq.getDroneModel().getName().getName()))
+                    .replace("[quantity]", String.valueOf(dmq.getQuantity()));
+            lista.append(linha).append("\n");
         }
-        return sb.toString();
+
+        // Substitui a PRIMEIRA ocorrência do bloco original pela lista gerada
+        return template.replaceFirst(Pattern.quote(lineTemplate), lista.toString().trim());
     }
 
     /**
@@ -219,9 +228,9 @@ public class ProposalTemplateFillerVisitor {
         int pos = 1;
         for (Figure f : figures) {
             sb.append(pos++)
-              .append(" – ")
-              .append(f.getCatalogCode() != null ? safe(f.getCatalogCode().getCcode()) : safe(f.getDescription().getText()))
-              .append("\n");
+                    .append(" – ")
+                    .append(f.getCatalogCode() != null ? safe(f.getCatalogCode().getCcode()) : safe(f.getDescription().getText()))
+                    .append("\n");
         }
         return sb.toString();
     }
