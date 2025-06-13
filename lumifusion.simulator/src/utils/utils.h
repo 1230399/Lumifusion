@@ -16,6 +16,5 @@ char* get_drone_id_by_index_from_csv(int index);
 Position get_drone_position_by_index_and_timestep(int drone_index, int timestep);
 int send_result_to_server(int result, const char *showid);
 int receive_showid_from_socket(char *ref_buffer, size_t ref_size, char *showid_buffer, size_t showid_size);
-int receive_csv_from_socket();
 
 #endif

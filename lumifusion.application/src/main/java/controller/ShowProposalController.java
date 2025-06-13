@@ -335,6 +335,23 @@ public class ShowProposalController {
         }
     }
 
+    /**
+     * Sends a proposal to the customer after generating and validating its content.
+     * <p>
+     * The process includes:
+     * <ul>
+     *   <li>Checking if the proposal is modifiable and the customer is valid</li>
+     *   <li>Filling the proposal template using a visitor and plugin-based compiler</li>
+     *   <li>Validating the filled proposal content via the corresponding {@link ExecutionStrategy}</li>
+     *   <li>Saving the updated proposal with the generated summary document</li>
+     *   <li>Logging the action if the process succeeds</li>
+     * </ul>
+     * If any error occurs during this process, an error notification is triggered and {@code false} is returned.
+     * </p>
+     *
+     * @param pID the ID of the {@link ShowProposal} to be processed and sent.
+     * @return {@code true} if the proposal is successfully sent; {@code false} otherwise.
+     */
     public boolean sendProposal(Long pID) {
         try {
             ShowProposal show = showProposalRepository.findById(pID);

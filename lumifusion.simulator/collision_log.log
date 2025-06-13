@@ -1,35 +1,18 @@
 INFO: Global Information:
-- Total number of drones: 26
-- Threshold: 1000
-- Grid size: 111*111*111
-- Simulation date and time: 2025-06-12 14:53:05
+- Total number of drones: 6
+- Threshold: 2
+- Grid size: 401*401*401
+- Show reference: SP-004/2026
+- Simulation date and time: 2025-06-13 22:18:18
+COLLISION DETECTED: Drone alpha collided with Drone bravo at (10,20,5) at timestamp 0
+COLLISION DETECTED: Drone alpha collided with Drone delta at (10,20,5) at timestamp 0
 
 INFO: Final status of drones:
-- Drone alpha is SAFE.
-- Drone bravo is SAFE.
-- Drone charlie is SAFE.
-- Drone delta is SAFE.
-- Drone echo is SAFE.
-- Drone foxtrot is SAFE.
-- Drone golf is SAFE.
-- Drone hotel is SAFE.
-- Drone india is SAFE.
-- Drone juliet is SAFE.
-- Drone kilo is SAFE.
-- Drone lima is SAFE.
-- Drone mike is SAFE.
-- Drone november is SAFE.
-- Drone oscar is SAFE.
-- Drone papa is SAFE.
-- Drone quebec is SAFE.
-- Drone romeo is SAFE.
-- Drone sierra is SAFE.
-- Drone tango is SAFE.
-- Drone uniform is SAFE.
-- Drone victor is SAFE.
-- Drone whiskey is SAFE.
-- Drone xray is SAFE.
-- Drone yankee is SAFE.
-- Drone zulu is SAFE.
+- Drone alpha is WARNING.
+- Drone bravo is WARNING.
+- Drone charlie is UNVERIFIED.
+- Drone delta is WARNING.
+- Drone echo is UNVERIFIED.
+- Drone foxtrot is UNVERIFIED.
 
-INFO: Simulation passed without exceeding collision threshold, with 0 collisions.
+ERROR: Simulation failed due to exceeding collision threshold, with 2 collisions.

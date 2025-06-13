@@ -7,12 +7,7 @@ public class Main {
     public static void main(String[] args) throws Exception {
         enableFileLogs();
 
-        // Envio automático de dados da base H2 para outra aplicação
-        SocketServer.sendProposalsToSimulate("localhost", 5001);
-        System.out.println("Servidor a enviar para a porta 5001...");
-
         ServerSocket serverSocket = new ServerSocket(5000);
-        System.out.println("Servidor à escuta na porta 5000...");
 
         while (true) {
             Socket socket = serverSocket.accept();

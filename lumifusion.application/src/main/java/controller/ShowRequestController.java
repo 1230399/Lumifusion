@@ -176,10 +176,25 @@ public class ShowRequestController {
         }
     }
 
+    /**
+     * Checks whether a given {@link ShowRequest} can be modified based on customer validation rules.
+     *
+     * <p>The method retrieves the {@link ShowRequest} by its ID and checks if the associated customer's
+     * internal ID is valid for operations using the {@code customerController}.</p>
+     *
+     * @param srID the ID of the {@link ShowRequest} to check.
+     * @return {@code true} if the request can be modified; {@code false} otherwise.
+     */
     public boolean canModifyShowRequest(Long srID) {
         return customerController.isCustomerValidForOperations(showReqRepo.findById(srID).getCustomer().getInternID());
     }
 
+    /**
+     * Retrieves a {@link ShowRequest} entity by its unique identifier.
+     *
+     * @param showRequestId the ID of the {@link ShowRequest} to retrieve.
+     * @return the {@link ShowRequest} associated with the given ID.
+     */
     public ShowRequest findRequestById(Long showRequestId) {
         return showReqRepo.findById(showRequestId);
     }

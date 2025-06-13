@@ -12,10 +12,6 @@
 #include <asm-generic/signal-defs.h>
 #include "ipc.h"
 
-#define BUFFER_SIZE 256
-
-
-
 void executeMovementScript(int droneI, int timesteps, const char *shm_name);
 void handleCollisionSignal();
 

@@ -194,6 +194,18 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
         }
     }
 
+    /**
+     * Retrieves all approved {@link ShowProposal} instances associated with the given user ID.
+     * <p>
+     * - If the user has the {@link Role#ADMIN} role, all approved proposals are returned.<br>
+     * - If the user is not an admin, only the proposals related to that user's customer ID are returned.<br>
+     * - If the user is not found, an error notification is triggered and {@code null} is returned.<br>
+     * - In case of any unexpected exception, an error notification is shown and {@code null} is returned.
+     * </p>
+     *
+     * @param currentUserId the ID of the user whose proposals should be retrieved.
+     * @return a list of approved {@link ShowProposal} entities, or {@code null} if an error occurs or the user is not found.
+     */
     @Override
     public List<ShowProposal> findApprovedByUserId(Long currentUserId) {
         UserRepository userRepository = new UserRepository();
@@ -214,12 +226,17 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
                     .setParameter("customerId", user.getId())
                     .getResultList();
 
-
         } catch (Exception e) {
             NotificationService.error("Error Finding Proposals: " + e.getMessage());
             return null;
         }
     }
+
+    /**
+     * Retrieves all {@link ShowProposal} entities that are waiting for simulation.
+     *
+     * @return a list of {@link ShowProposal} instances with status {@code WAITING_SIMULATION}.
+     */
     @Override
     public List<ShowProposal> findAllWaitingSimulation() {
         String jpql = "SELECT sp FROM ShowProposal sp WHERE sp.status = :status";

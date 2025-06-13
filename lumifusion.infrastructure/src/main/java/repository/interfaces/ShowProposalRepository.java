@@ -76,5 +76,10 @@ public interface ShowProposalRepository {
      */
     List<ShowProposal> findApprovedByUserId(Long currentUserId);
 
+    /**
+     * Retrieves all {@link ShowProposal} entities that are currently waiting for simulation.
+     *
+     * @return a list of {@link ShowProposal} instances with status {@code WAITING_SIMULATION}.
+     */
     List<ShowProposal> findAllWaitingSimulation();
 }

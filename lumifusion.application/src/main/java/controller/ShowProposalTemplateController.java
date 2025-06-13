@@ -102,6 +102,17 @@ public class ShowProposalTemplateController {
         return ShowProposalTemplateMapper.toDTOList(templates);
     }
 
+    /**
+     * Validates the provided template content using the strategy associated with the given plugin.
+     * <p>
+     * The method uses a {@link PluginFactory} to retrieve the appropriate {@link ExecutionStrategy}
+     * for the specified plugin. The strategy then performs the actual validation.
+     * </p>
+     *
+     * @param templateContent the raw content of the proposal template to be validated.
+     * @param pluginCode the {@link Plugin} indicating which validation strategy should be used.
+     * @return {@code true} if the template content is valid according to the selected strategy; {@code false} otherwise.
+     */
     public boolean validateTemplate(String templateContent, Plugin pluginCode) {
         PluginFactory pluginFactory = new PluginFactory();
         ExecutionStrategy executionStrategy = pluginFactory.getStrategy(pluginCode);
