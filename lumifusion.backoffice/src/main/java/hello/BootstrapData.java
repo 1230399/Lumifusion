@@ -153,7 +153,7 @@ public abstract class BootstrapData {
                 showProposalTemplateController.getAllTemplateDTOs().get(0),
                 4,
                 LocalDate.of(2026, 7, 3),
-                LocalTime.now(),
+                LocalTime.of(20, 30),
                 45,
                 300,
                 67.987643,

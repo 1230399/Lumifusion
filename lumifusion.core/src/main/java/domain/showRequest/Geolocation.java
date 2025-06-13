@@ -62,6 +62,6 @@ public class Geolocation {
 
     @Override
     public String toString() {
-        return latitude+'º' + "," + longitude+'º';
+        return latitude+'º' + " , " + longitude+'º';
     }
 }
