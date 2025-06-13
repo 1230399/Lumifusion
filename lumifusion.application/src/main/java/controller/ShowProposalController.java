@@ -381,6 +381,8 @@ public class ShowProposalController {
                 show.markAsSent();
                 showProposalRepository.save(show);
 
+                //ReportToPDF.generateReport(filledContent, LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")) + ".pdf", "PROPOSAL " + show.getShowProposalIdentifier().getId());
+
                 actionHistoryService.logAction(
                         "UPDATE",
                         "SHOW PROPOSAL",
@@ -481,9 +483,12 @@ public class ShowProposalController {
 
             show.waitingForSimulation();
 
-            show.simulateProposalApproved();
+            //show.simulateProposalApproved();
             showProposalRepository.save(show);
-            //ReportToPDF.generateReport("simulate-show-" + System.currentTimeMillis() + ".pdf");
+
+            //String templateContent = FileReader.readCompleteFile("./lumifusion.simulator/collision_log.log");
+            //ReportToPDF.generateReport(templateContent, LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")) + ".pdf", "PROPOSAL " + show.getShowProposalIdentifier().getId());
+
             actionHistoryService.logAction(
                     "UPDATE",
                     "SHOW PROPOSAL",
@@ -635,5 +640,44 @@ public class ShowProposalController {
         }
         Collections.reverse(list);
         return list;
+    }
+
+    /**
+     * Retrieves a list of show proposals that are waiting to be simulated.
+     *
+     * @return a list of {@link ShowProposalDTO} objects representing proposals waiting for simulation.
+     */
+    public List<ShowProposalDTO> getProposalsToSimulate() {
+        return ShowProposalMapper.toDTOList(showProposalRepository.findAllWaitingSimulation());
+    }
+
+    /**
+     * Marks a show proposal as either approved or rejected based on simulation results.
+     *
+     * <p>If the proposal is approved, it is updated accordingly. If not, it is marked as rejected.
+     * The update is persisted in the database and an action history record is logged.
+     * Any exceptions encountered during the process are caught and printed to the standard error output.</p>
+     *
+     * @param sId      the ID of the show proposal to update.
+     * @param approved {@code true} if the simulation is approved; {@code false} if rejected.
+     */
+    public void simulationApproved(Long sId, boolean approved) {
+        try {
+            ShowProposal showProposal = showProposalRepository.findById(sId);
+            if (approved) {
+                showProposal.simulateProposalApproved();
+            } else if (!approved) {
+                showProposal.simulateProposalRejected();
+            }
+            showProposalRepository.save(showProposal);
+            String status = approved ? "APPROVED" : "FAILED";
+            actionHistoryService.logAction(
+                    "UPDATE",
+                    "SHOW PROPOSAL",
+                    "Proposal " + showProposal.getShowProposalIdentifier().getId() + " marked as SIMULATION " + status + "."
+            );
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

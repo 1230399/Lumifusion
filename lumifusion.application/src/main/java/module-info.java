@@ -1,7 +1,6 @@
 module lumifusion.application {
     requires jakarta.persistence;
     requires jakarta.transaction;
-    requires itextpdf;
     requires jakarta.cdi;
     requires org.hibernate.orm.core;
     requires jbcrypt;

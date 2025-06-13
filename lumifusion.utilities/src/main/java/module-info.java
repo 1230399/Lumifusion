@@ -4,6 +4,7 @@ module lumifusion.utilities {
     requires java.compiler;
     requires jdk.compiler;
     requires java.logging;
+    requires itextpdf;
 
     exports utils;
 }

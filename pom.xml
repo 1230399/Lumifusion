@@ -14,6 +14,7 @@
         <module>lumifusion.application</module>
         <module>lumifusion.infrastructure</module>
         <module>lumifusion.utilities</module>
+        <module>lumifusion.testingApp</module>
     </modules>
     <version>0.1.0</version>
 

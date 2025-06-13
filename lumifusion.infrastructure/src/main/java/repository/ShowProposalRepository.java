@@ -220,4 +220,11 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
             return null;
         }
     }
+    @Override
+    public List<ShowProposal> findAllWaitingSimulation() {
+        String jpql = "SELECT sp FROM ShowProposal sp WHERE sp.status = :status";
+        return entityManager.createQuery(jpql, ShowProposal.class)
+                .setParameter("status", ProposalStatus.WAITING_SIMULATION)
+                .getResultList();
+    }
 }

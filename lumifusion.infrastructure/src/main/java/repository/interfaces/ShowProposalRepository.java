@@ -75,4 +75,6 @@ public interface ShowProposalRepository {
      * @return a list of approved {@link ShowProposal} objects linked to the given user
      */
     List<ShowProposal> findApprovedByUserId(Long currentUserId);
+
+    List<ShowProposal> findAllWaitingSimulation();
 }
