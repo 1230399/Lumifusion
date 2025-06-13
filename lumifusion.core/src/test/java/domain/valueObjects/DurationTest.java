@@ -16,7 +16,7 @@ class DurationTest {
 
     @Test
     void fromMinutes_andGetMinutes() {
-        Duration d = Duration.fromMinutes(30);
+        Duration d = new Duration(30);
         assertEquals(30.0, d.getMinutes());
     }
 

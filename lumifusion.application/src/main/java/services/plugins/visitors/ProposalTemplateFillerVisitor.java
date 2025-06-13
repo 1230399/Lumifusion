@@ -29,9 +29,9 @@ import java.util.regex.Pattern;
  */
 public class ProposalTemplateFillerVisitor {
 
-    private final PluginCompiler compiler;
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");
+    private final PluginCompiler compiler;
 
     /**
      * Constructs a ProposalTemplateFillerVisitor with the given plugin compiler.

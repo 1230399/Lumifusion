@@ -9,7 +9,7 @@ import java.util.Objects;
  * Value object representing the textual content of a proposal.
  * This class encapsulates the raw proposal string used in the system,
  * typically representing a filled template.
- *
+ * <p>
  * Features:
  * - Basic content validation
  * - JPA embeddable for entity integration

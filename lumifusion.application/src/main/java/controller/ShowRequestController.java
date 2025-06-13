@@ -134,7 +134,7 @@ public class ShowRequestController {
 
             existing.editNumberOfDrones(new NumberOfDrones(dto.numberOfDrones));
 
-            existing.editDuration(Duration.fromMinutes(dto.duration));
+            existing.editDuration(new Duration(dto.duration));
 
             double lat = dto.latitude;
             double lon = dto.longitude;

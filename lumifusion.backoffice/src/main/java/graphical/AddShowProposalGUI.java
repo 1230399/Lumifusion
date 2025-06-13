@@ -295,8 +295,7 @@ public class AddShowProposalGUI implements Initializable {
 
         if (priceField.getText().trim().isEmpty()) {
             errors.add("Price is required.");
-        }
-         else {
+        } else {
             try {
                 double price = Double.parseDouble(priceField.getText().trim());
                 if (price <= 0) {

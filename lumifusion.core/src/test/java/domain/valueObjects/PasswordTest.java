@@ -1,5 +1,6 @@
 package domain.valueObjects;
 
+import domain.users.Password;
 import org.junit.Test;
 
 import static org.junit.Assert.*;

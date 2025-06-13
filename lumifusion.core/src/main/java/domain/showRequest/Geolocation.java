@@ -62,7 +62,7 @@ public class Geolocation {
     }
 
     @Override
-public String toString() {
-    return String.format(Locale.US, "%.3f , %.3f", latitude, longitude);
+    public String toString() {
+        return String.format(Locale.US, "%.3f , %.3f", latitude, longitude);
     }
 }

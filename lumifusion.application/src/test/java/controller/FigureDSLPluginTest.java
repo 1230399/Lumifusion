@@ -8,7 +8,6 @@ import services.plugins.strategy.ExecutionStrategy;
 import utils.FileReader;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 /**
@@ -23,19 +22,19 @@ class FigureDSLPluginTest {
     @Test
     void testMinimalValidFigureDSL() {
         String minimalValidDsl = """
-            DSL version 1.0.0;
-            DroneType dA;
-            Position p1 = (0,0,0);
-            Line l1(p1, 10, dA);
-            """;
+                DSL version 1.0.0;
+                DroneType dA;
+                Position p1 = (0,0,0);
+                Line l1(p1, 10, dA);
+                """;
         Plugin plugin = mock(Plugin.class);
 
         try (
-            MockedConstruction<PluginFactory> ignoredPf = mockConstruction(PluginFactory.class, (mock, ctx) -> {
-                ExecutionStrategy strategy = mock(ExecutionStrategy.class);
-                when(strategy.validate(plugin, minimalValidDsl)).thenReturn(true);
-                when(mock.getStrategy(plugin)).thenReturn(strategy);
-            })
+                MockedConstruction<PluginFactory> ignoredPf = mockConstruction(PluginFactory.class, (mock, ctx) -> {
+                    ExecutionStrategy strategy = mock(ExecutionStrategy.class);
+                    when(strategy.validate(plugin, minimalValidDsl)).thenReturn(true);
+                    when(mock.getStrategy(plugin)).thenReturn(strategy);
+                })
         ) {
             ShowProposalTemplateController controller = new ShowProposalTemplateController();
             boolean isValid = controller.validateTemplate(minimalValidDsl, plugin);
@@ -49,18 +48,18 @@ class FigureDSLPluginTest {
     @Test
     void testMissingVersionIsRejected() {
         String invalidDsl = """
-            DroneType dA;
-            Position p1 = (0,0,0);
-            Line l1(p1, 10, dA);
-            """;
+                DroneType dA;
+                Position p1 = (0,0,0);
+                Line l1(p1, 10, dA);
+                """;
         Plugin plugin = mock(Plugin.class);
 
         try (
-            MockedConstruction<PluginFactory> ignoredPf = mockConstruction(PluginFactory.class, (mock, ctx) -> {
-                ExecutionStrategy strategy = mock(ExecutionStrategy.class);
-                when(strategy.validate(plugin, invalidDsl)).thenReturn(false);
-                when(mock.getStrategy(plugin)).thenReturn(strategy);
-            })
+                MockedConstruction<PluginFactory> ignoredPf = mockConstruction(PluginFactory.class, (mock, ctx) -> {
+                    ExecutionStrategy strategy = mock(ExecutionStrategy.class);
+                    when(strategy.validate(plugin, invalidDsl)).thenReturn(false);
+                    when(mock.getStrategy(plugin)).thenReturn(strategy);
+                })
         ) {
             ShowProposalTemplateController controller = new ShowProposalTemplateController();
             boolean isValid = controller.validateTemplate(invalidDsl, plugin);
@@ -74,22 +73,22 @@ class FigureDSLPluginTest {
     @Test
     void testGroupBlockIsAccepted() {
         String groupDsl = """
-            DSL version 2.0;
-            DroneType t1;
-            Position p = (1,2,3);
-            Rectangle r(p, 5, 5, t1);
-            group
-                r.lightsOn(RED);
-            endgroup
-            """;
+                DSL version 2.0;
+                DroneType t1;
+                Position p = (1,2,3);
+                Rectangle r(p, 5, 5, t1);
+                group
+                    r.lightsOn(RED);
+                endgroup
+                """;
         Plugin plugin = mock(Plugin.class);
 
         try (
-            MockedConstruction<PluginFactory> ignoredPf = mockConstruction(PluginFactory.class, (mock, ctx) -> {
-                ExecutionStrategy strategy = mock(ExecutionStrategy.class);
-                when(strategy.validate(plugin, groupDsl)).thenReturn(true);
-                when(mock.getStrategy(plugin)).thenReturn(strategy);
-            })
+                MockedConstruction<PluginFactory> ignoredPf = mockConstruction(PluginFactory.class, (mock, ctx) -> {
+                    ExecutionStrategy strategy = mock(ExecutionStrategy.class);
+                    when(strategy.validate(plugin, groupDsl)).thenReturn(true);
+                    when(mock.getStrategy(plugin)).thenReturn(strategy);
+                })
         ) {
             ShowProposalTemplateController controller = new ShowProposalTemplateController();
             boolean isValid = controller.validateTemplate(groupDsl, plugin);
@@ -103,19 +102,19 @@ class FigureDSLPluginTest {
     @Test
     void testUndeclaredVariableIsRejected() {
         String invalidDsl = """
-            DSL version 1.0;
-            DroneType dA;
-            // Position p1 not declared!
-            Line l1(p1, 10, dA);
-            """;
+                DSL version 1.0;
+                DroneType dA;
+                // Position p1 not declared!
+                Line l1(p1, 10, dA);
+                """;
         Plugin plugin = mock(Plugin.class);
 
         try (
-            MockedConstruction<PluginFactory> ignoredPf = mockConstruction(PluginFactory.class, (mock, ctx) -> {
-                ExecutionStrategy strategy = mock(ExecutionStrategy.class);
-                when(strategy.validate(plugin, invalidDsl)).thenReturn(false);
-                when(mock.getStrategy(plugin)).thenReturn(strategy);
-            })
+                MockedConstruction<PluginFactory> ignoredPf = mockConstruction(PluginFactory.class, (mock, ctx) -> {
+                    ExecutionStrategy strategy = mock(ExecutionStrategy.class);
+                    when(strategy.validate(plugin, invalidDsl)).thenReturn(false);
+                    when(mock.getStrategy(plugin)).thenReturn(strategy);
+                })
         ) {
             ShowProposalTemplateController controller = new ShowProposalTemplateController();
             boolean isValid = controller.validateTemplate(invalidDsl, plugin);
@@ -129,27 +128,27 @@ class FigureDSLPluginTest {
     @Test
     void testBeforeAndAfterBlocksAreAccepted() {
         String dsl = """
-            DSL version 1.2;
-            DroneType droneT;
-            Position p = (0,0,0);
-            Circle c(p, 5, droneT);
-
-            before
-                c.lightsOn(RED);
-            endbefore
-
-            after
-                c.lightsOff;
-            endafter
-            """;
+                DSL version 1.2;
+                DroneType droneT;
+                Position p = (0,0,0);
+                Circle c(p, 5, droneT);
+                
+                before
+                    c.lightsOn(RED);
+                endbefore
+                
+                after
+                    c.lightsOff;
+                endafter
+                """;
         Plugin plugin = mock(Plugin.class);
 
         try (
-            MockedConstruction<PluginFactory> ignoredPf = mockConstruction(PluginFactory.class, (mock, ctx) -> {
-                ExecutionStrategy strategy = mock(ExecutionStrategy.class);
-                when(strategy.validate(plugin, dsl)).thenReturn(true);
-                when(mock.getStrategy(plugin)).thenReturn(strategy);
-            })
+                MockedConstruction<PluginFactory> ignoredPf = mockConstruction(PluginFactory.class, (mock, ctx) -> {
+                    ExecutionStrategy strategy = mock(ExecutionStrategy.class);
+                    when(strategy.validate(plugin, dsl)).thenReturn(true);
+                    when(mock.getStrategy(plugin)).thenReturn(strategy);
+                })
         ) {
             ShowProposalTemplateController controller = new ShowProposalTemplateController();
             boolean isValid = controller.validateTemplate(dsl, plugin);
@@ -163,20 +162,20 @@ class FigureDSLPluginTest {
     @Test
     void testInvalidMethodCallIsRejected() {
         String invalidDsl = """
-            DSL version 1.1.0;
-            DroneType droneT;
-            Position p = (0,0,0);
-            Circle c(p, 5, droneT);
-            c.undefinedMethod();
-            """;
+                DSL version 1.1.0;
+                DroneType droneT;
+                Position p = (0,0,0);
+                Circle c(p, 5, droneT);
+                c.undefinedMethod();
+                """;
         Plugin plugin = mock(Plugin.class);
 
         try (
-            MockedConstruction<PluginFactory> ignoredPf = mockConstruction(PluginFactory.class, (mock, ctx) -> {
-                ExecutionStrategy strategy = mock(ExecutionStrategy.class);
-                when(strategy.validate(plugin, invalidDsl)).thenReturn(false);
-                when(mock.getStrategy(plugin)).thenReturn(strategy);
-            })
+                MockedConstruction<PluginFactory> ignoredPf = mockConstruction(PluginFactory.class, (mock, ctx) -> {
+                    ExecutionStrategy strategy = mock(ExecutionStrategy.class);
+                    when(strategy.validate(plugin, invalidDsl)).thenReturn(false);
+                    when(mock.getStrategy(plugin)).thenReturn(strategy);
+                })
         ) {
             ShowProposalTemplateController controller = new ShowProposalTemplateController();
             boolean isValid = controller.validateTemplate(invalidDsl, plugin);
@@ -205,7 +204,7 @@ class FigureDSLPluginTest {
                 boolean isValid = controller.validateTemplate(validDsl, plugin);
                 assertTrue(isValid, "Valid Figure DSL should be accepted.");
             }
-        }catch (Exception e){
+        } catch (Exception e) {
             fail("Error reading file: " + e.getMessage());
         }
     }
@@ -219,11 +218,11 @@ class FigureDSLPluginTest {
         Plugin plugin = mock(Plugin.class);
 
         try (
-            MockedConstruction<PluginFactory> ignoredPf = mockConstruction(PluginFactory.class, (mock, ctx) -> {
-                ExecutionStrategy strategy = mock(ExecutionStrategy.class);
-                when(strategy.validate(plugin, invalidDsl)).thenReturn(false);
-                when(mock.getStrategy(plugin)).thenReturn(strategy);
-            })
+                MockedConstruction<PluginFactory> ignoredPf = mockConstruction(PluginFactory.class, (mock, ctx) -> {
+                    ExecutionStrategy strategy = mock(ExecutionStrategy.class);
+                    when(strategy.validate(plugin, invalidDsl)).thenReturn(false);
+                    when(mock.getStrategy(plugin)).thenReturn(strategy);
+                })
         ) {
             ShowProposalTemplateController controller = new ShowProposalTemplateController();
             boolean isValid = controller.validateTemplate(invalidDsl, plugin);

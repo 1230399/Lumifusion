@@ -42,6 +42,7 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
         String jpql = "SELECT sp FROM ShowProposal sp";
         return entityManager.createQuery(jpql, ShowProposal.class).getResultList();
     }
+
     /**
      * Saves or updates a ShowProposal in the database.
      *

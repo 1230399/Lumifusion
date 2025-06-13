@@ -499,7 +499,7 @@ textarea {
     .main-top-row {
         gap: 1.5em;
     }
-    
+
     .calendar, .proposals {
         min-width: 0;
     }

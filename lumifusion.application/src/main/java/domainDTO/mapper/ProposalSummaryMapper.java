@@ -3,9 +3,6 @@ package domainDTO.mapper;
 import domain.valueObjects.StringProposal;
 import domainDTO.ProposalSummaryDTO;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public abstract class ProposalSummaryMapper {
 
     /**

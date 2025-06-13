@@ -1,9 +1,7 @@
 package mappers;
 
 import domainDTO.ProposalSummaryDTO;
-import domainDTO.ShowProposalDTO;
 import objects.InboxMessage;
-import objects.Proposal;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +25,7 @@ public class InboxMapper {
      * @param proposal the {@link ProposalSummaryDTO} to be mapped
      * @return a new {@link InboxMessage} object representing the proposal, or {@code null} if input is {@code null}
      */
-    public static InboxMessage mapProposal(ProposalSummaryDTO proposal) {
+    public static InboxMessage mapInbox(ProposalSummaryDTO proposal) {
         if (proposal == null) {
             return null;
         }
@@ -48,7 +46,7 @@ public class InboxMapper {
             return new ArrayList<>();
         }
         return proposal.stream()
-                .map(InboxMapper::mapProposal)
+                .map(InboxMapper::mapInbox)
                 .collect(Collectors.toList());
     }
 }

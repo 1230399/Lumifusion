@@ -19,6 +19,7 @@ import domain.representative.Position;
 import domain.representative.Representative;
 import domain.showProposal.*;
 import domain.showRequest.*;
+import domain.users.Password;
 import domain.users.User;
 import domain.valueObjects.*;
 import utils.MecanograficCodeGenerator;
@@ -471,7 +472,7 @@ public abstract class DomainFactory {
      * @param longitude      the longitude coordinate of the show's location
      * @return a fully constructed {@link ShowProposal} object, or {@code null} if an error occurred during creation
      */
-    public static ShowProposal createShowProposal(ShowRequest showRequest, int numberOfDrones, LocalDate date, LocalTime time, Document template1, int timex, double euro, double latitude, double longitude,int order, String grammarName, String grammarContent) {
+    public static ShowProposal createShowProposal(ShowRequest showRequest, int numberOfDrones, LocalDate date, LocalTime time, Document template1, int timex, double euro, double latitude, double longitude, int order, String grammarName, String grammarContent) {
         try {
             ShowProposalIdentifier i = new ShowProposalIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(order, date.getYear(), "SP"));
 

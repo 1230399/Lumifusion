@@ -56,7 +56,7 @@ public abstract class ShowProposalMapper {
                 sr.getShowProposalIdentifier() != null ? sr.getShowProposalIdentifier().toString() : null,
                 ShowRequestMapper.toDTO(sr.getShowRequest()),
                 sr.getNumberOfDrones().numberCount(),
-                sr.getDuration().getSeconds(),
+                sr.getDuration().getMinutes(),
                 sr.getLocation().getLongitude(),
                 sr.getLocation().getLatitude(),
                 date,

@@ -6,8 +6,6 @@ import jakarta.transaction.NotSupportedException;
 
 import java.util.List;
 
-import static java.util.Collections.emptyList;
-
 /**
  * Strategy interface for executing different types of plugin operations.
  * This interface defines the contract for implementing various execution strategies

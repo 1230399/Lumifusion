@@ -430,7 +430,7 @@ public class ShowProposal {
         return description;
     }
 
-    public Plugin getPlugin(){
+    public Plugin getPlugin() {
         return plugin;
     }
 

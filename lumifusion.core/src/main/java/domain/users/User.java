@@ -2,7 +2,6 @@ package domain.users;
 
 import domain.valueObjects.Email;
 import domain.valueObjects.Name;
-import domain.valueObjects.Password;
 import domain.valueObjects.PhoneNumber;
 import jakarta.persistence.*;
 

@@ -17,8 +17,8 @@ public class Duration {
     /**
      * The duration in seconds
      */
-    @Column
-    private int seconds;
+    @Column(nullable = false)
+    private int minutes;
 
     /**
      * Protected constructor for JPA.
@@ -31,39 +31,17 @@ public class Duration {
      * Constructs a Duration with validation.
      * Enforces that the duration is positive and does not exceed 24 hours.
      *
-     * @param seconds the duration in seconds
+     * @param minutes the duration in seconds
      * @throws IllegalArgumentException if seconds is not positive or exceeds 24 hours
      */
-    public Duration(int seconds) {
-        if (seconds <= 0) {
+    public Duration(int minutes) {
+        if (minutes <= 0) {
             throw new IllegalArgumentException("Duration must be positive");
         }
-        if (seconds > 86400) {
+        if (minutes > 1440) {
             throw new IllegalArgumentException("Duration cannot exceed 24 hours");
         }
-        this.seconds = seconds;
-    }
-
-    /**
-     * Factory method to create a Duration from minutes.
-     * Converts minutes to seconds and creates a new Duration instance.
-     *
-     * @param minutes the duration in minutes
-     * @return a Duration object representing the specified number of minutes
-     * @throws IllegalArgumentException if the resulting duration would be invalid
-     */
-    public static Duration fromMinutes(int minutes) {
-        return new Duration(minutes);
-    }
-
-    /**
-     * Gets the duration in minutes.
-     * Converts the internal seconds representation to minutes.
-     *
-     * @return the duration in minutes, rounded down to the nearest minute
-     */
-    public int getMinutes() {
-        return seconds;
+        this.minutes = minutes;
     }
 
     /**
@@ -71,8 +49,8 @@ public class Duration {
      *
      * @return the exact duration in seconds
      */
-    public int getSeconds() {
-        return seconds;
+    public int getMinutes() {
+        return minutes;
     }
 
     @Override
@@ -80,19 +58,19 @@ public class Duration {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Duration duration = (Duration) o;
-        return seconds == duration.seconds;
+        return minutes == duration.minutes;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(seconds);
+        return Objects.hash(minutes);
     }
 
     @Override
     public String toString() {
         return String.format("%02d:%02d:%02d",
-                seconds / 3600,
-                (seconds % 3600) / 60,
-                seconds % 60);
+                minutes / 3600,
+                (minutes % 3600) / 60,
+                minutes % 60);
     }
 }

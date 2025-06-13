@@ -1,4 +1,4 @@
-package domain.valueObjects;
+package domain.users;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;

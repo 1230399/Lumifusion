@@ -6,7 +6,7 @@ import domainDTO.AssociatedFigureDTO;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class AssociatedFigureMapper {
+public abstract class AssociatedFigureMapper {
     public static AssociatedFigureDTO toDTO(AssociatedFigure domain) {
         if (domain == null) {
             return null;

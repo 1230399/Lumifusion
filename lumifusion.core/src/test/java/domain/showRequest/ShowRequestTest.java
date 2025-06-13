@@ -32,7 +32,7 @@ class ShowRequestTest {
         identifier = new ShowRequestIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(1, 2025, "SR"));
         customer = new Customer();                         // construtor vazio assumido
         drones = new NumberOfDrones(5);
-        duration = new Duration(3_600);                    // 60 min
+        duration = new Duration(512);                    // 60 min
         schedule = new Schedule(LocalDate.now().plusDays(1), LocalTime.NOON);
         location = new Geolocation(10.0, 20.0);
         figures = Collections.singletonList(new Figure());
@@ -95,7 +95,7 @@ class ShowRequestTest {
         req.editNumberOfDrones(newDrones);
         assertEquals(newDrones, req.getNumberOfDrones());
 
-        Duration newDur = new Duration(1_800);
+        Duration newDur = new Duration(52);
         req.editDuration(newDur);
         assertEquals(newDur, req.getDuration());
 

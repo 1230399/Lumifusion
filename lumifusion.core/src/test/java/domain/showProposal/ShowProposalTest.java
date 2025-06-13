@@ -84,8 +84,8 @@ class ShowProposalTest {
         DroneType droneType = new DroneType("name", "desc");
         DroneLanguage droneLanguage = new DroneLanguage("G4", "3.2", new Plugin());
 
-        G4File pl = new G4File(FileReader.readGrammarName("../lumifusion.dsl/show/DSLSHOW.g4"),FileReader.readCompleteFile("../lumifusion.dsl/show/DSLSHOW.g4"));
-        plugin = new Plugin(PluginType.SHOW_DSL,pl);
+        G4File pl = new G4File(FileReader.readGrammarName("../lumifusion.dsl/show/DSLSHOW.g4"), FileReader.readCompleteFile("../lumifusion.dsl/show/DSLSHOW.g4"));
+        plugin = new Plugin(PluginType.SHOW_DSL, pl);
 
         // Create a sample DroneModel for testing
         droneModel = new DroneModel(modelName, droneDescription, windTolerance, droneType, droneLanguage);

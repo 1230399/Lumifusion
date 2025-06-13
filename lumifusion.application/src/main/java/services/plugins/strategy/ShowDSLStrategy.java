@@ -47,30 +47,6 @@ import java.util.List;
 public class ShowDSLStrategy implements ExecutionStrategy {
 
     /**
-     * Custom error listener to capture syntax errors during parsing.
-     * This listener accumulates all parsing errors for comprehensive validation feedback.
-     */
-    private static class ValidationErrorListener extends BaseErrorListener {
-        private final List<String> errors = new ArrayList<>();
-        private boolean hasErrors = false;
-
-        @Override
-        public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol,
-                                int line, int charPositionInLine, String msg, RecognitionException e) {
-            hasErrors = true;
-            errors.add(String.format("Line %d:%d - %s", line, charPositionInLine, msg));
-        }
-
-        public boolean hasErrors() {
-            return hasErrors;
-        }
-
-        public List<String> getErrors() {
-            return new ArrayList<>(errors);
-        }
-    }
-
-    /**
      * Determines whether this strategy can handle the given plugin.
      * <p>
      * This method checks if the provided plugin is of type {@link PluginType#SHOW_DSL},
@@ -180,7 +156,6 @@ public class ShowDSLStrategy implements ExecutionStrategy {
         }
     }
 
-
     /**
      * Creates temporary directory and grammar files required for ANTLR compilation.
      * <p>
@@ -232,6 +207,30 @@ public class ShowDSLStrategy implements ExecutionStrategy {
             return g4Path.toString();
         } catch (Exception e) {
             throw new RuntimeException("Failed to create temporary grammar files for Show DSL", e);
+        }
+    }
+
+    /**
+     * Custom error listener to capture syntax errors during parsing.
+     * This listener accumulates all parsing errors for comprehensive validation feedback.
+     */
+    private static class ValidationErrorListener extends BaseErrorListener {
+        private final List<String> errors = new ArrayList<>();
+        private boolean hasErrors = false;
+
+        @Override
+        public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol,
+                                int line, int charPositionInLine, String msg, RecognitionException e) {
+            hasErrors = true;
+            errors.add(String.format("Line %d:%d - %s", line, charPositionInLine, msg));
+        }
+
+        public boolean hasErrors() {
+            return hasErrors;
+        }
+
+        public List<String> getErrors() {
+            return new ArrayList<>(errors);
         }
     }
 }
