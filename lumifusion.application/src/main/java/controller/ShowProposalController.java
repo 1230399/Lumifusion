@@ -361,7 +361,8 @@ public class ShowProposalController {
             PluginFactory pluginFactory = new PluginFactory();
             ExecutionStrategy executionStrategy = pluginFactory.getStrategy(proposalPlugin);
             if (!executionStrategy.validate(proposalPlugin, filledContent)) {
-                System.out.println("Não verificado");
+                NotificationService.error("Proposal content did not pass validation.");
+                return false;
             }
 
             // Caminho de saída do ficheiro gerado
