@@ -363,33 +363,32 @@ public class ShowProposalController {
             if (!executionStrategy.validate(proposalPlugin, filledContent)) {
                 NotificationService.error("Proposal content did not pass validation.");
                 return false;
+            } else {
+                show.changeSummaryDocument(new StringProposal(filledContent));
+
+                // Caminho de saída do ficheiro gerado
+                //String outputDir = System.getProperty("user.dir");
+                //String outputFile = String.format("%s%sShowProposal_%s.txt", outputDir, File.separator, show.getShowProposalIdentifier().getId());
+
+                // Garante que o diretório existe
+                //Path outputPath = Paths.get(outputFile).getParent();
+                //if (outputPath != null && !Files.exists(outputPath)) {
+                //  Files.createDirectories(outputPath);
+                //}
+
+                //Files.write(Paths.get(outputFile), filledContent.getBytes(StandardCharsets.UTF_8));
+
+                show.markAsSent();
+                showProposalRepository.save(show);
+
+                actionHistoryService.logAction(
+                        "UPDATE",
+                        "SHOW PROPOSAL",
+                        "Proposal " + show.getShowProposalIdentifier().getId() + " sent to the customer."
+                );
+
+                return true;
             }
-
-            // Caminho de saída do ficheiro gerado
-            //String outputDir = System.getProperty("user.dir");
-            //String outputFile = String.format("%s%sShowProposal_%s.txt", outputDir, File.separator, show.getShowProposalIdentifier().getId());
-
-            // Garante que o diretório existe
-            //Path outputPath = Paths.get(outputFile).getParent();
-            //if (outputPath != null && !Files.exists(outputPath)) {
-            //  Files.createDirectories(outputPath);
-            //}
-
-            //Files.write(Paths.get(outputFile), filledContent.getBytes(StandardCharsets.UTF_8));
-
-
-            show.changeSummaryDocument(new StringProposal(filledContent));
-            show.markAsSent();
-            showProposalRepository.save(show);
-
-            actionHistoryService.logAction(
-                    "UPDATE",
-                    "SHOW PROPOSAL",
-                    "Proposal " + show.getShowProposalIdentifier().getId() + " sent to the customer."
-            );
-
-            return true;
-
         } catch (Exception e) {
             e.printStackTrace();
             NotificationService.error("Error sending proposal: " + e.getMessage());
