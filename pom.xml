@@ -15,6 +15,7 @@
         <module>lumifusion.infrastructure</module>
         <module>lumifusion.utilities</module>
         <module>lumifusion.testingApp</module>
+        <module>lumifusion.droneRunner</module>
     </modules>
     <version>0.1.0</version>
 

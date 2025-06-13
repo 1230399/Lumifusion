@@ -146,6 +146,24 @@ jobs:
             !lumifusion.webServer/target/*sources.jar
             !lumifusion.webServer/target/*javadoc.jar
 
+      - name: Upload TestingApp JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: testingApp-jar
+          path: |
+            lumifusion.testingApp/target/*.jar
+            !lumifusion.testingApp/target/*sources.jar
+            !lumifusion.testingApp/target/*javadoc.jar
+
+      - name: Upload DroneRunner JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: droneRunner-jar
+          path: |
+            lumifusion.droneRunner/target/*.jar
+            !lumifusion.droneRunner/target/*sources.jar
+            !lumifusion.droneRunner/target/*javadoc.jar
+
   c-compile:
     name: Build C code - Simulator
     runs-on: ubuntu-latest

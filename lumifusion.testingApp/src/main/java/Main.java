@@ -16,7 +16,7 @@ public class Main {
 
             String pedido = in.readLine();
             if (pedido.equals("GET_ALL_WAITING_FOR_SIMULATION")) {
-                String resposta = SocketServer.proposalsToSimulate();
+                String resposta = TestProcessor.proposalsToSimulate();
                 out.write(resposta);
                 out.newLine();
                 out.flush();
@@ -25,7 +25,7 @@ public class Main {
                 if (parts.length == 2) {
                     String showProposalId = parts[0];
                     boolean result = Boolean.parseBoolean(parts[1]);
-                    SocketServer.setResult(showProposalId, result);
+                    TestProcessor.setResult(showProposalId, result);
                     out.write("Resultado definido para ShowProposal ID: " + showProposalId + " - " + result);
                 } else {
                     out.write("Formato inválido. Use: SET_RESULT {id} {true/false}");
