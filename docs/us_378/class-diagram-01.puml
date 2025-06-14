@@ -1,0 +1,126 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+package "DroneRunner Server (Java)" {
+    class Main {
+        + main(args: String[]): void
+        + csv: CSVParser
+        - serverSocket: ServerSocket
+        - handleClientConnection(socket: Socket): void
+    }
+
+    class CSVParser {
+        + CSVParser(csvStream: InputStream)
+        + getDrones(): List<Drone>
+        + getMaxCoordinates(): int
+        + getMaxTimesteps(): int
+        + getDroneById(id: String): Drone
+        + getPositionByIndexAndTimestep(index: int, timestep: int): Position
+    }
+
+    class DroneProcessor {
+        + getNumberDrones(): String
+        + getMaxCoordinates(): String
+        + getMaxTimesteps(): String
+        + getIDByIndex(index: int): String
+        + getPositionByIndexAndTime(index: int, timestep: int): String
+    }
+
+    class Drone {
+        + id: String
+        + positions: List<Position>
+        + getPositionAt(timestep: int): Position
+    }
+
+    class Position {
+        + x: int
+        + y: int
+        + z: int
+        + timestamp: int
+        + toString(): String
+    }
+}
+
+package "Simulator Client (C)" {
+    class CsvFileClient {
+        + socket_request_for_drone_position(request: char*, response: char*, size: size_t): int
+        + get_num_drones_from_csv(): int
+        + get_max_coordinate_from_csv(): int
+        + get_max_timesteps_from_csv(): int
+        + get_drone_id_by_index_from_csv(index: int): char*
+        + get_drone_position_by_index_and_timestep(index: int, timestep: int): Position
+    }
+
+    class SimulatorCore {
+        + initializeSimulation(referencia: char*, numDrones: int, gridSize: int, threshold: int, maxTimesteps: int): int
+        + executeMovementScript(droneI: int, timesteps: int, shm_name: char*): void
+        + handleCollisionSignal(): void
+    }
+
+    class NetworkConnection {
+        + SERVER_IP: "10.0.2.2"
+        + SERVER_PORT: 3000
+        + createSocket(): int
+        + connectToServer(sock: int): int
+        + sendRequest(sock: int, request: char*): int
+        + receiveResponse(sock: int, buffer: char*, size: size_t): int
+    }
+}
+
+package "Network Protocol" {
+    class Commands {
+        + GET_NUM_DRONES
+        + GET_MAX_COORDINATES
+        + GET_MAX_TIMESTEPS
+        + GET_DRONE_ID_BY_INDEX
+        + GET_POSITION_BY_INDEX_AND_TIMESTEP
+    }
+
+    class ResponseFormat {
+        + numericResponse: String
+        + positionResponse: "(x,y,z)"
+        + errorResponse: empty/null
+    }
+}
+
+package "Testing Framework" {
+    class CSVTestFiles {
+        + drone-movements.csv: basic patterns
+        + dronemovements4.csv: large-scale dataset
+        + validateTestData(): boolean
+    }
+
+    class VisualTesting {
+        + observeRealTimePositions(): void
+        + monitorCollisionDetection(): void
+        + trackNetworkPerformance(): void
+        + validateDataIntegrity(): void
+    }
+}
+
+' Relationships
+Main ..> CSVParser : uses
+Main ..> DroneProcessor : delegates to
+CSVParser ..> Drone : creates
+Drone ..> Position : contains
+
+CsvFileClient ..> NetworkConnection : uses
+CsvFileClient ..> SimulatorCore : provides data to
+SimulatorCore ..> CsvFileClient : requests data from
+
+Main --> Commands : processes
+CsvFileClient --> Commands : sends
+DroneProcessor --> ResponseFormat : generates
+CsvFileClient --> ResponseFormat : receives
+
+CSVTestFiles ..> CSVParser : loaded by
+VisualTesting ..> SimulatorCore : monitors
+VisualTesting ..> CSVTestFiles : validates
+
+' Network communication
+Main -.-> CsvFileClient : TCP Socket\nPort 3000
+NetworkConnection -.-> Main : socket connection
+
+@enduml

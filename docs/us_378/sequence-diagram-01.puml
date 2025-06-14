@@ -1,0 +1,138 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+actor "Drone Tech" as DRONETECH
+participant "DroneRunner Server\n(Java)" as DRONESERVER
+participant "CSV Parser" as CSVPARSER
+participant "Simulator Client\n(C)" as SIMULATOR
+participant "Collision Detection" as COLLISION
+participant "Visual Testing" as VISUAL
+
+activate DRONETECH
+
+    DRONETECH -> DRONESERVER : Start DroneRunner with dronemovements4.csv
+    activate DRONESERVER
+
+    DRONESERVER -> CSVPARSER : Load CSV file (dronemovements4.csv)
+    activate CSVPARSER
+    CSVPARSER --> DRONESERVER : CSV data loaded (large dataset)
+    deactivate CSVPARSER
+
+    DRONESERVER -> DRONESERVER : Start TCP server on port 3000
+    note right : Server ready to accept\nconnections from simulator
+
+    DRONETECH -> SIMULATOR : Start simulator with threshold parameter
+    activate SIMULATOR
+
+    SIMULATOR -> DRONESERVER : TCP connect to 10.0.2.2:3000
+    activate DRONESERVER
+    DRONESERVER --> SIMULATOR : Connection established
+    deactivate DRONESERVER
+
+    SIMULATOR -> DRONESERVER : GET_NUM_DRONES
+    activate DRONESERVER
+    DRONESERVER -> CSVPARSER : getDrones().size()
+    activate CSVPARSER
+    CSVPARSER --> DRONESERVER : drone count
+    deactivate CSVPARSER
+    DRONESERVER --> SIMULATOR : "25" (example)
+    deactivate DRONESERVER
+
+    SIMULATOR -> DRONESERVER : GET_MAX_COORDINATES
+    activate DRONESERVER
+    DRONESERVER -> CSVPARSER : getMaxCoordinates()
+    activate CSVPARSER
+    CSVPARSER --> DRONESERVER : max coordinate value
+    deactivate CSVPARSER
+    DRONESERVER --> SIMULATOR : "100"
+    deactivate DRONESERVER
+
+    SIMULATOR -> DRONESERVER : GET_MAX_TIMESTEPS
+    activate DRONESERVER
+    DRONESERVER -> CSVPARSER : getMaxTimesteps()
+    activate CSVPARSER
+    CSVPARSER --> DRONESERVER : timestep count
+    deactivate CSVPARSER
+    DRONESERVER --> SIMULATOR : "500" (large dataset)
+    deactivate DRONESERVER
+
+    note over SIMULATOR, VISUAL : Main simulation loop begins\nwith dronemovements4.csv data
+
+    loop for each timestep (0 to 499)
+        
+        loop for each drone (0 to 24)
+            SIMULATOR -> DRONESERVER : GET_POSITION_BY_INDEX_AND_TIMESTEP droneIndex timestep
+            activate DRONESERVER
+            DRONESERVER -> CSVPARSER : getPositionByIndexAndTime(index, timestep)
+            activate CSVPARSER
+            CSVPARSER --> DRONESERVER : position (x,y,z)
+            deactivate CSVPARSER
+            DRONESERVER --> SIMULATOR : "(x,y,z)"
+            deactivate DRONESERVER
+
+            SIMULATOR -> SIMULATOR : Update drone position in 3D grid
+            
+            SIMULATOR -> COLLISION : Check for collisions at (x,y,z)
+            activate COLLISION
+            
+            alt collision detected
+                COLLISION --> SIMULATOR : Collision found
+                SIMULATOR -> VISUAL : Display collision alert
+                activate VISUAL
+                VISUAL --> DRONETECH : Show collision on console
+                deactivate VISUAL
+                SIMULATOR -> SIMULATOR : Increment collision counter
+                
+                alt threshold exceeded
+                    SIMULATOR -> VISUAL : Display threshold exceeded
+                    activate VISUAL
+                    VISUAL --> DRONETECH : Show simulation failed
+                    deactivate VISUAL
+                    SIMULATOR --> DRONETECH : Simulation terminated (failure)
+                    note right : Large dataset from dronemovements4.csv\nallows extensive collision testing
+                end
+            else no collision
+                COLLISION --> SIMULATOR : No collision
+            end
+            deactivate COLLISION
+        end
+
+        SIMULATOR -> VISUAL : Update real-time position display
+        activate VISUAL
+        VISUAL --> DRONETECH : Show drone movements on console
+        deactivate VISUAL
+
+        note over SIMULATOR : Network performance testing\nwith high-volume data requests
+    end
+
+    alt simulation completed successfully
+        SIMULATOR -> VISUAL : Display success message
+        activate VISUAL
+        VISUAL --> DRONETECH : Show simulation completed
+        deactivate VISUAL
+        SIMULATOR --> DRONETECH : Simulation result (success)
+    end
+
+    SIMULATOR -> DRONESERVER : Close TCP connection
+    activate DRONESERVER
+    DRONESERVER --> SIMULATOR : Connection closed
+    deactivate DRONESERVER
+
+    deactivate SIMULATOR
+
+    DRONETECH -> VISUAL : Analyze test results
+    activate VISUAL
+    VISUAL --> DRONETECH : Performance metrics and observations
+    deactivate VISUAL
+
+    note over DRONETECH, VISUAL : Visual testing completed\nwith dronemovements4.csv dataset\nvalidating network communication\nand collision detection
+
+    deactivate DRONESERVER
+
+deactivate DRONETECH
+
+@enduml
