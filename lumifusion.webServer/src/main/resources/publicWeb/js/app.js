@@ -389,3 +389,28 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 });
 
+function downloadProposalPDF() {
+    if (!currentProposal) {
+        showVisualAlert("No proposal selected.", "warning");
+        return;
+    }
+    // O conteúdo que queres exportar (podes ajustar se quiseres mais campos)
+    const pdfContent = `Proposal: ${currentProposal.title}\n\n${currentProposal.proposalText ? currentProposal.proposalText : 'No proposal text available.'}`;
+
+    // Usar jsPDF
+    const {jsPDF} = window.jspdf;
+    const doc = new jsPDF();
+
+    doc.setFont('helvetica');
+    doc.setFontSize(12);
+
+    // Separa linhas grandes para evitar overflow
+    const lines = doc.splitTextToSize(pdfContent, 180); // 180 mm de largura
+    doc.text(lines, 15, 20);
+
+    // Sugere um nome de ficheiro bonito!
+    const filename = `Proposal_${currentProposal.showProposalIdentifier || currentProposal.id}.pdf`;
+
+    doc.save(filename);
+}
+

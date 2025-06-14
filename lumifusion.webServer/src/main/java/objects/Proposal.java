@@ -60,6 +60,10 @@ public class Proposal {
      * List of figures to be performed in the show
      */
     public List<String> figures;
+    /**
+     * The proposal information (Template)
+     */
+    public String proposalText;
 
     /**
      * Constructs a new Proposal instance with all necessary details.
@@ -78,7 +82,7 @@ public class Proposal {
      * @param drones       List of drone models
      * @param figures      List of figures to be performed
      */
-    public Proposal(int id, Long sID, String spIdentifier, String title, String location, String date, double payment, double duration, String video, String report, int nod, List<String> drones, List<String> figures) {
+    public Proposal(int id, Long sID, String spIdentifier, String title, String location, String date, double payment, double duration, String video, String report, int nod, List<String> drones, List<String> figures, String proposalText) {
         this.id = id;
         this.proposalId = sID;
         this.showProposalIdentifier = spIdentifier;
@@ -92,5 +96,6 @@ public class Proposal {
         this.numberDrones = String.valueOf(nod);
         this.dronesModels = drones;
         this.figures = figures;
+        this.proposalText = proposalText;
     }
 }

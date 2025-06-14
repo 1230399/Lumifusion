@@ -46,7 +46,8 @@ public class ProposalMapper {
                 report,
                 proposal.numberOfDrones,
                 droneModelDescriptions,
-                figuresDescriptions
+                figuresDescriptions,
+                proposal.proposalText
         );
     }
 

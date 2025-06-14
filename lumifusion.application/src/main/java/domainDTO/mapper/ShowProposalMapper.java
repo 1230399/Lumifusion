@@ -71,7 +71,8 @@ public abstract class ShowProposalMapper {
                 simulationReport,
                 sr.getRejectionReason(),
                 sr.getDescription().getText(),
-                sr.getCustomer().getName().getFullName()
+                sr.getCustomer().getName().getFullName(),
+                sr.getSummaryDocument() != null? sr.getSummaryDocument().getContent(): null
         );
 
     }
