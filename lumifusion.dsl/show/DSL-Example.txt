@@ -1,4 +1,3 @@
-
 Timeline {
     execute Opening;
     pause(15);

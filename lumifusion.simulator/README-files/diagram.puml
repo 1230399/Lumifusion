@@ -6,9 +6,9 @@ skinparam monochrome false
 skinparam linetype ortho
 skinparam padding 5
 skinparam nodesep 50
-skinparam ranksep 50
+skinparam ranksep 100
 
-' Definição de cores e estilos - mantendo as mesmas do original mas melhorando contraste
+' Definição de cores e estilos
 skinparam component {
   BackgroundColor #E8F5E9
   BorderColor #2E7D32
@@ -44,23 +44,55 @@ skinparam artifact {
   BorderThickness 1
 }
 
-' === PACOTES E COMPONENTES PRINCIPAIS ===
+' === MÓDULOS EXTERNOS ===
 
-' Processo Principal na parte superior
-package "Processo Principal" {
-  component [Simulador] as simulator {
-    component "initializeSimulation()" as init
-    component "cleanGrid()" as clean
-    component "Collision Detection" as collisionDetect
-    component "logFinalStatus()" as log
-
-    init --> clean : "executa a cada timestep"
-    clean --> collisionDetect : "verifica colisões\nsincronamente"
-    collisionDetect --> log : "ao final da simulação"
+' TestingApp na parte superior esquerda
+package "TestingApp Module" as testingApp {
+  component "Testing Controller" as testController {
+    component "Show Management" as showMgmt
+    component "Proposal Sender" as proposalSender
+    component "Result Receiver" as resultReceiver
   }
+  
+  rectangle "Socket 5000\n(Show Proposals)" as socket5000 #E3F2FD
 }
 
-' Memória Partilhada no centro
+' DroneRunner na parte superior direita
+package "DroneRunner Server (Java)" as droneRunner {
+  component "Main.java" as droneMain {
+    component "TCP Server :3000" as tcpServer
+    component "CSVParser" as csvParser
+    component "DroneProcessor" as droneProcessor
+  }
+  
+  artifact "drone-movements.csv" as movements
+  artifact "dronemovements4.csv" as movements4
+  
+  csvParser --> movements : "loads basic patterns"
+  csvParser --> movements4 : "loads large dataset"
+}
+
+' === SIMULADOR PRINCIPAL ===
+
+' Processo Principal no centro
+package "Simulador Process" as simulatorPackage {
+    component "[Simulador Core]" as simulator {
+    component "main()" as mainFunc
+    component "initializeSimulation()" as init
+    component "Collision Detection Thread" as collisionThread
+    component "Report Generation Thread" as reportThread
+    component "Socket Client" as socketClient
+    
+    mainFunc --> socketClient : "network requests"
+    mainFunc --> init : "starts simulation"
+    init --> collisionThread : "pthread_create()"
+    init --> reportThread : "pthread_create()"
+  }
+  
+  rectangle "Socket Connection\n10.0.2.2:3000" as socketConn #E3F2FD
+}
+
+' Memória Partilhada no centro inferior
 package "Shared Memory (/lumifusion_shm)" as shmPackage {
   component "shm_data_t" as shmData {
     component "drone_count" as droneCount
@@ -73,10 +105,11 @@ package "Shared Memory (/lumifusion_shm)" as shmPackage {
   rectangle "sem_timestep_start" as semStart #E3F2FD
   rectangle "sem_timestep_end" as semEnd #E3F2FD
   rectangle "pthread_mutex_t" as mutex #E8F5E9
+  rectangle "pthread_cond_t" as condVars #E8F5E9
 }
 
-' Espaço 3D à direita
-package "Espaço 3D (Grid)" as gridPackage {
+' Espaço 3D à direita inferior
+package "3D Grid Space" as gridPackage {
   component "alocateSpace()" as allocSpace
   component "space[x][y][z]" as grid
   component "freeSpace()" as freeSpace
@@ -86,7 +119,7 @@ package "Espaço 3D (Grid)" as gridPackage {
 }
 
 ' Processos Drone na parte inferior
-package "Processos Drone" as dronePackage {
+package "Drone Processes" as dronePackage {
   component "Drone Process 1" as drone1 #D1F2EB {
     component "executeMovementScript()" as exec1
     component "handleCollisionSignal()" as collisionHandler1
@@ -98,14 +131,34 @@ package "Processos Drone" as dronePackage {
   }
 }
 
-' === ARTEFATOS - ARQUIVOS ===
-artifact "drone-movements.csv" as movements
+' === ARTEFATOS - LOGS ===
 artifact "collision_log.log" as logfile
 
 ' === INTERFACES IPC ===
 rectangle "SIGUSR1\n(Collision Signal)" as sig1 #FFEBEE
 
-' === RELAÇÕES ENTRE COMPONENTES ===
+' === COMUNICAÇÃO EXTERNA ===
+
+' TestingApp -> Simulador
+showMgmt --> socket5000 : "send show proposals"
+socket5000 -.-> mainFunc : "receive_showid_from_socket()"
+mainFunc -.-> resultReceiver : "send_result_to_server()"
+
+' Simulador -> DroneRunner
+socketClient --> socketConn : "TCP connection"
+socketConn -.-> tcpServer : "network requests"
+
+' Comandos específicos via socket
+socketClient --> tcpServer : "GET_NUM_DRONES"
+socketClient --> tcpServer : "GET_MAX_COORDINATES"
+socketClient --> tcpServer : "GET_MAX_TIMESTEPS"
+socketClient --> tcpServer : "GET_DRONE_ID_BY_INDEX"
+socketClient --> tcpServer : "GET_POSITION_BY_INDEX_AND_TIMESTEP"
+
+tcpServer --> droneProcessor : "process commands"
+droneProcessor --> csvParser : "retrieve data"
+
+' === RELAÇÕES INTERNAS DO SIMULADOR ===
 
 ' Inicialização
 simulator --> allocSpace
@@ -115,43 +168,56 @@ simulator --> shmData : "create_shared_memory()"
 simulator --> drone1 : "fork() + shm_name"
 simulator --> droneN : "fork() + shm_name"
 
-' Arquivos de movimentos
-movements --> exec1 : "get_drone_position_by_index_and_timestep()"
-movements --> execN : "get_drone_position_by_index_and_timestep()"
+' Dados de movimento via socket
+socketClient --> exec1 : "get_drone_position_by_index_and_timestep()"
+socketClient --> execN : "get_drone_position_by_index_and_timestep()"
 
 ' Sincronização de timesteps
-simulator --> semStart : "sem_post() para\ncada drone"
+simulator --> semStart : "sem_post() para cada drone"
 semStart --> exec1 : "sem_wait()"
 semStart --> execN : "sem_wait()"
 
 ' Atualização de posições na memória partilhada
-exec1 --> dronesArray : "atualiza posição\ncom mutex"
-execN --> dronesArray : "atualiza posição\ncom mutex"
+exec1 --> dronesArray : "atualiza posição com mutex"
+execN --> dronesArray : "atualiza posição com mutex"
 
 ' Confirmação de timestep
 exec1 --> semEnd : "sem_post()"
 execN --> semEnd : "sem_post()"
-semEnd --> simulator : "sem_wait() para\ncada drone"
+semEnd --> simulator : "sem_wait() para cada drone"
 
-' Verificação de colisões (síncrona)
-simulator --> dronesArray : "lê posições"
-collisionDetect --> collisionsArray : "registra colisões"
-collisionDetect --> grid : "atualiza grid"
+' Threads dedicadas
+collisionThread --> dronesArray : "monitora colisões"
+collisionThread --> collisionsArray : "registra colisões"
+collisionThread --> condVars : "pthread_cond_signal()"
+
+reportThread --> condVars : "pthread_cond_wait()"
+reportThread --> logfile : "registra eventos"
+
+' Verificação de colisões e grid
+collisionThread --> grid : "atualiza grid"
 
 ' Sinais de colisão
 simulator --> sig1 : "kill(pid, SIGUSR1)"
 sig1 --> collisionHandler1 : "notifica colisão"
 sig1 --> collisionHandlerN : "notifica colisão"
 
-' Log de eventos
-log --> logfile : "registra eventos\ne colisões"
-
 ' Acesso aos dados compartilhados
 drone1 --> mutex : "pthread_mutex_lock/unlock"
 droneN --> mutex : "pthread_mutex_lock/unlock"
-simulator --> mutex : "pthread_mutex_lock/unlock"
+collisionThread --> mutex : "thread-safe access"
+reportThread --> mutex : "thread-safe access"
 
-note bottom of shmPackage : "Memória partilhada com arrays dinâmicos\npara drones e colisões"
-note bottom of dronePackage : "Cada drone executa em processo separado\ne sincroniza via semáforos"
+' === NOTAS EXPLICATIVAS ===
+
+note top of testingApp : "External module sends show proposals\nand receives simulation results"
+
+note top of droneRunner : "Java server provides drone movement data\nfrom CSV files via TCP socket"
+
+note right of shmPackage : "Shared memory with dynamic arrays\nfor drones and collisions.\nThreads communicate via condition variables"
+
+note bottom of dronePackage : "Each drone runs in separate process\nand synchronizes via semaphores.\nPosition data fetched from DroneRunner"
+
+note left of socketConn : "Network communication:\n- Port 3000: DroneRunner data\n- Port 5000: TestingApp proposals"
 
 @enduml

@@ -6,23 +6,29 @@
 
 ## 1. Description of the Project
 
-LUMIFUSION is a software system developed for Shodrone, a company specializing in customized drone multimedia shows. The
-system provides a back-office platform to manage clients, process requests, handle a library of drone figures and
-sequences, and simulate large-scale drone shows for safety and feasibility verification.
-The software is designed to be scalable, supporting high-volume drone performances while ensuring synchronization and
-collision avoidance. It leverages a Domain-Specific Language (DSL) for figure descriptions to maintain vendor neutrality
-and generate drone execution code via plugins.
+LUMIFUSION is a comprehensive software system developed for Shodrone, a company specializing in customized drone multimedia shows. The system consists of multiple integrated components that work together to provide a complete solution for drone show management, simulation, and execution.
 
-The key functionalities include:
+### System Architecture
 
-- Client Management: Register and manage clients, their representatives, and request statuses.
-- Show Requests: Submit and track show requests, including exclusivity options.
-- Figure Library: Maintain and expand a library of figures and sequences, allowing new custom designs.
-- Simulation and Validation: Run simulations to detect collisions and ensure the feasibility of drone shows.
-- Scalability: Distribute large-scale simulations across multiple servers for high-performance execution.
+The LUMIFUSION system is composed of several interconnected applications:
 
-The project is being developed as part of an integrated software engineering program at ISEP, following best practices
-in software development, including test-driven development, continuous integration, and agile methodologies.
+- **Back-office Application**: Desktop application for comprehensive system management
+- **Web Application**: Customer and representative interface for show requests and management
+- **Testing App**: Socket server for external simulator communication and proposal validation
+- **Drone Runner**: Socket server providing drone movement data and simulation support
+- **Simulator**: External simulation system for drone show validation and safety verification
+
+### Key Functionalities
+
+- **Client Management**: Register and manage clients, their representatives, and request statuses
+- **Show Requests**: Submit and track show requests through both desktop and web interfaces
+- **Figure Library**: Maintain and expand a library of figures and sequences with custom DSL support
+- **Proposal Management**: Create, simulate, and approve show proposals with detailed drone configurations
+- **Simulation and Validation**: Run comprehensive simulations to detect collisions and ensure show feasibility
+- **Real-time Communication**: Socket-based communication between simulation components
+- **Scalability**: Distribute large-scale simulations across multiple servers for high-performance execution
+
+The project leverages a Domain-Specific Language (DSL) for figure descriptions to maintain vendor neutrality and generate drone execution code via plugins. The system ensures synchronization and collision avoidance while supporting high-volume drone performances.
 
 ## 2. Planning and Technical Documentation
 
@@ -67,19 +73,69 @@ run the tests locally, use the command:
 
 ## 5. How to Run
 
-The project can be executed using your preferred Java IDE by running the main class:
+The LUMIFUSION system consists of multiple applications that can be run independently or together. Each component serves a specific purpose in the overall system architecture.
+
+### Back-office Desktop Application
+
+The main management interface can be executed using your preferred Java IDE by running the main class:
+
 ``` java
-  lumifusion.backoffice/src/main/java/hello/HelloWorld.java
+lumifusion.backoffice/src/main/java/hello/HelloWorld.java
 ```
-Alternatively, it can be run through one of the JARs provided as part of the continuous deployment process.
 
-To run the server web application that provides the customer and representative view:
+This provides the comprehensive management interface for administrators, CRM managers, drone technicians, and show designers.
+
+### Web Application (Customer Portal)
+
+To run the web server application that provides the customer and representative interface:
 
 ``` java
-  lumifusion.webApp/src/main/java/hello2/HelloWorld.java
+lumifusion.webApp/src/main/java/hello2/HelloWorld.java
 ```
 
 This will start the web server. By default, the application will be accessible at [http://localhost:8080](http://localhost:8080).
+
+### Testing App (Simulation Server)
+
+To run the testing application server that communicates with external simulators:
+
+``` java
+lumifusion.testingApp/src/main/java/Main.java
+```
+
+This server runs on **port 5000** and handles:
+- `GET_ALL_WAITING_FOR_SIMULATION` - Returns proposals ready for simulation
+- `SET_RESULT {id} {true/false}` - Sets simulation results for proposals
+
+The testing app acts as a bridge between the main system and external simulation tools.
+
+### Drone Runner (Data Server)
+
+To run the drone runner server that provides drone movement data:
+
+``` java
+lumifusion.droneRunner/src/main/java/Main.java
+```
+
+This server runs on **port 3000** and supports the following commands:
+- `GET_NUM_DRONES` - Returns the number of available drones
+- `GET_MAX_COORDINATES` - Returns maximum coordinate boundaries
+- `GET_MAX_TIMESTEPS` - Returns maximum simulation timesteps
+- `GET_DRONE_ID_BY_INDEX {index}` - Returns drone ID for a given index
+- `GET_POSITION_BY_INDEX_AND_TIMESTEP {index} {timestep}` - Returns drone position at specific time
+
+The drone runner loads movement data from CSV files and provides real-time access to drone positioning information for simulations.
+
+### Running the Complete System
+
+For a full system deployment, you should run:
+
+1. **Back-office Application** - For system administration and management
+2. **Web Application** - For customer access (port 8080)
+3. **Testing App** - For simulation communication (port 5000)
+4. **Drone Runner** - For drone data services (port 3000)
+
+Each component can be run independently using your preferred Java IDE, or alternatively through JARs provided as part of the continuous deployment process.
 
 ## 6. How to Install/Deploy into Another Machine (or Virtual Machine)
 
@@ -95,8 +151,14 @@ To install or deploy on another machine, follow the steps below:
     ```
 3. Use the build scripts to generate the artifacts needed to run the system.
 
-Depending on the target environment, additional adjustments may be necessary to ensure that the system is correctly
-configured and running.
+### Port Configuration
+
+Ensure the following ports are available on the target machine:
+- **Port 8080**: Web Application (customer portal)
+- **Port 5000**: Testing App (simulation server)
+- **Port 3000**: Drone Runner (data server)
+
+Depending on the target environment, additional adjustments may be necessary to ensure that the system is correctly configured and all components can communicate properly.
 
 ## 7. How to Generate PlantUML Diagrams
 
