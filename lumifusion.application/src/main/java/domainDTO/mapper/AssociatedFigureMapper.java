@@ -12,7 +12,7 @@ public abstract class AssociatedFigureMapper {
      *
      * @param domain the {@code AssociatedFigure} domain object to convert, may be null.
      * @return an {@code AssociatedFigureDTO} representation of the input domain object,
-     *         or null if the input is null.
+     * or null if the input is null.
      */
     public static AssociatedFigureDTO toDTO(AssociatedFigure domain) {
         if (domain == null) {

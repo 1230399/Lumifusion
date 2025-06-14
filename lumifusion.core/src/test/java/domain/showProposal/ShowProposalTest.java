@@ -31,6 +31,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ShowProposalTest {
 
+    private static Document template;
+    private static Plugin plugin;
     private ShowProposalIdentifier identifier;
     private ShowRequest showRequest;
     private Customer customer;
@@ -39,10 +41,45 @@ class ShowProposalTest {
     private Duration duration;
     private Price price;
     private Geolocation location;
-    private static Document template;
     private Description description;
     private DroneModel droneModel;
-    private static Plugin plugin;
+
+    private static ShowProposal someValidProposal() {
+        ShowProposalIdentifier id = new ShowProposalIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(1, 2025, "SR"));
+        ShowRequestIdentifier reqId = new ShowRequestIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(1, LocalDate.now().getYear(), "SR"));
+        Customer customer = new Customer(TypeCostumer.REGULAR, StatusCostumer.CREATED,
+                new VatNumber("PT123456789"),
+                new Address(new Street("Rua 1"), new City("Lisboa"), new Country("Portugal"), new ZipCode("1000-001")),
+                new PhoneNumber("123456789"),
+                new Name("John", "Doe"),
+                new ArrayList<>(List.of(new Representative(new Name("José", "Torres"), new Position("Sentado"), new Email("jose@example.com"), new PhoneNumber("946000182")))));
+        ShowRequest showRequest = new ShowRequest(reqId, customer,
+                new NumberOfDrones(5), new Duration(60),
+                new Schedule(LocalDate.now().plusDays(30), LocalTime.now()),
+                new Geolocation(40.7128, -74.0060), null,
+                new Description("Test show"), false, null);
+
+        return new ShowProposal(id, showRequest,
+                new NumberOfDrones(5),
+                new Schedule(LocalDate.now().plusDays(30), LocalTime.now()),
+                new Duration(60),
+                new Price(1000.0),
+                new Geolocation(40.7128, -74.0060), template, plugin);
+
+    }
+
+    private static Figure someValidFigure(String catalogCode) {
+        return new Figure(
+                new CatalogCode(catalogCode),
+                new Version("v1.0"),
+                FigureType.PUBLIC,
+                new Description("Figura de Teste"),
+                new Duration(30),
+                new DSLCode("DSL-001"),
+                new DSLVersion("1.0"),
+                Collections.emptyList()
+        );
+    }
 
     @BeforeEach
     void setUp() throws IOException {
@@ -90,44 +127,6 @@ class ShowProposalTest {
         droneModel = new DroneModel(modelName, droneDescription, windTolerance, droneType, droneLanguage);
 
         showRequest = new ShowRequest(id, customer, numberOfDrones, duration, schedule, location, null, description, false, null);
-    }
-
-
-    private static ShowProposal someValidProposal() {
-        ShowProposalIdentifier id = new ShowProposalIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(1, 2025, "SR"));
-        ShowRequestIdentifier reqId = new ShowRequestIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(1, LocalDate.now().getYear(), "SR"));
-        Customer customer = new Customer(TypeCostumer.REGULAR, StatusCostumer.CREATED,
-                new VatNumber("PT123456789"),
-                new Address(new Street("Rua 1"), new City("Lisboa"), new Country("Portugal"), new ZipCode("1000-001")),
-                new PhoneNumber("123456789"),
-                new Name("John", "Doe"),
-                new ArrayList<>(List.of(new Representative(new Name("José", "Torres"), new Position("Sentado"), new Email("jose@example.com"), new PhoneNumber("946000182")))));
-        ShowRequest showRequest = new ShowRequest(reqId, customer,
-                new NumberOfDrones(5), new Duration(60),
-                new Schedule(LocalDate.now().plusDays(30), LocalTime.now()),
-                new Geolocation(40.7128, -74.0060), null,
-                new Description("Test show"), false, null);
-
-        return new ShowProposal(id, showRequest,
-                new NumberOfDrones(5),
-                new Schedule(LocalDate.now().plusDays(30), LocalTime.now()),
-                new Duration(60),
-                new Price(1000.0),
-                new Geolocation(40.7128, -74.0060), template, plugin);
-
-    }
-
-    private static Figure someValidFigure(String catalogCode) {
-        return new Figure(
-                new CatalogCode(catalogCode),
-                new Version("v1.0"),
-                FigureType.PUBLIC,
-                new Description("Figura de Teste"),
-                new Duration(30),
-                new DSLCode("DSL-001"),
-                new DSLVersion("1.0"),
-                Collections.emptyList()
-        );
     }
 
     @Test
@@ -490,20 +489,6 @@ class ShowProposalTest {
     }
 
     @Test
-    void ensureVideoUrlCanBeUpdated() {
-        // Arrange
-        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
-        String videoUrl = "https://www.example.com/video.mp4";
-
-        // Act
-        proposal.updateVideoUrl(videoUrl);
-
-        // Assert
-        assertNotNull(proposal.getVideo());
-        assertEquals(videoUrl, proposal.getVideo().getVideoPath());
-    }
-
-    @Test
     void ensureVideoCanBeAssigned() {
         // Arrange
         ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
@@ -551,7 +536,6 @@ class ShowProposalTest {
         proposal.markAsSent();
 
         // Act & Assert
-        assertThrows(IllegalArgumentException.class, () -> proposal.updateVideoUrl("new-url"));
         assertThrows(IllegalArgumentException.class, () -> proposal.assignVideo(new Video("new-video")));
         assertThrows(IllegalArgumentException.class, () -> proposal.assignSimulationReport(new SimulationReport("report")));
         assertThrows(IllegalArgumentException.class, () -> proposal.updateShowDSL(new DSLCode("code")));
@@ -567,7 +551,6 @@ class ShowProposalTest {
         proposal.customerApproval();
 
         // Act & Assert
-        assertThrows(IllegalArgumentException.class, () -> proposal.updateVideoUrl("new-url"));
         assertThrows(IllegalArgumentException.class, () -> proposal.addDroneModel(List.of(new DroneModelQuantity(droneModel, 5))));
         assertThrows(IllegalArgumentException.class, () -> proposal.addFigure(List.of(new AssociatedFigure(droneModel, "LED", createValidFigure("FG-12345678", "Test"), 0))));
     }
@@ -579,7 +562,6 @@ class ShowProposalTest {
         proposal.approveProposal();
 
         // Act & Assert
-        assertThrows(IllegalArgumentException.class, () -> proposal.updateVideoUrl("new-url"));
         assertThrows(IllegalArgumentException.class, () -> proposal.addDroneModel(List.of(new DroneModelQuantity(droneModel, 5))));
         assertThrows(IllegalArgumentException.class, () -> proposal.addFigure(List.of(new AssociatedFigure(droneModel, "LED", createValidFigure("FG-12345678", "Test"), 0))));
     }
@@ -591,7 +573,6 @@ class ShowProposalTest {
         proposal.rejectProposal("Not suitable");
 
         // Act & Assert
-        assertThrows(IllegalArgumentException.class, () -> proposal.updateVideoUrl("new-url"));
         assertThrows(IllegalArgumentException.class, () -> proposal.addDroneModel(List.of(new DroneModelQuantity(droneModel, 5))));
         assertThrows(IllegalArgumentException.class, () -> proposal.addFigure(List.of(new AssociatedFigure(droneModel, "LED", createValidFigure("FG-12345678", "Test"), 0))));
     }
@@ -619,7 +600,6 @@ class ShowProposalTest {
             }
 
             // Act & Assert - these should not throw exceptions
-            assertDoesNotThrow(() -> proposal.updateVideoUrl("www.url-" + status));
             assertDoesNotThrow(() -> proposal.assignVideo(new Video("www.video-" + status)));
             assertDoesNotThrow(() -> proposal.assignSimulationReport(new SimulationReport("report-" + status)));
             assertDoesNotThrow(() -> proposal.updateShowDSL(new DSLCode("code-" + status)));

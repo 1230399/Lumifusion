@@ -1,7 +1,6 @@
 package domain.costumer;
 
 import domain.representative.Representative;
-import domain.valueObjects.Email;
 import domain.valueObjects.Name;
 import domain.valueObjects.PhoneNumber;
 import jakarta.persistence.*;

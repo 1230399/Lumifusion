@@ -5,7 +5,6 @@ import domain.droneModel.*;
 import domain.maintenance.MaintenanceType;
 import domain.plugin.Plugin;
 import domain.valueObjects.Description;
-import domain.valueObjects.Designation;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

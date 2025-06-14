@@ -6,6 +6,7 @@ import domain.plugin.Plugin;
 import domain.proposalTemplate.Document;
 import domain.showProposal.ProposalStatus;
 import domain.showProposal.ShowProposal;
+import domain.showProposal.Video;
 import domain.showRequest.ShowRequest;
 import domain.valueObjects.StringProposal;
 import domainDTO.*;
@@ -144,7 +145,7 @@ public class ShowProposalController {
         try {
             ShowProposal proposal = showProposalRepository.findById(showProposalId);
             if (isShowUnmodifiableOrIrregularCustomer(proposal.getId())) return false;
-            proposal.updateVideoUrl(url);
+            proposal.assignVideo(new Video(url));
             showProposalRepository.save(proposal);
             actionHistoryService.logAction(
                     "UPDATE",
@@ -509,7 +510,7 @@ public class ShowProposalController {
             actionHistoryService.logAction(
                     "UPDATE",
                     "SHOW PROPOSAL",
-                    "Proposal " + show.getShowProposalIdentifier().getId() + " simulation approved."
+                    "Proposal " + show.getShowProposalIdentifier().getId() + " is now waiting for simulation."
             );
             return true;
         } catch (Exception e) {

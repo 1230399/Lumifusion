@@ -26,11 +26,11 @@ public abstract class UserMapper {
     }
 
     /**
-         * Converts a list of User domain objects to a list of UserDTO data transfer objects.
-         *
-         * @param users The list of User objects to be converted
-         * @return A list of UserDTO representations of the users
-         */
+     * Converts a list of User domain objects to a list of UserDTO data transfer objects.
+     *
+     * @param users The list of User objects to be converted
+     * @return A list of UserDTO representations of the users
+     */
     public static List<UserDTO> toDTOSet(List<User> users) {
         List<UserDTO> dtos = new ArrayList<>();
         for (User user : users) {

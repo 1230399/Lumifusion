@@ -14,7 +14,7 @@ public class TestProcessor {
      * Retrieves the next proposal waiting to be simulated.
      *
      * @return String with the proposal identifier and ID, or a message if no proposals are available,
-     *         or an error message if an exception occurs.
+     * or an error message if an exception occurs.
      */
     static String proposalsToSimulate() {
         try {

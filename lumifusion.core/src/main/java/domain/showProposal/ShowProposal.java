@@ -61,10 +61,10 @@ public class ShowProposal {
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     private List<AssociatedFigure> associatedFigures;
 
-    @Embedded
+    @Column
     private Video video;
 
-    @Embedded
+    @Column
     private SimulationReport simulationReport;
 
     @ManyToOne(optional = false)
@@ -73,7 +73,7 @@ public class ShowProposal {
     @Column(nullable = false)
     private Price price;
 
-    @Embedded
+    @Column
     private DSLCode generatedShowDSL;
 
     @OneToOne(cascade = CascadeType.ALL)
@@ -111,11 +111,11 @@ public class ShowProposal {
         this.description = showRequest.getDescription();
         this.template = template;
         this.plugin = plugin;
-        this.video = new Video();
         this.price = price;
         this.status = ProposalStatus.NOT_SIMULATED;
         this.droneModelQuantities = new ArrayList<>();
         this.associatedFigures = new ArrayList<>();
+        this.video = null;
         this.rejectionReason = null;
         this.stringProposal = null;
     }
@@ -299,19 +299,6 @@ public class ShowProposal {
      */
     public void simulateProposalRejected() {
         this.status = ProposalStatus.SIMULATION_FAILED;
-    }
-
-    /**
-     * Updates the proposal's video URL if the proposal is in an editable state.
-     *
-     * @param videoUrl the URL of the video to set
-     * @throws IllegalArgumentException if the proposal is not in an editable state
-     */
-    public void updateVideoUrl(String videoUrl) {
-        if (status == ProposalStatus.SENT || status == ProposalStatus.CUSTOMER_APPROVED || status == ProposalStatus.APPROVED || status == ProposalStatus.NOT_APPROVED) {
-            throw new IllegalArgumentException("Proposal not editable.");
-        }
-        this.video = new Video(videoUrl);
     }
 
     /**

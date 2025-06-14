@@ -13,7 +13,7 @@ public abstract class DroneLanguageMapper {
      *
      * @param language The DroneLanguage object to be converted. Maybe null.
      * @return A DroneLanguageDTO representation of the provided DroneLanguage object,
-     *         or null if the input language is null.
+     * or null if the input language is null.
      */
     public static DroneLanguageDTO toDTO(DroneLanguage language) {
         if (language == null) {

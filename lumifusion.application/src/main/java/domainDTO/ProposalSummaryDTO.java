@@ -10,7 +10,7 @@ public class ProposalSummaryDTO {
     /**
      * Builds an instance of {@code ProposalSummaryDTO} with the given text and show ID.
      *
-     * @param text the textual summary of the proposal.
+     * @param text   the textual summary of the proposal.
      * @param showID the identifier of the related show.
      */
     public ProposalSummaryDTO(String text, String showID) {

@@ -193,19 +193,19 @@ public class Figure {
     }
 
     /**
-         * Changes the version of the figure.
-         *
-         * @param version the new version to set for the figure
-         */
+     * Changes the version of the figure.
+     *
+     * @param version the new version to set for the figure
+     */
     public void changeVersion(Version version) {
         this.version = version;
     }
 
     /**
-         * Changes the figure type.
-         *
-         * @param type the new figure type to set
-         */
+     * Changes the figure type.
+     *
+     * @param type the new figure type to set
+     */
     public void changeType(FigureType type) {
         this.type = type;
     }

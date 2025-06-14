@@ -97,10 +97,10 @@ public class Drone {
      * Restores from maintenance.
      */
     public void restoreFromMaintenance() {
-        if(this.droneStatus.equals(DroneStatus.MAINTENANCE)) {
+        if (this.droneStatus.equals(DroneStatus.MAINTENANCE)) {
             this.droneStatus = DroneStatus.ACTIVE;
             maintenanceType = null;
-        }else {
+        } else {
             throw new IllegalStateException("Drone is not in maintenance.");
         }
     }

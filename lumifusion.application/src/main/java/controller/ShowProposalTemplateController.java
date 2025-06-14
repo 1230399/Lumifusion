@@ -110,7 +110,7 @@ public class ShowProposalTemplateController {
      * </p>
      *
      * @param templateContent the raw content of the proposal template to be validated.
-     * @param pluginCode the {@link Plugin} indicating which validation strategy should be used.
+     * @param pluginCode      the {@link Plugin} indicating which validation strategy should be used.
      * @return {@code true} if the template content is valid according to the selected strategy; {@code false} otherwise.
      */
     public boolean validateTemplate(String templateContent, Plugin pluginCode) {

@@ -14,9 +14,9 @@ public class AssociatedFigureDTO {
     /**
      * Constructs a new {@code AssociatedFigureDTO} with the given parameters.
      *
-     * @param droneModel the drone model involved in the association.
-     * @param type the type of the association (e.g., role or category).
-     * @param figure the figure linked to the drone model.
+     * @param droneModel    the drone model involved in the association.
+     * @param type          the type of the association (e.g., role or category).
+     * @param figure        the figure linked to the drone model.
      * @param indexPosition the position index of the figure in a formation or sequence.
      */
     public AssociatedFigureDTO(DroneModelDTO droneModel, String type, FigureDTO figure, int indexPosition) {

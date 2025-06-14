@@ -53,11 +53,18 @@ public class ShowProposalRepository implements Repository<ShowProposal, Long>, r
     public void save(ShowProposal proposal) {
         try {
             entityManager.getTransaction().begin();
-            entityManager.merge(proposal);
+            if (proposal.getId() == null) {
+                entityManager.persist(proposal);
+            } else {
+                entityManager.merge(proposal);
+            }
             entityManager.getTransaction().commit();
+            entityManager.clear(); // Clear the persistence context
         } catch (Exception e) {
-            entityManager.getTransaction().rollback();
-            throw e;
+            if (entityManager.getTransaction().isActive()) {
+                entityManager.getTransaction().rollback();
+            }
+            NotificationService.error(e.getMessage());
         }
     }
 

@@ -80,7 +80,7 @@ public abstract class ShowProposalMapper {
                 sr.getRejectionReason(),
                 sr.getDescription().getText(),
                 sr.getCustomer().getName().getFullName(),
-                sr.getSummaryDocument() != null? sr.getSummaryDocument().getContent(): null
+                sr.getSummaryDocument() != null ? sr.getSummaryDocument().getContent() : null
         );
 
     }

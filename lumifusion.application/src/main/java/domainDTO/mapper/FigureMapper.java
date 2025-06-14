@@ -9,11 +9,11 @@ import java.util.stream.Collectors;
 public abstract class FigureMapper {
 
     /**
-         * Converts a Figure domain object to a FigureDTO data transfer object.
-         *
-         * @param figure The Figure object to be converted
-         * @return A FigureDTO representation of the input Figure, or null if the input is null
-         */
+     * Converts a Figure domain object to a FigureDTO data transfer object.
+     *
+     * @param figure The Figure object to be converted
+     * @return A FigureDTO representation of the input Figure, or null if the input is null
+     */
     public static FigureDTO toDTO(Figure figure) {
         if (figure == null) {
             return null;
