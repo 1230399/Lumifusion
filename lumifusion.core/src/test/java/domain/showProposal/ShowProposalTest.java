@@ -133,7 +133,7 @@ class ShowProposalTest {
     void ensureValidShowProposalIsCreatedSuccessfully() {
         // Act
         ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
-
+        proposal.assignVideo(new Video("google.com"));
         // Assert
         assertEquals(showRequest, proposal.getShowRequest());
         assertEquals(customer, proposal.getShowRequest().getCustomer());
