@@ -1,43 +1,18 @@
 INFO: Global Information:
-- Total number of drones: 500
-- Threshold: 505
-- Grid size: 201*201*201
-- Show reference: SP-003/2026
-- Simulation date and time: 2025-06-14 00:35:22
+- Total number of drones: 4
+- Threshold: 30
+- Grid size: 199*199*199
+- Show reference: SP-004/2026
+- Simulation date and time: 2025-06-14 03:05:27
 
-COLLISION DETECTED: Drone drone027 collided with Drone drone291 at (22,79,5) at timestamp 1
-COLLISION DETECTED: Drone drone191 collided with Drone drone377 at (18,29,7) at timestamp 1
-COLLISION DETECTED: Drone drone139 collided with Drone drone342 at (64,32,17) at timestamp 4
-COLLISION DETECTED: Drone drone215 collided with Drone drone306 at (94,35,12) at timestamp 6
-COLLISION DETECTED: Drone drone225 collided with Drone drone455 at (47,18,1) at timestamp 6
-COLLISION DETECTED: Drone drone286 collided with Drone drone425 at (45,83,15) at timestamp 8
-COLLISION DETECTED: Drone drone048 collided with Drone drone099 at (52,56,10) at timestamp 10
-COLLISION DETECTED: Drone drone018 collided with Drone drone092 at (5,49,1) at timestamp 14
-COLLISION DETECTED: Drone drone103 collided with Drone drone257 at (78,17,8) at timestamp 17
-COLLISION DETECTED: Drone drone234 collided with Drone drone235 at (13,44,16) at timestamp 18
-COLLISION DETECTED: Drone drone033 collided with Drone drone092 at (86,16,2) at timestamp 20
-COLLISION DETECTED: Drone drone122 collided with Drone drone236 at (92,46,12) at timestamp 20
-COLLISION DETECTED: Drone drone068 collided with Drone drone459 at (7,71,20) at timestamp 21
-COLLISION DETECTED: Drone drone044 collided with Drone drone281 at (64,3,17) at timestamp 22
-COLLISION DETECTED: Drone drone124 collided with Drone drone471 at (63,84,9) at timestamp 29
-COLLISION DETECTED: Drone drone188 collided with Drone drone315 at (62,80,13) at timestamp 35
-COLLISION DETECTED: Drone drone336 collided with Drone drone498 at (94,89,19) at timestamp 37
-COLLISION DETECTED: Drone drone077 collided with Drone drone452 at (41,56,3) at timestamp 38
-COLLISION DETECTED: Drone drone096 collided with Drone drone480 at (68,88,8) at timestamp 39
-COLLISION DETECTED: Drone drone081 collided with Drone drone370 at (25,65,19) at timestamp 42
-COLLISION DETECTED: Drone drone071 collided with Drone drone129 at (88,27,20) at timestamp 43
-COLLISION DETECTED: Drone drone113 collided with Drone drone318 at (28,71,19) at timestamp 44
-COLLISION DETECTED: Drone drone263 collided with Drone drone357 at (95,33,11) at timestamp 46
-COLLISION DETECTED: Drone drone163 collided with Drone drone388 at (49,80,3) at timestamp 52
-COLLISION DETECTED: Drone drone006 collided with Drone drone496 at (78,49,13) at timestamp 53
-COLLISION DETECTED: Drone drone426 collided with Drone drone493 at (82,94,6) at timestamp 64
-COLLISION DETECTED: Drone drone200 collided with Drone drone255 at (86,35,20) at timestamp 67
-COLLISION DETECTED: Drone drone241 collided with Drone drone276 at (68,59,14) at timestamp 67
-COLLISION DETECTED: Drone drone237 collided with Drone drone467 at (69,26,2) at timestamp 69
-COLLISION DETECTED: Drone drone316 collided with Drone drone351 at (84,21,20) at timestamp 85
-COLLISION DETECTED: Drone drone077 collided with Drone drone107 at (8,1,13) at timestamp 86
-COLLISION DETECTED: Drone drone057 collided with Drone drone288 at (87,89,6) at timestamp 88
-COLLISION DETECTED: Drone drone147 collided with Drone drone483 at (27,7,19) at timestamp 90
-COLLISION DETECTED: Drone drone133 collided with Drone drone233 at (12,92,8) at timestamp 92
-COLLISION DETECTED: Drone drone180 collided with Drone drone362 at (23,55,8) at timestamp 92
-COLLISION DETECTED: Drone drone034 collided with Drone drone477 at (72,18,11) at timestamp 97
+COLLISION DETECTED: Drone 0 collided with Drone 1 at (10,20,5) at timestamp 0
+COLLISION DETECTED: Drone 0 collided with Drone 3 at (10,20,5) at timestamp 0
+COLLISION DETECTED: Drone 1 collided with Drone 3 at (10,20,5) at timestamp 0
+
+INFO: Final status of drones:
+- Drone 0 is WARNING.
+- Drone 1 is WARNING.
+- Drone 2 is SAFE.
+- Drone 3 is WARNING.
+
+INFO: Simulation passed without exceeding collision threshold, with 3 collisions.

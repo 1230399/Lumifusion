@@ -24,25 +24,40 @@ int main(int argc, char *argv[])
         printf("\033[1;31mERROR: the threshold must be a positive integer!\033[0m");
         return 1;
     }
+    
+    int allData;
+    int maxTimesteps = -1;
+    int gridSize = -1;
+    int droneNumber = -1;
+    
+	while(!allData){
 
-    int droneNumber = get_num_drones_from_csv();
-    if (droneNumber <= 0)
-    {
-        printf("\033[1;31mERROR: the CSV file is empty or invalid!\033[0m");
-        return 1;
-    }
-    int gridSize = get_max_coordinate_from_csv();
-    if (gridSize <= 0)
-    {
-        printf("\033[1;31mERROR: the CSV file is empty or invalid!\033[0m");
-        return 1;
-    }
-    int maxTimesteps = get_max_timesteps_from_csv();
-    if (maxTimesteps <= 0)
-    {
-        printf("\033[1;31mERROR: the CSV file is empty or invalid!\033[0m");
-        return 1;
-    }
+		droneNumber = get_num_drones_from_csv();
+		if (droneNumber <= 0)
+		{
+			printf("\033[1;31mERROR: the CSV file is empty or invalid!\033[0m");
+			return 1;
+		}
+		
+		gridSize = get_max_coordinate_from_csv();
+		if (gridSize <= 0)
+		{
+			printf("\033[1;31mERROR: the CSV file is empty or invalid!\033[0m");
+			return 1;
+		}
+		
+		maxTimesteps = get_max_timesteps_from_csv();
+		if (maxTimesteps <= 0)
+		{
+			printf("\033[1;31mERROR: the CSV file is empty or invalid!\033[0m");
+			return 1;
+		}
+		
+		if(droneNumber > 0 && gridSize > 0 && maxTimesteps > 0){
+			allData = 1;
+		}
+    
+	}
 
     printf("Waiting for Show data from server.\n");
 
