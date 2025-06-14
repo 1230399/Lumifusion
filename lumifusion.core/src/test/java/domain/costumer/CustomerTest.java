@@ -175,4 +175,53 @@ class CustomerTest {
         customer.removeCustomer(StatusCostumer.INFRINGEMENT);
         assertEquals(StatusCostumer.INFRINGEMENT, customer.getStatus());
     }
+
+    @Test
+        void changeStatusToInfringement() {
+            VatNumber vat = new VatNumber("PT123456789");
+            Address address = new Address(new Street("123 Street"), new City("City"), new Country("Portugal"), new ZipCode("8884-000"));
+            PhoneNumber phone = new PhoneNumber("123456789");
+            Name name = new Name("John", "Doe");
+            List<Representative> representatives = new ArrayList<>();
+            Customer customer = new Customer(
+                    TypeCostumer.REGULAR,
+                    StatusCostumer.CREATED,
+                    vat, address, phone, name, representatives
+            );
+            customer.infringement();
+            assertEquals(StatusCostumer.INFRINGEMENT, customer.getStatus());
+        }
+
+        @Test
+        void changeStatusToDeleted() {
+            VatNumber vat = new VatNumber("PT123456789");
+            Address address = new Address(new Street("123 Street"), new City("City"), new Country("Portugal"), new ZipCode("8884-000"));
+            PhoneNumber phone = new PhoneNumber("123456789");
+            Name name = new Name("John", "Doe");
+            List<Representative> representatives = new ArrayList<>();
+            Customer customer = new Customer(
+                    TypeCostumer.REGULAR,
+                    StatusCostumer.CREATED,
+                    vat, address, phone, name, representatives
+            );
+            customer.deleted();
+            assertEquals(StatusCostumer.DELETED, customer.getStatus());
+        }
+
+        @Test
+        void changeStatusToRegularized() {
+            VatNumber vat = new VatNumber("PT123456789");
+            Address address = new Address(new Street("123 Street"), new City("City"), new Country("Portugal"), new ZipCode("8884-000"));
+            PhoneNumber phone = new PhoneNumber("123456789");
+            Name name = new Name("John", "Doe");
+            List<Representative> representatives = new ArrayList<>();
+            Customer customer = new Customer(
+                    TypeCostumer.REGULAR,
+                    StatusCostumer.CREATED,
+                    vat, address, phone, name, representatives
+            );
+            customer.regularized();
+            assertEquals(StatusCostumer.REGULARIZED, customer.getStatus());
+        }
+
 }

@@ -2,13 +2,11 @@ package domain.catalogue;
 
 
 import domain.figureCategory.Category;
-import domain.valueObjects.DSLCode;
-import domain.valueObjects.DSLVersion;
-import domain.valueObjects.Description;
-import domain.valueObjects.Duration;
+import domain.valueObjects.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -140,5 +138,111 @@ class FigureCatalogueTest {
         assertEquals(c1.hashCode(), c2.hashCode());
         assertNotEquals(c1.hashCode(), c3.hashCode());
     }
+
+    @Test
+    void shouldActivateFigure() {
+        Figure figure = new Figure(validCatalogCode, validVersion, exclusiveType, validDescription, validDuration, validDslCode, validDslVersion, categories);
+        figure.activateFigure();
+        assertEquals(Status.ACTIVATED, figure.getStatus());
+    }
+
+    @Test
+    void shouldChangeVersion() {
+        Figure figure = new Figure(validCatalogCode, validVersion, exclusiveType, validDescription, validDuration, validDslCode, validDslVersion, categories);
+        Version newVersion = new Version("v2.0");
+        figure.changeVersion(newVersion);
+        assertEquals(newVersion, figure.getVersion());
+    }
+
+    @Test
+    void shouldChangeType() {
+        Figure figure = new Figure(validCatalogCode, validVersion, exclusiveType, validDescription, validDuration, validDslCode, validDslVersion, categories);
+        FigureType newType = FigureType.EXCLUSIVE;
+        figure.changeType(newType);
+        assertEquals(newType, figure.getType());
+    }
+
+    @Test
+    void shouldChangeDescription() {
+        Figure figure = new Figure(validCatalogCode, validVersion, exclusiveType, validDescription, validDuration, validDslCode, validDslVersion, categories);
+        Description newDescription = new Description("New description");
+        figure.changeDescription(newDescription);
+        assertEquals(newDescription, figure.getDescription());
+    }
+
+    @Test
+    void shouldChangeDuration() {
+        Figure figure = new Figure(validCatalogCode, validVersion, exclusiveType, validDescription, validDuration, validDslCode, validDslVersion, categories);
+        Duration newDuration = new Duration(120);
+        figure.changeDuration(newDuration);
+        assertEquals(newDuration, figure.getDuration());
+    }
+
+    @Test
+    void shouldChangeDSLCode() {
+        Figure figure = new Figure(validCatalogCode, validVersion, exclusiveType, validDescription, validDuration, validDslCode, validDslVersion, categories);
+        DSLCode newDSLCode = new DSLCode("DSL-456");
+        figure.changeDSLCode(newDSLCode);
+        assertEquals(newDSLCode, figure.getDslCode());
+    }
+
+    @Test
+    void shouldChangeDSLVersion() {
+        Figure figure = new Figure(validCatalogCode, validVersion, exclusiveType, validDescription, validDuration, validDslCode, validDslVersion, categories);
+        DSLVersion newDSLVersion = new DSLVersion("2.0");
+        figure.changeDSLVersion(newDSLVersion);
+        assertEquals(newDSLVersion, figure.getDslVersion());
+    }
+
+    @Test
+    void shouldChangeCategories() {
+        Figure figure = new Figure(validCatalogCode, validVersion, exclusiveType, validDescription, validDuration, validDslCode, validDslVersion, categories);
+        List<Category> newCategories = Arrays.asList(new Category(new Designation("Category")), new Category(new Designation("Category")));
+        figure.changeCategories(newCategories);
+        assertEquals(newCategories, figure.getCategory());
+    }
+
+    @Test
+    void shouldGetAllProperties() {
+        Figure figure = new Figure(validCatalogCode, validVersion, exclusiveType, validDescription, validDuration, validDslCode, validDslVersion, categories);
+
+        assertNotNull(figure.getCatalogCode());
+        assertNotNull(figure.getVersion());
+        assertNotNull(figure.getType());
+        assertNotNull(figure.getDescription());
+        assertNotNull(figure.getDuration());
+        assertNotNull(figure.getDslCode());
+        assertNotNull(figure.getDslVersion());
+        assertNotNull(figure.getCategory());
+        assertNotNull(figure.getStatus());
+    }
+
+    @Test
+    void shouldImplementEqualsCorrectly() {
+        Version version1 = new Version("1.0");
+        Version version2 = new Version("1.0");
+        Version version3 = new Version("2.0");
+
+        assertEquals(version1, version2);
+        assertNotEquals(version1, version3);
+        assertNotEquals(null, version1);
+        assertNotEquals(new Object(), version1);
+    }
+
+    @Test
+    void shouldImplementHashCodeCorrectly() {
+        Version version1 = new Version("1.0");
+        Version version2 = new Version("1.0");
+
+        assertEquals(version1.hashCode(), version2.hashCode());
+    }
+
+    @Test
+    void shouldImplementToStringCorrectly() {
+        Version version = new Version("1.0");
+        assertEquals("1.0", version.toString());
+    }
+
+
 }
 

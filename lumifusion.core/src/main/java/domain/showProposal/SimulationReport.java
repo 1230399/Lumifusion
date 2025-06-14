@@ -6,7 +6,8 @@ import jakarta.persistence.Embeddable;
 import java.util.Objects;
 
 /**
- * Value object representing the result of a simulation.
+ * Represents a simulation report as a value object.
+ * This class is embeddable in JPA entities and encapsulates a URL associated with a simulation report.
  */
 @Embeddable
 public class SimulationReport {
@@ -16,11 +17,21 @@ public class SimulationReport {
     public SimulationReport() {
     }
 
+    /**
+     * Constructs a SimulationReport with the specified URL.
+     *
+     * @param url the URL associated with the simulation report; if null, it will be set to an empty string
+     */
     public SimulationReport(String url) {
         this.url = url != null ? url : "";
     }
 
 
+    /**
+     * Retrieves the URL associated with the simulation report.
+     *
+     * @return the URL as a string
+     */
     public String getUrl() {
         return url;
     }

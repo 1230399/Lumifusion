@@ -17,6 +17,14 @@ import java.util.stream.Collectors;
 public abstract class ShowProposalMapper {
 
 
+    /**
+     * Converts a ShowProposal domain object to its corresponding DTO representation.
+     * This method transforms a ShowProposal into a ShowProposalDTO by mapping various
+     * properties including figures, drone models, schedule, location, and other relevant details.
+     *
+     * @param sr The ShowProposal to be converted to DTO
+     * @return A ShowProposalDTO representing the input ShowProposal, or null if input is null
+     */
     public static ShowProposalDTO toDTO(ShowProposal sr) {
         if (sr == null) {
             return null;
@@ -77,6 +85,12 @@ public abstract class ShowProposalMapper {
 
     }
 
+    /**
+     * Converts a list of ShowProposal entities to a list of ShowProposalDTO data transfer objects.
+     *
+     * @param srs The list of ShowProposal entities to be converted
+     * @return A list of ShowProposalDTO objects mapped from the input entities
+     */
     public static List<ShowProposalDTO> toDTOList(List<ShowProposal> srs) {
         return srs.stream().map(ShowProposalMapper::toDTO).collect(Collectors.toList());
     }

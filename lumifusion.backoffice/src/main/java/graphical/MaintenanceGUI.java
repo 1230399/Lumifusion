@@ -3,7 +3,7 @@ package graphical;
 import controller.DroneController;
 import controller.MaintenanceController;
 import domainDTO.DroneDTO;
-import domainDTO.MaintenaceTypeDTO;
+import domainDTO.MaintenanceTypeDTO;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -23,7 +23,7 @@ public class MaintenanceGUI implements Initializable {
     private MaintenanceController maintenanceController;
     private DroneController controller;
     @FXML
-    private ComboBox<MaintenaceTypeDTO> comboBoxMaintenance;
+    private ComboBox<MaintenanceTypeDTO> comboBoxMaintenance;
     @FXML
     private Label designationLabel;
 
@@ -38,7 +38,7 @@ public class MaintenanceGUI implements Initializable {
 
     @FXML
     void handleSaveAction(ActionEvent event) {
-        MaintenaceTypeDTO selectedType = comboBoxMaintenance.getSelectionModel().getSelectedItem();
+        MaintenanceTypeDTO selectedType = comboBoxMaintenance.getSelectionModel().getSelectedItem();
 
         if (selectedType == null) {
             NotificationService.error("Please select a maintenance type.");
@@ -62,7 +62,7 @@ public class MaintenanceGUI implements Initializable {
     }
 
     private void loadMaintenances() {
-        List<MaintenaceTypeDTO> maintenanceTypes = maintenanceController.getMaintenanceTypes();
+        List<MaintenanceTypeDTO> maintenanceTypes = maintenanceController.getMaintenanceTypes();
         comboBoxMaintenance.getItems().setAll(maintenanceTypes);
     }
 

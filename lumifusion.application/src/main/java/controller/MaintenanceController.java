@@ -4,7 +4,7 @@ import domain.drone.Drone;
 import domain.maintenance.MaintenanceType;
 import domain.valueObjects.Description;
 import domain.valueObjects.Designation;
-import domainDTO.MaintenaceTypeDTO;
+import domainDTO.MaintenanceTypeDTO;
 import domainDTO.mapper.MaintenanceTypeMapper;
 import factory.DomainFactory;
 import repository.DroneRepository;
@@ -128,7 +128,7 @@ public class MaintenanceController {
      *
      * @return A list of MaintenaceTypeDTO objects representing all maintenance types
      */
-    public List<MaintenaceTypeDTO> getMaintenanceTypes() {
+    public List<MaintenanceTypeDTO> getMaintenanceTypes() {
         return MaintenanceTypeMapper.toDTOList(maintenanceRepository.findAll());
     }
 

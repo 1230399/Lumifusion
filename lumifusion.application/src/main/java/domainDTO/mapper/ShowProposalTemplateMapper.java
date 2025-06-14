@@ -11,6 +11,12 @@ public class ShowProposalTemplateMapper {
         return new DocumentDTO(proposalTemplate);
     }
 
+    /**
+     * Converts a list of Document objects to a list of DocumentDTO objects.
+     *
+     * @param activeTemplates The list of Document objects to be converted
+     * @return A list of DocumentDTO objects mapped from the input documents
+     */
     public static List<DocumentDTO> toDTOList(List<Document> activeTemplates) {
         List<DocumentDTO> documentDTOList = new ArrayList<>();
         for (Document template : activeTemplates) {

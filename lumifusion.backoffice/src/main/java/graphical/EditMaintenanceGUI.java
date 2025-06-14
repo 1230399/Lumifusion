@@ -1,7 +1,7 @@
 package graphical;
 
 import controller.MaintenanceController;
-import domainDTO.MaintenaceTypeDTO;
+import domainDTO.MaintenanceTypeDTO;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -13,7 +13,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 public class EditMaintenanceGUI implements Initializable {
-    private static MaintenaceTypeDTO maintenaceTypeDTO;
+    private static MaintenanceTypeDTO maintenanceTypeDTO;
     private final MaintenanceController maintenanceController = new MaintenanceController();
     @FXML
     private TextArea descriptionfield;
@@ -27,8 +27,8 @@ public class EditMaintenanceGUI implements Initializable {
     @FXML
     private Label nameLabel;
 
-    public static void setMaintenaceTypeDTO(MaintenaceTypeDTO dto) {
-        EditMaintenanceGUI.maintenaceTypeDTO = dto;
+    public static void setMaintenaceTypeDTO(MaintenanceTypeDTO dto) {
+        EditMaintenanceGUI.maintenanceTypeDTO = dto;
     }
 
     @FXML
@@ -46,7 +46,7 @@ public class EditMaintenanceGUI implements Initializable {
             String designation = nameField.getText();
             String description = descriptionfield.getText();
 
-            boolean created = maintenanceController.editMaintenanceType(maintenaceTypeDTO.id, designation, description);
+            boolean created = maintenanceController.editMaintenanceType(maintenanceTypeDTO.id, designation, description);
             if (created) {
                 closeWindow();
             } else {
@@ -84,7 +84,7 @@ public class EditMaintenanceGUI implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        if (maintenaceTypeDTO == null) {
+        if (maintenanceTypeDTO == null) {
             closeWindow();
         }
         fillDetails();
@@ -92,7 +92,7 @@ public class EditMaintenanceGUI implements Initializable {
     }
 
     private void fillDetails() {
-        nameField.setText(maintenaceTypeDTO.name);
-        descriptionfield.setText(maintenaceTypeDTO.description);
+        nameField.setText(maintenanceTypeDTO.name);
+        descriptionfield.setText(maintenanceTypeDTO.description);
     }
 }

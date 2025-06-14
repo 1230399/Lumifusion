@@ -21,13 +21,42 @@ import java.nio.file.Path;
 import java.util.*;
 import java.util.function.Consumer;
 
+/**
+ * Controller responsible for generating a show DSL (Domain-Specific Language) description based on a given show proposal.
+ * <p>
+ * This class retrieves show proposals, analyzes their figures using dynamic ANTLR listeners,
+ * extracts relevant drone types, and generates a complete DSL block representing the show, including timeline,
+ * fleet, and figure definitions. It dynamically compiles and validates the show DSL using the plugin's grammar.
+ * </p>
+ * <ul>
+ *     <li>Retrieves a {@link ShowProposal} by ID and checks for the presence of figures.</li>
+ *     <li>Compiles the associated plugin's grammar and creates a parser for analyzing figures' DSL content.</li>
+ *     <li>Extracts drone types from each figure using both dynamic ANTLR listeners and fallback regex parsing.</li>
+ *     <li>Generates the final DSL including Timeline, Fleet, and individual Figure blocks.</li>
+ *     <li>Validates the resulting DSL using the associated plugin's {@link ExecutionStrategy}.</li>
+ *     <li>Handles errors gracefully, providing fallback analysis and user-friendly error messages.</li>
+ * </ul>
+ * <p>
+ * This controller is central to the process of transforming domain figures and plugins into a valid, executable show DSL.
+ * </p>
+ */
 public class ShowGenerateController {
     private final ShowProposalRepository showProposalRepository;
 
+    /**
+     * Constructs a new ShowGenerateController with its own instance of ShowProposalRepository.
+     */
     public ShowGenerateController() {
         this.showProposalRepository = new ShowProposalRepository();
     }
 
+    /**
+     * Generates a DSL description for a given show proposal.
+     *
+     * @param showProposalId The ID of the show proposal.
+     * @return The generated DSL code, or an error message if the proposal is not found or invalid.
+     * @throws RuntimeException if an error occurs during the generation or validation process.
+     */
     public String generateShowDescription(Long showProposalId) {
         ShowProposal showProposal = null;
         try {
@@ -76,8 +105,13 @@ public class ShowGenerateController {
     }
 
     /**
-     * Analisa uma figura usando um listener dinâmico construído com Proxy
-     * Apenas extrai os droneTypes para o Fleet.
+     * Analyzes a figure's DSL code using a dynamic ANTLR listener constructed at runtime.
+     * This method extracts drone types used in the figure for fleet generation.
+     *
+     * @param figure   The figure to analyze.
+     * @param index    The index of the figure in the proposal.
+     * @param compiler The plugin compiler for dynamic parsing.
+     * @return An {@link EnhancedFigureAnalysis} containing the analysis results.
      */
     private EnhancedFigureAnalysis analyzeFigureDynamically(Figure figure, int index, PluginCompiler compiler) {
         try {
@@ -85,7 +119,6 @@ public class ShowGenerateController {
             Object[] lexerParser = compiler.createLexerAndParser(figureContent);
             Parser parser = (Parser) lexerParser[1];
             parser.removeErrorListeners();
-            // Opcional: adiciona um listener que ignora tudo
             parser.addErrorListener(new org.antlr.v4.runtime.BaseErrorListener() {
                 @Override
                 public void syntaxError(org.antlr.v4.runtime.Recognizer<?, ?> recognizer,
@@ -143,8 +176,13 @@ public class ShowGenerateController {
         }
     }
 
-    // --- Geração do DSL ---
-
+    /**
+     * Generates the complete DSL code for the show, including Timeline, Fleet, and all Figure blocks.
+     *
+     * @param analyses      The analyses of all figures in the show.
+     * @param allDroneTypes The set of all drone types required for the fleet.
+     * @return The complete show DSL code as a String.
+     */
     private String generateCompleteDSL(List<EnhancedFigureAnalysis> analyses, Set<String> allDroneTypes) {
         StringBuilder dsl = new StringBuilder();
         dsl.append(generateTimelineBlock(analyses)).append("\n\n");
@@ -155,6 +193,12 @@ public class ShowGenerateController {
         return dsl.toString().trim();
     }
 
+    /**
+     * Generates the Timeline block for the DSL, listing the execution order of figures.
+     *
+     * @param analyses The analyses of all figures.
+     * @return The Timeline DSL block.
+     */
     private String generateTimelineBlock(List<EnhancedFigureAnalysis> analyses) {
         StringBuilder timeline = new StringBuilder();
         timeline.append("Timeline {\n");
@@ -165,6 +209,12 @@ public class ShowGenerateController {
         return timeline.toString();
     }
 
+    /**
+     * Generates the Fleet block for the DSL, defining all required drone types.
+     *
+     * @param allDroneTypes The set of all drone type names.
+     * @return The Fleet DSL block.
+     */
     private String generateFleetBlock(Set<String> allDroneTypes) {
         StringBuilder fleet = new StringBuilder();
         fleet.append("Fleet {\n");
@@ -176,7 +226,10 @@ public class ShowGenerateController {
     }
 
     /**
-     * Imprime o DSL da figura (removendo a linha DSL version e DroneType).
+     * Generates a Figure block for the DSL, omitting the DSL version and DroneType lines.
+     *
+     * @param analysis The analysis of the figure to generate.
+     * @return The Figure DSL block.
      */
     private String generateFigureBlock(EnhancedFigureAnalysis analysis) {
         StringBuilder figure = new StringBuilder();
@@ -201,7 +254,11 @@ public class ShowGenerateController {
     }
 
     /**
-     * fallback: só para evitar nulls se parser falhar, pega o DSL original
+     * Provides a fallback analysis in case the parser fails, preserving the original DSL content.
+     *
+     * @param figure The figure to analyze.
+     * @param index  The index of the figure.
+     * @return An {@link EnhancedFigureAnalysis} with only the original content and catalog code.
      */
     private EnhancedFigureAnalysis createFallbackAnalysis(Figure figure, int index) {
         EnhancedFigureAnalysis analysis = new EnhancedFigureAnalysis();
@@ -211,7 +268,13 @@ public class ShowGenerateController {
         return analysis;
     }
 
-    // Fallback: extrai todos os DroneTypes via regex simples para garantir
+    /**
+     * Extracts all DroneType declarations from the DSL code using a simple regex-based approach.
+     * Used as a fallback to ensure the Fleet block contains all required drone types.
+     *
+     * @param dsl The DSL code to search for DroneType declarations.
+     * @return A set of drone type names found in the DSL.
+     */
     private Set<String> extractDroneTypesFromDsl(String dsl) {
         Set<String> droneTypes = new LinkedHashSet<>();
         if (dsl == null) return droneTypes;
@@ -229,11 +292,24 @@ public class ShowGenerateController {
         return droneTypes;
     }
 
-    // Cria ficheiro temporário para a gramática do plugin
+    /**
+     * Creates a temporary file containing the plugin's grammar code for use by the plugin compiler.
+     *
+     * @param plugin The plugin whose grammar file is to be created.
+     * @return The file path to the generated grammar file.
+     * @throws IOException if file creation fails.
+     */
     private String createTempGrammarFile(Plugin plugin) throws IOException {
         return createTempDirAndFiles(plugin);
     }
 
+    /**
+     * Creates a temporary directory and writes the plugin grammar file within it.
+     *
+     * @param plugin The plugin whose grammar file is to be created.
+     * @return The file path to the created grammar file.
+     * @throws IOException if directory or file creation fails.
+     */
     private String createTempDirAndFiles(Plugin plugin) throws IOException {
         Path tempDir = Files.createTempDirectory("dsl_plugin_");
         String grammarContent = plugin.getG4File().getCode();
@@ -243,7 +319,8 @@ public class ShowGenerateController {
     }
 
     /**
-     * Estrutura para guardar análise extraída de cada figura
+     * Structure for holding the analysis result of each figure,
+     * including its name, analysis result, and original DSL content.
      */
     private static class EnhancedFigureAnalysis {
         String figureName;
@@ -252,7 +329,7 @@ public class ShowGenerateController {
     }
 
     /**
-     * Estrutura de resultado para análise dinâmica (só para droneTypes neste caso)
+     * Result structure for dynamic figure analysis. Currently used to store detected drone types.
      */
     public static class FigureAnalysisResult {
         public Set<String> droneTypes = new LinkedHashSet<>();

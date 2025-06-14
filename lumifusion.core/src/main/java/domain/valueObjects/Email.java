@@ -39,7 +39,7 @@ public class Email {
      * Constructs an Email with validation and optional domain check.
      *
      * @param email         The complete email address
-     * @param requireDomain Whether to enforce company domain rules
+     * @param fromDomain Whether to enforce company domain rules
      * @throws IllegalArgumentException if email format is invalid or domain rules are violated
      */
     public Email(String email, boolean fromDomain) {

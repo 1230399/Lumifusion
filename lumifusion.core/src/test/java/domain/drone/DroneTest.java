@@ -5,6 +5,7 @@ import domain.droneModel.*;
 import domain.maintenance.MaintenanceType;
 import domain.plugin.Plugin;
 import domain.valueObjects.Description;
+import domain.valueObjects.Designation;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -35,7 +36,7 @@ class DroneTest {
     }
 
     @Test
-    void enxureDroneIsCreatedWithCorrectFields() {
+    void ensureDroneIsCreatedWithCorrectFields() {
         Drone drone = new Drone(serialNumber, dummyModel);
         assertEquals(serialNumber, drone.getSerialNumber());
         assertEquals(dummyModel, drone.getDroneModel());
@@ -44,20 +45,20 @@ class DroneTest {
     }
 
     @Test
-    void enxureThrowsWhenSerialOrModelIsNull() {
+    void ensureThrowsWhenSerialOrModelIsNull() {
         assertThrows(IllegalArgumentException.class, () -> new Drone(null, dummyModel));
         assertThrows(IllegalArgumentException.class, () -> new Drone(serialNumber, null));
     }
 
     @Test
-    void enxureMarkAsBrokenChangesStatus() {
+    void ensureMarkAsBrokenChangesStatus() {
         Drone drone = new Drone(serialNumber, dummyModel);
         drone.markAsBroken();
         assertEquals(DroneStatus.BROKEN, drone.getDroneStatus());
     }
 
     @Test
-    void enxureSendToMaintenanceSetsStatusAndDate() {
+    void ensureSendToMaintenanceSetsStatusAndDate() {
         Drone drone = new Drone(serialNumber, dummyModel);
         drone.sendToMaintenance(new MaintenanceType());
         assertEquals(DroneStatus.MAINTENANCE, drone.getDroneStatus());
@@ -65,14 +66,14 @@ class DroneTest {
     }
 
     @Test
-    void enxureMarkAsActiveChangesStatus() {
+    void ensureMarkAsActiveChangesStatus() {
         Drone drone = new Drone(serialNumber, dummyModel);
         drone.markAsActive();
         assertEquals(DroneStatus.ACTIVE, drone.getDroneStatus());
     }
 
     @Test
-    void enxureRemoveDroneSetsStatusReasonAndDate() {
+    void ensureRemoveDroneSetsStatusReasonAndDate() {
         Drone drone = new Drone(serialNumber, dummyModel);
         drone.removeDrone("Battery failure");
         assertEquals(DroneStatus.REMOVED, drone.getDroneStatus());
@@ -81,14 +82,14 @@ class DroneTest {
     }
 
     @Test
-    void enxureChangeDroneStatusUpdatesStatus() {
+    void ensureChangeDroneStatusUpdatesStatus() {
         Drone drone = new Drone(serialNumber, dummyModel);
         drone.changeDroneStatus(DroneStatus.MAINTENANCE);
         assertEquals(DroneStatus.MAINTENANCE, drone.getDroneStatus());
     }
 
     @Test
-    void enxureChangeDroneModelUpdatesModel() {
+    void ensureChangeDroneModelUpdatesModel() {
         Drone drone = new Drone(serialNumber, dummyModel);
 
         List<WindToleranceLevel> levels = new ArrayList<>();
@@ -106,14 +107,14 @@ class DroneTest {
     }
 
     @Test
-    void enxureAddRemovalReasonSetsReason() {
+    void ensureAddRemovalReasonSetsReason() {
         Drone drone = new Drone(serialNumber, dummyModel);
         drone.addRemovalReason(new RemovalReason("Lost signal"));
         assertEquals("Lost signal", drone.getRemovalReason());
     }
 
     @Test
-    void enxureChangeRemovalDateSetsDate() {
+    void ensureChangeRemovalDateSetsDate() {
         Drone drone = new Drone(serialNumber, dummyModel);
         LocalDateTime now = LocalDateTime.now();
         drone.changeRemovalDate(now);
@@ -121,16 +122,55 @@ class DroneTest {
     }
 
     @Test
-    void enxureEqualsAndHashCodeWork() {
+    void ensureEqualsAndHashCodeWork() {
         Drone d1 = new Drone(new SerialNumber("SAME121212"), dummyModel);
         Drone d2 = new Drone(new SerialNumber("SAME121212"), dummyModel);
         assertEquals(d1, d2);
         assertEquals(d1.hashCode(), d2.hashCode());
     }
 
+
     @Test
-    void enxureEqualsReturnsFalseForDifferentType() {
+    void ensureRestoreFromMaintenancePreservesOtherDroneProperties() {
         Drone drone = new Drone(serialNumber, dummyModel);
-        assertNotEquals(drone, "not a drone");
+        drone.sendToMaintenance(new MaintenanceType());
+
+        String originalSerialNumber = drone.getSerialNumber().getSerialValue();
+        DroneModel originalModel = drone.getDroneModel();
+
+        drone.restoreFromMaintenance();
+
+        assertEquals(originalSerialNumber, drone.getSerialNumber().getSerialValue());
+        assertEquals(originalModel, drone.getDroneModel());
     }
+
+
+    @Test
+    void ensureCannotRestoreFromMaintenanceWhenNotInMaintenance() {
+        Drone drone = new Drone(serialNumber, dummyModel);
+        drone.markAsActive();
+        assertThrows(IllegalStateException.class, drone::restoreFromMaintenance);
+    }
+
+    @Test
+    void ensureMultipleMaintenanceRestoreCyclesWorkCorrectly() {
+        Drone drone = new Drone(serialNumber, dummyModel);
+        MaintenanceType maintenance1 = new MaintenanceType();
+        MaintenanceType maintenance2 = new MaintenanceType();
+
+        drone.sendToMaintenance(maintenance1);
+        assertEquals(DroneStatus.MAINTENANCE, drone.getDroneStatus());
+
+        drone.restoreFromMaintenance();
+        assertEquals(DroneStatus.ACTIVE, drone.getDroneStatus());
+
+        drone.sendToMaintenance(maintenance2);
+        assertEquals(DroneStatus.MAINTENANCE, drone.getDroneStatus());
+
+        drone.restoreFromMaintenance();
+        assertEquals(DroneStatus.ACTIVE, drone.getDroneStatus());
+        assertNull(drone.getMaintenanceType());
+    }
+
 }
+

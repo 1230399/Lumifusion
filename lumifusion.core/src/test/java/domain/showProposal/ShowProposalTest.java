@@ -10,6 +10,7 @@ import domain.droneModel.*;
 import domain.plugin.Plugin;
 import domain.plugin.PluginType;
 import domain.proposalTemplate.Document;
+import domain.representative.Position;
 import domain.representative.Representative;
 import domain.showRequest.*;
 import domain.valueObjects.*;
@@ -38,15 +39,13 @@ class ShowProposalTest {
     private Duration duration;
     private Price price;
     private Geolocation location;
-    private Document template;
+    private static Document template;
     private Description description;
     private DroneModel droneModel;
-    private Plugin plugin;
+    private static Plugin plugin;
 
     @BeforeEach
     void setUp() throws IOException {
-        // Arrange common test data
-
         // Criação correta dos objetos de domínio
         identifier = new ShowProposalIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(1, 2025, "SR"));
         Name customerName = new Name("John", "Doe");
@@ -91,6 +90,44 @@ class ShowProposalTest {
         droneModel = new DroneModel(modelName, droneDescription, windTolerance, droneType, droneLanguage);
 
         showRequest = new ShowRequest(id, customer, numberOfDrones, duration, schedule, location, null, description, false, null);
+    }
+
+
+    private static ShowProposal someValidProposal() {
+        ShowProposalIdentifier id = new ShowProposalIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(1, 2025, "SR"));
+        ShowRequestIdentifier reqId = new ShowRequestIdentifier(MecanograficCodeGenerator.generateUpcomingMecanograficCodeWithYear(1, LocalDate.now().getYear(), "SR"));
+        Customer customer = new Customer(TypeCostumer.REGULAR, StatusCostumer.CREATED,
+                new VatNumber("PT123456789"),
+                new Address(new Street("Rua 1"), new City("Lisboa"), new Country("Portugal"), new ZipCode("1000-001")),
+                new PhoneNumber("123456789"),
+                new Name("John", "Doe"),
+                new ArrayList<>(List.of(new Representative(new Name("José", "Torres"), new Position("Sentado"), new Email("jose@example.com"), new PhoneNumber("946000182")))));
+        ShowRequest showRequest = new ShowRequest(reqId, customer,
+                new NumberOfDrones(5), new Duration(60),
+                new Schedule(LocalDate.now().plusDays(30), LocalTime.now()),
+                new Geolocation(40.7128, -74.0060), null,
+                new Description("Test show"), false, null);
+
+        return new ShowProposal(id, showRequest,
+                new NumberOfDrones(5),
+                new Schedule(LocalDate.now().plusDays(30), LocalTime.now()),
+                new Duration(60),
+                new Price(1000.0),
+                new Geolocation(40.7128, -74.0060), template, plugin);
+
+    }
+
+    private static Figure someValidFigure(String catalogCode) {
+        return new Figure(
+                new CatalogCode(catalogCode),
+                new Version("v1.0"),
+                FigureType.PUBLIC,
+                new Description("Figura de Teste"),
+                new Duration(30),
+                new DSLCode("DSL-001"),
+                new DSLVersion("1.0"),
+                Collections.emptyList()
+        );
     }
 
     @Test
@@ -510,6 +547,7 @@ class ShowProposalTest {
     void ensureProposalCannotBeEditedWhenSent() {
         // Arrange
         ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
+        proposal.simulateProposalApproved();
         proposal.markAsSent();
 
         // Act & Assert
@@ -792,7 +830,7 @@ class ShowProposalTest {
     @Test
     void ensureMarkAsSentSetsStatus() {
         ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
-
+        proposal.simulateProposalApproved();
         proposal.markAsSent();
 
         assertEquals(ProposalStatus.SENT, proposal.getProposalStatus());
@@ -870,4 +908,133 @@ class ShowProposalTest {
                 Collections.emptyList()
         );
     }
+
+    @Test
+    void ensureGetPriceReturnsCorrectValueAndEquality() {
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
+
+        Price result = proposal.getPrice();
+        assertEquals(price.getPrice(), result.getPrice());
+    }
+
+    @Test
+    void ensureGetShowProposalIdentifierReturnsExpectedIdAndEquality() {
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
+
+        ShowProposalIdentifier result = proposal.getShowProposalIdentifier();
+        assertEquals(identifier.getId(), result.getId());
+    }
+
+    @Test
+    void ensureSimulationReportMethodsWorkWithProposal() {
+        ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);
+        SimulationReport report = new SimulationReport("http://simulation.report/url");
+
+        proposal.assignSimulationReport(report);
+
+        SimulationReport result = proposal.getSimulationReport();
+        assertEquals(report.getUrl(), result.getUrl());
+    }
+
+
+    @Test
+    void ensureProposalGoesToApprovedStatus() {
+        // Arrange
+        ShowProposal proposal = someValidProposal();
+
+        // Act
+        proposal.approveProposal();
+
+        // Assert
+        assertEquals(ProposalStatus.APPROVED, proposal.getProposalStatus());
+    }
+
+    @Test
+    void ensureProposalCanBeRejectedWithReason() {
+        // Arrange
+        ShowProposal proposal = someValidProposal();
+
+        // Act
+        proposal.rejectProposal("Client not interested");
+
+        // Assert
+        assertEquals(ProposalStatus.NOT_APPROVED, proposal.getProposalStatus());
+        assertEquals("Client not interested", proposal.getRejectionReason());
+    }
+
+
+    @Test
+    void ensureCannotClearDroneModelsInApprovedState() {
+        // Arrange
+        ShowProposal proposal = someValidProposal();
+        proposal.approveProposal();
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, proposal::clearAllDroneModelQuantities);
+    }
+
+    @Test
+    void ensureCannotAssignVideoInCustomerApprovedState() {
+        // Arrange
+        ShowProposal proposal = someValidProposal();
+        proposal.customerApproval();
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () ->
+                proposal.assignVideo(new Video("http://some.url"))
+        );
+    }
+
+    @Test
+    void ensureCannotUpdateShowDSLInApprovedState() {
+        // Arrange
+        ShowProposal proposal = someValidProposal();
+        proposal.approveProposal();
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () ->
+                proposal.updateShowDSL(new DSLCode("some code"))
+        );
+    }
+
+    @Test
+    void ensureCannotSendProposalWithoutSimulationPassed() {
+        // Arrange
+        ShowProposal proposal = someValidProposal();
+        proposal.simulateProposalRejected();
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, proposal::markAsSent
+        );
+    }
+
+    @Test
+    void ensureCannotAddFigureWithEmptyList() {
+        // Arrange
+        ShowProposal proposal = someValidProposal();
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () ->
+                proposal.addFigure(Collections.emptyList())
+        );
+    }
+
+    @Test
+    void ensureCannotAssociateSameFigureConsecutively() {
+        // Arrange
+        ShowProposal proposal = someValidProposal();
+        Figure figure = someValidFigure("FG-00000001");
+
+        // Adiciona figura na posição 0
+        proposal.addFigure(List.of(new AssociatedFigure(droneModel, "LED", figure, 0)));
+
+        // Act & Assert: tentar adicionar a mesma figura na posição 1 deve lançar exceção
+        IllegalArgumentException ex = assertThrows(
+                IllegalArgumentException.class,
+                () -> proposal.addFigure(List.of(new AssociatedFigure(droneModel, "LED", figure, 1)))
+        );
+
+        assertTrue(ex.getMessage().contains("Cannot repeat same figure in consecutive positions."));
+    }
+
 }

@@ -7,7 +7,7 @@ import domain.users.Role;
 import domainDTO.DroneDTO;
 import domainDTO.DroneLanguageDTO;
 import domainDTO.DroneModelDTO;
-import domainDTO.MaintenaceTypeDTO;
+import domainDTO.MaintenanceTypeDTO;
 import graphical.master.FileLocs;
 import graphical.master.GlobalGUIController;
 import javafx.beans.property.SimpleStringProperty;
@@ -141,11 +141,11 @@ public class DroneGUI {
     @FXML
     private TableColumn<DroneDTO, String> maintenanceDescColumn;
     @FXML
-    private TableColumn<MaintenaceTypeDTO, String> abbreviationColumn;
+    private TableColumn<MaintenanceTypeDTO, String> abbreviationColumn;
     @FXML
-    private TableColumn<MaintenaceTypeDTO, String> typeDescColumn;
+    private TableColumn<MaintenanceTypeDTO, String> typeDescColumn;
     @FXML
-    private TableView<MaintenaceTypeDTO> typesTable;
+    private TableView<MaintenanceTypeDTO> typesTable;
 
     @FXML
     void searchAction(ActionEvent event) {
@@ -603,7 +603,7 @@ public class DroneGUI {
 
     @FXML
     void editMaintenanceTypeAction(ActionEvent event) throws IOException {
-        MaintenaceTypeDTO selected = typesTable.getSelectionModel().getSelectedItem();
+        MaintenanceTypeDTO selected = typesTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             NotificationService.warning("Please select a category to edit");
             return;
@@ -623,14 +623,14 @@ public class DroneGUI {
         String query = searchBarMaintenance.getText().trim().toLowerCase();
 
         MaintenanceController controller = new MaintenanceController();
-        List<MaintenaceTypeDTO> allTypes = controller.getMaintenanceTypes();
+        List<MaintenanceTypeDTO> allTypes = controller.getMaintenanceTypes();
 
         if (query.isEmpty()) {
             typesTable.getItems().setAll(allTypes);
             return;
         }
 
-        List<MaintenaceTypeDTO> filtered = allTypes.stream()
+        List<MaintenanceTypeDTO> filtered = allTypes.stream()
                 .filter(type ->
                         type.name.toLowerCase().contains(query) ||
                                 type.description.toLowerCase().contains(query))
@@ -648,9 +648,9 @@ public class DroneGUI {
 
     void refreshTypesTable() {
         MaintenanceController controller = new MaintenanceController();
-        List<MaintenaceTypeDTO> maintenaceTypeDTOS = controller.getMaintenanceTypes();
+        List<MaintenanceTypeDTO> maintenanceTypeDTOS = controller.getMaintenanceTypes();
         typesTable.getItems().clear();
-        typesTable.getItems().setAll(maintenaceTypeDTOS);
+        typesTable.getItems().setAll(maintenanceTypeDTOS);
     }
 
     public void disableByRole() throws UnauthorizedException {

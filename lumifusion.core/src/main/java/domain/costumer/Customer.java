@@ -157,14 +157,6 @@ public class Customer {
         return type;
     }
 
-    public List<Email> getRepresentativeEmails() {
-        List<Email> emails = new ArrayList<>();
-        for (Representative rep : representatives) {
-            emails.add(rep.getEmail());
-        }
-        return emails;
-    }
-
     public void removeCustomer(StatusCostumer statusCostumer) {
         this.status = statusCostumer;
     }

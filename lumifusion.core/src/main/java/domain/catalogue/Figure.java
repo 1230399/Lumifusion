@@ -10,7 +10,10 @@ import jakarta.persistence.*;
 import java.util.List;
 
 /**
- * Entity representing a Figure in the catalogue.
+ * Represents a Figure entity with various attributes and methods to manage its state and details.
+ * This class is designed to handle operations specific to figures, including setting properties,
+ * activating or deactivating the figure, and retrieving its associated information.
+ * It also includes JPA annotations for persistence capabilities.
  */
 @Entity
 public class Figure {
@@ -189,14 +192,29 @@ public class Figure {
         return internID;
     }
 
+    /**
+         * Changes the version of the figure.
+         *
+         * @param version the new version to set for the figure
+         */
     public void changeVersion(Version version) {
         this.version = version;
     }
 
+    /**
+         * Changes the figure type.
+         *
+         * @param type the new figure type to set
+         */
     public void changeType(FigureType type) {
         this.type = type;
     }
 
+    /**
+     * Updates the description of the figure.
+     *
+     * @param description the new description to set
+     */
     public void changeDescription(Description description) {
         this.description = description;
     }
@@ -205,14 +223,29 @@ public class Figure {
         this.duration = duration;
     }
 
+    /**
+     * Updates the DSL code for the figure.
+     *
+     * @param dslCode the new DSL code to set
+     */
     public void changeDSLCode(DSLCode dslCode) {
         this.dslCode = dslCode;
     }
 
+    /**
+     * Changes the DSL version for the figure.
+     *
+     * @param dslVersion the new DSL version to set
+     */
     public void changeDSLVersion(DSLVersion dslVersion) {
         this.dslVersion = dslVersion;
     }
 
+    /**
+     * Updates the list of categories for the figure.
+     *
+     * @param category the new list of categories to set
+     */
     public void changeCategories(List<Category> category) {
         this.category = category;
     }

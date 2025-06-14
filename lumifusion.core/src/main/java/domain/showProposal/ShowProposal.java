@@ -281,6 +281,9 @@ public class ShowProposal {
      * Marks the proposal as sent to customer by changing its status.
      */
     public void markAsSent() {
+        if (this.status != ProposalStatus.SIMULATION_APPROVED) {
+            throw new IllegalArgumentException("Proposal cannot be sent without simulation approval.");
+        }
         this.status = ProposalStatus.SENT;
     }
 
@@ -351,26 +354,58 @@ public class ShowProposal {
     }
 
 
+    /**
+     * Retrieves the unique identifier of this show proposal.
+     *
+     * @return the unique identifier as a {@link Long}
+     */
     public Long getId() {
         return id;
     }
 
+    /**
+     * Retrieves the show request associated with this show proposal.
+     *
+     * @return the {@link ShowRequest} object
+     */
     public ShowRequest getShowRequest() {
         return showRequest;
     }
 
+    /**
+     * Retrieves the number of drones associated with this show proposal.
+     *
+     * @return the {@link NumberOfDrones} representing the drone count
+     */
     public NumberOfDrones getNumberOfDrones() {
         return numberOfDrones;
     }
 
+    /**
+     * Retrieves the current schedule.
+     *
+     * @return the current Schedule object
+     */
     public Schedule getSchedule() {
         return schedule;
     }
 
+    /**
+     * Retrieves the current status of the proposal.
+     *
+     * @return the current proposal status as a ProposalStatus object
+     */
     public ProposalStatus getProposalStatus() {
         return status;
     }
 
+    /**
+     * Retrieves a list of unique figures from the associated figures. Each entry in the
+     * returned list corresponds to a figure that is uniquely determined by a combination
+     * of its catalog code and index position.
+     *
+     * @return an unmodifiable list of unique figures from the associated figures
+     */
     public List<Figure> getFigures() {
         List<Figure> result = new ArrayList<>();
         Set<String> seen = new HashSet<>();
@@ -385,67 +420,155 @@ public class ShowProposal {
         return Collections.unmodifiableList(result);
     }
 
+    /**
+     * Updates the status of a proposal to indicate it is waiting for simulation.
+     * <p>
+     * This method modifies the internal state of the object by setting the status
+     * to ProposalStatus.WAITING_SIMULATION. Typically, this method is used to
+     * transition the current proposal into a phase where it is queued or awaiting
+     * further simulation processes.
+     */
     public void waitingForSimulation() {
         this.status = ProposalStatus.WAITING_SIMULATION;
     }
 
+    /**
+     * Retrieves the video object.
+     *
+     * @return the video object
+     */
     public Video getVideo() {
         return video;
     }
 
+    /**
+     * Retrieves the simulation report containing the results and relevant data
+     * from the simulation process.
+     *
+     * @return the {@code SimulationReport} object encapsulating the details of
+     * the simulation.
+     */
     public SimulationReport getSimulationReport() {
         return simulationReport;
     }
 
+    /**
+     * Retrieves the template document.
+     *
+     * @return the template document as a Document object
+     */
     public Document getTemplate() {
         return template;
     }
 
+    /**
+     * Retrieves the price.
+     *
+     * @return the current price
+     */
     public Price getPrice() {
         return price;
     }
 
+    /**
+     * Retrieves the duration.
+     *
+     * @return the duration value represented as a Duration object
+     */
     public Duration getDuration() {
         return duration;
     }
 
+    /**
+     * Retrieves the current geolocation.
+     *
+     * @return the current Geolocation object representing geographical coordinates.
+     */
     public Geolocation getLocation() {
         return location;
     }
 
+    /**
+     * Retrieves the generated DSLCode for the show.
+     *
+     * @return the generated DSLCode instance representing the show's structure or configuration.
+     */
     public DSLCode getGeneratedShowDSL() {
         return generatedShowDSL;
     }
 
 
+    /**
+     * Retrieves the reason for the rejection.
+     *
+     * @return a string representing the reason why the item or request was rejected.
+     */
     public String getRejectionReason() {
         return rejectionReason;
     }
 
+    /**
+     * Retrieves the identifier for the show proposal.
+     *
+     * @return the ShowProposalIdentifier object representing the identifier of the show proposal
+     */
     public ShowProposalIdentifier getShowProposalIdentifier() {
         return showProposalIdentifier;
     }
 
+    /**
+     * Retrieves the current customer instance associated with this object.
+     *
+     * @return the customer instance
+     */
     public Customer getCustomer() {
         return customer;
     }
 
+    /**
+     * Retrieves the description.
+     *
+     * @return the description associated with this instance
+     */
     public Description getDescription() {
         return description;
     }
 
+    /**
+     * Retrieves the plugin instance associated with this object.
+     *
+     * @return the plugin instance
+     */
     public Plugin getPlugin() {
         return plugin;
     }
 
+    /**
+     * Updates the summary document with the provided StringProposal.
+     *
+     * @param stringProposal the new StringProposal instance containing
+     *                       the data to be used for updating the summary document
+     */
     public void changeSummaryDocument(StringProposal stringProposal) {
         this.stringProposal = stringProposal;
     }
 
+    /**
+     * Retrieves the summary document as a StringProposal object.
+     *
+     * @return a StringProposal instance representing the summary document.
+     */
     public StringProposal getSummaryDocument() {
         return stringProposal;
     }
 
+    /**
+     * Indicates whether some other object is "equal to" this one.
+     * Equality is determined based on the comparison of the `id` or `showRequest` fields.
+     *
+     * @param o the object to be compared for equality with this instance
+     * @return true if the specified object is equal to this instance; false otherwise
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -453,6 +576,13 @@ public class ShowProposal {
         return Objects.equals(id, that.id) || Objects.equals(showRequest, that.showRequest);
     }
 
+    /**
+     * Computes the hash code for this object based on its fields.
+     * This implementation considers the {@code id} and {@code showRequest} fields
+     * when generating the hash code.
+     *
+     * @return an integer hash code value for this object
+     */
     @Override
     public int hashCode() {
         return Objects.hash(id, showRequest);

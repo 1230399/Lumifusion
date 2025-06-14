@@ -2,6 +2,10 @@ package domainDTO;
 
 import domain.proposalTemplate.Document;
 
+/**
+ * Data Transfer Object (DTO) for the Document entity.
+ * Represents a lightweight version of the Document to be used in data transfer operations.
+ */
 public class DocumentDTO {
     public Long id;
     public String name;
