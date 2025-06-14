@@ -1,0 +1,94 @@
+@startuml
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 12
+hide circle
+skinparam linetype ortho
+skinparam padding 9
+skinparam ranksep 70
+skinparam nodesep 50
+
+skinparam package {
+    BackgroundColor #ADD8E6
+    BorderColor #ADD8E6
+}
+
+' Value Objects
+entity Email <<Value object>> {
+}
+entity Name <<Value object>> {
+}
+entity PhoneNumber <<Value object>> {
+}
+
+' Users package - only ShowDesigner needed
+package _Users_ <<Rectangle>> {
+    entity User <<Entity>> <<Root>> {
+        +getEmail(): Email
+        +getPhoneNumber(): PhoneNumber
+        +getName(): Name
+    }
+
+    entity ShowDesigner {
+        +createFigure(): Figure
+        +validateFigureDescription(DSL_Code dsl): boolean
+    }
+}
+
+' Catalogue package
+package _Catalogue_ <<Rectangle>> {
+    entity Figure <<Entity>> <<Root>> {
+        +validate(): boolean
+    }
+
+    entity DSL_Version <<Value object>> {
+        +getId(): ID
+    }
+
+    entity DSL_Code <<Value object>> {
+    }
+
+    entity DSL_Validator <<Service>> {
+        +validateCode(DSL_Code dsl): boolean
+        +validateVersion(DSL_Version v): boolean
+    }
+
+    entity ID <<Value object>> {
+    }
+    entity Description <<Value object>> {
+    }
+
+    entity DSL_Plugin <<Entity>> {
+        +deploy(): void
+        +configure(): void
+        +analyze(DSL_Code dsl): ValidationResult
+    }
+
+    entity ValidationResult <<Value object>> {
+        +isValid(): boolean
+        +getErrors(): List<ValidationError>
+    }
+
+    entity ValidationError <<Value object>> {
+    }
+}
+
+' Relationships
+Email <--- User
+Name <--- User
+PhoneNumber "1" <--- User
+User --> ShowDesigner
+
+Figure --> DSL_Version
+Figure --> DSL_Code
+Figure --> Description
+DSL_Version --> ID
+
+DSL_Code <-- DSL_Validator
+DSL_Validator --> DSL_Plugin
+DSL_Plugin --> ValidationResult
+ValidationResult --> "0..*" ValidationError
+
+User "1" <--- Figure: {User==ShowDesigner}
+
+@enduml

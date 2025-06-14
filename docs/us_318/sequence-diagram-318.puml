@@ -1,0 +1,69 @@
+@startuml US318_ConfigureTemplates_ExactCode
+skinparam monochrome true
+skinparam shadowing false
+
+actor "CRM Manager" as MANAGER
+participant ":TemplateManagementUI" as UI
+participant ":ShowProposalTemplateController" as CTRL
+participant ":ShowProposalTemplateRepository" as REPO
+participant ":Plugin" as PLUGIN
+participant ":PluginFactory" as FACTORY
+participant ":ExecutionStrategy" as STRATEGY
+participant ":ActionHistoryService" as AUDIT
+participant ":FileReader" as FILE
+
+autonumber
+
+MANAGER -> UI : submitNewTemplate(name, description,\nlanguage, contentPath, pluginPath)
+activate UI
+  UI -> CTRL : createNewTemplate(...)
+  activate CTRL
+
+  CTRL -> FILE : readCompleteFile(pluginPath)
+  activate FILE
+    FILE --> CTRL : pluginCode
+  deactivate FILE
+
+  CTRL -> FILE : readGrammarName(pluginPath)
+  activate FILE
+    FILE --> CTRL : grammarName
+  deactivate FILE
+
+  CTRL -> FILE : readCompleteFile(contentPath)
+  activate FILE
+    FILE --> CTRL : templateContent
+  deactivate FILE
+
+  CTRL -> REPO : findAll()
+  activate REPO
+    REPO --> CTRL : existingTemplates
+  deactivate REPO
+
+  alt !existingTemplates.contains(content)
+    CTRL -> PLUGIN** : new(PluginType.FIGURE_DSL, g4File, version)
+    CTRL -> FACTORY : getStrategy(plugin)
+    activate FACTORY
+      FACTORY --> CTRL : strategy
+    deactivate FACTORY
+
+    CTRL -> STRATEGY : validate(plugin, templateContent)
+    activate STRATEGY
+      STRATEGY --> CTRL : isValid
+    deactivate STRATEGY
+
+    alt isValid
+      CTRL -> REPO : save(template)
+      CTRL -> AUDIT : logAction("CREATE", "TEMPLATE", name)
+      CTRL -> NOTIFY : success()
+      CTRL --> UI : true
+    else
+      CTRL -> NOTIFY : error("Invalid template")
+      CTRL --> UI : false
+    end
+  else
+    CTRL -> NOTIFY : error("Duplicate content")
+    CTRL --> UI : false
+  end
+  deactivate CTRL
+deactivate UI
+@enduml

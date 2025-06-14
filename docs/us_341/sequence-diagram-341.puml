@@ -1,0 +1,60 @@
+@startuml US341_ValidateFigure_ExactCode
+skinparam monochrome true
+skinparam shadowing false
+
+actor "Show Designer" as DESIGNER
+participant ":FigureCatalogueUI" as UI
+participant ":FigureCatalogueController" as CTRL
+participant ":FigureRepository" as FIG_REPO
+participant ":PluginRepository" as PLUGIN_REPO
+participant ":PluginFactory" as FACTORY
+participant ":ExecutionStrategy" as STRATEGY
+participant ":FileReader" as FILE
+
+autonumber
+
+DESIGNER -> UI : submitFigure(dslFile, ...)
+activate UI
+  UI -> CTRL : createFigure(...)
+  activate CTRL
+
+  CTRL -> FILE : readCompleteFile(dslFile)
+  activate FILE
+    FILE --> CTRL : dslContent
+  deactivate FILE
+
+  CTRL -> FILE : readDslVersion(dslContent)
+  activate FILE
+    FILE --> CTRL : dslVersion
+  deactivate FILE
+
+  CTRL -> PLUGIN_REPO : findByTypeAndVersion(FIGURE_DSL, dslVersion)
+  activate PLUGIN_REPO
+    PLUGIN_REPO --> CTRL : plugin
+  deactivate PLUGIN_REPO
+
+  alt plugin != null
+    CTRL -> FACTORY : getStrategy(plugin)
+    activate FACTORY
+      FACTORY --> CTRL : strategy
+    deactivate FACTORY
+
+    CTRL -> STRATEGY : validate(plugin, dslContent)
+    activate STRATEGY
+      STRATEGY --> CTRL : isValid
+    deactivate STRATEGY
+
+    alt isValid
+      CTRL -> FIG_REPO : save(newFigure)
+      CTRL --> UI : true
+    else
+      CTRL -> NOTIFY : error("Invalid DSL")
+      CTRL --> UI : false
+    end
+  else
+    CTRL -> NOTIFY : error("Plugin not found")
+    CTRL --> UI : false
+  end
+  deactivate CTRL
+deactivate UI
+@enduml

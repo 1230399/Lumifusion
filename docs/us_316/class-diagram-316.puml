@@ -1,0 +1,58 @@
+@startuml US316_ClassDiagram_ExactCode
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+class ShowProposalController {
+  + sendProposal(Long): boolean
+  - isShowUnmodifiableOrIrregularCustomer(Long): boolean
+  - createTempDirAndFiles(Plugin): String
+}
+
+class ShowProposalRepository {
+  + findById(Long): ShowProposal
+  + save(ShowProposal): void
+}
+
+class ShowProposalTemplateRepository {
+  + findById(Long): Document
+  + findAll(): List<Document>
+}
+
+class PluginFactory {
+  + getStrategy(Plugin): ExecutionStrategy
+}
+
+class ProposalTemplateFillerVisitor {
+  + fillTemplate(String, ShowProposal): String
+}
+
+class PluginCompiler {
+  + createLexerAndParser(String): Object[]
+  + getListenerClass(): Class<?>
+  + getEntryPointMethodName(): String
+}
+
+class ExecutionStrategy {
+  + validate(Plugin, String): boolean
+}
+
+class ActionHistoryService {
+  + logAction(String, String, String): void
+}
+
+class NotificationService {
+  + error(String): void
+  + success(String): void
+}
+
+ShowProposalController --> ShowProposalRepository
+ShowProposalController --> ShowProposalTemplateRepository
+ShowProposalController --> PluginFactory
+ShowProposalController --> ProposalTemplateFillerVisitor
+ShowProposalController --> PluginCompiler
+ShowProposalController --> ActionHistoryService
+ShowProposalController --> NotificationService
+PluginFactory --> ExecutionStrategy
+ProposalTemplateFillerVisitor --> PluginCompiler
+@enduml

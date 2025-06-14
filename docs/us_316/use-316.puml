@@ -1,0 +1,85 @@
+@startuml
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 12
+hide circle
+skinparam linetype ortho
+skinparam padding 9
+skinparam ranksep 70
+skinparam nodesep 50
+
+skinparam package {
+    BackgroundColor #ADD8E6
+    BorderColor #ADD8E6
+}
+
+' Value Objects
+entity Email <<Value object>> {
+}
+entity Name <<Value object>> {
+}
+entity PhoneNumber <<Value object>> {
+}
+
+' Users package - only CRM_Collaborator needed
+package _Users_ <<Rectangle>> {
+    entity User <<Entity>> <<Root>> {
+        +getEmail(): Email
+        +getPhoneNumber(): PhoneNumber
+        +getName(): Name
+    }
+
+    entity CRM_Collaborator {
+        +sendProposalToCustomer(ShowProposal sp, Customer c): void
+    }
+}
+
+' Customer package
+package _Customer_ <<Rectangle>>{
+    entity VatNumber <<Value object>> {
+    }
+    entity Customer <<Entity>> <<Root>> {
+        +getName(): Name
+        +getVatNumber(): VatNumber
+        +getEmail(): Email
+        +getPhoneNumber(): PhoneNumber
+    }
+}
+
+' ShowProposal package
+package _ShowProposal_ <<Rectangle>> {
+    entity ShowProposal <<Entity>> <<Root>> {
+        +getVideo(): Video
+        +getStatus(): StatusProposal
+    }
+    entity StatusProposal <<Entity>> {
+    }
+    entity Video <<Value object>> {
+    }
+}
+
+' ProposalTemplate package
+package _ProposalTemplate_ <<Rectangle>> {
+    entity Document <<Entity>> <<Root>> {
+        +generateFromTemplate(): void
+    }
+}
+
+' Relationships
+Email <--- User
+Name <--- User
+PhoneNumber "1" <--- User
+User --> CRM_Collaborator
+
+Customer --> VatNumber
+Customer --> "1" PhoneNumber
+Customer --> "1" Name
+Customer --> "1" Email
+
+ShowProposal ----> "1" Document
+ShowProposal --> StatusProposal
+ShowProposal --> Video
+
+User -> "1..*" ShowProposal: {User==CRM_Collaborator}
+
+@enduml

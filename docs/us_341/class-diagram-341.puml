@@ -1,0 +1,52 @@
+@startuml US341_ClassDiagram_ExactCode
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+class FigureCatalogueController {
+  + createFigure(...): boolean
+  + validateFigureDescription(String, Plugin): boolean
+  + getFigurePlugin(String): Plugin
+}
+
+class FigureRepository {
+  + save(Figure): void
+  + findAll(): List<Figure>
+  + findById(Long): Figure
+}
+
+class PluginRepository {
+  + findByTypeAndVersion(PluginType, String): Plugin
+}
+
+class Plugin {
+  + getG4File(): G4File
+  + getType(): PluginType
+}
+
+class PluginFactory {
+  + getStrategy(Plugin): ExecutionStrategy
+}
+
+class ExecutionStrategy {
+  + validate(Plugin, String): boolean
+  + getDroneTypes(Plugin, String): List<String>
+}
+
+class FileReader {
+  + readCompleteFile(String): String
+  + readDslVersion(String): String
+}
+
+class NotificationService {
+  + error(String): void
+}
+
+FigureCatalogueController --> FigureRepository
+FigureCatalogueController --> PluginRepository
+FigureCatalogueController --> PluginFactory
+FigureCatalogueController --> FileReader
+FigureCatalogueController --> NotificationService
+PluginFactory --> ExecutionStrategy
+PluginRepository --> Plugin
+@enduml

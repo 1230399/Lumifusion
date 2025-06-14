@@ -1,0 +1,75 @@
+@startuml
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 12
+hide circle
+skinparam linetype ortho
+skinparam padding 9
+skinparam ranksep 70
+skinparam nodesep 50
+
+skinparam package {
+    BackgroundColor #ADD8E6
+    BorderColor #ADD8E6
+}
+
+' Value Objects
+entity Email <<Value object>> {
+}
+entity Name <<Value object>> {
+}
+entity PhoneNumber <<Value object>> {
+}
+
+' Users package - only CRM_Manager needed
+package _Users_ <<Rectangle>> {
+    entity User <<Entity>> <<Root>> {
+        +getEmail(): Email
+        +getPhoneNumber(): PhoneNumber
+        +getName(): Name
+    }
+
+    entity CRM_Manager {
+        +validateProposal(Document d): boolean
+        +configureProposalTemplate(): void
+    }
+}
+
+' ProposalTemplate package
+package _ProposalTemplate_ <<Rectangle>> {
+    entity Document <<Entity>> <<Root>> {
+        +generateFromTemplate(): void
+    }
+
+    entity DocumentValidator <<Service>> {
+        +validate(Document d): boolean
+    }
+
+    entity Template <<Entity>> {
+        +configure(): void
+        +getFormat(): TemplateFormat
+    }
+
+    entity TemplateFormat <<Value object>> {
+    }
+
+    entity Plugin <<Entity>> {
+        +register(): void
+        +validate(): boolean
+    }
+}
+
+' Relationships
+Email <--- User
+Name <--- User
+PhoneNumber "1" <--- User
+User --> CRM_Manager
+
+Document --> DocumentValidator
+Document --> "1" Template
+Template --> TemplateFormat
+Template --> "1" Plugin
+
+User -> "1..*" Template: {User==CRM_Manager}
+
+@enduml

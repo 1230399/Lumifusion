@@ -1,0 +1,46 @@
+@startuml US318_ClassDiagram_ExactCode
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+class ShowProposalTemplateController {
+  + createNewTemplate(String, String, String, String, String): void
+  + validateTemplate(String, Plugin): boolean
+  + getAllTemplateDTOs(): List<DocumentDTO>
+}
+
+class ShowProposalTemplateRepository {
+  + save(Document): void
+  + findAll(): List<Document>
+  + findById(Long): Document
+}
+
+class Plugin {
+  + getG4File(): G4File
+  + getType(): PluginType
+}
+
+class PluginFactory {
+  + getStrategy(Plugin): ExecutionStrategy
+}
+
+class ExecutionStrategy {
+  + validate(Plugin, String): boolean
+}
+
+class FileReader {
+  + readCompleteFile(String): String
+  + readGrammarName(String): String
+}
+
+class ActionHistoryService {
+  + logAction(String, String, String): void
+}
+
+ShowProposalTemplateController --> ShowProposalTemplateRepository
+ShowProposalTemplateController --> Plugin
+ShowProposalTemplateController --> PluginFactory
+ShowProposalTemplateController --> FileReader
+ShowProposalTemplateController --> ActionHistoryService
+PluginFactory --> ExecutionStrategy
+@enduml
