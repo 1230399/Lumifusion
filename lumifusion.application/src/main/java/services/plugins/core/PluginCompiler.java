@@ -28,6 +28,8 @@ public abstract class PluginCompiler {
     protected final Class<?> lexerClass;
     protected final Class<?> baseListenerClass;
     protected final Class<?> listenerClass;
+    protected final Class<?> baseVisitorClass;
+    protected final Class<?> visitorClass;
 
     /**
      * Base constructor that initializes the ANTLR grammar.
@@ -48,6 +50,8 @@ public abstract class PluginCompiler {
         this.parserClass = loadClass(baseName + "Parser");
         this.baseListenerClass = loadClass(baseName + "BaseListener");
         this.listenerClass = loadClass(baseName + "Listener");
+        this.baseVisitorClass = loadClass(baseName + "BaseVisitor");
+        this.visitorClass = loadClass(baseName + "Visitor");
     }
 
     /**
@@ -111,13 +115,35 @@ public abstract class PluginCompiler {
     }
 
     /**
-     * Executes the ANTLR tool to generate Java source files for lexer and parser.
+     * Returns the visitor interface of the grammar.
+     *
+     * @return the visitor interface Class
+     */
+    public Class<?> getVisitorClass() {
+        return visitorClass;
+    }
+
+    /**
+     * Returns the base visitor class of the grammar.
+     *
+     * @return the base visitor Class
+     */
+    public Class<?> getBaseVisitorClass() {
+        return baseVisitorClass;
+    }
+
+    /**
+     * Executes the ANTLR tool to generate Java source files for lexer, parser, listener, and visitor.
      *
      * @throws Exception if ANTLR processing fails
      */
     private void generateParser() throws Exception {
         Tool antlr = new Tool(new String[]{
-                "-Dlanguage=Java", grammarFilePath, "-o", outputDir.getAbsolutePath()
+                "-Dlanguage=Java",
+                "-visitor",  // Adiciona suporte para visitor
+                "-listener", // Mantém suporte para listener
+                grammarFilePath,
+                "-o", outputDir.getAbsolutePath()
         });
         antlr.processGrammarsOnCommandLine();
     }
