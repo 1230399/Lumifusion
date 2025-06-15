@@ -4,7 +4,7 @@
 #include "../utils/utils.h"
 #include "core.h"
 
-void logFinalStatus();
+void logFinalStatus(int droneNumber, shm_data_t *shm);
 char* getDroneIdByIndex(int index, int droneNumber);
 
 // Calculate total size needed for shared memory
@@ -80,7 +80,7 @@ int create_shared_memory(const char *name, char* referencia, int drone_count, in
     pthread_mutexattr_setpshared(&mattr, PTHREAD_PROCESS_SHARED);
     // Inicializa o mutex compartilhado usando o atributo configurado
     pthread_mutex_init(&((*ptr)->mutex), &mattr);
-    // Libera recursos do atributo do mutex
+    // Liberta recursos do atributo do mutex
     pthread_mutexattr_destroy(&mattr);
     // Inicializa o atributo da variável de condição
     pthread_condattr_init(&cattr);

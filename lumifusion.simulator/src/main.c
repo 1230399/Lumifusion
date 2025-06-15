@@ -25,13 +25,12 @@ int main(int argc, char *argv[])
         return 1;
     }
     
-    int allData;
+    int allData = 0;
     int maxTimesteps = -1;
     int gridSize = -1;
     int droneNumber = -1;
     
 	while(!allData){
-
 		droneNumber = get_num_drones_from_csv();
 		if (droneNumber <= 0)
 		{
@@ -56,7 +55,8 @@ int main(int argc, char *argv[])
 		if(droneNumber > 0 && gridSize > 0 && maxTimesteps > 0){
 			allData = 1;
 		}
-    
+
+        //printf("%d, %d, %d", maxTimesteps, gridSize, droneNumber);
 	}
 
     printf("Waiting for Show data from server.\n");
@@ -75,7 +75,8 @@ int main(int argc, char *argv[])
             continue; // Volta a escutar
         }
 
-        printf("Received: %s %s\n", referencia, showid);
+        printf("Received show data, iniciating simulation (%s)\n", referencia);
+        //printf("Received: %s %s\n", referencia, showid);
         try = 1;
     }
     // 2. Executa simulação com a referência recebida

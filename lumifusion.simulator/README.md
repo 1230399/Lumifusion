@@ -287,6 +287,6 @@ communication while maintaining clear separation of concerns through dedicated t
 
 | Name                       | Percentage |
 |----------------------------|------------|
-| 1230399 - Joana Gama       | 20%        |
-| 1230744 - Ricardo Meireles | 47.5%      |
-| 1230741 - Bruno Teixeira   | 32.5%      |
+| 1230399 - Joana Gama       | 22.50%     |
+| 1230744 - Ricardo Meireles | 47.50%     |
+| 1230741 - Bruno Teixeira   | 30%        |

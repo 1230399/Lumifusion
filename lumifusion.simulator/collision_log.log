@@ -1,18 +1,27 @@
 INFO: Global Information:
-- Total number of drones: 4
-- Threshold: 30
+- Total number of drones: 6
+- Threshold: 10
 - Grid size: 199*199*199
 - Show reference: SP-004/2026
-- Simulation date and time: 2025-06-14 03:05:27
+- Simulation date and time: 2025-06-15 12:30:08
 
-COLLISION DETECTED: Drone 0 collided with Drone 1 at (10,20,5) at timestamp 0
-COLLISION DETECTED: Drone 0 collided with Drone 3 at (10,20,5) at timestamp 0
-COLLISION DETECTED: Drone 1 collided with Drone 3 at (10,20,5) at timestamp 0
+COLLISION DETECTED: Drone alpha collided with Drone bravo at (10,20,5) at timestamp 0
+COLLISION DETECTED: Drone alpha collided with Drone delta at (10,20,5) at timestamp 0
+COLLISION DETECTED: Drone alpha collided with Drone foxtrot at (10,20,5) at timestamp 0
+COLLISION DETECTED: Drone bravo collided with Drone delta at (10,20,5) at timestamp 0
+COLLISION DETECTED: Drone bravo collided with Drone foxtrot at (10,20,5) at timestamp 0
+COLLISION DETECTED: Drone charlie collided with Drone echo at (12,18,7) at timestamp 0
+COLLISION DETECTED: Drone delta collided with Drone foxtrot at (10,20,5) at timestamp 0
+COLLISION DETECTED: Drone alpha collided with Drone echo at (11,21,6) at timestamp 1
+COLLISION DETECTED: Drone alpha collided with Drone echo at (12,22,7) at timestamp 2
+COLLISION DETECTED: Drone bravo collided with Drone foxtrot at (17,27,12) at timestamp 2
 
 INFO: Final status of drones:
-- Drone 0 is WARNING.
-- Drone 1 is WARNING.
-- Drone 2 is SAFE.
-- Drone 3 is WARNING.
+- Drone alpha is WARNING.
+- Drone bravo is WARNING.
+- Drone charlie is WARNING.
+- Drone delta is WARNING.
+- Drone echo is WARNING.
+- Drone foxtrot is WARNING.
 
-INFO: Simulation passed without exceeding collision threshold, with 3 collisions.
+ERROR: Simulation failed due to exceeding collision threshold, with 10 collisions.

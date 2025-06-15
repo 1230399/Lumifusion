@@ -78,7 +78,6 @@ int socket_request_for_drone_position(const char *request, char *response_buffer
     return 0;
 }
 
-
 int get_num_drones_from_csv() {
     char response[BUFFER_SIZE];
     if (socket_request_for_drone_position("GET_NUM_DRONES", response, sizeof(response)) != 0) {
