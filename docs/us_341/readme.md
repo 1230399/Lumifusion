@@ -18,11 +18,12 @@ As a **Show Designer**, I want to validate the syntax of the figure description 
     - The DSL validation plugin must be registered in the system beforehand.
 
 ### 3. Analysis
-
+![use-341.svg](use-341.svg)
 The application domain should be modeled to represent the figure elements and the DSL validators. This mapping ensures that the business rule—only figures with valid syntax are registered—is clearly enforced.
 
 ### 4. Design
-
+![US341_ClassDiagram_ExactCode.svg](US341_ClassDiagram_ExactCode.svg)
+![US341_ValidateSequence_ExactCode.svg](US341_ValidateSequence_ExactCode.svg)
 #### 4.1. Realization
 
 The design employs a *Service* pattern to coordinate the validation of the figure description and the subsequent registration of the figure.

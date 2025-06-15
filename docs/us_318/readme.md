@@ -19,11 +19,12 @@ As a **CRM Manager**, I want to be able to configure the template used for forma
     - Integration with the plugin management module.
 
 ### 3. Analysis
-
+![use-318.svg](use-318.svg)
 This phase involves analyzing the workflow for configuring the proposal template and the relationship between the template configuration and the plugin validation. It is important to identify the scenarios where the absence of the plugin prevents template changes and to ensure that the authorization process is clearly defined.
 
 ### 4. Design
-
+![US318_ClassDiagram_ExactCode.svg](US318_ClassDiagram_ExactCode.svg)
+![US318_ConfigureTemplates_ExactCode.svg](US318_ConfigureTemplates_ExactCode.svg)
 #### 4.1. Realization
 
 The design covers:

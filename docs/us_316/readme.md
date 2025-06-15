@@ -20,11 +20,13 @@ As a **CRM Collaborator**, I want to send the show proposal to the customer. The
     - Supported file formats defined by the system.
 
 ### 3. Analysis
+![use-316.svg](use-316.svg)
 
 The analysis involves identifying the necessary data for the show proposal and the mechanism to generate the final document. It is essential to ensure that the integration between the data layer (which stores the show details) and the service that generates the proposal using the correct plugin is properly implemented.
 
 ### 4. Design
-
+![US316_ClassDiagram_ExactCode.svg](US316_ClassDiagram_ExactCode.svg)
+![US316_SendProposal_ExactCode.svg](US316_SendProposal_ExactCode.svg)
 #### 4.1. Realization
 
 The design envisions:
