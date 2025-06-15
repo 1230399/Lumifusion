@@ -5,103 +5,66 @@ skinparam shadowing false
 
 autonumber
 
-'hide footbox
 actor "CRM" as CRM
 participant ":ShowsUI" as UI
 participant ":ShowRequestController" as reqCt
-participant ":ShowProposalController" as CTRL
-participant "ShowRequestRepository" as repo
-participant "ShowProposalRepository" as PLAT
-participant "ShowRequestMapper" as reqMapper
-participant "ShowRequestDTO" as reqDTO
+participant ":ShowProposalController" as propCt
+participant "ShowRequestRepository" as reqRepo
+participant "ShowProposalRepository" as propRepo
+participant "ShowProposalTemplateController" as tmplCt
+participant "Document" as doc
 participant "DomainFactory" as factory
-participant "nShowProposal" as proposal
+participant "ShowProposal" as proposal
 
 
-
-activate CRM
-
-CRM -> UI : asks to see all ShowRequests
+CRM -> UI : asks to see all ShowProposal
 activate UI
 
-    UI -> reqCt**: create
+UI -> reqCt : getAllShowRequests()
+activate reqCt
+reqCt -> reqRepo : findAll()
+activate reqRepo
+reqRepo --> reqCt : showRequestList
+deactivate reqRepo
+reqCt --> UI : showRequestList
+deactivate reqCt
 
-    UI -> reqCt : getAllShowRequests()
-    activate reqCt
+UI -> propCt : createShowProposal(showRequestId, templateDTO, numberOfDrones, date, time, duration, price, lat, lng)
+activate propCt
 
-        reqCt -> repo: findAll()
-        activate repo
+propCt -> reqRepo : findById(showRequestId)
+activate reqRepo
+reqRepo --> propCt : showRequest
+deactivate reqRepo
 
-            repo -> repo : find all showRequests
-            repo --> reqCt : return all showRequests
-            deactivate repo
+propCt -> tmplCt : findById(templateDTO.id)
+activate tmplCt
+tmplCt -> doc : get template document
+doc --> tmplCt : Document
+deactivate doc
+tmplCt --> propCt : Document
+deactivate tmplCt
 
-        reqCt -> reqMapper: toDTOList(showRequestList)
-        activate reqMapper
+propCt -> factory : createShowProposal(showRequest, numberOfDrones, date, time, Document, duration, price, lat, lng, order, name, content)
+activate factory
 
+factory -> proposal : create
+activate proposal
+proposal --> factory : ShowProposal
+deactivate proposal
 
+factory --> propCt : ShowProposal
+deactivate factory
 
-            reqMapper -> reqDTO: toDTO(showRequest)
-            activate reqDTO
+propCt -> propRepo : save(ShowProposal)
+activate propRepo
+propRepo --> propCt : ShowProposal
+deactivate propRepo
 
-            reqDTO --> reqMapper : return DTO
-            deactivate reqDTO
+propCt --> UI : result (success)
+deactivate propCt
 
-        reqMapper --> reqCt : return DTO list
-        deactivate reqMapper
-
-    reqCt --> UI : return DTO list
-    deactivate reqCt
-
-    UI --> CRM : return DTO list
-    deactivate UI
-
-    CRM -> UI : select one ShowRequest and insert proposal data
-    activate UI
-
-        UI -> CTRL**: create
-
-        UI -> CTRL : createShowProposal(showRequestId,templateName,template)
-        activate CTRL
-
-            CTRL -> PLAT: findById(showRequestId)
-            activate PLAT
-
-                PLAT->PLAT: find showRequest
-
-            PLAT --> CTRL: showRequest
-            deactivate PLAT
-
-            CTRL -> factory: createShowProposal(showRequest, showRequest.getNumberOfDrones().numberCount(), showRequest.getSchedule().getDate(), showRequest.getSchedule().getTime(),templateName,template)
-            activate factory
-
-                factory -> proposal**: create
-                activate proposal
-
-                proposal --> factory : showProposal
-                deactivate proposal
-
-            factory --> CTRL : return showProposal
-            deactivate factory
-
-        CTRL -> PLAT: save(showProposal)
-        activate PLAT
-
-            PLAT -> PLAT: save showProposal
-            PLAT --> CTRL : return showProposal
-           deactivate PLAT
-
-        CTRL --> UI : return result
-        deactivate CTRL
-
-    UI --> CRM : return result
-
-
-
-
-
-
-'
-deactivate CRM
+UI --> CRM : confirmation
+deactivate UI
 
 @enduml

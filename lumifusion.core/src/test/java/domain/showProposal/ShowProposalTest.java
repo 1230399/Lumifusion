@@ -220,6 +220,39 @@ class ShowProposalTest {
     }
 
     @Test
+    public void ensureShowProposalRequiresTemplate() {
+        // Arrange
+        ShowProposalIdentifier identifier = new ShowProposalIdentifier("SP-001");
+        Customer customer = new Customer();
+        NumberOfDrones numberOfDrones = new NumberOfDrones(10);
+        Schedule schedule = new Schedule(java.time.LocalDate.now(), java.time.LocalTime.NOON);
+        Duration duration = new Duration(60);
+        Price price = new Price(500.0);
+        Geolocation location = new Geolocation(41.0, -8.0);
+        Plugin plugin = new Plugin();
+
+        ShowRequest showRequest = new ShowRequest(
+                new ShowRequestIdentifier("SR-001"),
+                customer,
+                numberOfDrones,
+                duration,
+                schedule,
+                location,
+                java.util.Collections.emptyList(),
+                new Description("desc"),
+                false,
+                null
+        );
+
+        // Act & Assert: Should throw IllegalArgumentException because template is null
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, null, plugin)
+        );
+
+        assertTrue(exception.getMessage().contains("Proposal must include request, drones, schedule and template"));
+    }
+    @Test
     void ensureFigureCanBeAddedSuccessfully() {
         // Arrange
         ShowProposal proposal = new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, template, plugin);

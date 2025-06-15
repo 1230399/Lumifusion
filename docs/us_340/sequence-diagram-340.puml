@@ -1,0 +1,49 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+actor "Drone Tech" as TECH
+participant ":PluginUI" as UI
+participant ":PluginController" as CTRL
+participant ":PluginService" as SERVICE
+participant ":PluginRepository" as REPO
+participant "Plugin" as PLUGIN
+participant "G4File" as G4FILE
+participant ":NotificationService" as NOTIFY
+
+activate TECH
+
+    TECH -> UI : handleCreate()
+    activate UI
+
+        UI -> CTRL : createFigurePlugin(dslVersion, grammarName, grammarContent)
+        activate CTRL
+
+            CTRL -> G4FILE : new G4File(grammarName, grammarContent)
+            activate G4FILE
+            G4FILE --> CTRL : g4File
+            deactivate G4FILE
+
+            CTRL -> PLUGIN : new Plugin(FIGURE_DSL, g4File, dslVersion)
+            activate PLUGIN
+            PLUGIN --> CTRL : plugin
+            deactivate PLUGIN
+
+            CTRL -> REPO : save(plugin)
+            activate REPO
+
+            REPO --> CTRL : plugin saved
+            deactivate REPO
+
+        CTRL -> UI : info("Plugin created successfully!")
+        deactivate CTRL
+
+        UI --> TECH: Show request
+    deactivate UI
+
+deactivate TECH
+
+@enduml

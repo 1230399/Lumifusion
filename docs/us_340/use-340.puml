@@ -1,0 +1,100 @@
+@startuml
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 18
+skinparam classAttributeIconSize 12
+hide circle
+skinparam linetype ortho
+skinparam padding 9
+skinparam ranksep 70
+skinparam nodesep 50
+
+skinparam package {
+    BackgroundColor #ADD8E6
+    BorderColor #ADD8E6
+}
+
+' Agrupamento Catalogue
+package _Catalogue_ <<Rectangle>> {
+    entity Figure <<Entity>> <<Root>> {
+    }
+    entity FigureType <<Entity>> {
+    }
+    entity Exclusive {
+    }
+    entity Public {
+    }
+    entity CatalogCode <<Value object>> {
+    }
+    entity Version <<Value object>> {
+    }
+
+
+
+    entity ID <<Value object>> {
+    }
+    entity Description <<Value object>> {
+    }
+}
+
+package Plugin <<Rectangle>>{
+    entity DSL_Version <<Value object>> {
+        +getId(): ID
+    }
+
+    entity DSL_Code <<Value object>> {
+    }
+
+}
+
+package DSLValidator <<Service>> {
+    entity DSL_Validator <<Service>> {
+            +validateCode(DSL_Code dsl): boolean
+            +validateVersion(DSL_Version v): boolean
+    }
+}
+
+
+package FigureCategory <<Rectangle>> {
+    entity Category <<Entity>> <<Root>> {
+    }
+
+    entity Designation <<Value Object>> {
+    }
+
+    entity StatusCat <<Value Object>> {
+    }
+
+    entity ActiveCat {
+    }
+
+    entity InactiveCat {
+    }
+
+}
+
+
+Plugin --> DSL_Version
+Plugin --> DSL_Code
+
+Figure --> Plugin
+Figure --> "1" Duration
+Figure --> Description
+Figure --> CatalogCode
+Figure --> Version
+Figure --> FigureType
+Figure --> "1..*" Category
+
+' Outras relações de Figure
+DSL_Code <-- DSL_Validator
+DSL_Version --> ID
+FigureType <-- Exclusive
+FigureType <-- Public
+
+Category --> Designation
+Category --> StatusCat
+ActiveCat --> StatusCat
+InactiveCat --> StatusCat
+
+
+
+@enduml

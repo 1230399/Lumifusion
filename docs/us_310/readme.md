@@ -1,41 +1,44 @@
-# US221 - Add customer representative
+# US310 - Create Show Proposal
 
 ## 1. Context
 
-*CRM Collaborators can add new representatives for a customer.*
+*CRM Collaborators can start the process of creating a show proposal so that we can reply to the customer.*
 
 ### 1.1 List of issues
 
-**Github codes**: #16
+**Github codes**: #59
 
 ## 2. Requirements
 
-**US 221**
-As a CRM Collaborator, I want to register a new representative of a customer.
-The customer representative will also be a user of the system (Costumer App). There is no need to verify that customer representative’s email in the customer’s domain. Actually this could be extremely difficult or even impossible, and many users have emails outside the company’s domain.
+**US310**  
+As a CRM Collaborator, I want to start the process for creating a show proposal so that we can reply to the customer.  
+The show proposal includes the total number of drones to be used in the show.  
+Currently, all figures in a show must use all drones.  
+The show proposal must follow a predefined template.
 
 ### Acceptance Criteria:
-- **US221.1:** Representative linked to a specific customer.
-- **US221.2:** Email domain is not validated.
+- **US310.1:** CRM can initiate a show proposal for a customer.
+- **US310.2:** The show proposal includes the number of drones to be used in the show.
+- **US310.3:** Proposal must follow a predefined template.
 
 ### Dependencies/References:
 
-- The costumer profile.
+- The show request profile.
 - H2 database configured.
 
 ## 3. Analysis
 
 *This section should also include supporting diagrams/artifacts (such as domain model; use case diagrams, etc.),*
 
-![Excerpt from the domain model](use-01.svg "Excerpt from the domain model")
+![Excerpt from the domain model](use-310.svg "Excerpt from the domain model")
 
 ## 4. Design
 
 ### 4.1. Realization
 
-![Class Diagram](class-diagram-01.svg "Class Diagram")
+![Class Diagram](class-diagram-310.svg "Class Diagram")
 
-![Sequence Diagram](sequence-diagram-01.svg "Sequence Diagram")
+![Sequence Diagram](sequence-diagram-310.svg "Sequence Diagram")
 
 ### 4.2. Applied Patterns
 - **Aggregate Pattern:** Organizes related entities to maintain consistency.
@@ -46,23 +49,51 @@ The customer representative will also be a user of the system (Costumer App). Th
 
 ### 4.3. Acceptance Tests
 
-**Test 1:** *Verifies that it is not possible to ...* -- Acceptance Criteria: US101.1
+**Test 1:** *Verifies that it is not possible to create a show proposal without a template*
 
 ```
-@Test(expected = IllegalArgumentException.class)
-public void ensureXxxxYyyy() {
-	...
-}
-````
+@Test
+    public void ensureShowProposalRequiresTemplate() {
+        // Arrange
+        ShowProposalIdentifier identifier = new ShowProposalIdentifier("SP-001");
+        Customer customer = new Customer();
+        NumberOfDrones numberOfDrones = new NumberOfDrones(10);
+        Schedule schedule = new Schedule(java.time.LocalDate.now(), java.time.LocalTime.NOON);
+        Duration duration = new Duration(60);
+        Price price = new Price(500.0);
+        Geolocation location = new Geolocation(41.0, -8.0);
+        Plugin plugin = new Plugin();
+
+        ShowRequest showRequest = new ShowRequest(
+                new ShowRequestIdentifier("SR-001"),
+                customer,
+                numberOfDrones,
+                duration,
+                schedule,
+                location,
+                java.util.Collections.emptyList(),
+                new Description("desc"),
+                false,
+                null
+        );
+
+        // Act & Assert: Should throw IllegalArgumentException because template is null
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new ShowProposal(identifier, showRequest, numberOfDrones, schedule, duration, price, location, null, plugin)
+        );
+
+        assertTrue(exception.getMessage().contains("Proposal must include request, drones, schedule and template"));
+    }
+```
 
 ## 5. Implementation
 
-- **Artifacts used/created:** H2, Java, Cosumer class, ...
-- **Commit codes:** 0b9832
+- **Artifacts used/created:** H2, Java, ShowProposal class, ShowRequest class, ...
 
 ## 6. Integration/Demonstration
 
-- I put the paper under water to see if it would get wet.
+- Created a show proposal using the UI flow with H2 database.
 - Java testing.
 
 ## 7. Observations

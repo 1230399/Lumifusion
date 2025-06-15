@@ -95,6 +95,8 @@ package _ShowProposal_ <<Rectangle>> {
     }
     entity SimulationReport <<Value object>> {
     }
+    entity Price {
+    }
 }
 
 
@@ -102,8 +104,6 @@ ShowRequest --> RequestDescription
 ShowRequest "1" <--- Schedule
 ShowRequest --> "1" Duration
 ShowRequest --> Geolocation
-ShowRequest --> "1..*" Figure
-' createRequest()
 
 NumberOfDrones "1" <--- ShowRequest
 
@@ -114,11 +114,11 @@ ShowRequest "1" <--- ShowProposal
 
 ShowProposal ----> "1" Document
 ShowProposal "1" <--- Schedule
-ShowProposal --* Figure
 ShowProposal --> StatusProposal
 ShowProposal ---> "1" NumberOfDrones
 ShowProposal --> Video
 ShowProposal --> SimulationReport
+ShowProposal --> Price
 ' Document createProposal()
 
 Document --> DocumentValidator

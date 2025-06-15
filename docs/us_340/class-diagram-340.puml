@@ -1,0 +1,88 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+package "controller" {
+    class FigurePluginController {
+        - pluginRepository: PluginRepository
+        + handleCreate(): void
+        + createFigurePlugin(dslVersion: String, grammarName: String, grammarContent: String): void
+    }
+}
+
+package "domain.plugin" {
+    class Plugin {
+        - id: Long
+        - method: PluginType
+        - g4File: G4File
+        - version: String
+        + getMethod(): PluginType
+        + getG4File(): G4File
+        + getVersion(): String
+    }
+
+    class G4File {
+        - code: String
+        - grammarName: String
+        + getCode(): String
+        + getGrammarName(): String
+    }
+
+    enum PluginType {
+        DRONE_LANGUAGE
+        FIGURE_DSL
+        PROPOSAL
+    }
+}
+
+package "repository" {
+    class PluginRepository {
+        + save(plugin: Plugin): void
+        + findByType(type: PluginType): List<Plugin>
+        + findById(id: Long): Plugin
+    }
+}
+
+package "services.plugins.strategy" {
+    interface ExecutionStrategy {
+        + supports(plugin: Plugin): boolean
+        + validate(plugin: Plugin, code: String): boolean
+    }
+
+    class FigureDSLStrategy {
+        + supports(plugin: Plugin): boolean
+        + validate(plugin: Plugin, code: String): boolean
+        - createTempDirAndFiles(plugin: Plugin): String
+    }
+
+    class PluginFactory {
+        - strategies: List<ExecutionStrategy>
+        + getStrategy(plugin: Plugin): ExecutionStrategy
+    }
+}
+
+package "compiler" {
+    class PluginCompiler {
+        - grammarFilePath: String
+        - grammarName: String
+        + createLexerAndParser(code: String): Object[]
+        + getParserClass(): Class
+        + getEntryPointMethodName(): String
+    }
+}
+
+' Relations
+services.plugins.strategy.ExecutionStrategy <|.. services.plugins.strategy.FigureDSLStrategy
+
+services.plugins.strategy.PluginFactory o-- services.plugins.strategy.ExecutionStrategy
+services.plugins.strategy.FigureDSLStrategy ..> compiler.PluginCompiler
+services.plugins.strategy.FigureDSLStrategy ..> domain.plugin.Plugin : "uses"
+
+domain.plugin.Plugin "1" *-- "1" domain.plugin.G4File
+domain.plugin.Plugin --> domain.plugin.PluginType
+
+controller.FigurePluginController ..> repository.PluginRepository
+repository.PluginRepository ..> domain.plugin.Plugin
+
+@enduml

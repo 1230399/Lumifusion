@@ -1,0 +1,194 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+
+' ==== UI ====
+package UI {
+    class AddShowProposalGUI {
+        + saveProposalAction(ActionEvent event)
+        + Initialize()
+    }
+
+}
+
+' ==== Controller ====
+package Controller {
+    class ShowProposalController {
+        + createShowProposal(...)
+        + getAllShowRequests()
+    }
+
+    class ShowRequestController {
+    + findById()
+    }
+
+    class ShowProposalTemplateController{
+    + findById()
+    }
+}
+
+' ==== Repository ====
+package repository {
+    interface _ShowProposalRepository {
+        + save(ShowProposal): void
+        + findById(Long): ShowProposal
+    }
+    class ShowProposalRepository {
+        + save(ShowProposal)
+        + findById(Long): ShowProposal
+        + findAll(): List<ShowProposal>
+    }
+    interface _ShowRequestRepository{
+        + save(ShowRequest): void
+        + findById(Long): ShowRequest
+    }
+    class ShowRequestRepository {
+        + findById(Long): ShowRequest
+        + findAll(): List<ShowRequest>
+    }
+    interface _ShowProposalTemplateRepository {
+        + findById(Long): ShowProposalTemplate
+    }
+    class ShowProposalTemplateRepository {
+        + findById(Long): ShowProposalTemplate
+    }
+
+    interface Repository<T, ID> {
+        + findById(ID): T
+        + findAll(): List<T>
+        + save(T): void
+        + update(T): void
+    }
+}
+
+' ==== Factory ====
+package factory {
+    class DomainFactory {
+        + createShowProposal(...)
+    }
+}
+
+' ==== Domain (Proposal) ====
+package domain.proposal {
+    class ShowProposal {
+        - id: Long
+        - showProposalIdentifier: ShowProposalIdentifier
+        - showRequest: ShowRequest
+        - customer: Customer
+        - numberOfDrones: NumberOfDrones
+        - duration: Duration
+        - schedule: Schedule
+        - location: Geolocation
+        - description: Description
+        - status: ProposalStatus
+        - droneModelQuantities: List<DroneModelQuantity>
+        - associatedFigures: List<AssociatedFigure>
+        - video: Video
+        - simulationReport: SimulationReport
+        - template: Document
+        - price: Price
+        - generatedShowDSL: DSLCode
+        - plugin: Plugin
+        - rejectionReason: String
+        - stringProposal: StringProposal
+
+    }
+    class AssociatedFigure
+    class DroneModelQuantity
+    class Price
+    class ProposalStatus
+    class Video
+    class SimulationReport
+    class ShowProposalIdentifier
+}
+package domain.plugin{
+    class Plugin
+}
+
+package DTO{
+
+    class ShowProposalDTO{
+
+    }
+
+}
+
+package Mapper{
+
+    class ShowProposalMapper{
+    + toDTO: ShowProposalDTO
+    + toDTOList: List<ShowProposalDTI>
+    }
+
+}
+
+package domain.request{
+    class ShowRequest
+}
+
+package domain.ProposalTemplate{
+    class Document
+}
+
+package domain.valueObjects {
+    class NumberOfDrones
+    class Duration
+    class Schedule
+    class Geolocation
+    class Description
+    class DSLCode
+
+}
+
+' =========== RELATIONSHIPS ===========
+' UI → Controller
+AddShowProposalGUI ..> ShowProposalController
+
+' Controller → Repository
+ShowProposalController ..> ShowProposalRepository
+ShowRequestController ..> ShowRequestRepository
+ShowProposalTemplateController ..> ShowProposalTemplateRepository
+
+' Controller → Factory & Mapper
+ShowProposalController ..> DomainFactory : uses
+ShowProposalController ..> ShowProposalMapper
+ShowProposalMapper ..> ShowProposalDTO
+
+' Repository → Interfaces
+ShowProposalRepository ..> _ShowProposalRepository
+ShowRequestRepository ..> _ShowRequestRepository
+ShowProposalTemplateRepository ..> _ShowProposalTemplateRepository
+
+' Repository → Base interface
+ShowProposalRepository ..> Repository
+ShowRequestRepository ..> Repository
+ShowProposalTemplateRepository ..> Repository
+
+' Repository → domain (corrigido para associação forte)
+ShowProposalRepository --> ShowProposal
+ShowRequestRepository --> ShowRequest
+ShowProposalTemplateRepository --> Document
+
+' Factory → Domain
+DomainFactory --> ShowProposal: creates
+
+' ShowProposal → (domain entities/VOs)
+ShowProposal "1" --> "1" ShowRequest : has
+ShowProposal "1" --> "1" NumberOfDrones : has
+ShowProposal "1" --> "1" Duration : has
+ShowProposal "1" --> "1" Schedule : has
+ShowProposal "1" --> "1" Geolocation : has
+ShowProposal "1" --> "1" Description : has
+ShowProposal "1" --> "1" ProposalStatus
+ShowProposal "1" --> "*" DroneModelQuantity
+ShowProposal "1" --> "*" AssociatedFigure
+ShowProposal "1" --> "1" Video
+ShowProposal "1" --> "1" SimulationReport
+ShowProposal "1" --> "1" Document: has
+ShowProposal "1" --> "1" Price
+ShowProposal "1" --> "1" DSLCode : has
+ShowProposal "1" --> "1" Plugin : has
+ShowProposal "1" --> "1" ShowProposalIdentifier
+
+@enduml
