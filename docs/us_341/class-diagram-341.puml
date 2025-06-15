@@ -1,52 +1,62 @@
+# UML Diagrams for User Stories
+
+This section includes PlantUML diagrams (both class and sequence diagrams) for the following user stories:
+- **US341 – Validate Figure Description**
+- **US316 – Send Show Proposal to the Customer**
+- **US318 – Configure Template for Show Proposals (CRM Manager)**
+
+---
+
+## US341 – Validate Figure Description
+
+### Class Diagram
+
+```plantuml
 @startuml US341_ClassDiagram_ExactCode
 skinparam packageStyle rectangle
 skinparam shadowing false
 skinparam linetype polyline
 
-class FigureCatalogueController {
-  + createFigure(...): boolean
+class FigureValidatorController {
   + validateFigureDescription(String, Plugin): boolean
-  + getFigurePlugin(String): Plugin
+  + registerFigure(String, FigureDescription): void
 }
 
 class FigureRepository {
   + save(Figure): void
-  + findAll(): List<Figure>
   + findById(Long): Figure
 }
 
-class PluginRepository {
-  + findByTypeAndVersion(PluginType, String): Plugin
+class Figure {
+  // Attributes and methods for Figure
+}
+
+class FigureDescription {
+  - description: String
+  + getSyntax(): String
 }
 
 class Plugin {
-  + getG4File(): G4File
+  + getValidationScript(): String
   + getType(): PluginType
 }
 
 class PluginFactory {
-  + getStrategy(Plugin): ExecutionStrategy
+  + getExecutionStrategy(Plugin): ExecutionStrategy
 }
 
 class ExecutionStrategy {
   + validate(Plugin, String): boolean
-  + getDroneTypes(Plugin, String): List<String>
 }
 
 class FileReader {
-  + readCompleteFile(String): String
-  + readDslVersion(String): String
+  + readFile(String): String
 }
 
-class NotificationService {
-  + error(String): void
-}
-
-FigureCatalogueController --> FigureRepository
-FigureCatalogueController --> PluginRepository
-FigureCatalogueController --> PluginFactory
-FigureCatalogueController --> FileReader
-FigureCatalogueController --> NotificationService
+FigureValidatorController --> FigureRepository
+FigureValidatorController --> Plugin
+FigureValidatorController --> PluginFactory
+FigureValidatorController --> FileReader
 PluginFactory --> ExecutionStrategy
-PluginRepository --> Plugin
+
 @enduml

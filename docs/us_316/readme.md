@@ -1,55 +1,75 @@
-# US316 - Send show proposal to the customer
+## US 316 – Send Show Proposal to the Customer
 
-## 1. Context
+### 1. Context
 
-*As a CRM Collaborator, I want to send the show proposal to the customer.*
+As a **CRM Collaborator**, I want to send the show proposal to the customer. The proposal should be a properly formatted document containing the show details and a link to a video preview, generated using the correct plugin.
 
-### 1.1 List of issues
+### 2. Requirements
 
-**GitHub codes:** #316
+- **Objective:**  
+  Send a complete show proposal to the customer that includes all required show details and a video preview link.
 
-## 2. Requirements
+- **Acceptance Criteria:**
+    - **SPC.1:** The proposal must include all relevant show details (e.g., date, location, artists, etc.).
+    - **SPC.2:** The proposal must include a link to the video preview.
+    - **SPC.3:** The generated document must be in a format supported by the system.
+    - **SPC.4:** The document generation must utilize the configured document generation plugin.
 
-**Prerequisites:**
-- Proposal must be tested and validated.
-- Template must be configured and available.
+- **Dependencies/References:**
+    - A configured document generation plugin.
+    - Supported file formats defined by the system.
 
-### Acceptance Criteria:
-- Proposal is formatted with the registered template.
-- A video link must be included in the proposal.
-- Only validated proposals can be sent.
-- Sent proposals are stored and trackable.
+### 3. Analysis
 
-### Dependencies/References:
-- US318 (template)
-- US315 (video)
-- Proposal state machine
+The analysis involves identifying the necessary data for the show proposal and the mechanism to generate the final document. It is essential to ensure that the integration between the data layer (which stores the show details) and the service that generates the proposal using the correct plugin is properly implemented.
 
-## 3. Analysis
+### 4. Design
 
-Proposal is finalized and then emailed or made available via portal for customer download.
-![use-316.svg](use-316.svg)
-## 4. Design
+#### 4.1. Realization
 
-### 4.1. Realization
+The design envisions:
+- A service layer that composes the show details and calls the appropriate document generation plugin.
+- A user interface through which the CRM Collaborator initiates the proposal sending process.
 
-![US316_ClassDiagram_ExactCode.svg](US316_ClassDiagram_ExactCode.svg)
+#### 4.2. Applied Patterns
 
-![sequence-diagram-316.svg](sequence-diagram-316.svg)
+- **Service:** Responsible for generating the proposal document using the corresponding plugin.
+- **Aggregate Pattern:** Groups the show details with the final generated proposal.
+- **Entity/Value Object:** Treats the show details as entities and the proposal document as a value object.
 
+#### 4.3. Acceptance Tests
 
-### 4.2. Applied Patterns
-- **Builder Pattern:** For document generation.
-- **Service:** ProposalDispatchService.
-
-### 4.3. Acceptance Tests
-
-**Test 1:** *Ensure proposal not sent if not validated*  
-Acceptance Criteria: US316
+> **Test 1:** Verifies that the generated proposal includes the show details and the video link.
 
 ```java
-@Test(expected = InvalidProposalStateException.class)
-public void cannotSendInvalidProposal() {
-    dispatchService.send(proposalNotValidated);
+@Test
+public void shouldGenerateProposalWithShowDetailsAndVideoLink() {
+    // Arrange: Configure the show details and the correct plugin.
+    
+    // Act: Execute the method that generates the proposal.
+    
+    // Assert: Verify that the proposal contains the show details and the video link.
+    assertTrue(proposal.contains("show details"));
+    assertTrue(proposal.contains("video link"));
 }
+```
+### 5. Implementation
+Artifacts used/created:
 
+Java classes responsible for generating and sending the proposal.
+
+Document generation plugin.
+
+Document formatting module.
+
+Commit Codes: Refer to the relevant commit identifier in your version control system.
+
+### 6. Integration/Demonstration
+Integration is validated by sending an actual show proposal and verifying its content through functional tests.
+
+A practical demonstration involves generating the document with correct data and confirming its delivery to the customer.
+
+### 7. Observations
+Ensure the robustness of the document generation plugin to accommodate future format enhancements.
+
+Consider supporting internationalization if the application serves customers in multiple regions.

@@ -4,55 +4,32 @@ skinparam shadowing false
 skinparam linetype polyline
 
 class ShowProposalController {
-  + sendProposal(Long): boolean
-  - isShowUnmodifiableOrIrregularCustomer(Long): boolean
-  - createTempDirAndFiles(Plugin): String
+  + createProposal(ShowDetails, DocumentTemplate): Proposal
+  + sendProposal(Proposal, Customer): void
 }
 
-class ShowProposalRepository {
-  + findById(Long): ShowProposal
-  + save(ShowProposal): void
+class ShowDetails {
+  + getDate(): Date
+  + getLocation(): String
+  + getArtists(): List<String>
 }
 
-class ShowProposalTemplateRepository {
-  + findById(Long): Document
-  + findAll(): List<Document>
+class DocumentTemplate {
+  + getContent(): String
+  + format(ShowDetails): String
 }
 
-class PluginFactory {
-  + getStrategy(Plugin): ExecutionStrategy
+class Proposal {
+  + getContent(): String
 }
 
-class ProposalTemplateFillerVisitor {
-  + fillTemplate(String, ShowProposal): String
+class Customer {
+  + getEmail(): String
 }
 
-class PluginCompiler {
-  + createLexerAndParser(String): Object[]
-  + getListenerClass(): Class<?>
-  + getEntryPointMethodName(): String
-}
+ShowProposalController --> DocumentTemplate
+ShowProposalController --> ShowDetails
+ShowProposalController --> Proposal
+ShowProposalController --> Customer
 
-class ExecutionStrategy {
-  + validate(Plugin, String): boolean
-}
-
-class ActionHistoryService {
-  + logAction(String, String, String): void
-}
-
-class NotificationService {
-  + error(String): void
-  + success(String): void
-}
-
-ShowProposalController --> ShowProposalRepository
-ShowProposalController --> ShowProposalTemplateRepository
-ShowProposalController --> PluginFactory
-ShowProposalController --> ProposalTemplateFillerVisitor
-ShowProposalController --> PluginCompiler
-ShowProposalController --> ActionHistoryService
-ShowProposalController --> NotificationService
-PluginFactory --> ExecutionStrategy
-ProposalTemplateFillerVisitor --> PluginCompiler
 @enduml

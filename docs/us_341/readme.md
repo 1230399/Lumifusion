@@ -1,54 +1,67 @@
-# US341 - Validate figure description
 
-## 1. Context
+## US S341 – Validate Figure Description
 
-*As a Show Designer, I want to validate the syntax of the figure description (DSL), so that I can register the figure in the system.*
+### 1. Context
 
-### 1.1 List of issues
+As a **Show Designer**, I want to validate the syntax of the figure description (DSL) so that the figure can be registered in the system securely and consistently.
 
-**GitHub codes:** #341
+### 2. Requirements
 
-## 2. Requirements
+- **Objective:**  
+  Validate the syntax of the figure description using a mechanism that interprets the DSL.
 
-**Related Requirement:**
-- **US340**: DSL Plugin must be deployed before validation.
+- **Acceptance Criteria:**
+    - **S341.1:** The syntax of the figure description must be validated before registration.
+    - **S341.2:** Only figures with correct syntax may be registered.
 
-### Acceptance Criteria:
-- DSL must be parsed and validated using the registered DSL plugin.
-- Invalid DSL descriptions must produce a clear error message.
-- Validated figures can be stored in the system.
-- DSL version must be supported.
+- **Dependencies/References:**
+    - The DSL validation plugin must be registered in the system beforehand.
 
-### Dependencies/References:
-- DSL specification and plugin interface (ANTLR-based).
-- DSL versions catalog.
-- ShowDesigner role authentication.
+### 3. Analysis
 
-## 3. Analysis
+The application domain should be modeled to represent the figure elements and the DSL validators. This mapping ensures that the business rule—only figures with valid syntax are registered—is clearly enforced.
 
-Validation logic uses ANTLR-generated parser to ensure DSL syntax correctness.
+### 4. Design
 
-![use-341.svg](use-341.svg)
-## 4. Design
+#### 4.1. Realization
 
-### 4.1. Realization
+The design employs a *Service* pattern to coordinate the validation of the figure description and the subsequent registration of the figure.
 
-![US341_ClassDiagram_ExactCode.svg](US341_ClassDiagram_ExactCode.svg)
+#### 4.2. Applied Patterns
 
-![US341_ValidateFigure_ExactCode.svg](US341_ValidateFigure_ExactCode.svg)
+- **Entity:** The figure is treated as an entity with its own attributes and identity.
+- **Value Object:** The figure description is represented as an immutable value object.
+- **Service:** A dedicated service performs the validation and handles the figure registration.
 
-### 4.2. Applied Patterns
-- **Plugin Pattern:** DSL validation plugin.
-- **Service Layer:** SyntaxValidationService.
-- **Value Object:** DSLDescription.
+#### 4.3. Acceptance Tests
 
-### 4.3. Acceptance Tests
-
-**Test 1:** *Validates that incorrect DSL fails parsing*  
-Acceptance Criteria: US341
+> **Test 1:** Verifies that a figure with invalid syntax cannot be registered.
 
 ```java
-@Test(expected = DSLValidationException.class)
-public void invalidDslShouldFail() {
-    validator.validate("INVALID SYNTAX");
+@Test(expected = IllegalArgumentException.class)
+public void shouldNotRegisterFigureWithInvalidDSL() {
+    // Arrange: Create a figure description with incorrect syntax.
+    
+    // Act: Call the method that validates the DSL.
+    
+    // Assert: Expect an IllegalArgumentException.
 }
+```
+### 5. Implementation
+Artifacts used/created:
+
+DSL validation plugin.
+
+Java classes representing the Figure entity and the Validation Service.
+
+Commit Codes: Refer to the relevant commit identifier in the version control system.
+
+### 6. Integration/Demonstration
+Integration is demonstrated through unit tests and integration tests within the Java application.
+
+A practical demonstration registers a figure with valid syntax and shows the expected error when the syntax is invalid.
+
+### 7. Observations
+Periodically revalidate the tests as the DSL evolves.
+
+Ensure that the DSL validation plugin remains registered and up-to-date in the system.

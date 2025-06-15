@@ -1,52 +1,71 @@
-# US318 - Templates for show proposals
+## US 318 – Configure Template for Show Proposals (CRM Manager)
 
-## 1. Context
+### 1. Context
 
-*As a CRM Manager, I want to configure the template that formats the document to be sent to the customer.*
+As a **CRM Manager**, I want to be able to configure the template used for formatting the document sent to the customer. The plugin used to validate the proposal template must be registered in the system prior to configuration.
 
-### 1.1 List of issues
+### 2. Requirements
 
-**GitHub codes:** #318
+- **Objective:**  
+  Allow dynamic configuration and customization of the show proposal template, ensuring that the template validation plugin is registered in advance.
 
-## 2. Requirements
+- **Acceptance Criteria:**
+    - **CTP.1:** The system must allow dynamic configuration of the template.
+    - **CTP.2:** The plugin that validates the template must be registered beforehand.
+    - **CTP.3:** If the plugin is not registered, the template configuration is blocked.
 
-**Related Requirement:**
-- Template must be registered and validated via plugin.
+- **Dependencies/References:**
+    - Pre-registration of the plugin used for template validation.
+    - Integration with the plugin management module.
 
-### Acceptance Criteria:
-- Admin can register new template plugins.
-- A proposal document must be generated using the selected template.
-- Template files must be compatible with system formats.
+### 3. Analysis
 
-### Dependencies/References:
-- Plugin management module.
-- Document generation engine.
-- File storage for templates.
+This phase involves analyzing the workflow for configuring the proposal template and the relationship between the template configuration and the plugin validation. It is important to identify the scenarios where the absence of the plugin prevents template changes and to ensure that the authorization process is clearly defined.
 
-## 3. Analysis
+### 4. Design
 
-Templates allow customizable formatting of proposals; supports multiple document formats (e.g., PDF, HTML).
-![use-318.svg](use-318.svg)
-## 4. Design
+#### 4.1. Realization
 
-### 4.1. Realization
+The design covers:
+- Verifying that the template validation plugin is registered.
+- Allowing template modification via a dedicated administrative interface.
 
-![US318_ClassDiagram_ExactCode.svg](US318_ClassDiagram_ExactCode.svg)
+#### 4.2. Applied Patterns
 
-![US318_ConfigureTemplates_ExactCode.svg](US318_ConfigureTemplates_ExactCode.svg)
+- **Aggregate Pattern:** The template and its associated plugin form an aggregate that maintains data consistency.
+- **Service:** A dedicated service coordinates the check for plugin registration and the update of the template.
 
-### 4.2. Applied Patterns
-- **Strategy Pattern:** For template plugins.
-- **Service Layer:** TemplateGenerationService.
-- **Entity:** TemplateConfig.
+#### 4.3. Acceptance Tests
 
-### 4.3. Acceptance Tests
-
-**Test 1:** *Verifies that a template is rejected if not supported*  
-Acceptance Criteria: US318
+> **Test 1:** Verifies that the template configuration is blocked when the required plugin is not registered.
 
 ```java
-@Test(expected = UnsupportedTemplateFormatException.class)
-public void rejectUnsupportedTemplate() {
-    templateService.upload("template.doc");
+@Test(expected = PluginNotRegisteredException.class)
+public void shouldBlockTemplateConfigurationWhenPluginNotRegistered() {
+    // Arrange: Ensure the template validation plugin is not registered.
+    
+    // Act: Attempt to configure the template.
+    
+    // Assert: Expect a PluginNotRegisteredException.
 }
+```
+### 5. Implementation
+Artifacts used/created:
+
+Java classes for managing the proposal template.
+
+Administrative user interface for template configuration.
+
+Mechanism for plugin registration and verification.
+
+Commit Codes: Refer to the relevant commit identifier in your version control system.
+
+### 6. Integration/Demonstration
+The configuration process is demonstrated through integration tests on the administrative layer.
+
+Successful plugin registration is confirmed via logging and appropriate user interface feedback during the configuration process.
+
+### 7. Observations
+If the system supports multiple plugins, the configuration interface should allow selecting among them.
+
+Keep documentation updated regarding the currently registered plugins.

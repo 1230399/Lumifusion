@@ -1,60 +1,42 @@
-@startuml US341_ValidateFigure_ExactCode
+@startuml US341_ValidateSequence_ExactCode
 skinparam monochrome true
 skinparam shadowing false
 
 actor "Show Designer" as DESIGNER
-participant ":FigureCatalogueUI" as UI
-participant ":FigureCatalogueController" as CTRL
-participant ":FigureRepository" as FIG_REPO
-participant ":PluginRepository" as PLUGIN_REPO
+participant ":FigureValidationUI" as UI
+participant ":FigureValidatorController" as CTRL
+participant ":FileReader" as FILE
+participant ":FigureRepository" as REPO
 participant ":PluginFactory" as FACTORY
 participant ":ExecutionStrategy" as STRATEGY
-participant ":FileReader" as FILE
 
 autonumber
 
-DESIGNER -> UI : submitFigure(dslFile, ...)
+DESIGNER -> UI: submitFigureDescription(description, pluginPath)
 activate UI
-  UI -> CTRL : createFigure(...)
+  UI -> CTRL: validateFigureDescription(description, pluginPath)
   activate CTRL
+    CTRL -> FILE: readFile(pluginPath)
+    activate FILE
+      FILE --> CTRL: validationScript
+    deactivate FILE
 
-  CTRL -> FILE : readCompleteFile(dslFile)
-  activate FILE
-    FILE --> CTRL : dslContent
-  deactivate FILE
-
-  CTRL -> FILE : readDslVersion(dslContent)
-  activate FILE
-    FILE --> CTRL : dslVersion
-  deactivate FILE
-
-  CTRL -> PLUGIN_REPO : findByTypeAndVersion(FIGURE_DSL, dslVersion)
-  activate PLUGIN_REPO
-    PLUGIN_REPO --> CTRL : plugin
-  deactivate PLUGIN_REPO
-
-  alt plugin != null
-    CTRL -> FACTORY : getStrategy(plugin)
+    CTRL -> FACTORY: getExecutionStrategy(plugin)
     activate FACTORY
-      FACTORY --> CTRL : strategy
+      FACTORY --> CTRL: strategy
     deactivate FACTORY
 
-    CTRL -> STRATEGY : validate(plugin, dslContent)
+    CTRL -> STRATEGY: validate(plugin, description)
     activate STRATEGY
-      STRATEGY --> CTRL : isValid
+      STRATEGY --> CTRL: isValid
     deactivate STRATEGY
 
     alt isValid
-      CTRL -> FIG_REPO : save(newFigure)
-      CTRL --> UI : true
+      CTRL -> REPO: save(figure)
+      CTRL --> UI: true
     else
-      CTRL -> NOTIFY : error("Invalid DSL")
-      CTRL --> UI : false
+      CTRL --> UI: false
     end
-  else
-    CTRL -> NOTIFY : error("Plugin not found")
-    CTRL --> UI : false
-  end
   deactivate CTRL
 deactivate UI
 @enduml
