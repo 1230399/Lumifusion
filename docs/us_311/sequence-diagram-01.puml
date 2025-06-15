@@ -7,47 +7,46 @@ autonumber
 actor "CRM Collaborator" as USER
 participant ":UI" as UI
 participant ":ShowProposalController" as CTRL
-participant ":DroneInventoryRepository" as INVENTORY_REPO
+participant ":DroneRepository" as DRONE_REPO
 participant "DomainFactory" as FACTORY
 participant ":ShowProposalRepository" as REPO
 participant "ShowProposal" as PROPOSAL
 
 activate USER
-    USER -> UI : insert proposal data\n(description, schedule, location,\nduration, droneAssignments)
+    USER -> UI : insert proposal data\n(description, schedule, location,\nduration, drone models & quantities)
     activate UI
 
-        UI -> CTRL : configureDroneAssignments(customerId, description, schedule,\nlocation, duration, droneAssignments)
+        UI -> CTRL : configureDroneModels(proposalId, droneModelIds, quantities)
         activate CTRL
 
-            CTRL -> INVENTORY_REPO : getActiveDroneInventory()
-            activate INVENTORY_REPO
-            INVENTORY_REPO --> CTRL : Map<DroneModel, Integer>
-            deactivate INVENTORY_REPO
+            CTRL -> DRONE_REPO : findActiveByModel(DroneModel)
+            activate DRONE_REPO
+            DRONE_REPO --> CTRL : List<Drone>
+            deactivate DRONE_REPO
 
-            CTRL -> FACTORY : createShowProposal(customerId, description, schedule,\nlocation, duration, droneAssignments)
-            activate FACTORY
+            loop for each drone model
+                CTRL -> FACTORY : createDroneModelAssociation(model, quantity)
+                activate FACTORY
+                FACTORY --> CTRL : DroneModelQuantity
+                deactivate FACTORY
+            end
 
-                FACTORY -> PROPOSAL : instantiate
-                activate PROPOSAL
-                PROPOSAL --> FACTORY : ShowProposal instance
-                deactivate PROPOSAL
-
-            FACTORY --> CTRL : ShowProposal
-            deactivate FACTORY
-
-            CTRL -> PROPOSAL : validateAgainstInventory(Map<DroneModel, Integer>)
+            CTRL -> PROPOSAL : addDroneModel(List<DroneModelQuantity>)
             activate PROPOSAL
-            alt valid assignment
-                PROPOSAL --> CTRL : valid
-                deactivate PROPOSAL
+            PROPOSAL --> CTRL : updated
+            deactivate PROPOSAL
 
-                CTRL -> REPO : save(ShowProposal)
-                activate REPO
-                REPO --> CTRL : success
-                deactivate REPO
+            CTRL -> REPO : save(ShowProposal)
+            activate REPO
+            REPO --> CTRL : success
+            deactivate REPO
 
-                CTRL --> UI : success
-            else invalid assignment
+            CTRL --> UI : success or error
+        deactivate CTRL
+    UI --> USER : show result
+    deactivate UI
+deactivate USER
+@enduml
                 PROPOSAL --> CTRL : error ("Insufficient drones in inventory")
                 deactivate PROPOSAL
 

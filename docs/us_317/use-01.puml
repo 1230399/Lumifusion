@@ -14,7 +14,6 @@ skinparam package {
     BorderColor #ADD8E6
 }
 
-
 package _ShowProposal_ <<Rectangle>> {
     entity ShowProposal <<Entity>> <<Root>> {
         +createProposal()
@@ -25,12 +24,16 @@ package _ShowProposal_ <<Rectangle>> {
         +getSchedule(): Schedule
         +getNumberOfDrones(): NumberOfDrones
         +getShowRequest(): ShowRequest
+        +markAsAccepted(): void
+        +isPending(): boolean
     }
     entity StatusProposal <<Entity>> {
     }
-    entity Approved {
+    entity Pending {
     }
-    entity NotApproved {
+    entity Accepted {
+    }
+    entity Rejected {
     }
     entity SimulationApproved {
     }
@@ -44,22 +47,15 @@ package _ShowProposal_ <<Rectangle>> {
     }
 }
 
-
-
-
-
-
 ShowProposal --> StatusProposal
 ShowProposal --> Video
 ShowProposal --> SimulationReport
 
-
-StatusProposal --> Approved
-StatusProposal --> NotApproved
+StatusProposal --> Pending
+StatusProposal --> Accepted
+StatusProposal --> Rejected
 StatusProposal --> SimulationApproved
 StatusProposal --> SimulationFailed
 StatusProposal --> NotSimulated
-
-
 
 @enduml

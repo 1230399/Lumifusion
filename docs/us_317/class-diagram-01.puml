@@ -56,6 +56,9 @@ package domain.proposal {
         + PENDING
         + ACCEPTED
         + REJECTED
+        + SIMULATION_APPROVED
+        + SIMULATION_FAILED
+        + NOT_SIMULATED
     }
 }
 

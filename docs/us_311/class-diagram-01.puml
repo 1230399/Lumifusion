@@ -14,28 +14,19 @@ package UI {
 
 package Controller {
     class ShowProposalController {
-        - droneInventoryRepo: DroneRepository
-        - proposalRepo: ShowProposalRepository
-        + configureDroneAssignments( ... ): boolean
+        - droneRepository: DroneRepository
+        - showProposalRepository: ShowProposalRepository
+        + configureDroneModels(proposalId: Long, droneModelIds: List<Long>, quantities: List<int>): boolean
         + getAllProposals(): List<ShowProposalDTO>
+        + getDroneModelDTOs(Long): List<DroneModelDTO>
     }
 }
 
 package repository {
-    interface _DroneInventoryRepository {
-        + findAllActive(): List<DroneModel>
-        + findActiveQuantityByModel(String): int
-    }
-
     class DroneRepository {
         + findAll(): List<DroneModel>
         + findAllActive(): List<DroneModel>
-        + findActiveQuantityByModel(String): int
-    }
-
-    interface _ShowProposalRepository {
-        + save(ShowProposal): void
-        + findById(Long): ShowProposal
+        + findActiveByModel(DroneModel): List<Drone>
     }
 
     class ShowProposalRepository {
@@ -43,38 +34,48 @@ package repository {
         + findById(Long): ShowProposal
         + findAll(): List<ShowProposal>
     }
-
-    interface Repository<T, ID> {
-        + findById(ID): T
-        + findAll(): List<T>
-        + save(T): void
-        + update(T): void
-    }
 }
 
-package domain.proposal {
+package domain.showProposal {
     class ShowProposal {
         - id: Long
-        - description: Description
+        - showProposalIdentifier: ShowProposalIdentifier
+        - showRequest: ShowRequest
+        - numberOfDrones: NumberOfDrones
+        - duration: Duration
         - schedule: Schedule
         - location: Geolocation
-        - duration: Duration
-        - droneAssignments: List<DroneAssignment>
-        + addDroneAssignment(model: DroneModel, quantity: int)
-        + validateAgainstInventory(inventory: Map<DroneModel, int>): boolean
+        - description: Description
+        - status: ProposalStatus
+        - droneModelQuantities: List<DroneModelQuantity>
+        + addDroneModel(List<DroneModelQuantity>)
+        + clearAllDroneModelQuantities()
+        + getDroneModelQuantities(): List<DroneModelQuantity>
+        + getDroneModelQuantityMap(): Map<DroneModel, Integer>
+        + getDroneModels(): List<DroneModel>
+        // ...other methods...
     }
 
-    class DroneAssignment {
-        - model: DroneModel
+    class DroneModelQuantity {
+        - id: Long
+        - droneModel: DroneModel
         - quantity: int
-        + DroneAssignment(model: DroneModel, quantity: int)
+        + DroneModelQuantity(droneModel: DroneModel, quantity: int)
+        + getDroneModel(): DroneModel
+        + getQuantity(): int
+        + setQuantity(int)
     }
 
     class DroneModel {
-        - modelId: String
-        - name: String
-        + getModelId(): String
-        + getName(): String
+        - id: Long
+        - name: ModelName
+        - description: Description
+        - windTolerance: WindTolerance
+        - droneType: DroneType
+        // ...other fields...
+        + getId(): Long
+        + getName(): ModelName
+        // ...other methods...
     }
 }
 
@@ -82,14 +83,10 @@ CreateShowProposalUI ..> ShowProposalController
 ShowProposalController ..> DroneRepository
 ShowProposalController ..> ShowProposalRepository
 
-DroneRepository ..> _DroneInventoryRepository
-ShowProposalRepository ..> _ShowProposalRepository
-DroneRepository ..> Repository
-ShowProposalRepository ..> Repository
+ShowProposalRepository --> ShowProposal
+DroneRepository --> DroneModel
 
-DroneRepository --> ShowProposal
-ShowProposal --> DroneAssignment
-DroneAssignment --> DroneModel
-
+ShowProposal "1" o-- "*" DroneModelQuantity
+DroneModelQuantity "*" --> "1" DroneModel
 
 @enduml

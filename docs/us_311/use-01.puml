@@ -14,7 +14,6 @@ skinparam package {
     BorderColor #ADD8E6
 }
 
-
 package _ShowProposal_ <<Rectangle>> {
     entity ShowProposal <<Entity>> <<Root>> {
         +createProposal()
@@ -25,6 +24,11 @@ package _ShowProposal_ <<Rectangle>> {
         +getSchedule(): Schedule
         +getNumberOfDrones(): NumberOfDrones
         +getShowRequest(): ShowRequest
+        +addDroneModel(List<DroneModelQuantity>)
+        +clearAllDroneModelQuantities()
+        +getDroneModelQuantities(): List<DroneModelQuantity>
+        +getDroneModelQuantityMap(): Map<DroneModel, Integer>
+        +getDroneModels(): List<DroneModel>
     }
     entity StatusProposal <<Entity>> {
     }
@@ -41,6 +45,12 @@ package _ShowProposal_ <<Rectangle>> {
     entity Video <<Value object>> {
     }
     entity SimulationReport <<Value object>> {
+    }
+    entity DroneModelQuantity <<Entity>> {
+        +DroneModelQuantity(droneModel: DroneModel, quantity: int)
+        +getDroneModel(): DroneModel
+        +getQuantity(): int
+        +setQuantity(int)
     }
 }
 
@@ -77,11 +87,15 @@ package _Drone_ <<Rectangle>> {
     }
 }
 
-' Agrupamento DroneModel
 package _DroneModel_ <<Rectangle>> {
     entity DroneModel <<Entity>> <<Root>> {
         +create(): void
         +assignLanguage(DroneLanguage dl): void
+        +getId(): Long
+        +getName(): ModelName
+        +getDescription(): Description
+        +getWindTolerance(): WindTolerance
+        +getDroneType(): DroneType
     }
     entity ModelName <<Entity>> {
     }
@@ -128,9 +142,8 @@ ShowProposal --> StatusProposal
 ShowProposal ---> "1" NumberOfDrones
 ShowProposal --> Video
 ShowProposal --> SimulationReport
-ShowProposal ---> "1..*" DroneModel
-' Document createProposal()
-
+ShowProposal ---> "1..*" DroneModelQuantity
+DroneModelQuantity --> DroneModel
 
 StatusProposal --> Approved
 StatusProposal --> NotApproved

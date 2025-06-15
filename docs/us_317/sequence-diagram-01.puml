@@ -14,7 +14,7 @@ activate USER
     USER -> UI : select show proposal
     activate UI
 
-        UI -> CTRL : markProposalAsAccepted(proposalId)
+        UI -> CTRL : markAsAccepted(proposalId)
         activate CTRL
 
             CTRL -> REPO : findById(proposalId)
